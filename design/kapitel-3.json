@@ -1,0 +1,129 @@
+{
+  "kapitel": "Kapitel 3: Die Nacht",
+  "start": [
+    "Glöckchen",
+    "Spieluhr-Kurbel",
+    "Laterne brennend",
+    "Wunschbuch",
+    "Wärmflasche"
+  ],
+  "ziel": "Zurück am Schlitten",
+  "raetsel": [
+    {
+      "id": "ablenken",
+      "name": "Glöckchen läuten, der Weihnachtsmann sieht nach Polka, Wichtler klettert selbst in den Kamin",
+      "muster": [
+        1,
+        6
+      ],
+      "braucht": [
+        "Glöckchen"
+      ],
+      "ergibt": [
+        "Im Kamin"
+      ]
+    },
+    {
+      "id": "hund",
+      "name": "Spieluhr mit der Kurbel aufziehen, der Hund schläft 60 Sekunden",
+      "muster": [
+        12,
+        23
+      ],
+      "braucht": [
+        "Im Kamin",
+        "Spieluhr-Kurbel"
+      ],
+      "ergibt": [
+        "Hund schläft"
+      ]
+    },
+    {
+      "id": "verstecken",
+      "name": "Hinter dem Vorhang warten, bis das Kind wieder schläft",
+      "muster": [
+        18
+      ],
+      "braucht": [
+        "Hund schläft"
+      ],
+      "ergibt": [
+        "Im Wohnzimmer"
+      ]
+    },
+    {
+      "id": "wunschzettel",
+      "name": "In der Küche den Wunschzettel am Kühlschrank mit der Laterne lesen",
+      "muster": [
+        19,
+        15
+      ],
+      "braucht": [
+        "Hund schläft",
+        "Laterne brennend"
+      ],
+      "ergibt": [
+        "Thema: richtiger Wunsch"
+      ]
+    },
+    {
+      "id": "geschenk_finden",
+      "name": "Unter dem Baum das falsche Geschenk finden",
+      "muster": [
+        19
+      ],
+      "braucht": [
+        "Im Wohnzimmer"
+      ],
+      "ergibt": [
+        "Falsches Geschenk"
+      ]
+    },
+    {
+      "id": "balkontuer",
+      "name": "Zugefrorene Balkontür mit der Wärmflasche auftauen",
+      "muster": [
+        10,
+        14
+      ],
+      "braucht": [
+        "Im Wohnzimmer",
+        "Wärmflasche"
+      ],
+      "ergibt": [
+        "Balkontür offen"
+      ]
+    },
+    {
+      "id": "umpacken",
+      "name": "Im Wunschbuch das richtige Geschenk finden, im alten Papier neu einpacken",
+      "muster": [
+        11,
+        22
+      ],
+      "braucht": [
+        "Falsches Geschenk",
+        "Thema: richtiger Wunsch",
+        "Wunschbuch"
+      ],
+      "ergibt": [
+        "Geschenk richtig"
+      ]
+    },
+    {
+      "id": "balkon",
+      "name": "Der Kamin ist jetzt heiß: über den Balkon zurück",
+      "muster": [
+        17,
+        14
+      ],
+      "braucht": [
+        "Geschenk richtig",
+        "Balkontür offen"
+      ],
+      "ergibt": [
+        "Zurück am Schlitten"
+      ]
+    }
+  ]
+}

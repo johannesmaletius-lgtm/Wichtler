@@ -1,0 +1,244 @@
+{
+  "kapitel": "Kapitel 2: Drei Probleme",
+  "start": [
+    "Thema: Knorz und die Maus",
+    "Teigreste",
+    "Lebkuchen",
+    "Laterne",
+    "Spieluhr-Kurbel"
+  ],
+  "ziel": "Schlitten startklar",
+  "raetsel": [
+    {
+      "id": "mittagsschlaf",
+      "name": "Dem Weihnachtsmann Lebkuchen geben, er schläft ein, Wärmflasche nehmen",
+      "muster": [
+        13,
+        5
+      ],
+      "braucht": [
+        "Lebkuchen"
+      ],
+      "ergibt": [
+        "Wärmflasche"
+      ]
+    },
+    {
+      "id": "frost",
+      "name": "Herr Frost erzählt, dass der Christbaum vereist ist",
+      "muster": [
+        20
+      ],
+      "braucht": [],
+      "ergibt": [
+        "Thema: Baum vereist"
+      ]
+    },
+    {
+      "id": "lametta",
+      "name": "Lametta mit der Wärmflasche vom vereisten Baum lösen",
+      "muster": [
+        10
+      ],
+      "braucht": [
+        "Thema: Baum vereist",
+        "Wärmflasche"
+      ],
+      "ergibt": [
+        "Lametta"
+      ]
+    },
+    {
+      "id": "eule",
+      "name": "Lametta beim Uhrschlag in die Ecke legen, Huhu fliegt hin",
+      "muster": [
+        12,
+        1
+      ],
+      "braucht": [
+        "Lametta"
+      ],
+      "ergibt": [
+        "Wunschbuch ohne Seiten",
+        "Schlittenzeichnung"
+      ]
+    },
+    {
+      "id": "nest",
+      "name": "Fips holt die Seiten aus dem dunklen Nest, nur mit Laterne",
+      "muster": [
+        6,
+        15
+      ],
+      "braucht": [
+        "Laterne brennend",
+        "Wunschbuch ohne Seiten"
+      ],
+      "ergibt": [
+        "Wunschbuch"
+      ]
+    },
+    {
+      "id": "klatsch",
+      "name": "Marzipa gibt Salz gegen den Klatsch über Knorz und die Maus",
+      "muster": [
+        21
+      ],
+      "braucht": [
+        "Thema: Knorz und die Maus"
+      ],
+      "ergibt": [
+        "Salz"
+      ]
+    },
+    {
+      "id": "eis",
+      "name": "Glückshammer mit Salz aus dem vereisten Brunnen lösen",
+      "muster": [
+        22
+      ],
+      "braucht": [
+        "Salz"
+      ],
+      "ergibt": [
+        "Glückshammer"
+      ]
+    },
+    {
+      "id": "zeigen",
+      "name": "Amboss die Schlittenzeichnung zeigen, er versteht den Auftrag",
+      "muster": [
+        3
+      ],
+      "braucht": [
+        "Schlittenzeichnung"
+      ],
+      "ergibt": [
+        "Amboss hilft"
+      ]
+    },
+    {
+      "id": "blasebalg",
+      "name": "Blasebalg mit Teigresten abdichten, Esse wird heiß",
+      "muster": [
+        16,
+        10
+      ],
+      "braucht": [
+        "Teigreste"
+      ],
+      "ergibt": [
+        "Esse heiß"
+      ]
+    },
+    {
+      "id": "laterne",
+      "name": "Laterne an der Esse anzünden",
+      "muster": [
+        9
+      ],
+      "braucht": [
+        "Laterne",
+        "Esse heiß"
+      ],
+      "ergibt": [
+        "Laterne brennend"
+      ]
+    },
+    {
+      "id": "kufe",
+      "name": "Amboss schmiedet die Kufe mit dem Glückshammer",
+      "muster": [
+        4
+      ],
+      "braucht": [
+        "Amboss hilft",
+        "Glückshammer",
+        "Esse heiß"
+      ],
+      "ergibt": [
+        "Kufe repariert"
+      ]
+    },
+    {
+      "id": "kompass",
+      "name": "Kompass im Hammergriff zeigt Norden",
+      "muster": [
+        10
+      ],
+      "braucht": [
+        "Glückshammer"
+      ],
+      "ergibt": [
+        "Thema: Norden"
+      ]
+    },
+    {
+      "id": "moos",
+      "name": "Moos an der Nordseite der Felsen suchen",
+      "muster": [
+        19
+      ],
+      "braucht": [
+        "Thema: Norden"
+      ],
+      "ergibt": [
+        "Moos"
+      ]
+    },
+    {
+      "id": "glocke",
+      "name": "Glöckchen vom Uhrwerk nehmen, solange das Pendel beim Schlag steht",
+      "muster": [
+        13,
+        23
+      ],
+      "braucht": [],
+      "ergibt": [
+        "Glöckchen"
+      ]
+    },
+    {
+      "id": "stall_rein",
+      "name": "Über den Heuboden: Fips öffnet den Riegel, mit Laterne gegen die Angst",
+      "muster": [
+        17,
+        6
+      ],
+      "braucht": [
+        "Laterne brennend"
+      ],
+      "ergibt": [
+        "Im Stall"
+      ]
+    },
+    {
+      "id": "polka",
+      "name": "Polka mit Glöckchen und Moos aus dem Stall locken",
+      "muster": [
+        12
+      ],
+      "braucht": [
+        "Im Stall",
+        "Glöckchen",
+        "Moos"
+      ],
+      "ergibt": [
+        "Polka bereit"
+      ]
+    },
+    {
+      "id": "abschluss",
+      "name": "Dem Weihnachtsmann Buch, Kufe und Polka bringen",
+      "muster": [],
+      "braucht": [
+        "Wunschbuch",
+        "Kufe repariert",
+        "Polka bereit"
+      ],
+      "ergibt": [
+        "Schlitten startklar"
+      ]
+    }
+  ]
+}

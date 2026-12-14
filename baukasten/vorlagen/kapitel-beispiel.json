@@ -1,0 +1,49 @@
+{
+  "kapitel": "Beispiel: Speisewagen und Barwagen",
+  "start": ["Taschenlampe", "Thema: Herr K. verschwunden"],
+  "ziel": "Thema: Weiche 7",
+  "raetsel": [
+    {
+      "id": "kakao",
+      "name": "Kakaotopf auf den Herd, Bruno rennt beim Überkochen hin",
+      "muster": [1, 14],
+      "braucht": ["Kakaotopf"],
+      "ergibt": ["Rechnung"]
+    },
+    {
+      "id": "topf",
+      "name": "Kakaotopf aus der Spülküche holen, während Bruno serviert",
+      "muster": [13],
+      "braucht": [],
+      "ergibt": ["Kakaotopf"]
+    },
+    {
+      "id": "schuerze",
+      "name": "Schürze vom Haken, Tablett nehmen",
+      "muster": [2],
+      "braucht": ["Thema: Herr K. verschwunden"],
+      "ergibt": ["Verkleidung Kellner"]
+    },
+    {
+      "id": "lauschen",
+      "name": "Als Kellner an Herrn K.s Tisch: er redet weiter",
+      "muster": [2, 21],
+      "braucht": ["Verkleidung Kellner"],
+      "ergibt": ["Thema: Fahrplan", "Bierdeckel nass"]
+    },
+    {
+      "id": "abdruck",
+      "name": "Nassen Bierdeckel auf die Rechnung drücken: Glasrand umkreist eine Zeile",
+      "muster": [7],
+      "braucht": ["Bierdeckel nass", "Rechnung"],
+      "ergibt": ["Thema: Zeile 7"]
+    },
+    {
+      "id": "schaffner",
+      "name": "Dem Schaffner Fahrplan und Zeile 7 vorlegen",
+      "muster": [3, 21],
+      "braucht": ["Thema: Fahrplan", "Thema: Zeile 7"],
+      "ergibt": ["Thema: Weiche 7"]
+    }
+  ]
+}

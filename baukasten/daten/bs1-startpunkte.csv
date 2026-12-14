@@ -1,0 +1,62 @@
+eintrag,ort,gegenstaende_dazu,gegenstaende_weg,zustaende,hilfsskript
+g_startPos0,Intro with sequence,,,,
+g_startPos1,Intro without sequence,,,,
+g_startPos2,blind alley,LIFTING_KEYS ROSSO_CARD,,,
+g_startPos3,cafe,,,,
+g_startPos4,ready to use the phone,,,TAILOR_PHONE_FLAG=1 WORKMAN_GONE_FLAG=1,
+g_startPos5,court yard,,,,
+g_startPos7,sewer two,,,,
+g_startPos8,cafe repaired,,,,
+g_startPos11,costumier,TISSUE PHOTOGRAPH,,,
+g_startPos12,hotel street,,,COSTUMES_ADDRESS_FLAG=1 AEROPORT_ADDRESS_FLAG=1,
+g_startPos14,hotel corridor,HOTEL_KEY MANUSCRIPT,,,
+g_startPos17,hotel assassin,,,,
+g_startPos18,gendarmerie,,,PARIS_FLAG=5,
+g_startPos19,ireland street,,,,HELP_IRELAND
+g_startPos20,macdevitts,,,KNOWS_PEAGRAM_FLAG=1,HELP_IRELAND
+g_startPos21,pub cellar,BEER_TOWEL,,LIFTING_KEYS_IN_HOLE_23=1,HELP_IRELAND
+g_startPos22,castle gate,,,IRELAND_FLAG=4,HELP_IRELAND
+g_startPos23,castle hay top,,,,HELP_IRELAND
+g_startPos24,castle yard,,,,HELP_IRELAND
+g_startPos25,castle dig,BEER_TOWEL,,BEER_TOWEL_BEEN_WET=1 WET_BEER_TOWEL_TIMER=1000,HELP_IRELAND
+g_startPos26,cellar dark,,,,HELP_IRELAND
+g_startPos27,museum street,,,,
+g_startPos31,hospital street,PHOTOGRAPH LAB_PASS,,PARIS_FLAG=11,
+g_startPos32,hospital desk (after we've found out where Marquet is),PHOTOGRAPH LAB_PASS,,GOT_BENOIR_FLAG=1,HELP_WHITECOAT
+g_startPos35,hospital jacques,,,,HELP_WHITECOAT
+g_startPos36,montfaucon,LENS RED_NOSE LIFTING_KEYS,,MONTFAUCON_CONTROL_FLAG=1,
+g_startPos37,catacomb sewer,LIFTING_KEYS TRIPOD GEM,,,
+g_startPos38,catacomb room,TRIPOD GEM,,,
+g_startPos39,catacomb meeting,TRIPOD GEM,,MEETING_FLAG=3,
+g_startPos40,excavation exterior,PLASTER POLISHED_CHALICE,,,
+g_startPos45,syria stall,,,,HELP_SYRIA
+g_startPos47,syria carpet,,,,HELP_SYRIA
+g_startPos48,templar church,CHALICE LENS,,CHALICE_FLAG=2,
+g_startPos49,syria club,TOILET_BRUSH,,,HELP_SYRIA
+g_startPos50,syria toilet,TOILET_KEY,,,HELP_SYRIA
+g_startPos53,bull's head pan,TOWEL_CUT,,,HELP_SYRIA
+g_startPos54,bull's head,TOWEL_CUT,,,HELP_SYRIA
+g_startPos55,bull secret,,,,HELP_SYRIA
+g_startPos56,contess' room,,,,HELP_SPAIN
+g_startPos57,Spain drive,,,,HELP_SPAIN
+g_startPos58,Mausoleum Exterior,,,,HELP_SPAIN
+g_startPos59,Mausoleum interior,,,,HELP_SPAIN
+g_startPos60,Spain reception,,,,HELP_SPAIN
+g_startPos61,Spain well,STONE_KEY MIRROR,,,HELP_SPAIN
+g_startPos62,chess puzzle,,,TOP_MENU_DISABLED=1 GEORGE_ALLOWED_REST_ANIMS=0,HELP_SPAIN
+g_startPos63,train one,,,DOOR_SC65_FLAG=2 DOOR_ONE_63_OPEN=0 DOOR_65_OPEN=1 VAIL_TEXT=1,HELP_NIGHTTRAIN
+g_startPos65,compt one,,,,HELP_NIGHTTRAIN
+g_startPos66,compt two,,,,HELP_NIGHTTRAIN
+g_startPos67,compt three,,,,HELP_NIGHTTRAIN
+g_startPos69,train_guard,,,,HELP_NIGHTTRAIN
+g_startPos71,churchyard,,,NICO_SCOT_SCREEN=71 NICO_POSITION_71=1,HELP_SCOTLAND
+g_startPos72,church tower,,,NICO_SCOT_SCREEN=72,HELP_SCOTLAND
+g_startPos73,crypt,,,NICO_SCOT_SCREEN=73 NICO_POSITION_73=1,
+g_startPos80,Paris map,RED_NOSE PHOTOGRAPH PLASTER LAB_PASS,,PARIS_FLAG=3 NICO_CLOWN_FLAG=3 NICO_DOOR_FLAG=2 COSTUMES_ADDRESS_FLAG=1 HOSPITAL_ADDRESS_FLAG=1 MONTFACN_ADDRESS_FLAG=1 AEROPORT_ADDRESS_FLAG=1,
+g_genIreland,,RED_NOSE PHOTOGRAPH LAB_PASS LIFTING_KEYS MATCHBOOK BUZZER TISSUE,,PARIS_FLAG=9,
+g_genSyria,,BALL RED_NOSE PHOTOGRAPH LIFTING_KEYS MATCHBOOK BUZZER TISSUE,,PARIS_FLAG=1,
+g_genSpain,,RED_NOSE PHOTOGRAPH LAB_PASS LIFTING_KEYS BUZZER TISSUE BALL MATCHBOOK PRESSURE_GAUGE,,PARIS_FLAG=1 SPAIN_VISIT=1,
+g_genSpain2,2nd spain visit,POLISHED_CHALICE,PRESSURE_GAUGE,SPAIN_VISIT=2,
+g_genNightTrain,,,,PARIS_FLAG=18,
+g_genScotland,,RED_NOSE PHOTOGRAPH LAB_PASS LIFTING_KEYS BUZZER,,PARIS_FLAG=1,
+g_genWhiteCoat,,,,GEORGE_ALLOWED_REST_ANIMS=0,

@@ -1,0 +1,81 @@
+{
+  "kapitel": "Kapitel 4: Der Sternenweg",
+  "start": [
+    "Glöckchen",
+    "Laterne brennend",
+    "Wunschbuch",
+    "Wärmflasche"
+  ],
+  "ziel": "Heimweg",
+  "raetsel": [
+    {
+      "id": "zuegel",
+      "name": "Dem frierenden Weihnachtsmann die Wärmflasche geben, er überlässt Wichtler die Zügel",
+      "muster": [
+        4
+      ],
+      "braucht": [
+        "Wärmflasche"
+      ],
+      "ergibt": [
+        "Zügel"
+      ]
+    },
+    {
+      "id": "leuchtfeuer",
+      "name": "Laterne als Leuchtfeuer an die Schlittenspitze",
+      "muster": [
+        10,
+        15
+      ],
+      "braucht": [
+        "Laterne brennend"
+      ],
+      "ergibt": [
+        "Leuchtfeuer"
+      ]
+    },
+    {
+      "id": "leitsignal",
+      "name": "Glöckchen läuten, Polka folgt dem Klang durch den Nebel",
+      "muster": [
+        12
+      ],
+      "braucht": [
+        "Glöckchen"
+      ],
+      "ergibt": [
+        "Polka folgt Klang"
+      ]
+    },
+    {
+      "id": "sternkarte",
+      "name": "Sternenkarte im Wunschbuch entdecken",
+      "muster": [
+        22
+      ],
+      "braucht": [
+        "Wunschbuch"
+      ],
+      "ergibt": [
+        "Sternenkarte"
+      ]
+    },
+    {
+      "id": "route",
+      "name": "Route nach den Sternbildern legen (einziges Kopfrätsel)",
+      "muster": [
+        24
+      ],
+      "braucht": [
+        "Sternenkarte",
+        "Leuchtfeuer",
+        "Polka folgt Klang",
+        "Zügel"
+      ],
+      "ergibt": [
+        "Heimweg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "kapitel": "Kapitel 1: Die Werkstatt",
+  "start": [
+    "Aufziehmaus",
+    "Spieluhr-Kurbel",
+    "Zuckerstange",
+    "Thema: Hilferuf"
+  ],
+  "ziel": "Passierschein",
+  "raetsel": [
+    {
+      "id": "socken_weg",
+      "name": "Aufziehmaus mit der Kurbel aufziehen, Knorz springt auf den Tisch",
+      "muster": [
+        8,
+        1
+      ],
+      "braucht": [
+        "Aufziehmaus",
+        "Spieluhr-Kurbel"
+      ],
+      "ergibt": [
+        "Frei in der Werkstatt",
+        "Thema: Knorz und die Maus"
+      ]
+    },
+    {
+      "id": "formular",
+      "name": "Schublade öffnen, während Knorz beim Uhrschlag stempelt",
+      "muster": [
+        13
+      ],
+      "braucht": [
+        "Frei in der Werkstatt"
+      ],
+      "ergibt": [
+        "Leeres Formular"
+      ]
+    },
+    {
+      "id": "zimt",
+      "name": "Zimtstange mit der Zuckerstange vom oberen Regal angeln",
+      "muster": [
+        9
+      ],
+      "braucht": [
+        "Frei in der Werkstatt",
+        "Zuckerstange"
+      ],
+      "ergibt": [
+        "Zimtstange"
+      ]
+    },
+    {
+      "id": "teig",
+      "name": "Marzipa tauscht weichen Teig gegen die Zimtstange",
+      "muster": [
+        4
+      ],
+      "braucht": [
+        "Zimtstange"
+      ],
+      "ergibt": [
+        "Weicher Teig"
+      ]
+    },
+    {
+      "id": "abdruck",
+      "name": "Teig beim Uhrschlag auf Knorz' Stempel drücken",
+      "muster": [
+        7,
+        13
+      ],
+      "braucht": [
+        "Weicher Teig",
+        "Frei in der Werkstatt"
+      ],
+      "ergibt": [
+        "Teigstempel weich"
+      ]
+    },
+    {
+      "id": "backen",
+      "name": "Teigstempel im Ofen härten, bevor er verläuft",
+      "muster": [
+        11,
+        14
+      ],
+      "braucht": [
+        "Teigstempel weich"
+      ],
+      "ergibt": [
+        "Eigener Stempel",
+        "Teigreste",
+        "Lebkuchen"
+      ]
+    },
+    {
+      "id": "passierschein",
+      "name": "Formular stempeln und Knorz zeigen",
+      "muster": [
+        3
+      ],
+      "braucht": [
+        "Leeres Formular",
+        "Eigener Stempel"
+      ],
+      "ergibt": [
+        "Passierschein"
+      ]
+    }
+  ]
+}
