@@ -1,20 +1,69 @@
 {
   "kapitel": "Kapitel 1: Die Werkstatt",
   "start": [
-    "Aufziehmaus",
-    "Spieluhr-Kurbel",
-    "Zuckerstange",
-    "Thema: Hilferuf"
+    "Thema: Hilferuf",
+    "Staubwedel"
   ],
   "ziel": "Passierschein",
   "orte": [
     "Sockenkammer",
     "Werkstatt",
     "Backstube",
-    "Vorzimmer Knorz"
+    "Vorzimmer Knorz",
+    "Lagerkeller"
   ],
-  "story_minuten": 6,
+  "story_minuten": 8,
+  "mitnehmen": [
+    "Laterne",
+    "Teigreste",
+    "Lebkuchen",
+    "Spieluhr-Kurbel",
+    "Zuckerstange",
+    "Fips dabei"
+  ],
   "raetsel": [
+    {
+      "id": "zuckerstange",
+      "name": "Im Sockenberg wühlen: Zuckerstange (Steuerung lernen)",
+      "muster": [
+        19
+      ],
+      "aufwand": "leicht",
+      "braucht": [],
+      "ergibt": [
+        "Zuckerstange"
+      ]
+    },
+    {
+      "id": "fips",
+      "name": "Fips versteckt sich in der Geschenkpapierrolle: mit dem Staubwedel kitzeln, bis er kichernd herauskommt",
+      "muster": [
+        6,
+        8
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Staubwedel"
+      ],
+      "ergibt": [
+        "Fips dabei"
+      ]
+    },
+    {
+      "id": "kurbel",
+      "name": "Fips greift durch das Loch der kaputten Spieluhr und holt Kurbel und Aufziehmaus heraus",
+      "muster": [
+        6
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Fips dabei"
+      ],
+      "ergibt": [
+        "Spieluhr-Kurbel",
+        "Aufziehmaus"
+      ]
+    },
     {
       "id": "socken_weg",
       "name": "Aufziehmaus mit der Kurbel aufziehen, Knorz springt auf den Tisch",
@@ -22,6 +71,7 @@
         8,
         1
       ],
+      "aufwand": "schwer",
       "braucht": [
         "Aufziehmaus",
         "Spieluhr-Kurbel"
@@ -29,8 +79,7 @@
       "ergibt": [
         "Frei in der Werkstatt",
         "Thema: Knorz und die Maus"
-      ],
-      "aufwand": "schwer"
+      ]
     },
     {
       "id": "formular",
@@ -38,13 +87,27 @@
       "muster": [
         13
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Frei in der Werkstatt"
       ],
       "ergibt": [
         "Leeres Formular"
+      ]
+    },
+    {
+      "id": "rezept",
+      "name": "Marzipas neuen Keks probieren und im Gespräch herausfinden, was fehlt: Zimt",
+      "muster": [
+        21
       ],
-      "aufwand": "mittel"
+      "aufwand": "mittel",
+      "braucht": [
+        "Frei in der Werkstatt"
+      ],
+      "ergibt": [
+        "Thema: Zimt fehlt"
+      ]
     },
     {
       "id": "zimt",
@@ -52,14 +115,14 @@
       "muster": [
         9
       ],
+      "aufwand": "mittel",
       "braucht": [
-        "Frei in der Werkstatt",
+        "Thema: Zimt fehlt",
         "Zuckerstange"
       ],
       "ergibt": [
         "Zimtstange"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "teig",
@@ -67,13 +130,44 @@
       "muster": [
         4
       ],
+      "aufwand": "leicht",
       "braucht": [
         "Zimtstange"
       ],
       "ergibt": [
         "Weicher Teig"
+      ]
+    },
+    {
+      "id": "bart",
+      "name": "Marzipa erzählt Knorz' Bartgeheimnis im Tausch gegen die Mausgeschichte",
+      "muster": [
+        21,
+        4
       ],
-      "aufwand": "leicht"
+      "aufwand": "mittel",
+      "braucht": [
+        "Thema: Knorz und die Maus"
+      ],
+      "ergibt": [
+        "Thema: Knorz' Bart"
+      ]
+    },
+    {
+      "id": "laterne",
+      "name": "Lagerkeller ist dunkel: Schnee mit der Zuckerstange vom Kellerfenster kratzen, dann die Laterne finden",
+      "muster": [
+        15,
+        10
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Zuckerstange",
+        "Fips dabei"
+      ],
+      "ergibt": [
+        "Laterne"
+      ]
     },
     {
       "id": "abdruck",
@@ -82,14 +176,14 @@
         7,
         13
       ],
+      "aufwand": "schwer",
       "braucht": [
         "Weicher Teig",
         "Frei in der Werkstatt"
       ],
       "ergibt": [
         "Teigstempel weich"
-      ],
-      "aufwand": "schwer"
+      ]
     },
     {
       "id": "backen",
@@ -98,6 +192,7 @@
         11,
         14
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Teigstempel weich"
       ],
@@ -105,23 +200,24 @@
         "Eigener Stempel",
         "Teigreste",
         "Lebkuchen"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "passierschein",
-      "name": "Formular stempeln und Knorz zeigen",
+      "name": "Formular stempeln; Knorz wird misstrauisch, das Kompliment über seinen Bart lenkt ihn ab",
       "muster": [
-        3
+        3,
+        21
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Leeres Formular",
-        "Eigener Stempel"
+        "Eigener Stempel",
+        "Thema: Knorz' Bart"
       ],
       "ergibt": [
         "Passierschein"
-      ],
-      "aufwand": "leicht"
+      ]
     }
   ]
 }

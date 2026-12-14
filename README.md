@@ -11,7 +11,7 @@ Spielbar unter: https://johannesmaletius-lgtm.github.io/Wichtler/
 
 | Ordner | Inhalt |
 | --- | --- |
-| [`design/`](design/konzept.md) | Konzept: Figuren, Kapitel, Rätselketten (`kapitel-1.json` … `kapitel-4.json`) |
+| [`design/`](design/konzept.md) | Konzept, Figuren, Rätselketten (`kapitel-1.json` … `kapitel-4.json`), Dialoge (`dialoge-kapitel-1.md` … `4`), Spielzeit |
 | [`baukasten/`](baukasten/README.md) | Rätsel-Baukasten: 24 Rätselmuster aus der Analyse von *Baphomets Fluch*, Schwierigkeitsregeln, Prüfwerkzeug |
 
 Rätselketten prüfen:

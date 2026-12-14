@@ -2,31 +2,37 @@
 
 Point-and-Click-Adventure im Browser. Wichtler ist der kleinste und ungeschickteste Wichtel am
 Nordpol. Am Morgen des 24. Dezember geht alles schief, und ausgerechnet er muss dem
-Weihnachtsmann helfen, damit der Schlitten in der Nacht abheben kann.
+Weihnachtsmann helfen, damit der Schlitten in der Nacht abheben kann und wieder heimfindet.
 
 Die Rätsel sind nach dem [Baukasten](../baukasten/README.md) gebaut. Die Regeln dafür:
 
 - Es gibt **kein Zahlenschloss**, außer einem einzigen Kopfrätsel im Finale.
 - Jedes Kapitel enthält **mindestens drei Mustergruppen**.
 - In jedem Kapitel muss man **mindestens eine Figur bewegen**.
-- Es gibt **2–3 offene Ziele gleichzeitig**.
+- Es gibt **2–4 offene Ziele gleichzeitig**.
+- **Gegenstände kehren wieder:** Kurbel, Zuckerstange, Laterne, Wärmflasche und Glückshammer
+  werden in mehreren Kapiteln jeweils anders eingesetzt.
 
-Die Rätselketten stehen in [`kapitel-1.json`](kapitel-1.json) bis [`kapitel-4.json`](kapitel-4.json).
-Alle vier bestehen die Prüfung mit dem Werkzeug [`abhaengigkeiten.py`](../baukasten/werkzeuge/abhaengigkeiten.py):
+## Umfang
+
+| Kapitel | Rätsel | Orte | Spielzeit (Schätzung) |
+| --- | --- | --- | --- |
+| 1 Die Werkstatt | 13 | 5 | 42–79 min, Mitte 56 |
+| 2 Wunschbuch und Kufe | 13 | 5 | 42–78 min, Mitte 56 |
+| 3 Polka und die Nacht | 13 | 6 | 42–79 min, Mitte 56 |
+| 4 Der Sternenweg | 13 | 4 | 42–78 min, Mitte 56 |
+| **Gesamt** | **52** | **20** | **2 h 50 bis 5 h 15, Mitte 3 h 45** |
+
+Die Schätzung ist an gemessenen Zeiten aus Detective Joseph abgeglichen, Details in
+[`spielzeit.md`](spielzeit.md). Die Rätselketten stehen in [`kapitel-1.json`](kapitel-1.json) bis
+[`kapitel-4.json`](kapitel-4.json). Die Dialoge stehen in [`dialoge-kapitel-1.md`](dialoge-kapitel-1.md)
+bis [`dialoge-kapitel-4.md`](dialoge-kapitel-4.md).
+
+Prüfen (Mischregel, Sackgassen, Übergänge zwischen Kapiteln, Spielzeit):
 
 ```bash
-python3 baukasten/werkzeuge/abhaengigkeiten.py design/kapitel-2.json
+python3 baukasten/werkzeuge/abhaengigkeiten.py design/kapitel-1.json design/kapitel-2.json design/kapitel-3.json design/kapitel-4.json
 ```
-
-| Kapitel | Rätsel | Tiefe | Max. gleichzeitig lösbar | Mustergruppen |
-| --- | --- | --- | --- | --- |
-| 1 Werkstatt | 7 | 6 | 2 | A, B, C |
-| 2 Drei Probleme | 17 | 6 | 5 | A–F |
-| 3 Die Nacht | 8 | 6 | 2 | A–F |
-| 4 Sternenweg | 5 | 2 | 4 | A, B, C, E, F |
-
-**Spielzeit:** etwa 2¼–2¾ Stunden, geschätzt und an gemessenen Zeiten aus Detective Joseph
-abgeglichen. Details in [`spielzeit.md`](spielzeit.md).
 
 ## Die Uhr des Spiels
 
@@ -34,10 +40,13 @@ Statt des Zuges aus Detective Joseph gibt die **große Werkstattuhr** den Takt v
 Spiel etwa alle 90 Sekunden die Viertelstunde, und die Welt reagiert darauf:
 
 - Oberwichtel Knorz geht zur Stempeluhr und dreht dem Raum den Rücken zu.
-- Das Rentier Polka hebt den Kopf, wenn das Glöckchen am Uhrwerk klingt.
+- Das Pendel steht für einen Moment still, sodass man das Glöckchen abnehmen kann.
 - Die Eule Huhu wacht auf und fliegt eine Runde durchs Archiv.
+- Amboss legt den Hammer weg und sieht nach seinem Tee.
 
-Wer das Muster erkennt, hat feste Zeitfenster (Muster 13 Routine, 14 Vergänglicher Zustand).
+Wer das Muster erkennt, hat feste Zeitfenster (Muster 13 Routine, 14 Vergänglicher Zustand). In der
+Nacht (Kapitel 3 und 4) übernimmt die Spieluhr diese Rolle: Sie läuft 60 Sekunden, dann muss man sie
+neu aufziehen.
 
 ## Figuren
 
@@ -47,108 +56,145 @@ ihre Rätsel.
 | Figur | Wunsch | Gewohnheit | Schwäche |
 | --- | --- | --- | --- |
 | **Wichtler** (Spielfigur) | einmal etwas Wichtiges tun | redet mit allem, auch mit Gegenständen | klein, ungeschickt, darf nirgends hin |
-| **Fips**, sein Freund | ein Abenteuer, aber ein sicheres | kichert, wenn man ihn kitzelt | passt überall durch, hat Angst im Dunkeln |
-| **Der Weihnachtsmann** | dass alle Geschenke ankommen | Mittagsschlaf nach Lebkuchen | vergesslich, kann Wichtlern nichts abschlagen |
-| **Oberwichtel Knorz** | Ordnung; nichts ohne Stempel | geht beim Uhrschlag zur Stempeluhr | hat panische Angst vor Mäusen, eitel wegen seines Barts |
-| **Bäckerin Marzipa** | ihr Rezept für Sternkekse fertig | probiert alles, was man ihr hinhält | neugierig auf Klatsch, kommt nicht an das obere Regal |
-| **Schmied Amboss** | seinen alten Glückshammer zurück | hämmert, Pausen nur mit Tee | schwerhörig, versteht nur, was man ihm zeigt |
+| **Fips**, sein Freund | ein Abenteuer, aber ein sicheres | kichert, wenn man ihn kitzelt; versteckt sich in Papierrollen | passt überall durch, hat Angst im Dunkeln |
+| **Der Weihnachtsmann** | dass alle Geschenke ankommen | Mittagsschlaf nach Lebkuchen | erkältet, vergesslich, friert leicht |
+| **Oberwichtel Knorz** | Ordnung; nichts ohne Stempel | geht beim Uhrschlag zur Stempeluhr | panische Angst vor Mäusen, eitel wegen seines Barts |
+| **Bäckerin Marzipa** | ihr Rezept für Sternkekse fertig | lässt alle probieren, tauscht gern | neugierig auf Klatsch, kommt nicht ans obere Regal |
+| **Schmied Amboss** | die Kufe richtig schmieden | hämmert, hört nur in der Teepause zu | schwerhörig, versteht nur, was man ihm zeigt |
 | **Eule Huhu** (Archiv) | Glitzerdinge im Nest sammeln | fliegt beim Uhrschlag eine Runde | kann Glanz nicht widerstehen |
-| **Rentier Polka** | Moos von der Nordseite | folgt dem Klang von Glöckchen | scheut vor Blitzlicht und lauten Knallen |
-| **Schneemann Herr Frost** (Hof) | im Schatten bleiben | weiß alles, was im Hof passiert | schmilzt neben Feuer, dann wird er vergesslich |
+| **Schneemann Herr Frost** (Hof) | im Schatten bleiben | weiß alles, was im Hof passiert | schmilzt neben Wärme und wird dann vergesslich |
+| **Rentier Polka** | Moos von der Nordseite | folgt dem Klang von Glöckchen | scheut vor Dunkelheit und lauten Knallen |
+| **Sternwärter Brummbart** (Kapitel 4) | Ruhe; seit Jahren kam niemand | schläft immer wieder ein | hilft nur, wer die alte Wichtel-Losung kennt |
 
-## Kapitel
+## Kapitel 1: Die Werkstatt
 
-### Kapitel 1: Die Werkstatt (Einstieg, 7 Rätsel)
+**Ausgangslage:** Wichtler sortiert Socken. Der Weihnachtsmann ruft erkältet durch das Sprachrohr
+um Hilfe, aber Knorz lässt niemanden ohne gestempelten Passierschein in sein Büro.
 
-**Ausgangslage:** Wichtler sortiert Socken. Der Weihnachtsmann hat einen Hilferuf
-ausgegeben, aber Knorz lässt niemanden ohne Passierschein in sein Büro.
+**Ziel:** mit einem Passierschein zum Weihnachtsmann.
 
-**Ziel:** mit einem gestempelten Passierschein zum Weihnachtsmann.
+**Stränge:** Nach der Ablenkung von Knorz laufen drei Dinge parallel: das leere Formular, Marzipas
+Rezept, das über Zimt und Teig zum eigenen Stempel führt, und der Klatsch über Knorz' Bart. Dazu
+kommt die Laterne im Lagerkeller, die erst in Kapitel 2 gebraucht wird.
 
-| Rätsel | Lösung | Muster |
-| --- | --- | --- |
-| Weg vom Sockenberg | Die kaputte Aufziehmaus aus der Ausschusskiste mit der Spieluhr-Kurbel aufziehen und loslassen. Knorz springt auf den Tisch. | 8 Improvisiertes Werkzeug, 1 Ablenkung |
-| Leeres Formular | Die Schublade von Knorz öffnen, während er beim Uhrschlag stempelt | 13 Routine |
-| Zimtstange für Marzipa | Sie kommt nicht ans obere Regal. Mit der Zuckerstange als Haken herunterangeln. | 9 Reichweite verlängern, 4 Gefallen |
-| Lebkuchenteig | Marzipa tauscht weichen Teig gegen die Zimtstange | 4 Gefallen gegen Gefallen |
-| Eigener Stempel | Weichen Teig auf den Stempel von Knorz drücken (wieder während des Uhrschlags). Im Ofen härten, bevor der Abdruck verläuft. Marzipa schenkt die Teigreste und einen Lebkuchen. | 7 Abdruck, 11 Gegenstand mit Zustand, 14 Vergänglich |
-| Zum Weihnachtsmann | Das Formular mit dem eigenen Stempel stempeln und Knorz zeigen | 3 Zeigen |
+| Rätsel | Lösung | Muster | Aufwand |
+| --- | --- | --- | --- |
+| `zuckerstange` | Im Sockenberg wühlen: Zuckerstange (Steuerung lernen) | 19 | leicht |
+| `fips` | Fips versteckt sich in der Geschenkpapierrolle: mit dem Staubwedel kitzeln, bis er kichernd herauskommt | 6, 8 | mittel |
+| `kurbel` | Fips greift durch das Loch der kaputten Spieluhr und holt Kurbel und Aufziehmaus heraus | 6 | mittel |
+| `socken_weg` | Aufziehmaus mit der Kurbel aufziehen, Knorz springt auf den Tisch | 8, 1 | schwer |
+| `formular` | Schublade öffnen, während Knorz beim Uhrschlag stempelt | 13 | mittel |
+| `rezept` | Marzipas neuen Keks probieren und im Gespräch herausfinden, was fehlt: Zimt | 21 | mittel |
+| `zimt` | Zimtstange mit der Zuckerstange vom oberen Regal angeln | 9 | mittel |
+| `teig` | Marzipa tauscht weichen Teig gegen die Zimtstange | 4 | leicht |
+| `bart` | Marzipa erzählt Knorz' Bartgeheimnis im Tausch gegen die Mausgeschichte | 21, 4 | mittel |
+| `laterne` | Lagerkeller ist dunkel: Schnee mit der Zuckerstange vom Kellerfenster kratzen, dann die Laterne finden | 15, 10 | mittel |
+| `abdruck` | Teig beim Uhrschlag auf Knorz' Stempel drücken | 7, 13 | schwer |
+| `backen` | Teigstempel im Ofen härten, bevor er verläuft | 11, 14 | mittel |
+| `passierschein` | Formular stempeln; Knorz wird misstrauisch, das Kompliment über seinen Bart lenkt ihn ab | 3, 21 | mittel |
 
-Es gibt zwei Stränge (Formular, Teig → Stempel), die erst am Ende zusammenkommen.
+## Kapitel 2: Wunschbuch und Kufe
 
-### Kapitel 2: Drei Probleme (Hauptteil, 17 Rätsel, drei Stränge parallel)
+**Ausgangslage:** Der Weihnachtsmann liegt erkältet im Sessel. Das Wunschbuch ist im Archiv, aber
+die Eule Huhu brütet darauf. Außerdem ist eine Schlittenkufe gebrochen, und Schmied Amboss hört
+nicht zu.
 
-Der Weihnachtsmann sagt, was fehlt: Das **Wunschbuch** liegt im Archiv, die **Schlittenkufe** ist
-gebrochen, und **Polka**, das Leitrentier, kommt nicht aus dem Stall. Alle drei Stränge sind
-gleichzeitig offen und kreuzen sich.
+**Ziel:** Wunschbuch und reparierte Kufe zum Weihnachtsmann bringen.
 
-**Strang Archiv (Wunschbuch):**
+**Stränge:** Archiv und Schmiede laufen parallel und brauchen Dinge voneinander:
 
-- Die Eule Huhu sitzt auf dem Buch. Ein glänzendes Lametta-Knäuel wird beim Uhrschlag in die
-  andere Ecke gelegt, damit sie dorthin fliegt. *(12 Tier, 1 Ablenkung)*
-- Das Lametta ist am Christbaum im Hof festgefroren, das erzählt Herr Frost. Wärme gibt es von der
-  Wärmflasche des Weihnachtsmanns. Die bekommt man, wenn er nach einem Lebkuchen sein
-  Mittagsschläfchen hält. *(20 Information, 13 Routine, 10 Werkzeug)*
-- Im Buch fehlen Seiten. Sie stecken im Nest der Eule, und dort kommt nur Fips hin. Er hat Angst
-  im Dunkeln, also braucht er eine Laterne, die beim Schmied angezündet wird. *(6 Partner, 15 Licht, 9 Feuer übertragen)*
+- Die Schlittenzeichnung aus dem Archiv braucht man in der Schmiede.
+- Die Esse aus der Schmiede zündet die Laterne für das dunkle Eulennest an.
+- Der Klatsch über das Eulennest bringt Marzipas Salz, und das Salz befreit den Glückshammer.
 
-**Strang Schmiede (Kufe):**
+| Rätsel | Lösung | Muster | Aufwand |
+| --- | --- | --- | --- |
+| `mittagsschlaf` | Dem Weihnachtsmann Lebkuchen geben, er schläft ein, Wärmflasche nehmen | 13, 5 | mittel |
+| `frost` | Herr Frost erzählt, dass das Lametta am Christbaum festgefroren ist | 20 | leicht |
+| `lametta` | Lametta mit der Wärmflasche vom vereisten Baum lösen (nicht neben Herrn Frost!) | 10, 11 | mittel |
+| `eule` | Lametta beim Uhrschlag in die Ecke legen, Huhu fliegt hin | 12, 1 | schwer |
+| `laterne_an` | Laterne an der Esse anzünden | 9 | leicht |
+| `nest` | Fips holt die Seiten aus dem dunklen Nest, nur mit Laterne | 6, 15 | mittel |
+| `klatsch` | Marzipa gibt Salz gegen die Neuigkeit, was die Eule alles sammelt | 21, 4 | mittel |
+| `eis` | Glückshammer mit Salz aus dem vereisten Brunnen lösen | 22 | leicht |
+| `tee` | Amboss hört nur in der Teepause zu: Tee aus der Backstube bringen, bevor er kalt ist | 4, 14 | mittel |
+| `zeigen` | Amboss die Schlittenzeichnung zeigen, er versteht den Auftrag | 3 | mittel |
+| `blasebalg` | Blasebalg mit Teigresten abdichten, Esse wird heiß | 16, 10 | schwer |
+| `kufe` | Amboss schmiedet die Kufe mit dem Glückshammer | 4 | mittel |
+| `abschluss` | Dem Weihnachtsmann Buch und Kufe bringen | – | leicht |
 
-- Amboss ist schwerhörig. Er versteht nur, was man ihm zeigt: der gebrochenen Kufe ein Bild der
-  Kufe hinhalten (die Zeichnung aus dem Wunschbuch). *(3 Zeigen)*
-- Er schmiedet nur mit seinem Glückshammer. Der steckt im vereisten Brunnen im Hof; man sieht ihn
-  schon in Kapitel 1, kann aber nichts damit anfangen. *(4 Gefallen, 22 Rückkehr mit neuem Kontext)*
-- Das Eis löst man mit Salz aus Marzipas Backstube, aber Marzipa gibt es nur gegen Klatsch:
-  das Thema „Knorz und die Maus“ aus Kapitel 1. *(21 Thema als Schlüssel)*
-- Die Esse ist zu kalt. Den Blasebalg reparieren (das Leder wird mit Teigresten abgedichtet).
-  *(16 Mechanik reparieren, 10 Werkzeug aus Kapitel 1)*
+## Kapitel 3: Polka und die Nacht
 
-**Strang Stall (Polka):**
+**Ausgangslage:** Alles ist bereit, nur Polka, das Leitrentier, will nicht aus dem dunklen Stall. Nach
+dem Abflug geht es im ersten Haus schief.
 
-- Polka folgt dem Glöckchen, das aber am Uhrwerk hängt. Das Glöckchen beim Uhrschlag abnehmen,
-  solange das Pendel steht. *(13 Routine, 23 Zeitfenster)*
-- Sie bleibt nur stehen, wenn sie Moos von der Nordseite bekommt. Wo Norden ist, zeigt der
-  Kompass im Hammergriff. *(12 Tier, 10 Ein Werkzeug viele Einsätze)*
-- Die Stalltür klemmt. Außenweg über das Heuboden-Fenster: Fips klettert hinein und öffnet von
-  innen den Riegel, aber nur mit der brennenden Laterne, weil der Stall dunkel ist. *(17 Außenweg, 6 Partner)*
+**Ziel:** Polka anspannen, das erste Geschenk richtig abliefern und zurück zum Schlitten kommen.
 
-**Zusammenflüsse:** Die Zeichnung aus dem Archiv braucht man in der Schmiede. Der Hammer aus dem
-Brunnen wird in der Schmiede und im Stall gebraucht (Kompass). Die Laterne aus der Schmiede
-braucht man im Archiv und im Stall. Am Anfang sind fünf Rätsel gleichzeitig lösbar.
+**Stränge:** Am Nordpol sind Glöckchen, Moos (über den Kompass) und der Weg in den Stall
+gleichzeitig offen. Im Haus teilt sich der Weg nach dem Hund in Küche und Wohnzimmer.
 
-### Kapitel 3: Die Nacht (Spannung, 6 Rätsel)
+| Rätsel | Lösung | Muster | Aufwand |
+| --- | --- | --- | --- |
+| `glocke` | Glöckchen vom Uhrwerk nehmen, solange das Pendel beim Schlag steht | 13, 23 | schwer |
+| `kompass` | Kompass im Hammergriff zeigt Norden | 10 | mittel |
+| `moos` | Moos an der Nordseite der Felsen suchen | 19 | mittel |
+| `stall_rein` | Über den Heuboden: Fips öffnet den Riegel, mit Laterne gegen die Angst | 17, 6 | mittel |
+| `polka` | Polka mit Glöckchen und Moos aus dem Stall locken und anspannen | 12 | leicht |
+| `ablenken` | Glöckchen läuten, der Weihnachtsmann sieht nach Polka, Wichtler klettert selbst in den Kamin | 1, 6 | mittel |
+| `hund` | Spieluhr mit der Kurbel aufziehen, der Hund schläft 60 Sekunden | 12, 23 | schwer |
+| `verstecken` | Hinter dem Vorhang warten, bis das Kind wieder schläft | 18 | mittel |
+| `wunschzettel` | In der Küche den Wunschzettel am Kühlschrank mit der Laterne lesen | 19, 15 | mittel |
+| `geschenk_finden` | Unter dem Baum das falsche Geschenk finden | 19 | leicht |
+| `balkontuer` | Zugefrorene Balkontür mit der Wärmflasche auftauen | 10, 14 | mittel |
+| `umpacken` | Im Wunschbuch das richtige Geschenk finden, im alten Papier neu einpacken | 11, 22 | mittel |
+| `balkon` | Der Kamin ist jetzt heiß: über den Balkon zurück | 17, 14 | leicht |
 
-Der Schlitten fliegt, aber im ersten Haus geht es schief.
+## Kapitel 4: Der Sternenweg
 
-- **Kamin zu eng:** Glöckchen läuten, damit der Weihnachtsmann nach Polka sieht. Dann klettert
-  Wichtler unbemerkt selbst hinunter. *(1 Ablenkung, 6 Partner)*
-- **Wachhund:** Er schläft nur, solange die Spieluhr läuft. Die läuft etwa 60 Sekunden, dann muss
-  man sie mit der Kurbel aus Kapitel 1 neu aufziehen. *(12 Tier, 23 Zeitfenster)*
-- Danach gibt es zwei Wege gleichzeitig:
-  - **Küche:** Den Wunschzettel am Kühlschrank im Dunkeln mit der Laterne lesen.
-    *(19 Suchen mit Werkzeug, 15 Licht)*
-  - **Wohnzimmer:** Das Kind wacht fast auf, also hinter dem Vorhang verstecken und warten.
-    *(18 Verstecken und warten)*
-- **Geschenk vertauscht:** Unter dem Baum liegt das falsche Geschenk. Im Wunschbuch das richtige
-  finden und im alten Papier neu einpacken. *(11 Gegenstand mit Zustand, 22 Rückkehr)*
-- **Rückweg vorbereiten:** Die Balkontür ist zugefroren, die Wärmflasche taut sie auf.
-  *(10 Ein Werkzeug viele Einsätze)*
-- **Rückweg:** Der Kamin ist jetzt heiß (die Eltern haben angeheizt), also über den Balkon.
-  *(17 Außenweg, 14 Vergänglicher Zustand)*
+**Ausgangslage:** Auf dem Heimweg zieht Nebel auf, der Kompass spinnt, und der Weihnachtsmann
+friert. Notlandung auf einer Eisinsel mit einer alten Sternwarte, in der Brummbart lebt, ein Wichtel
+im Ruhestand.
 
-### Kapitel 4: Der Sternenweg (Finale, 5 Rätsel)
+**Ziel:** den Weg nach Hause nach den Sternen finden.
 
-Nebel, der Kompass spinnt. Das **einzige Kopfrätsel** des Spiels: die Route nach den Sternbildern auf
-der Sternenkarte aus dem Wunschbuch legen. *(24 Kopfrätsel)* Davor wird Polkas Glöckchen
-zum Leitsignal, und die Laterne wird als Leuchtfeuer an der Schlittenspitze befestigt. *(10, 12, 15)*
-Der Weihnachtsmann will im Nebel selbst lenken, friert aber. Mit der Wärmflasche überlässt er
-Wichtler die Zügel. *(4 Gefallen)*
+**Stränge:** Nach der Landung laufen vier Dinge parallel: Brummbart, das Hufeisen, der Eiszapfen
+für die Linse und die Kuppel. Am Ende steht das **einzige Kopfrätsel** des Spiels: Die Route wird
+nach den Sternbildern auf der Sternenkarte aus dem Wunschbuch gelegt (Regeln in
+[`dialoge-kapitel-4.md`](dialoge-kapitel-4.md)).
+
+| Rätsel | Lösung | Muster | Aufwand |
+| --- | --- | --- | --- |
+| `landung` | Im Nebel das Glöckchen läuten, Polka folgt dem Klang zur Eisinsel | 12 | leicht |
+| `losung` | Die Inschrift im Wunschbuch: die alte Wichtel-Losung | 22 | leicht |
+| `brummbart` | Den alten Sternwärter Brummbart wecken und mit der Losung überzeugen | 21, 5 | mittel |
+| `ofen` | Brummbarts Ofen mit der Laterne anzünden | 9 | leicht |
+| `kakao` | Kakao kochen und dem frierenden Weihnachtsmann bringen: Er überlässt Wichtler die Zügel | 4, 14 | mittel |
+| `hufeisen` | Polka hat beim Landen ein Hufeisen verloren: mit dem Kompass im Hammergriff (Magnet) im Schnee suchen | 19, 10 | mittel |
+| `beschlagen` | Brummbart nagelt das Hufeisen an, wenn Polka stillhält (Glöckchen) | 12, 6 | mittel |
+| `eiszapfen` | Eiszapfen mit der Zuckerstange von der Dachrinne angeln | 9 | leicht |
+| `eislinse` | Fernrohrlinse ist zersprungen: Eiszapfen mit der Wärmflasche zur Linse schmelzen | 8, 11 | schwer |
+| `kuppel` | Die Kuppel klemmt: die Spieluhr-Kurbel passt auf die Welle | 10, 16 | mittel |
+| `fernrohr` | Eislinse einsetzen und die Sternbilder beobachten, bevor sie schmilzt | 15, 14 | mittel |
+| `leuchtfeuer` | Laterne als Leuchtfeuer an die Schlittenspitze | 10, 15 | leicht |
+| `route` | Route nach den Sternbildern auf der Sternenkarte legen (einziges Kopfrätsel) | 24 | kopf |
+
+## Gegenstände, die wiederkehren
+
+| Gegenstand | Kapitel 1 | Kapitel 2 | Kapitel 3 | Kapitel 4 |
+| --- | --- | --- | --- | --- |
+| Spieluhr-Kurbel | Aufziehmaus | | Spieluhr für den Hund | Kuppelwelle |
+| Zuckerstange | Zimt angeln, Schnee kratzen | | | Eiszapfen angeln |
+| Laterne | im Keller gefunden | an der Esse angezündet, Eulennest | Stall, Wunschzettel | Ofen, Leuchtfeuer |
+| Wärmflasche | | Lametta lösen | Balkontür | Eislinse |
+| Glückshammer | | Kufe | Kompass | Kompass als Magnet |
+| Glöckchen | | | Polka, Ablenkung | Landung, Beschlagen |
 
 ## Hinweise
 
-Keine Tipp-Taste. Fips ist der Hinweisgeber: Wer ihn anspricht, bekommt einen Kommentar zum
-aktuellen Stand, erst vage, dann genauer. Jede Figur reagiert auf jeden Gegenstand und jedes Thema
-(Reaktionsmatrix wie in Baphomets Fluch, siehe [`baukasten/docs/01-mechaniken.md`](../baukasten/docs/01-mechaniken.md)).
+Es gibt keine Tipp-Taste. Fips ist der Hinweisgeber: Wer ihn anspricht, bekommt einen Kommentar zum
+aktuellen Stand, erst vage, dann genauer (Texte in den Dialogdateien). Jede Figur reagiert auf jeden
+Gegenstand und jedes Thema, wie die Reaktionsmatrix in Baphomets Fluch (siehe
+[`baukasten/docs/01-mechaniken.md`](../baukasten/docs/01-mechaniken.md)).
 
 ## Technik (Vorschlag)
 
@@ -156,3 +202,5 @@ aktuellen Stand, erst vage, dann genauer. Jede Figur reagiert auf jeden Gegensta
 - Pixel-Art, im Code gezeichnet.
 - Gesprächsthemen erscheinen als Gegenstände im Inventar.
 - Weltzustände sind benannte Flags, Rätsel stehen als Daten, und die Uhr ist ein globaler Taktgeber.
+- Doppelklick auf einen Ausgang wechselt sofort den Ort, damit Laufen keine Spielzeit frisst.
+- Die Spielzeit wird pro Kapitel und pro Rätsel gemessen.

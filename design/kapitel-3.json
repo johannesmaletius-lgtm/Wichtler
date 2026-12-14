@@ -1,21 +1,101 @@
 {
-  "kapitel": "Kapitel 3: Die Nacht",
+  "kapitel": "Kapitel 3: Polka und die Nacht",
   "start": [
-    "Glöckchen",
-    "Spieluhr-Kurbel",
+    "Glückshammer",
     "Laterne brennend",
     "Wunschbuch",
-    "Wärmflasche"
+    "Wärmflasche",
+    "Spieluhr-Kurbel",
+    "Zuckerstange",
+    "Fips dabei"
   ],
   "ziel": "Zurück am Schlitten",
   "orte": [
+    "Werkstatt (Uhrwerk)",
+    "Stall und Heuboden",
+    "Felsen",
     "Dach",
     "Wohnzimmer",
-    "Küche",
-    "Balkon"
+    "Küche"
   ],
-  "story_minuten": 4,
+  "story_minuten": 6,
+  "mitnehmen": [
+    "Glöckchen"
+  ],
   "raetsel": [
+    {
+      "id": "glocke",
+      "name": "Glöckchen vom Uhrwerk nehmen, solange das Pendel beim Schlag steht",
+      "muster": [
+        13,
+        23
+      ],
+      "aufwand": "schwer",
+      "braucht": [],
+      "ergibt": [
+        "Glöckchen"
+      ]
+    },
+    {
+      "id": "kompass",
+      "name": "Kompass im Hammergriff zeigt Norden",
+      "muster": [
+        10
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Glückshammer"
+      ],
+      "ergibt": [
+        "Thema: Norden"
+      ]
+    },
+    {
+      "id": "moos",
+      "name": "Moos an der Nordseite der Felsen suchen",
+      "muster": [
+        19
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Thema: Norden"
+      ],
+      "ergibt": [
+        "Moos"
+      ]
+    },
+    {
+      "id": "stall_rein",
+      "name": "Über den Heuboden: Fips öffnet den Riegel, mit Laterne gegen die Angst",
+      "muster": [
+        17,
+        6
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Laterne brennend",
+        "Fips dabei"
+      ],
+      "ergibt": [
+        "Im Stall"
+      ]
+    },
+    {
+      "id": "polka",
+      "name": "Polka mit Glöckchen und Moos aus dem Stall locken und anspannen",
+      "muster": [
+        12
+      ],
+      "aufwand": "leicht",
+      "braucht": [
+        "Im Stall",
+        "Glöckchen",
+        "Moos"
+      ],
+      "ergibt": [
+        "Abflug"
+      ]
+    },
     {
       "id": "ablenken",
       "name": "Glöckchen läuten, der Weihnachtsmann sieht nach Polka, Wichtler klettert selbst in den Kamin",
@@ -23,13 +103,14 @@
         1,
         6
       ],
+      "aufwand": "mittel",
       "braucht": [
+        "Abflug",
         "Glöckchen"
       ],
       "ergibt": [
         "Im Kamin"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "hund",
@@ -38,14 +119,14 @@
         12,
         23
       ],
+      "aufwand": "schwer",
       "braucht": [
         "Im Kamin",
         "Spieluhr-Kurbel"
       ],
       "ergibt": [
         "Hund schläft"
-      ],
-      "aufwand": "schwer"
+      ]
     },
     {
       "id": "verstecken",
@@ -53,13 +134,13 @@
       "muster": [
         18
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Hund schläft"
       ],
       "ergibt": [
         "Im Wohnzimmer"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "wunschzettel",
@@ -68,14 +149,14 @@
         19,
         15
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Hund schläft",
         "Laterne brennend"
       ],
       "ergibt": [
         "Thema: richtiger Wunsch"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "geschenk_finden",
@@ -83,13 +164,13 @@
       "muster": [
         19
       ],
+      "aufwand": "leicht",
       "braucht": [
         "Im Wohnzimmer"
       ],
       "ergibt": [
         "Falsches Geschenk"
-      ],
-      "aufwand": "leicht"
+      ]
     },
     {
       "id": "balkontuer",
@@ -98,14 +179,14 @@
         10,
         14
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Im Wohnzimmer",
         "Wärmflasche"
       ],
       "ergibt": [
         "Balkontür offen"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "umpacken",
@@ -114,6 +195,7 @@
         11,
         22
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Falsches Geschenk",
         "Thema: richtiger Wunsch",
@@ -121,8 +203,7 @@
       ],
       "ergibt": [
         "Geschenk richtig"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "balkon",
@@ -131,14 +212,14 @@
         17,
         14
       ],
+      "aufwand": "leicht",
       "braucht": [
         "Geschenk richtig",
         "Balkontür offen"
       ],
       "ergibt": [
         "Zurück am Schlitten"
-      ],
-      "aufwand": "leicht"
+      ]
     }
   ]
 }

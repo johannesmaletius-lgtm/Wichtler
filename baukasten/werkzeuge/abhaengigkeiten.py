@@ -17,6 +17,8 @@ die Mischregel aus docs/04-schwierigkeit.md und eine Spielzeit-Schätzung.
 Spielzeit-Schätzung (grob, muss im Test gemessen werden): optional pro Rätsel
 "aufwand": leicht | mittel | schwer | kopf, pro Kapitel "orte" (Liste der Bildschirme)
 und "story_minuten" (Zwischensequenzen, Dialoge). Siehe MINUTEN unten.
+"mitnehmen": Dinge, die erst in späteren Kapiteln gebraucht werden (keine Sackgasse).
+Mit mehreren Dateien werden auch die Übergänge zwischen den Kapiteln geprüft.
 """
 import json
 import sys
@@ -103,6 +105,7 @@ def tiefe(kapitel):
 def sackgassen(kapitel):
     gebraucht = {d for r in kapitel["raetsel"] for d in r.get("braucht", [])}
     gebraucht.add(kapitel.get("ziel"))
+    gebraucht.update(kapitel.get("mitnehmen", []))  # wird in späteren Kapiteln gebraucht
     return [r for r in kapitel["raetsel"] if not set(r.get("ergibt", [])) & gebraucht]
 
 
@@ -159,6 +162,28 @@ def gesamt(pfade):
               f"| {minuten * SCHNELL:.0f} min | {minuten:.0f} min | {minuten * LANGSAM:.0f} min |")
     h = lambda m: f"{int(m // 60)} h {int(m % 60):02d} min"
     print(f"| **Gesamt** | | | **{h(summe * SCHNELL)}** | **{h(summe)}** | **{h(summe * LANGSAM)}** |")
+    uebergaenge(pfade)
+
+
+def uebergaenge(pfade):
+    """Prüft, ob jedes Kapitel mit Dingen startet, die es vorher schon gab,
+    und ob mitgenommene Dinge später wirklich gebraucht werden."""
+    kapitel = [laden(p) for p in pfade]
+    besessen = set()
+    fehler = []
+    for i, k in enumerate(kapitel):
+        if i:
+            for ding in sorted(set(k.get("start", [])) - besessen):
+                fehler.append(f"{k.get('kapitel', pfade[i])}: startet mit '{ding}', das es vorher nicht gibt")
+        _, _, vorhanden = wellen(k)
+        besessen |= vorhanden
+        spaeter = {d for k2 in kapitel[i + 1:] for r in k2["raetsel"] for d in r.get("braucht", [])}
+        for ding in k.get("mitnehmen", []):
+            if ding not in spaeter:
+                fehler.append(f"{k.get('kapitel', pfade[i])}: '{ding}' mitgenommen, aber später nie gebraucht")
+    print("\nÜbergänge zwischen Kapiteln: " + ("in Ordnung" if not fehler else ""))
+    for f in fehler:
+        print(f"  - {f}")
 
 
 def main():

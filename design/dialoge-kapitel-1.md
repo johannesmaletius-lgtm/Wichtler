@@ -1,0 +1,150 @@
+# Dialoge Kapitel 1: Die Werkstatt
+
+Format: **Figur:** Text. *Kursiv* sind Regieanweisungen. Bei Gesprächsrätseln steht hinter jeder
+Antwortmöglichkeit die Reaktion; ✔ markiert den Weg, der weiterführt.
+
+## Eröffnung (Sockenkammer)
+
+*Ein Berg Socken bis zur Decke. Wichtler sitzt davor und hält zwei Socken hoch, eine rot, eine grün.*
+
+**Wichtler:** Die hier passen zusammen. Beide sind … Socken.
+**Knorz:** *(aus dem Vorzimmer, ohne aufzusehen)* Paarweise, Wichtler. Gleiche Farbe, gleiche Größe, gleicher Geruch.
+**Wichtler:** Gleicher *Geruch*?
+**Knorz:** Zweitausendvierhundert Paar bis zum Mittagsläuten. Ordnung ist das halbe Weihnachten.
+
+*Aus dem Sprachrohr an der Wand: Husten, dann eine tiefe, verschnupfte Stimme.*
+
+**Weihnachtsmann:** Ho … ho … hatschi! Hier spricht der Weihnachtsmann. Ich brauche Hilfe. Heute
+noch. Jeder, der etwas kann, kommt sofort in mein Büro.
+**Wichtler:** Jeder, der etwas kann! *(springt auf)* Das bin ich!
+**Knorz:** Du kannst Socken. Und ohne gestempelten Passierschein kommt niemand an mir vorbei.
+Nie-mand.
+**Wichtler:** *(leise)* Dann muss ich eben … jemand anders sein.
+
+*Thema „Hilferuf“ im Inventar.*
+
+## Fips (Sockenkammer)
+
+*Eine Geschenkpapierrolle in der Ecke kichert, sobald Wichtler daran vorbeigeht.*
+
+| Aktion | Reaktion |
+| --- | --- |
+| Rolle ansehen | **Wichtler:** Eine Rolle Geschenkpapier. Sie hat gerade gekichert. Papier kichert nicht. Normalerweise. |
+| Mit der Rolle sprechen | **Fips:** *(dumpf)* Hier ist niemand. Nur Papier. Raschel. |
+| Rolle nehmen | **Wichtler:** Sie hält sich fest. Von innen. |
+| Staubwedel benutzen ✔ | *Fips kichert immer lauter und purzelt heraus.* **Fips:** Hör auf, hör auf! Ich hab mich nicht versteckt, ich hab … Papier getestet. |
+
+**Wichtler:** Fips, der Weihnachtsmann braucht Hilfe. Machst du mit?
+**Fips:** Ein Abenteuer? *(überlegt)* Ein sicheres?
+**Wichtler:** Ganz sicher. Fast.
+**Fips:** Fast ist gut. Fast ist fast ganz.
+
+*Ab jetzt folgt Fips Wichtler. Fips kann man auf kleine Öffnungen anwenden.*
+
+## Spieluhr (Ausschusskiste)
+
+**Wichtler:** Eine kaputte Spieluhr. Drinnen klappert etwas. Das Loch ist zu klein für meine Hand.
+**Fips:** *(wenn man Fips auf die Spieluhr anwendet)* Ich seh was! Eine Kurbel … und eine Maus! Keine
+Angst, sie ist aus Blech.
+
+*Kurbel und Aufziehmaus im Inventar.*
+
+## Knorz ablenken
+
+| Versuch | Reaktion |
+| --- | --- |
+| Zum Ausgang gehen | **Knorz:** Socken, Wichtler. Die laufen nicht von allein weg. |
+| Knorz ansprechen: „Hilferuf“ | **Knorz:** Der Weihnachtsmann braucht Hilfe von Fachkräften. Du bist eine Sockenkraft. |
+| Aufziehmaus ohne Kurbel hinlegen | **Wichtler:** Sie liegt nur da. Wie eine Maus, die keine Lust hat. |
+| Kurbel auf Maus, dann Maus auf Boden ✔ | *Die Maus surrt quer durchs Vorzimmer.* **Knorz:** EINE MAUS! *(springt auf den Schreibtisch)* Wichtler! Tu was! Nein, tu nichts! Bleib, wo du bist! |
+
+*Knorz steht ab jetzt immer wieder auf dem Tisch und lässt Wichtler aus den Augen, kommt aber beim
+Uhrschlag herunter, um zu stempeln. Thema „Knorz und die Maus“ im Inventar.*
+
+## Marzipa (Backstube)
+
+**Marzipa:** Wichtler! Genau dich brauch ich. Probier! *(hält einen Sternkeks hin)* Mein neues Rezept.
+Was fehlt?
+
+**Gesprächsrätsel `rezept`** (die Antwort „Zimt“ erscheint erst, wenn man das leere Glas im
+Gewürzregal angesehen hat: **Wichtler:** „Zimt“ steht drauf. Drin ist nur Luft, die nach Zimt riecht.)
+
+| Antwort | Reaktion |
+| --- | --- |
+| „Mehr Zucker.“ | **Marzipa:** Mehr Zucker geht nicht. Dann kleben die Sterne am Himmel fest. |
+| „Salz?“ | **Marzipa:** Salz! In Sternkeksen! Du bist ja schlimmer als Knorz. |
+| „Schmeckt gut so.“ | **Marzipa:** Das sagt jeder. Ich will die Wahrheit, nicht Höflichkeit. |
+| „Zimt.“ ✔ | **Marzipa:** Zimt! *(schlägt sich an die Stirn)* Natürlich! Die letzte Zimtstange liegt da oben auf dem Regal, und ich komm nicht ran. Seit Oktober. |
+
+*Zimtstange angeln mit der Zuckerstange (eigene Hand: „Zu kurz. Ich bin zu kurz. Alles an mir ist
+zu kurz.“).*
+
+**Marzipa:** *(nimmt die Zimtstange)* Du bist ein Schatz. Was willst du dafür?
+**Wichtler:** *(sieht den Teig)* Ein bisschen Teig?
+**Marzipa:** Teig? Zum Naschen? Nimm. Aber knete ihn bald, weicher Teig wird hart, wenn er Luft kriegt.
+
+**Gesprächsrätsel `bart`** (nur mit dem Thema „Knorz und die Maus“):
+
+**Marzipa:** Was war denn das für ein Geschrei vorhin aus dem Vorzimmer?
+**Wichtler:** *(Thema „Knorz und die Maus“ zeigen)* Knorz. Auf dem Tisch. Wegen einer Blechmaus.
+**Marzipa:** *(prustet)* Nein! Der große Knorz! Weißt du was? Dafür verrat ich dir auch was. Er kämmt
+seinen Bart jeden Morgen hundertmal. Er zählt laut mit. Und wenn ihm jemand sagt, wie schön lockig er
+ist, dann vergisst er alles andere. Alles.
+
+*Thema „Knorz' Bart“ im Inventar.*
+
+## Der Stempel
+
+| Versuch | Reaktion |
+| --- | --- |
+| Stempel nehmen, Knorz sieht hin | **Knorz:** Finger weg. Der Stempel ist Eigentum der Ordnung. |
+| Teig auf Stempel, Knorz sieht hin | **Knorz:** Wichtler. Was. Machst. Du. Mit. Teig. |
+| Teig auf Stempel beim Uhrschlag ✔ | *Knorz stempelt seine Karte.* **Wichtler:** Ein perfekter Abdruck. Spiegelverkehrt, aber Stempel sind ja auch spiegelverkehrt. |
+| Weichen Teigstempel benutzen | **Wichtler:** Zu weich. Der Abdruck verläuft gleich. Er muss hart werden. |
+| Teigstempel zu spät in den Ofen | **Marzipa:** Der ist ja ganz zerlaufen! Neuer Teig liegt da, aber beeil dich diesmal. |
+| Teigstempel in den Ofen ✔ | **Marzipa:** Ein Lebkuchenstempel! Was für eine Idee. Nimm die Teigreste mit und den hier, der ist zu krumm für den Verkauf. *(Lebkuchen)* |
+
+## Passierschein
+
+**Gesprächsrätsel `passierschein`:**
+
+**Knorz:** *(nimmt das Formular, hält es gegen das Licht, schnuppert)* Gestempelt. Ordnungsgemäß.
+Aber … das riecht nach Lebkuchen.
+
+| Antwort | Reaktion |
+| --- | --- |
+| „Das ist der neue Weihnachtsduft für Formulare.“ | **Knorz:** Es gibt keinen neuen Duft. Ich hätte ihn genehmigt. |
+| „Ich hab Hunger.“ | **Knorz:** Hier wird nicht gegessen. Hier wird gestempelt. |
+| „Ihr Bart sieht heute besonders lockig aus.“ ✔ (nur mit Thema „Knorz' Bart“) | *Knorz streicht sich durch den Bart.* **Knorz:** Hundertmal. Jeden Morgen. Man sieht es, nicht wahr? *(stempelt ab, ohne hinzusehen)* Na gut. Gestempelt ist gestempelt. Geh schon. |
+
+## Lagerkeller (Laterne, für Kapitel 2)
+
+**Fips:** Da unten ist es dunkel. Ich warte hier. Ich warte sehr gut.
+**Wichtler:** Das Kellerfenster ist voller Schnee. *(mit Zuckerstange)* Kratz, kratz … Licht!
+**Wichtler:** Eine alte Laterne. Ohne Flamme. Aber eine Laterne ohne Flamme ist immer noch eine halbe Laterne.
+
+## Schluss (Büro des Weihnachtsmanns)
+
+**Weihnachtsmann:** *(im Sessel, Schal bis zur Nase)* Ein Wichtel! Endlich! Wie heißt du?
+**Wichtler:** Wichtler.
+**Weihnachtsmann:** Wichtler. Gut. Hör zu, Wichtler, heute geht alles schief. Erstens: Das Wunschbuch
+ist im Archiv, und Huhu sitzt darauf und gibt es nicht her. Zweitens: Eine Kufe ist gebrochen, und
+Amboss hört mich nicht. Und drittens …
+**Wichtler:** Drittens?
+**Weihnachtsmann:** Zwei reichen für so einen kleinen Wichtel. *(hustet)* Fang an.
+
+## Hinweise von Fips
+
+| Rätsel | Stufe 1 | Stufe 2 |
+| --- | --- | --- |
+| `fips` (vor Fips: Wichtlers Selbstgespräch) | Die Papierrolle hat gekichert. Wer kichert, ist kitzlig. | Womit kitzelt man jemanden in einer Rolle? Mit etwas Weichem, Langem. |
+| `kurbel` | In der Spieluhr klappert was. Ich pass da durch. | Wende mich auf die Spieluhr an. |
+| `socken_weg` | Knorz hat vor irgendwas Angst. Hast du gesehen, wie er beim Rascheln zusammenzuckt? | Eine Maus, die sich bewegt. Die Blechmaus braucht nur Schwung. |
+| `formular` | Wenn die Uhr schlägt, dreht sich Knorz weg. Jedes Mal. | In seiner Schublade liegen Formulare. Beim nächsten Schlag. |
+| `rezept` | Marzipa will eine ehrliche Antwort. Schnupper mal im Gewürzregal. | Ein Glas ist leer. Das, was drin war, fehlt im Keks. |
+| `zimt` | Das Regal ist zu hoch für uns beide. | Etwas Langes mit einem Haken dran. Etwas Gestreiftes. |
+| `bart` | Marzipa liebt Neuigkeiten. Und wir haben eine ziemlich gute. | Erzähl ihr, was mit Knorz und der Maus passiert ist. |
+| `abdruck` | Wir bräuchten Knorz' Stempel. Oder einen genau wie seinen. | Etwas Weiches, in das man etwas hineindrücken kann. Beim Uhrschlag. |
+| `backen` | Weicher Teig hält keine Form. | Was macht Teig hart? Marzipa hat so ein Ding. Ein heißes. |
+| `passierschein` | Knorz schnuppert an allem. Er riecht den Lebkuchen. | Er mag nur eins mehr als Ordnung: seinen Bart. |
+| `laterne` | Im Keller ist es dunkel. Das Fenster ist voll Schnee. | Kratz den Schnee weg. Mit etwas Langem. |

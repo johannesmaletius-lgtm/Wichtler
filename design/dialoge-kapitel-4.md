@@ -1,0 +1,151 @@
+# Dialoge Kapitel 4: Der Sternenweg
+
+## Eröffnung (Schlitten im Nebel)
+
+*Alle Geschenke sind verteilt. Dann zieht Nebel auf, so dicht, dass man Polka nicht mehr sieht.*
+
+**Weihnachtsmann:** *(zittert)* Brr. Der Kompass dreht sich wie ein Kreisel. Das ist das Nordlicht. Es
+macht alle Kompasse verrückt.
+**Wichtler:** *(sieht auf den Hammergriff)* Ambosses auch. Der zeigt einfach … auf den Schlitten.
+**Wichtler:** Wir müssen runter. Irgendwohin.
+**Weihnachtsmann:** Polka sieht nichts. Und ich auch nicht.
+
+| Versuch | Reaktion |
+| --- | --- |
+| Zügel nehmen | **Weihnachtsmann:** Die Zügel bleiben bei mir. Vierhundert Jahre, Wichtler. |
+| Laterne hochhalten | **Wichtler:** Der Nebel schluckt das Licht. Ich seh nur meine eigene Nase. |
+| Glöckchen läuten ✔ | *Polka spitzt die Ohren und dreht den Kopf in die Richtung, in die das Glöckchen zeigt. Der Schlitten sinkt.* |
+
+*Landung auf einer Eisinsel. Ein Stück weiter steht ein runder Turm mit einer Kuppel: eine alte
+Sternwarte. Polka hinkt.*
+
+## Brummbart (Sternwarte)
+
+*Ein uralter Wichtel schläft im Schaukelstuhl. Der Bart reicht bis zum Boden und ist am Stuhl
+festgefroren.*
+
+| Versuch | Reaktion |
+| --- | --- |
+| Ansprechen | **Brummbart:** Hmpf … *(schläft weiter)* |
+| Glöckchen läuten | **Brummbart:** *(öffnet ein Auge)* Wer läutet? Keiner läutet hier. Seit dreißig Jahren keiner. Geht weg. *(schläft wieder ein)* |
+| Rütteln | **Brummbart:** Wer einen Wichtel weckt, muss wissen, wie man ihn grüßt. *(schnarcht)* |
+
+*Er wacht immer nur für einen Satz auf und schläft dann wieder (Muster 5). Die Lösung steht im
+Wunschbuch: Auf dem Innendeckel ist eine alte Inschrift.*
+
+**Wichtler:** *(liest im Buch)* Auf dem Deckel, ganz klein: „Wer schenkt, wird reich.“ Das ist ja
+gar kein Wunsch.
+**Fips:** Das klingt wie ein Gruß. Ein alter.
+
+**Gesprächsrätsel `brummbart`:**
+
+| Antwort | Reaktion |
+| --- | --- |
+| „Guten Abend.“ | **Brummbart:** Abend ist schon vorbei. *(schnarcht)* |
+| „Frohe Weihnachten!“ | **Brummbart:** Weihnachten. Hab ich lang nicht gefeiert. *(schnarcht)* |
+| „Wer schenkt, wird reich.“ ✔ | *Brummbart reißt beide Augen auf.* **Brummbart:** … „und wer reich ist, schenkt.“ So hat man früher gegrüßt in der Werkstatt. Wer seid ihr? |
+
+**Brummbart:** Der Weihnachtsmann? Hier? *(sieht hinaus)* Der arme Kerl ist ja blau vor Kälte. Und
+der Ofen ist aus. Seit Jahren zünde ich ihn nicht mehr an, ich hab kein Feuer mehr.
+
+## Ofen und Kakao
+
+| Versuch | Reaktion |
+| --- | --- |
+| Laterne an den Ofen ✔ | **Brummbart:** Feuer! Richtiges Schmiedefeuer, das riech ich. Mach Kakao, Kleiner. Der Topf hängt dort. |
+| Kakao kochen ✔ | *Ein Topf, Milch, Kakaopulver.* **Wichtler:** Er muss heiß sein, wenn er ankommt. Draußen sind minus vierzig Grad. |
+| Kalten Kakao bringen | **Weihnachtsmann:** *(nippt)* Danke, Wichtler. Aber das ist … Eis mit Kakaogeschmack. |
+| Heißen Kakao bringen ✔ | **Weihnachtsmann:** *(trinkt, schließt die Augen)* Ahh. *(lange Pause)* Wichtler. Ich kann die Zügel heute Nacht nicht mehr halten. Meine Hände sind zu kalt. *(reicht sie ihm)* Bring uns nach Hause. |
+
+## Hufeisen
+
+**Brummbart:** Euer Rentier hinkt. Ein Hufeisen fehlt. Das liegt irgendwo im Schnee, wo ihr gelandet seid.
+
+| Versuch | Reaktion |
+| --- | --- |
+| Im Schnee wühlen | **Wichtler:** Schnee. Mehr Schnee. Schnee unter dem Schnee. |
+| Hammer mit Kompass über den Schnee halten ✔ | *Die Kompassnadel zittert und zeigt dann nach unten.* **Wichtler:** Norden findet er heute nicht, aber Eisen findet er! Deshalb hat er vorhin auf den Schlitten gezeigt. Hier! |
+| Brummbart das Hufeisen geben | **Brummbart:** Dann halt das Tier still. Ein Rentier, das zappelt, beschlägt keiner. |
+| Glöckchen läuten, dann Hufeisen geben ✔ | *Polka steht still und lauscht. Brummbart nagelt das Eisen an, mit Ambosses Hammer.* **Brummbart:** Guter Hammer. Den kenn ich. Den hab ich Amboss geschenkt. Vor zweihundert Jahren. |
+
+## Fernrohr (Kuppel)
+
+**Brummbart:** Ohne Kompass findet man nur mit den Sternen heim. Aber die Linse ist zersprungen und
+die Kuppel klemmt. Seit dreißig Jahren schau ich nicht mehr nach oben.
+
+| Versuch | Reaktion |
+| --- | --- |
+| Kuppel aufdrehen | **Wichtler:** Die Welle dreht sich nicht. Die Kurbel fehlt. |
+| Spieluhr-Kurbel auf Welle ✔ | **Wichtler:** Passt! Spieluhren und Sternwarten werden offenbar beim selben Schmied gemacht. *(Die Kuppel öffnet sich knirschend.)* |
+| Eiszapfen von Hand | **Wichtler:** Zu hoch. Alles hier ist zu hoch. |
+| Zuckerstange an Eiszapfen ✔ | *Knack, der Eiszapfen fällt.* |
+| Eiszapfen ins Fernrohr | **Wichtler:** Ein Eiszapfen ist keine Linse. Er ist zu spitz. |
+| Wärmflasche an Eiszapfen ✔ | **Wichtler:** Wenn ich ihn ein bisschen schmelze … rund. Ganz rund. Eine Linse aus Eis! |
+| Eislinse einsetzen ✔ | **Brummbart:** Schnell! Eis hält nicht lange in der Nähe von Wichtelatem. |
+
+*Durch das Fernrohr sieht man vier Sternbilder: die **Glocke**, die **Tanne**, die **Mütze** und den
+**Schlitten**. Die Linse schmilzt nach etwa 60 Sekunden; dann muss man einen neuen Eiszapfen holen.*
+
+## Das Kopfrätsel: der Sternenweg (`route`)
+
+Im Wunschbuch ist eine **Sternenkarte**: ein Raster aus 5 × 5 Feldern mit dem Nordpol in einer Ecke,
+der Eisinsel in der anderen und den vier Sternbildern dazwischen. Der Spieler legt den Weg Feld für
+Feld.
+
+**Die Hinweise:**
+
+1. **Brummbarts alter Reim** (er sagt ihn auf, wenn man ihn nach dem Heimweg fragt):
+   > Halt die Glocke dir zur Linken,
+   > lass die Tanne unter dir versinken,
+   > über die Mütze flieg nie hinaus,
+   > dann führt der Schlitten dich nach Haus.
+2. **Der Blick durchs Fernrohr:** Die Glocke steht am Himmel *kopfüber*, auf der Karte aber
+   aufrecht.
+3. **Brummbart, wenn man ihm die Karte zeigt:** „Die hat ein Sommerwichtel gezeichnet. Im Sommer
+   steht der Himmel andersherum.“
+
+**Die Einsicht:** Die Karte muss erst um 180° gedreht werden, damit sie zum Himmel passt. Erst dann
+ergeben links, unten und über für den Reim Sinn. Wer die Karte nicht dreht, landet mit dem
+richtigen Reim am falschen Ort.
+
+| Versuch | Reaktion |
+| --- | --- |
+| Weg ohne Drehen gelegt | **Wichtler:** *(fliegt los, Nebel, landet wieder auf der Insel)* … Wieder die Insel. **Brummbart:** Der Himmel ist nicht der Sommerhimmel, Kleiner. |
+| Glocke rechts liegen gelassen | **Fips:** Die Glocke war rechts. Im Reim steht links. |
+| Über die Mütze geflogen | **Polka** scheut und bleibt in der Luft stehen. **Wichtler:** Da wollte sie nicht drüber. |
+| Richtig gedreht und gelegt ✔ | *Der Nebel reißt auf, unter ihnen leuchtet die Werkstatt.* |
+
+Das Raster und die genaue Lage der Sternbilder werden beim Bau festgelegt und dann mit Testern geprüft.
+Es soll genau einen Weg geben, der alle drei Reimzeilen erfüllt.
+
+## Schluss (Nordpol)
+
+*Landung im Hof. Alle Wichtel stehen da, Knorz vorne, mit Stempel.*
+
+**Knorz:** Wichtler. Du hast den Schlitten gelenkt. Ohne Genehmigung.
+**Wichtler:** Ich …
+**Knorz:** *(stempelt ihm auf die Mütze)* Genehmigt. Nachträglich. *(leiser)* Und die Maus kannst du
+behalten.
+**Marzipa:** *(mit Brille auf der Nase)* Ich hab Sternkekse gebacken! Mit Zimt!
+**Herr Frost:** *(im Schatten)* Ich hab alles gesehen. Und ich vergess es nicht. Es ist ja Nacht.
+**Weihnachtsmann:** *(legt Wichtler die Hand auf die Schulter)* Nächstes Jahr, Wichtler, brauch ich
+jemanden, der vorne sitzt.
+**Fips:** Und hinten? Wer sitzt hinten?
+**Weihnachtsmann:** Einer, der kichert, wenn's ruckelt.
+
+*Letztes Bild: Polka mit Glöckchen, die Werkstatt im Schnee. Abspann.*
+
+## Hinweise von Fips
+
+| Rätsel | Stufe 1 | Stufe 2 |
+| --- | --- | --- |
+| `landung` | Polka sieht nichts. Aber sie hört gut. | Was hört sie am liebsten? |
+| `losung` / `brummbart` | Er will gegrüßt werden. Auf eine alte Art. | Im Wunschbuch, ganz vorne, steht was Altes. |
+| `ofen` | Brummbart hat kein Feuer mehr. | Wir haben eins dabei. Seit der Schmiede. |
+| `kakao` | Der Weihnachtsmann friert. | Heiß muss es sein, wenn es ankommt. |
+| `hufeisen` | Polka hinkt. Das Hufeisen liegt im Schnee. | Eisen. Was mag Eisen? Was zittert in der Nähe von Eisen? |
+| `beschlagen` | Polka zappelt. | Wobei steht sie immer still? |
+| `kuppel` | Die Welle braucht eine Kurbel. | Wir hatten schon mal eine Kurbel. Ganz am Anfang. |
+| `eislinse` | Ein Eiszapfen ist zu spitz für eine Linse. | Ein bisschen schmelzen. Mit was Warmem. Nicht zu viel. |
+| `fernrohr` | Schnell gucken, bevor es tropft. | Merk dir, wie die Glocke steht. |
+| `route` | Die Karte und der Himmel passen nicht zusammen. | Brummbart hat was über den Sommer gesagt. Dreh die Karte. |

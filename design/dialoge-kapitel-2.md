@@ -1,0 +1,134 @@
+# Dialoge Kapitel 2: Wunschbuch und Kufe
+
+## Eröffnung (Büro des Weihnachtsmanns)
+
+**Weihnachtsmann:** Das Wunschbuch, Wichtler. Ohne Buch weiß ich nicht, wer was bekommt. Und
+ohne Kufe fliegt der Schlitten im Kreis. Einmal bin ich im Kreis geflogen. 1873. Drei Kinder haben
+ein Pferd bekommen. Dasselbe Pferd. Dreimal.
+**Fips:** Wie geht das?
+**Weihnachtsmann:** Frag nicht. *(nimmt einen Bissen vom Lebkuchen, gähnt)*
+
+## Wärmflasche (`mittagsschlaf`)
+
+| Versuch | Reaktion |
+| --- | --- |
+| Wärmflasche nehmen | **Weihnachtsmann:** Die bleibt hier. Ohne Wärmflasche friert mir der Bauch ein. |
+| Fragen: „Darf ich die Wärmflasche leihen?“ | **Weihnachtsmann:** Nach meinem Mittagsschlaf vielleicht. Aber ich schlafe erst nach dem Essen, und Marzipa backt heute nur für den Verkauf. |
+| Lebkuchen geben ✔ | **Weihnachtsmann:** Lebkuchen! Ein krummer. Die krummen schmecken am besten. *(isst, schläft schnarchend ein)* |
+| Wärmflasche nehmen, während er schläft ✔ | **Wichtler:** Ich bring sie zurück. Ganz bestimmt. Fast. |
+
+*Der Weihnachtsmann schläft eine Weile und wacht dann von selbst wieder auf. Nach dem Aufwachen
+murmelt er „Hab ich was verpasst?“, die Wärmflasche ist dann aber schon weg.*
+
+## Herr Frost (Hof)
+
+**Herr Frost:** Psst. Bleib im Schatten, Kleiner. In der Sonne werd ich vergesslich.
+**Wichtler:** Wie kann man in der Sonne vergesslich werden?
+**Herr Frost:** Erst schmilzt die Nase, dann die Erinnerung. So ist das bei uns.
+
+| Thema | Reaktion |
+| --- | --- |
+| „Hilferuf“ | Der Weihnachtsmann ruft schon den ganzen Morgen. Ich hab ihm geantwortet, aber Schneemänner hört man nicht. |
+| „Wunschbuch“ | Huhu sitzt darauf, seit sie das Glitzern entdeckt hat. Huhu liebt Glitzer. Mehr als Mäuse, mehr als Schlaf. |
+| „Glitzer?“ ✔ | Am Christbaum hängt das schönste Lametta vom ganzen Nordpol. Aber es ist festgefroren. Heute Nacht war es kalt. Sogar mir. |
+| „Knorz und die Maus“ | *(lacht, ein Stück Schnee fällt ab)* Ich hab's gehört. Der ganze Hof hat's gehört. |
+| Brunnen | Da steckt Ambosses Glückshammer drin, seit dem Herbstfest. Eingefroren. Er hat geweint. Ein Schmied weint selten. |
+
+*Wer mit der warmen Wärmflasche oder der brennenden Laterne neben Herrn Frost stehen bleibt:*
+**Herr Frost:** Uh … wer bist du? Wo bin ich? Warum ist hier ein Baum? *(Das Gespräch geht erst
+wieder, wenn man ein paar Schritte weggeht.)*
+
+## Lametta und Eule (Archiv)
+
+| Versuch | Reaktion |
+| --- | --- |
+| Lametta ohne Wärme nehmen | **Wichtler:** Festgefroren. Ich krieg's nicht ab, ohne es zu zerreißen. |
+| Wärmflasche auf Lametta ✔ | *Das Eis taut, das Lametta glitzert.* **Wichtler:** Weich und warm. Wie Fips nach dem Kitzeln. |
+| Huhu ansprechen | **Huhu:** Huu. *(dreht den Kopf ganz herum und wieder zurück)* |
+| Buch nehmen, Huhu wach | **Huhu:** HUUU! *(hackt nach Wichtlers Mütze)* |
+| Lametta hinhalten | **Huhu:** *(Augen werden groß, aber sie bleibt sitzen)* Huu … |
+| Lametta beim Uhrschlag in die Ecke legen ✔ | *Huhu fliegt ihre Runde, sieht das Glitzern und stürzt sich in die Ecke.* **Wichtler:** Jetzt! |
+
+*Im Buch fehlen Seiten. Darin steckt eine Schlittenzeichnung.*
+**Wichtler:** Hier fehlen Seiten. Die halbe Welt fehlt. Alle Kinder mit M bis Z.
+**Fips:** *(sieht zum Nest im Gebälk)* Da oben. Da glitzert's auch. Und es ist … dunkel.
+
+*Thema „Eulennest“ im Inventar.*
+
+## Nest (Fips)
+
+| Versuch | Reaktion |
+| --- | --- |
+| Fips auf Nest, ohne Licht | **Fips:** Nein. Nein, nein. Da ist es dunkel, und im Dunkeln wohnt das Dunkel. |
+| Fips auf Nest, Laterne aus | **Fips:** Eine Laterne ohne Licht ist eine Lüge. |
+| Fips auf Nest, Laterne brennt ✔ | **Fips:** *(nimmt die Laterne, klettert)* Ich seh alles. Löffel, Knöpfe, eine Brille … und Seiten! Ganz viele! |
+
+## Marzipa (Backstube)
+
+**Gesprächsrätsel `klatsch`:**
+
+**Marzipa:** Wichtler! Was gibt's Neues? Erzähl!
+
+| Thema | Reaktion |
+| --- | --- |
+| „Knorz und die Maus“ | Die kenn ich schon. Alte Neuigkeit. Altes Brot. |
+| „Hilferuf“ | Das weiß der ganze Nordpol. |
+| „Eulennest“ ✔ | Huhus Nest? Was ist drin? *(Wichtler erzählt.)* Meine Brille! Die such ich seit Ostern! Oh, dafür bekommst du, was du willst. |
+
+**Wichtler:** Salz? Für den Brunnen.
+**Marzipa:** Salz. Endlich will mal einer Salz. Hier, ein ganzer Sack.
+
+## Brunnen (Hof)
+
+| Versuch | Reaktion |
+| --- | --- |
+| Hammer ziehen | **Wichtler:** Eingefroren. Der Brunnen hält ihn fest wie Knorz seinen Stempel. |
+| Wärmflasche auf Brunnen | **Wichtler:** Zu viel Eis für so eine kleine Flasche. |
+| Salz auf Brunnen ✔ | *Es knistert, das Eis wird matschig.* **Wichtler:** Ambosses Glückshammer! Schwer. Und im Griff ist ein … Kompass? |
+
+## Amboss (Schmiede)
+
+*Amboss hämmert. Er hört nichts.*
+
+| Versuch | Reaktion |
+| --- | --- |
+| Ansprechen | **Amboss:** WAS? *(hämmert weiter)* |
+| Laut rufen | **Amboss:** JA, ES IST LAUT HIER! |
+| Kufe zeigen | **Amboss:** Kaputt. Seh ich. *(hämmert weiter)* |
+| Tee bringen, kalt | **Amboss:** *(nippt)* Kalt. Kalter Tee ist Wasser mit schlechter Laune. |
+| Heißen Tee bringen ✔ | **Amboss:** Tee! *(setzt sich)* Teepause. In der Teepause hör ich zu. Mit den Augen. |
+| Schlittenzeichnung zeigen ✔ | **Amboss:** *(nickt langsam)* So soll sie aussehen. Mit dem Bogen vorne. Aber ohne meinen Glückshammer schmiede ich keine Kufe. Und die Esse ist kalt, der Blasebalg pfeift aus allen Löchern. |
+
+*Der Tee kühlt auf dem Weg von der Backstube in die Schmiede ab, wenn man trödelt oder einen Umweg
+nimmt (etwa zwei Bildschirme Spielraum).*
+
+| Versuch | Reaktion |
+| --- | --- |
+| Blasebalg benutzen | *Pfffft.* **Wichtler:** Mehr Pfeifen als Blasen. |
+| Teigreste auf Blasebalg ✔ | **Wichtler:** Teig ist das beste Flickzeug. Klebt, wird hart, riecht gut. *(Die Esse glüht.)* |
+| Laterne an die Esse ✔ | **Wichtler:** Eine ganze Laterne! Nicht mehr nur eine halbe. |
+| Hammer geben ✔ | **Amboss:** *(drückt den Hammer an die Brust)* Mein Glückshammer. *(schmiedet; Funken, Musik; dann gibt er ihn zurück)* Nimm ihn mit. Ein Glückshammer gehört dahin, wo Glück gebraucht wird. |
+
+## Schluss
+
+**Weihnachtsmann:** *(Buch auf dem Schoß, Kufe vor dem Sessel)* Wichtler. Du hast … beides?
+**Wichtler:** Und Ihre Wärmflasche hab ich mir nur geliehen.
+**Weihnachtsmann:** Behalt sie. Du wirst sie brauchen. *(ernst)* Denn drittens: Polka, mein
+Leitrentier, will nicht aus dem Stall. Ohne Polka findet keiner den Weg.
+
+## Hinweise von Fips
+
+| Rätsel | Stufe 1 | Stufe 2 |
+| --- | --- | --- |
+| `mittagsschlaf` | Der Weihnachtsmann gähnt die ganze Zeit. Er wartet nur auf einen Grund. | Nach dem Essen schläft er. Wir haben doch was zu essen dabei. |
+| `frost` | Herr Frost weiß alles über den Hof. | Frag ihn, was Huhu mag. |
+| `lametta` | Das Lametta ist festgefroren. | Was ist warm und passt in eine Hand? Aber nicht neben Herrn Frost auspacken. |
+| `eule` | Huhu fliegt eine Runde, wenn die Uhr schlägt. | Wenn sie dann woanders was Glitzerndes sieht … |
+| `nest` | Ich geh da nicht ins Dunkle. | Mit Licht schon. Mit richtigem Licht. |
+| `laterne_an` | Unsere Laterne braucht eine Flamme. | Wo brennt am Nordpol immer ein Feuer? Na ja, fast immer. |
+| `klatsch` | Marzipa tauscht alles gegen Neuigkeiten. | Was haben wir im Eulennest gesehen? |
+| `eis` | Im Brunnen steckt der Hammer. | Womit taut man Eis auf Wegen auf? Marzipa hat das. |
+| `tee` | Amboss hört nicht zu. Aber er macht Pausen. | Seine Teekanne ist leer. Marzipa hat Tee. Schnell, bevor er kalt wird. |
+| `zeigen` | Er versteht nur, was man ihm zeigt. | Wie soll die Kufe aussehen? Das stand im Buch. |
+| `blasebalg` | Der Blasebalg hat Löcher. | Wir haben noch was Klebriges von Marzipa. |
+| `kufe` | Amboss weiß jetzt, was er tun soll. | Aber nicht ohne seinen Glückshammer und ohne Feuer. |

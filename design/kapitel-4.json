@@ -4,28 +4,190 @@
     "Glöckchen",
     "Laterne brennend",
     "Wunschbuch",
-    "Wärmflasche"
+    "Wärmflasche",
+    "Glückshammer",
+    "Spieluhr-Kurbel",
+    "Zuckerstange",
+    "Fips dabei"
   ],
   "ziel": "Heimweg",
   "orte": [
     "Schlitten im Nebel",
-    "Ankunft Nordpol"
+    "Eisinsel",
+    "Sternwarte",
+    "Kuppel"
   ],
-  "story_minuten": 6,
+  "story_minuten": 9,
   "raetsel": [
     {
-      "id": "zuegel",
-      "name": "Dem frierenden Weihnachtsmann die Wärmflasche geben, er überlässt Wichtler die Zügel",
+      "id": "landung",
+      "name": "Im Nebel das Glöckchen läuten, Polka folgt dem Klang zur Eisinsel",
       "muster": [
-        4
+        12
       ],
+      "aufwand": "leicht",
       "braucht": [
-        "Wärmflasche"
+        "Glöckchen"
+      ],
+      "ergibt": [
+        "Gelandet"
+      ]
+    },
+    {
+      "id": "losung",
+      "name": "Die Inschrift im Wunschbuch: die alte Wichtel-Losung",
+      "muster": [
+        22
+      ],
+      "aufwand": "leicht",
+      "braucht": [
+        "Wunschbuch"
+      ],
+      "ergibt": [
+        "Thema: Losung"
+      ]
+    },
+    {
+      "id": "brummbart",
+      "name": "Den alten Sternwärter Brummbart wecken und mit der Losung überzeugen",
+      "muster": [
+        21,
+        5
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Gelandet",
+        "Thema: Losung"
+      ],
+      "ergibt": [
+        "Brummbart hilft"
+      ]
+    },
+    {
+      "id": "ofen",
+      "name": "Brummbarts Ofen mit der Laterne anzünden",
+      "muster": [
+        9
+      ],
+      "aufwand": "leicht",
+      "braucht": [
+        "Brummbart hilft",
+        "Laterne brennend"
+      ],
+      "ergibt": [
+        "Ofen warm"
+      ]
+    },
+    {
+      "id": "kakao",
+      "name": "Kakao kochen und dem frierenden Weihnachtsmann bringen: Er überlässt Wichtler die Zügel",
+      "muster": [
+        4,
+        14
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Ofen warm"
       ],
       "ergibt": [
         "Zügel"
+      ]
+    },
+    {
+      "id": "hufeisen",
+      "name": "Polka hat beim Landen ein Hufeisen verloren: mit dem Kompass im Hammergriff (Magnet) im Schnee suchen",
+      "muster": [
+        19,
+        10
       ],
-      "aufwand": "mittel"
+      "aufwand": "mittel",
+      "braucht": [
+        "Gelandet",
+        "Glückshammer"
+      ],
+      "ergibt": [
+        "Hufeisen"
+      ]
+    },
+    {
+      "id": "beschlagen",
+      "name": "Brummbart nagelt das Hufeisen an, wenn Polka stillhält (Glöckchen)",
+      "muster": [
+        12,
+        6
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Hufeisen",
+        "Brummbart hilft",
+        "Glöckchen"
+      ],
+      "ergibt": [
+        "Polka beschlagen"
+      ]
+    },
+    {
+      "id": "eiszapfen",
+      "name": "Eiszapfen mit der Zuckerstange von der Dachrinne angeln",
+      "muster": [
+        9
+      ],
+      "aufwand": "leicht",
+      "braucht": [
+        "Gelandet",
+        "Zuckerstange"
+      ],
+      "ergibt": [
+        "Eiszapfen"
+      ]
+    },
+    {
+      "id": "eislinse",
+      "name": "Fernrohrlinse ist zersprungen: Eiszapfen mit der Wärmflasche zur Linse schmelzen",
+      "muster": [
+        8,
+        11
+      ],
+      "aufwand": "schwer",
+      "braucht": [
+        "Eiszapfen",
+        "Wärmflasche"
+      ],
+      "ergibt": [
+        "Eislinse"
+      ]
+    },
+    {
+      "id": "kuppel",
+      "name": "Die Kuppel klemmt: die Spieluhr-Kurbel passt auf die Welle",
+      "muster": [
+        10,
+        16
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Brummbart hilft",
+        "Spieluhr-Kurbel"
+      ],
+      "ergibt": [
+        "Kuppel offen"
+      ]
+    },
+    {
+      "id": "fernrohr",
+      "name": "Eislinse einsetzen und die Sternbilder beobachten, bevor sie schmilzt",
+      "muster": [
+        15,
+        14
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Eislinse",
+        "Kuppel offen"
+      ],
+      "ergibt": [
+        "Thema: Sternbilder"
+      ]
     },
     {
       "id": "leuchtfeuer",
@@ -34,58 +196,32 @@
         10,
         15
       ],
+      "aufwand": "leicht",
       "braucht": [
-        "Laterne brennend"
+        "Laterne brennend",
+        "Zügel"
       ],
       "ergibt": [
         "Leuchtfeuer"
-      ],
-      "aufwand": "leicht"
-    },
-    {
-      "id": "leitsignal",
-      "name": "Glöckchen läuten, Polka folgt dem Klang durch den Nebel",
-      "muster": [
-        12
-      ],
-      "braucht": [
-        "Glöckchen"
-      ],
-      "ergibt": [
-        "Polka folgt Klang"
-      ],
-      "aufwand": "leicht"
-    },
-    {
-      "id": "sternkarte",
-      "name": "Sternenkarte im Wunschbuch entdecken",
-      "muster": [
-        22
-      ],
-      "braucht": [
-        "Wunschbuch"
-      ],
-      "ergibt": [
-        "Sternenkarte"
-      ],
-      "aufwand": "leicht"
+      ]
     },
     {
       "id": "route",
-      "name": "Route nach den Sternbildern legen (einziges Kopfrätsel)",
+      "name": "Route nach den Sternbildern auf der Sternenkarte legen (einziges Kopfrätsel)",
       "muster": [
         24
       ],
+      "aufwand": "kopf",
       "braucht": [
-        "Sternenkarte",
+        "Thema: Sternbilder",
+        "Wunschbuch",
         "Leuchtfeuer",
-        "Polka folgt Klang",
+        "Polka beschlagen",
         "Zügel"
       ],
       "ergibt": [
         "Heimweg"
-      ],
-      "aufwand": "kopf"
+      ]
     }
   ]
 }

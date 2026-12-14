@@ -1,22 +1,28 @@
 {
-  "kapitel": "Kapitel 2: Drei Probleme",
+  "kapitel": "Kapitel 2: Wunschbuch und Kufe",
   "start": [
-    "Thema: Knorz und die Maus",
     "Teigreste",
     "Lebkuchen",
     "Laterne",
-    "Spieluhr-Kurbel"
+    "Spieluhr-Kurbel",
+    "Zuckerstange",
+    "Fips dabei"
   ],
-  "ziel": "Schlitten startklar",
+  "ziel": "Buch und Kufe fertig",
   "orte": [
     "Büro Weihnachtsmann",
     "Hof mit Brunnen",
     "Archiv",
     "Schmiede",
-    "Stall und Heuboden",
-    "Felsen"
+    "Backstube"
   ],
-  "story_minuten": 5,
+  "story_minuten": 7,
+  "mitnehmen": [
+    "Glückshammer",
+    "Laterne brennend",
+    "Wunschbuch",
+    "Wärmflasche"
+  ],
   "raetsel": [
     {
       "id": "mittagsschlaf",
@@ -25,40 +31,41 @@
         13,
         5
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Lebkuchen"
       ],
       "ergibt": [
         "Wärmflasche"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "frost",
-      "name": "Herr Frost erzählt, dass der Christbaum vereist ist",
+      "name": "Herr Frost erzählt, dass das Lametta am Christbaum festgefroren ist",
       "muster": [
         20
       ],
+      "aufwand": "leicht",
       "braucht": [],
       "ergibt": [
         "Thema: Baum vereist"
-      ],
-      "aufwand": "leicht"
+      ]
     },
     {
       "id": "lametta",
-      "name": "Lametta mit der Wärmflasche vom vereisten Baum lösen",
+      "name": "Lametta mit der Wärmflasche vom vereisten Baum lösen (nicht neben Herrn Frost!)",
       "muster": [
-        10
+        10,
+        11
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Thema: Baum vereist",
         "Wärmflasche"
       ],
       "ergibt": [
         "Lametta"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "eule",
@@ -67,14 +74,30 @@
         12,
         1
       ],
+      "aufwand": "schwer",
       "braucht": [
         "Lametta"
       ],
       "ergibt": [
         "Wunschbuch ohne Seiten",
-        "Schlittenzeichnung"
+        "Schlittenzeichnung",
+        "Thema: Eulennest"
+      ]
+    },
+    {
+      "id": "laterne_an",
+      "name": "Laterne an der Esse anzünden",
+      "muster": [
+        9
       ],
-      "aufwand": "schwer"
+      "aufwand": "leicht",
+      "braucht": [
+        "Laterne",
+        "Esse heiß"
+      ],
+      "ergibt": [
+        "Laterne brennend"
+      ]
     },
     {
       "id": "nest",
@@ -83,28 +106,30 @@
         6,
         15
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Laterne brennend",
-        "Wunschbuch ohne Seiten"
+        "Wunschbuch ohne Seiten",
+        "Fips dabei"
       ],
       "ergibt": [
         "Wunschbuch"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "klatsch",
-      "name": "Marzipa gibt Salz gegen den Klatsch über Knorz und die Maus",
+      "name": "Marzipa gibt Salz gegen die Neuigkeit, was die Eule alles sammelt",
       "muster": [
-        21
+        21,
+        4
       ],
+      "aufwand": "mittel",
       "braucht": [
-        "Thema: Knorz und die Maus"
+        "Thema: Eulennest"
       ],
       "ergibt": [
         "Salz"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "eis",
@@ -112,13 +137,26 @@
       "muster": [
         22
       ],
+      "aufwand": "leicht",
       "braucht": [
         "Salz"
       ],
       "ergibt": [
         "Glückshammer"
+      ]
+    },
+    {
+      "id": "tee",
+      "name": "Amboss hört nur in der Teepause zu: Tee aus der Backstube bringen, bevor er kalt ist",
+      "muster": [
+        4,
+        14
       ],
-      "aufwand": "leicht"
+      "aufwand": "mittel",
+      "braucht": [],
+      "ergibt": [
+        "Amboss macht Pause"
+      ]
     },
     {
       "id": "zeigen",
@@ -126,13 +164,14 @@
       "muster": [
         3
       ],
+      "aufwand": "mittel",
       "braucht": [
-        "Schlittenzeichnung"
+        "Schlittenzeichnung",
+        "Amboss macht Pause"
       ],
       "ergibt": [
         "Amboss hilft"
-      ],
-      "aufwand": "mittel"
+      ]
     },
     {
       "id": "blasebalg",
@@ -141,28 +180,13 @@
         16,
         10
       ],
+      "aufwand": "schwer",
       "braucht": [
         "Teigreste"
       ],
       "ergibt": [
         "Esse heiß"
-      ],
-      "aufwand": "schwer"
-    },
-    {
-      "id": "laterne",
-      "name": "Laterne an der Esse anzünden",
-      "muster": [
-        9
-      ],
-      "braucht": [
-        "Laterne",
-        "Esse heiß"
-      ],
-      "ergibt": [
-        "Laterne brennend"
-      ],
-      "aufwand": "leicht"
+      ]
     },
     {
       "id": "kufe",
@@ -170,6 +194,7 @@
       "muster": [
         4
       ],
+      "aufwand": "mittel",
       "braucht": [
         "Amboss hilft",
         "Glückshammer",
@@ -177,94 +202,20 @@
       ],
       "ergibt": [
         "Kufe repariert"
-      ],
-      "aufwand": "leicht"
-    },
-    {
-      "id": "kompass",
-      "name": "Kompass im Hammergriff zeigt Norden",
-      "muster": [
-        10
-      ],
-      "braucht": [
-        "Glückshammer"
-      ],
-      "ergibt": [
-        "Thema: Norden"
-      ],
-      "aufwand": "mittel"
-    },
-    {
-      "id": "moos",
-      "name": "Moos an der Nordseite der Felsen suchen",
-      "muster": [
-        19
-      ],
-      "braucht": [
-        "Thema: Norden"
-      ],
-      "ergibt": [
-        "Moos"
-      ],
-      "aufwand": "mittel"
-    },
-    {
-      "id": "glocke",
-      "name": "Glöckchen vom Uhrwerk nehmen, solange das Pendel beim Schlag steht",
-      "muster": [
-        13,
-        23
-      ],
-      "braucht": [],
-      "ergibt": [
-        "Glöckchen"
-      ],
-      "aufwand": "schwer"
-    },
-    {
-      "id": "stall_rein",
-      "name": "Über den Heuboden: Fips öffnet den Riegel, mit Laterne gegen die Angst",
-      "muster": [
-        17,
-        6
-      ],
-      "braucht": [
-        "Laterne brennend"
-      ],
-      "ergibt": [
-        "Im Stall"
-      ],
-      "aufwand": "mittel"
-    },
-    {
-      "id": "polka",
-      "name": "Polka mit Glöckchen und Moos aus dem Stall locken",
-      "muster": [
-        12
-      ],
-      "braucht": [
-        "Im Stall",
-        "Glöckchen",
-        "Moos"
-      ],
-      "ergibt": [
-        "Polka bereit"
-      ],
-      "aufwand": "leicht"
+      ]
     },
     {
       "id": "abschluss",
-      "name": "Dem Weihnachtsmann Buch, Kufe und Polka bringen",
+      "name": "Dem Weihnachtsmann Buch und Kufe bringen",
       "muster": [],
+      "aufwand": "leicht",
       "braucht": [
         "Wunschbuch",
-        "Kufe repariert",
-        "Polka bereit"
+        "Kufe repariert"
       ],
       "ergibt": [
-        "Schlitten startklar"
-      ],
-      "aufwand": "leicht"
+        "Buch und Kufe fertig"
+      ]
     }
   ]
 }

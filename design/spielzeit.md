@@ -1,8 +1,10 @@
-# Spielzeit: reicht der Inhalt für 2–3 Stunden?
+# Spielzeit: 45–60 Minuten pro Kapitel
 
-**Ergebnis:** Ja. Mit 37 Rätseln auf 16 Bildschirmen kommt Wichtler voraussichtlich auf
-**etwa 2¼–2¾ Stunden**. Schnelle Spieler brauchen etwa 2 Stunden, langsame knapp 4. Mehr Rätsel
-sind nicht nötig. Gemessen ist das erst, wenn echte Spieler es testen.
+**Ziel:** Jedes Kapitel soll etwa 45–60 Minuten dauern, das ganze Spiel also 3–4 Stunden.
+
+**Ergebnis:** Jedes Kapitel hat jetzt 13 Rätsel und liegt bei **etwa 56 Minuten**. Schnelle
+Spieler brauchen etwa 42 Minuten, langsame knapp 80. Gesamt sind es **etwa 3¾ Stunden**
+(2 h 50 bis 5 h 15). Gemessen ist das erst, wenn echte Spieler es testen.
 
 ## Woher die Zahlen kommen
 
@@ -49,37 +51,35 @@ python3 baukasten/werkzeuge/abhaengigkeiten.py design/kapitel-1.json design/kapi
 
 | Kapitel | Rätsel | Orte | schnell | mittel | langsam |
 | --- | --- | --- | --- | --- | --- |
-| 1 Werkstatt | 7 | 4 | 26 min | 34 min | 48 min |
-| 2 Drei Probleme | 17 | 6 | 52 min | 70 min | 98 min |
-| 3 Die Nacht | 8 | 4 | 25 min | 34 min | 47 min |
-| 4 Sternenweg | 5 | 2 | 20 min | 26 min | 36 min |
-| **Gesamt** | **37** | **16** | **2 h 03** | **2 h 44** | **3 h 49** |
+| 1 Die Werkstatt | 13 | 5 | 42 min | 56 min | 79 min |
+| 2 Wunschbuch und Kufe | 13 | 5 | 42 min | 56 min | 78 min |
+| 3 Polka und die Nacht | 13 | 6 | 42 min | 56 min | 79 min |
+| 4 Der Sternenweg | 13 | 4 | 42 min | 56 min | 78 min |
+| **Gesamt** | **52** | **20** | **2 h 48** | **3 h 44** | **5 h 14** |
 
-Zur Gegenprobe die einfache Rechnung: 37 Schritte × 3 Minuten = 1 h 50. Dazu kommen mehr Orte als
-in einem Zugwagen und Story zwischen den Kapiteln, das sind ungefähr 20–40 Minuten.
-Zusammen sind das **2 h 10 bis 2 h 30**.
+Zur Gegenprobe die einfache Rechnung: 13 Schritte × 3 Minuten = 39 Minuten. Dazu kommen pro
+Kapitel 4–6 Orte und 6–9 Minuten Dialog und Zwischensequenzen, also **50–55 Minuten**.
 
-## Bewertung
+## Was dafür geändert wurde
 
-- **Die Gesamtlänge passt** und liegt eher in der unteren Hälfte von 2–3 Stunden.
-- **Kapitel 2 trägt das Spiel:** Es macht etwa 40 % der Spielzeit aus. Das ist gewollt, weil drei
-  Stränge parallel laufen.
-- **Kapitel 4 ist kurz.** Das ist für ein Finale in Ordnung. Wird es zu knapp, kann man den
-  Sternenweg auf zwei Stationen strecken.
-- **Laufen ist keine gute Spielzeit.** In Kapitel 2 sind 6 Orte und 5 offene Rätsel. Deshalb sollte
-  ein Doppelklick auf einen Ausgang sofort wechseln, sonst wird das Spiel länger, aber nicht besser.
+| Kapitel | vorher | jetzt | Änderungen |
+| --- | --- | --- | --- |
+| 1 | 7 Rätsel, ca. 34 min | 13 Rätsel, ca. 56 min | Fips finden (Kitzeln), Spieluhr mit Fips öffnen, Gesprächsrätsel mit Marzipa (Rezept, Bartgeheimnis), Laterne im Lagerkeller, Knorz' Misstrauen beim Passierschein |
+| 2 | 17 Rätsel, ca. 70 min | 13 Rätsel, ca. 56 min | Rentier-Strang nach Kapitel 3 verschoben; neu: Ambosses Teepause, Salz gegen Klatsch über das Eulennest |
+| 3 | 8 Rätsel, ca. 34 min | 13 Rätsel, ca. 56 min | Polka-Strang aus Kapitel 2 (Glöckchen, Kompass, Moos, Heuboden) vor dem Abflug |
+| 4 | 5 Rätsel, ca. 26 min | 13 Rätsel, ca. 56 min | Notlandung an der Sternwarte, neue Figur Brummbart, Hufeisen, Kakao, Eislinse, Kuppel, Kopfrätsel mit gedrehter Sternenkarte |
+
+Alle Dialoge stehen in `dialoge-kapitel-1.md` bis `dialoge-kapitel-4.md`, mit Gesprächsrätseln, Reaktionen
+auf falsche Versuche und Hinweisen von Fips in zwei Stufen.
+
+## Worauf man achten muss
+
+- **Laufen ist keine gute Spielzeit.** Doppelklick auf einen Ausgang soll sofort wechseln.
 - **Die Uhr ist ein Regler.** 6 Rätsel hängen am Uhrschlag. 90 statt 60 Sekunden zwischen den
   Schlägen machen das Spiel etwa 5 Minuten länger, und 120 Sekunden fühlen sich schon nach Warten an.
-
-## Wenn der Test kürzer als 2 Stunden ausfällt
-
-Dann **Nebenrätsel** hinzufügen statt die Hauptkette zu verlängern. Die Hauptkette bleibt so
-dicht, wie sie ist. Beispiele:
-
-- In jedem Kapitel ein verstecktes **Glöckchen** zum Sammeln (Muster 19, Suchen mit Werkzeug).
-- Eine zusätzliche **Gefälligkeit** für Herrn Frost, der eine neue Karottennase will
-  (Muster 4, Tauschkette über zwei Kapitel).
-- In Kapitel 3 ein **zweites Haus** mit eigenem Hindernis, zum Beispiel eine Katze statt des Hundes.
+- **Zeitfenster nicht zu knapp:** Der Tee in Kapitel 2, die Spieluhr in Kapitel 3 und die Eislinse in
+  Kapitel 4 dürfen nicht nach Geschicklichkeit verlangen. Lieber großzügig, und Scheitern kostet nur
+  einen neuen Versuch.
 
 ## Messen
 
