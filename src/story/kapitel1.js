@@ -145,7 +145,9 @@ const sockenkammer = {
     },
     {
       id: 'spieluhr', name: 'Kaputte Spieluhr', rechteck: [234, 104, 18, 14], geh: [240, 162],
-      ansehen: 'Eine kaputte Spieluhr. Drinnen klappert etwas. Das Loch ist zu klein für meine Hand.',
+      async ansehen(g) {
+        await g.sag('wichtler', g.geloest('kurbel') ? 'Die kaputte Spieluhr. Jetzt klappert nichts mehr. Fips hat sie leer geräumt.' : 'Eine kaputte Spieluhr. Drinnen klappert etwas. Das Loch ist zu klein für meine Hand.');
+      },
       async benutzen(g) {
         if (g.geloest('kurbel')) return g.sag('wichtler', 'Leer. Sie spielt nicht mehr. Sie hat ja auch keine Kurbel mehr.');
         await g.sag('wichtler', 'Ich krieg die Hand nicht rein. Da braucht es kleinere Finger.');
@@ -867,7 +869,11 @@ const kombinieren = {
   },
   async 'teig+formular'(g) { await g.sag('wichtler', 'Teig aufs Formular? Dann klebt es. Ich brauch einen Stempel, keinen Klecks.'); },
   async 'teigstempel_weich+formular'(g) { await g.sag('wichtler', 'Zu weich. Der Abdruck würde verlaufen. Er muss erst hart werden.'); },
-  async 'staubwedel+fips'(g) { klang.kichern(); await g.sag('fips', 'Nicht schon wieder! Hihi!'); },
+  async 'staubwedel+fips'(g) {
+    if (!g.fipsDabei()) return g.sag('wichtler', 'Fips ist oben geblieben. Zum Kitzeln ist er zu weit weg.');
+    klang.kichern();
+    await g.sag('fips', 'Nicht schon wieder! Hihi!');
+  },
 };
 
 async function passtNicht(g, item, flaeche, item2) {
@@ -876,7 +882,7 @@ async function passtNicht(g, item, flaeche, item2) {
     if (!g.fipsDabei()) return g.sag('wichtler', 'Fips ist oben geblieben.');
     return g.sag('fips', ZUFALL(['Da kann ich nicht helfen.', 'Was soll ich da? Das ist nicht klein genug für mich.', 'Ich schau’s mir an … nö.']));
   }
-  if (gg && gg.thema && flaeche) return g.sag('wichtler', `Mit ${flaeche.name.replace(/^(Knorz’ )/, '')} kann man nicht reden.`);
+  if (gg && gg.thema && flaeche) return g.sag('wichtler', `${flaeche.name}? Damit kann man nicht reden.`);
   await g.sag('wichtler', ZUFALL(['Das passt nicht zusammen.', 'Nee.', 'Das würde nicht mal Fips versuchen.', 'Ich glaub, das bringt nichts.', 'Hmm. Nein.']));
 }
 

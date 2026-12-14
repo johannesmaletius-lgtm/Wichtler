@@ -323,6 +323,14 @@ const hof = {
 async function frostSchmilzt(g) {
   g.zustand.flags.frost_verwirrt_bis = g.zustand.spielzeit + 6;
   g.setze('frost_gewarnt');
+  if (g.flag('frost_schatten')) {
+    await g.sagAlle([
+      ['frost', 'Heiß! HEISS! Weg damit, Kleiner!'],
+      ['frost', 'Uh … wer bist du? Wo bin ich? Warum ist hier ein Turm?'],
+      ['wichtler', 'Entschuldigung! Warme Sachen und Schneemänner. Das merk ich mir.'],
+    ]);
+    return;
+  }
   await g.sagAlle([
     ['frost', 'Heiß! HEISS! Weg damit, Kleiner!'],
     ['frost', 'Uh … wer bist du? Wo bin ich? Warum ist hier ein Baum?'],
@@ -644,6 +652,7 @@ const schmiede = {
           await kufeBereit(g);
         },
         async gluekshammer(g) {
+          if (g.geloest('kufe')) return g.sag('amboss', 'Behalt ihn, Kleiner. Ein Glückshammer gehört dahin, wo Glück gebraucht wird.');
           g.nimm('gluekshammer');
           g.setze('hammer_bei_amboss');
           await g.sagAlle([
@@ -735,7 +744,8 @@ async function ambossGespraech(g) {
     if (k === 'kufe') await g.sag('amboss', 'Kaputt. Seh ich. Aber wie soll die neue aussehen? Ich schmiede nichts ins Blaue. Zeig’s mir.');
     else if (k === 'fehlt') await kufeBereit(g, false, true);
     else if (k === 'hammer') {
-      await g.sag('amboss', g.flag('hammer_bei_amboss') ? 'Den hab ich wieder. Dank dir.' : 'Steckt im Brunnen im Hof. Eingefroren. Seit dem Herbstfest. Ohne den schmiede ich nichts Wichtiges.');
+      if (g.geloest('kufe')) await g.sag('amboss', 'Den hast jetzt du. Pass gut auf ihn auf. Er bringt Glück, aber nur, wenn man ihn nicht verliert.');
+      else await g.sag('amboss', g.flag('hammer_bei_amboss') ? 'Den hab ich wieder. Dank dir.' : 'Steckt im Brunnen im Hof. Eingefroren. Seit dem Herbstfest. Ohne den schmiede ich nichts Wichtiges.');
     }
   }
 }
@@ -804,7 +814,7 @@ const backstube = {
           if (g.geloest('klatsch')) return g.sag('marzipa', 'Meine Brille! Ich hol sie mir nachher. Mit einer Leiter. Und Knorz hält.');
           await g.sagAlle([
             ['marzipa', 'Huhus Nest? Was ist drin? Erzähl!'],
-            ['wichtler', 'Glitzerkram. Löffel, Knöpfe … und Fips sagt, da blitzt eine Brille.'],
+            ['wichtler', g.geloest('nest') ? 'Glitzerkram. Löffel, Knöpfe … und Fips hat da oben eine Brille gesehen.' : 'Glitzerkram. Löffel, Knöpfe, alles, was blitzt. Vielleicht sogar eine Brille.'],
             ['marzipa', 'Meine Brille! Die such ich seit Ostern! Oh, dafür bekommst du, was du willst.'],
             ['wichtler', 'Salz? Für den Brunnen.'],
             ['marzipa', 'Salz. Endlich will mal einer Salz. Hier, ein ganzer Sack.'],
@@ -927,7 +937,7 @@ async function passtNicht(g, item, flaeche) {
     if (!g.fipsDabei()) return g.sag('wichtler', 'Fips ist gerade woanders.');
     return g.sag('fips', ZUFALL(['Da kann ich nicht helfen.', 'Was soll ich da? Das ist nicht klein genug für mich.', 'Ich schau’s mir an … nö.']));
   }
-  if (gg && gg.thema && flaeche) return g.sag('wichtler', `Mit ${flaeche.name} kann man nicht reden.`);
+  if (gg && gg.thema && flaeche) return g.sag('wichtler', `${flaeche.name}? Damit kann man nicht reden.`);
   await g.sag('wichtler', ZUFALL(['Das passt nicht zusammen.', 'Nee.', 'Das würde nicht mal Fips versuchen.', 'Ich glaub, das bringt nichts.', 'Hmm. Nein.']));
 }
 

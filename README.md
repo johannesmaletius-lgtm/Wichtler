@@ -33,6 +33,8 @@ nächsten Uhrschlag, `?schnell` verkürzt die Sprechblasen, `?uhr=20` lässt die
 20 Sekunden schlagen statt alle 90, `?kapitel=2` startet ein neues Spiel direkt in Kapitel 2.
 Beispiel: `http://localhost:8150/?debug&schnell&uhr=20&kapitel=2`.
 `node tools/durchlauf-kapitel-1.js` und `node tools/durchlauf-kapitel-2.js` spielen die Kapitel automatisch durch.
+`node tools/dialogtest.js` probiert in jedem Spielstand beider Kapitel alle Flächen, Gegenstände und
+Gesprächszweige aus und meldet Dialogfehler (dauert einige Minuten).
 
 ## Ordner
 
