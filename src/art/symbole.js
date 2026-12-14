@@ -210,6 +210,57 @@ const MALER = {
     R(x, '#6a4428', 4, 7, 2, 4); R(x, '#6a4428', 9, 7, 2, 4);
     P(x, '#ffffff', 3, 11); P(x, '#ffffff', 8, 11);
   },
+  gloeckchen(x) {
+    R(x, '#c9962a', 7, 1, 2, 2);
+    R(x, '#e7b84a', 5, 3, 6, 3);
+    R(x, '#e7b84a', 4, 6, 8, 4);
+    R(x, '#e7b84a', 3, 10, 10, 2);
+    R(x, '#fff2b0', 6, 4, 1, 5);
+    R(x, '#a8781a', 3, 11, 10, 1);
+    R(x, '#8a6a2a', 7, 12, 2, 2);
+    P(x, '#fff2b0', 13, 3); P(x, '#fff2b0', 14, 5);
+  },
+  moos(x) {
+    for (let i = 0; i < 12; i++) {
+      const h = 3 + Math.round(Math.abs(Math.sin(i * 1.7)) * 4);
+      R(x, i % 2 ? '#3e8a3a' : '#2e6a2e', 2 + i, 13 - h, 1, h);
+    }
+    R(x, '#2e5a2a', 2, 12, 12, 2);
+    P(x, '#8ac85a', 5, 7); P(x, '#8ac85a', 10, 6); P(x, '#8ac85a', 8, 9);
+  },
+  lockglocke(x) {
+    MALER.gloeckchen(x);
+    for (let i = 0; i < 12; i++) P(x, i % 2 ? '#3e8a3a' : '#2e6a2e', 2 + i, 9 + (i % 3));
+    R(x, '#2e6a2e', 3, 8, 3, 2); R(x, '#3e8a3a', 10, 7, 3, 3);
+  },
+  geschenk_puppe(x) {
+    R(x, '#c8323c', 2, 5, 12, 10);
+    R(x, '#e04a4a', 2, 5, 12, 1);
+    R(x, '#e7b84a', 7, 5, 2, 10);
+    R(x, '#e7b84a', 2, 9, 12, 1);
+    R(x, '#e7b84a', 4, 2, 3, 3); R(x, '#e7b84a', 9, 2, 3, 3);
+    R(x, '#f4efe6', 11, 11, 4, 4);
+  },
+  sternenprojektor(x) {
+    R(x, '#3a3550', 3, 11, 10, 4);
+    ellipse(x, '#2a3a6a', 8, 9, 5, 4);
+    R(x, '#3a3550', 3, 11, 10, 1);
+    P(x, '#fff2b0', 6, 7); P(x, '#fff2b0', 9, 8); P(x, '#ffffff', 8, 6); P(x, '#fff2b0', 11, 9);
+    P(x, '#fff2b0', 2, 2); P(x, '#ffffff', 13, 1); P(x, '#fff2b0', 8, 2);
+  },
+  geschenk_richtig(x) {
+    R(x, '#3d6db5', 2, 5, 12, 10);
+    R(x, '#5a8ad0', 2, 5, 12, 1);
+    R(x, '#e7b84a', 7, 5, 2, 10);
+    R(x, '#e7b84a', 2, 9, 12, 1);
+    R(x, '#e7b84a', 4, 2, 3, 3); R(x, '#e7b84a', 9, 2, 3, 3);
+    P(x, '#fff2b0', 4, 12); P(x, '#fff2b0', 11, 7); P(x, '#2a4a8a', 5, 7); P(x, '#2a4a8a', 12, 13);
+  },
+  t_wunsch(x) {
+    blase(x);
+    R(x, '#3a3550', 4, 5, 8, 6);
+    P(x, '#fff2b0', 6, 6); P(x, '#fff2b0', 9, 8); P(x, '#fff2b0', 7, 9); P(x, '#ffffff', 10, 6);
+  },
   // Themen
   t_hilferuf(x) {
     blase(x);

@@ -375,7 +375,7 @@ export class Spiel {
     z.spielzeit += dt;
     if (z.spielzeit - z.letzterSchlag >= OPT.uhr) {
       z.letzterSchlag = z.spielzeit;
-      klang.uhrschlag();
+      if (this.g.uhrKlang) this.g.uhrKlang(this); else klang.uhrschlag();
       if (this.g.uhrschlag) this.g.uhrschlag(this);
     }
     this.laufe(this.wichtler, dt, 48);

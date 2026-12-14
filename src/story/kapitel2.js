@@ -211,7 +211,7 @@ async function abschluss(g) {
       `Gelöste Rätsel: ${anzahl} von ${RAETSEL_ANZAHL}`,
       '',
       'Wunschbuch und Kufe sind beim Weihnachtsmann.',
-      'Kapitel 3: Polka und die Nacht folgt bald.',
+      'Jetzt fehlt nur noch Polka.',
     ],
   });
 }
@@ -998,4 +998,4 @@ export const kapitel2 = {
   intro,
 };
 
-export { huhuLage };
+export { huhuLage, gegenstaende, sprecher, passtNicht };
