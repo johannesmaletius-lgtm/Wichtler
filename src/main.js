@@ -5,15 +5,14 @@ import { klangStart, stummSchalten } from './engine/klang.js';
 import { symbol } from './art/symbole.js';
 import { kapitel1 } from './story/kapitel1.js';
 import { kapitel2 } from './story/kapitel2.js';
+import { kapitel3 } from './story/kapitel3.js';
 import { kapitel4 } from './story/kapitel4.js';
 
 const canvas = document.getElementById('spiel');
 const ctx = canvas.getContext('2d');
-// Kapitel 3 fehlt noch (null): Nach Kapitel 2 endet das Spiel vorerst, ?kapitel=4 startet Kapitel 4 direkt.
-const KAPITEL = [kapitel1, kapitel2, null, kapitel4];
+const KAPITEL = [kapitel1, kapitel2, kapitel3, kapitel4];
 const spiel = new Spiel(KAPITEL);
-const WUNSCH_KAPITEL = Number(new URLSearchParams(location.search).get('kapitel')) || 1;
-const START_KAPITEL = KAPITEL[WUNSCH_KAPITEL - 1] ? WUNSCH_KAPITEL : 1;
+const START_KAPITEL = Math.max(1, Math.min(KAPITEL.length, Number(new URLSearchParams(location.search).get('kapitel')) || 1));
 window.wichtler = spiel; // für Tests und Neugierige
 
 let s = 1, ox = 0, oy = 0, dpr = 1;

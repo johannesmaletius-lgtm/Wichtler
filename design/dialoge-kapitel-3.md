@@ -1,5 +1,47 @@
 # Dialoge Kapitel 3: Polka und die Nacht
 
+## Umsetzung im Spiel (Stand Kapitel 3 spielbar)
+
+Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die Bilder in
+`src/art/orte3.js`.
+
+- **Karte am Nordpol:** Der Stallhof ist die Mitte. Links geht es in die Werkstatt (dieselbe wie in
+  Kapitel 1, jetzt in der Abenddämmerung), rechts zu den Felsen unter dem Nordlicht.
+- **Stall:** Die brennende Laterne am Heubodenfenster, an der Tür oder an Fips benutzen. Fips klettert
+  hinein und schiebt den Riegel auf.
+- **Glöckchen:** Es hängt am Pendel. Greifen geht nur in den ersten gut drei Sekunden nach dem
+  Uhrschlag, solange das Pendel steht; sonst zieht Wichtler die Hand zurück. Knorz steht in dieser
+  Nacht neben der Uhr, sagt aber nur etwas. Ab dem nächsten Schlag fehlt das „Kling“, und Knorz ruft
+  „WICHTLER!“ (der Uhrschlag ist nur am Nordpol zu hören, nicht im Haus).
+- **Kompass und Moos:** Den Glückshammer bei den Felsen ansehen oder an Felsen oder Moos benutzen.
+  Danach markiert ein kleines „N“ das Nordmoos im Schatten rechts. Süd- und Ostmoos nimmt Wichtler
+  nicht, und das Nordmoos erst nach dem Kompass.
+- **Polka:** Moos und Glöckchen werden im Inventar zur **Lockglocke** kombiniert (Moos ans Glöckchen
+  gebunden). Moos oder Glöckchen allein locken Polka nur einen Schritt; die Lockglocke an Polka bringt
+  sie zum Schlitten. Danach kurzer Flug über die Werkstatt (etwa 9 Sekunden), weiter aufs Dach.
+- **Dach:** Das Glöckchen am Weihnachtsmann, am Kamin, an Polka oder am Schlitten läuten: Er dreht
+  sich um, und Wichtler rutscht in den Kamin.
+- **Hund:** Er liegt zwischen Kamin und Zimmer. Solange er wach ist, knurrt er, sobald Wichtler zu
+  weit ins Zimmer geht, und Wichtler springt zurück in den Kamin. Kurbel an der Spieluhr: 60 Sekunden
+  Musik, der Hund schläft. Die Kurbel steckt so lange in der Spieluhr. Läuft die Musik aus, wacht er
+  auf, Wichtler muss zurück zum Kamin und bekommt die Kurbel wieder.
+- **Kind:** Wer zum ersten Mal am schlafenden Hund vorbei ins Zimmer geht, weckt das Kind. Es ruft
+  von oben, und man hat 10 Sekunden, um hinter den Vorhang zu kommen (Klick auf den Vorhang). Sonst
+  sieht es fast etwas, und Wichtler landet wieder im Kamin. Versteckt legt das Kind ein Holzscheit
+  aufs Feuer und geht wieder schlafen. Ab da schläft der Hund am warmen Feuer dauerhaft, und die
+  Kurbel kommt zurück. Damit ist auch der Kamin heiß, deshalb geht es später über den Balkon.
+- **Geschenk und Wunschzettel:** Unter dem Baum liegt ein Paket „Für Nora“ (eine Puppe). In der
+  dunklen Küche zeigt die Laterne den Wunschzettel am Kühlschrank (Thema „Noras Wunschzettel“). Erst mit
+  Paket und Zettel lässt sich im Wunschbuch die krakelige Zeile lesen: Sternenprojektor.
+- **Sack und Umpacken:** Im Geschenkesack neben dem Kamin findet Fips den Sternenprojektor. Puppe und
+  Projektor kombinieren: Wichtler packt im alten Papier um. Das richtige Geschenk kommt unter den Baum,
+  die Puppe soll in den Sack zurück.
+- **Balkon:** Die Balkontür neben dem Vorhang ist zugefroren. Mit der Wärmflasche taut sie für
+  45 Sekunden auf, dann friert sie wieder zu (man kann sie erneut auftauen). Geht man mit dem Geschenk
+  unter dem Baum durch die offene Tür, kommt die Schlussszene: Der Schlitten sinkt zum Balkon herunter.
+- **Hinweise:** Fips gibt zum jeweils nächsten offenen Schritt einen Hinweis in zwei Stufen, erst
+  vage, dann genau. Die Texte stehen in `TIPPS` in `src/story/kapitel3.js`.
+
 ## Eröffnung (Stall, von außen)
 
 *Dämmerung. Der Schlitten steht im Hof, glänzend, mit neuer Kufe. Die Stalltür ist zu.*

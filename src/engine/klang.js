@@ -37,10 +37,35 @@ function glocke(freq, start, laut) {
 }
 
 export const klang = {
-  uhrschlag() {
+  uhrschlag(mitKling = true) {
     glocke(196, 0, 0.18);
     glocke(196, 0.9, 0.16);
-    glocke(1568, 1.7, 0.05);
+    if (mitKling) glocke(1568, 1.7, 0.05);
+  },
+  kling() {
+    glocke(1568, 0, 0.06);
+    glocke(1760, 0.18, 0.05);
+    glocke(1568, 0.36, 0.04);
+  },
+  spieluhr() {
+    [784, 988, 1175, 988, 784, 659, 784, 988].forEach((f, i) => ton(f, i * 0.32, 0.5, 0.025, 'sine'));
+  },
+  wuff() {
+    if (!ctx || stumm) return;
+    const t0 = ctx.currentTime;
+    for (const [s, f] of [[0, 180], [0.22, 160]]) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(f, t0 + s);
+      o.frequency.exponentialRampToValueAtTime(f * 0.6, t0 + s + 0.14);
+      g.gain.setValueAtTime(0.0001, t0 + s);
+      g.gain.exponentialRampToValueAtTime(0.05, t0 + s + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + s + 0.16);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0 + s);
+      o.stop(t0 + s + 0.2);
+    }
   },
   bimmel() {
     for (let i = 0; i < 4; i++) glocke(1318 + (i % 2) * 180, i * 0.22, 0.05);
