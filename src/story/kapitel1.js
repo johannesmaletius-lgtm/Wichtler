@@ -691,19 +691,38 @@ const lagerkeller = {
     const licht = g.flag('keller_licht');
     const [fx, fy, fw, fh] = L.lagerkeller.fenster;
     if (!g.flag('laterne_genommen')) ORTE.lagerkeller.laterneBild(x, L.lagerkeller.laterne[0], L.lagerkeller.laterne[1], false);
+    // Dunkelheit mit gerasterten Rändern: hell ist nur, wo Licht hinfällt.
+    // Ohne Fensterlicht ist das der Kegel unter der Falltür, mit Fensterlicht zusätzlich der Strahl.
     x.save();
     x.globalAlpha = licht ? 0.45 : 0.9;
     x.fillStyle = '#06060e';
+    const dunkel = (y, von, bis) => {
+      // von..bis bleibt hell, außen dunkel; am Rand zwei gerasterte Streifen als weicher Übergang
+      const kanten = [];
+      if (von > 0) kanten.push((d) => von + d);
+      if (bis < 320) kanten.push((d) => bis - 1 - d);
+      von = Math.max(0, von); bis = Math.min(320, bis);
+      if (bis <= von) { x.fillRect(0, y, 320, 1); return; }
+      x.fillRect(0, y, von, 1);
+      x.fillRect(bis, y, 320 - bis, 1);
+      for (let d = 0; d < 6; d++) {
+        const dicht = d < 3 ? 2 : 4;
+        for (const kante of kanten) {
+          const i = kante(d);
+          if (i >= von && i < bis && (i + y * (dicht === 2 ? 1 : 2)) % dicht === 0) x.fillRect(i, y, 1, 1);
+        }
+      }
+    };
     for (let y = 0; y < 180; y++) {
+      const kegel = Math.round(40 + y * 0.42); // rechter Rand des Lichts unter der Falltür
       if (licht && y > fy) {
         const k = (y - fy) / (170 - fy);
         const a = Math.round(fx + fw - k * 90 - 10), b = Math.round(fx + fw + 4 - k * 30);
-        x.fillRect(0, y, Math.max(0, a), 1);
-        x.fillRect(b, y, 320 - b, 1);
-      } else if (!licht && y < 70) {
-        x.fillRect(74, y, 246, 1);
+        dunkel(y, a, b);
+      } else if (licht) {
+        x.fillRect(0, y, 320, 1);
       } else {
-        x.fillRect(licht ? 0 : (y < 140 ? 74 - Math.floor((y - 70) * 0.4) : 40), y, 320, 1);
+        dunkel(y, -10, kegel);
       }
     }
     x.restore();

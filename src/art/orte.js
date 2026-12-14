@@ -398,17 +398,38 @@ function vorzimmer() {
   R(x, '#1a1212', rx + 2, ry + 6, 6, 1);
   // Durchgang rechts (warm, Werkstatt)
   const [dx, dy, dw, dh] = L.durchgang;
-  R(x, '#2a1a10', dx - 2, dy - 2, dw + 4, dh + 2);
-  R(x, '#7a5434', dx, dy, dw, dh);
-  raster(x, '#946640', dx, dy, dw, dh);
-  R(x, '#3a2416', dx, dy, dw, 4);
+  R(x, '#2a1a10', dx - 3, dy - 3, dw + 6, dh + 3);
+  R(x, '#5e3c24', dx - 2, dy - 2, 2, dh + 2); // Türrahmen
+  R(x, '#5e3c24', dx - 2, dy - 2, dw + 4, 2);
+  // dahinter die warm beleuchtete Werkstatt: Bretterwand, Dielen, Lichtschein
+  const boden = dy + dh - 12;
+  const wand = ['#a8743e', '#9a6836', '#8a5c30', '#7a5028'];
+  for (let j = dy; j < boden; j++) R(x, wand[Math.min(3, Math.floor((j - dy) / (boden - dy) * 4))], dx, j, dw, 1);
+  for (let i = dx + 4; i < dx + dw; i += 6) R(x, '#6a4424', i, dy, 1, boden - dy);
+  R(x, '#c9962a', dx + 6, dy + 30, 12, 2); // Bord mit Spielzeug
+  R(x, '#c8323c', dx + 8, dy + 26, 3, 4);
+  R(x, '#3d6db5', dx + 13, dy + 27, 3, 3);
+  R(x, '#5a3a20', dx, boden, dw, dh - (boden - dy));
+  for (let j = boden + 2; j < dy + dh; j += 3) R(x, '#7e5432', dx, j, dw, 1);
+  R(x, '#2a1a10', dx, dy, 3, dh); // Schatten in der Laibung
+  R(x, '#2a1a10', dx, dy, dw, 3);
+  raster(x, '#2a1a10', dx + 3, dy + 3, 2, dh - 3);
   // Stuhl hinter dem Tisch
   R(x, '#5a1a22', 148, 78, 30, 30);
   R(x, '#7a2430', 151, 81, 24, 24);
   R(x, '#e7b84a', 161, 76, 4, 3);
-  lampe(x, 165, 14);
-  schein(x, 165, 60, 70, 40);
+  lampe(x, 86, 14);
+  weicherSchein(x, 86, 30, 46, 28);
+  weicherSchein(x, 165, 108, 70, 26, '#ffd890', 0.025); // Licht auf Tisch und Teppich
   return c;
+}
+
+// Wie schein, aber in vielen flachen Stufen, damit keine Ringe zu sehen sind.
+function weicherSchein(x, cx, cy, rx, ry, farbe = '#ffd890', staerke = 0.03) {
+  x.save();
+  x.globalAlpha = staerke;
+  for (let k = 2; k <= 10; k++) ellipse(x, farbe, cx, cy, Math.round(rx * k / 10), Math.round(ry * k / 10));
+  x.restore();
 }
 
 function tischVorn() {
@@ -626,8 +647,16 @@ function lagerkeller() {
     R(x, '#3a2416', sx, sy + 4, 24, 6);
   }
   R(x, '#4a2e1c', tx, ty - 4, 3, th);
-  R(x, '#c8b080', tx, 0, 26, ty); // Licht von oben (offene Falltür)
-  raster(x, '#e8d0a0', tx, 0, 26, ty);
+  // Offene Falltür in der Decke: Rahmen, warmes Licht aus der Werkstatt, hochgeklappter Deckel
+  R(x, '#1e140c', tx - 2, 0, 32, ty + 2);
+  const warm = ['#f4dca4', '#e8c88c', '#d8b276', '#c49c62', '#a8824e'];
+  for (let j = 0; j < ty; j++) R(x, warm[Math.min(warm.length - 1, Math.floor(j / ty * warm.length))], tx, j, 28, 1);
+  for (let i = tx + 3; i < tx + 28; i += 7) R(x, '#b89058', i, 0, 1, 6); // Dielen der Werkstatt von unten
+  R(x, '#4a2e1c', tx + 28, 0, 3, ty + 2);
+  R(x, '#2e1c12', tx - 2, ty, 33, 2); // Kante der Öffnung
+  R(x, '#5e3c24', tx + 30, 0, 5, ty - 4); // Deckel, hochgeklappt
+  R(x, '#7a5232', tx + 31, 0, 1, ty - 5);
+  R(x, '#c9962a', tx + 32, ty - 8, 2, 2); // Ring
   // Fenster (Rahmen, Inhalt dynamisch)
   const [fx, fy, fw, fh] = L.fenster;
   R(x, '#2a2420', fx - 3, fy - 3, fw + 6, fh + 6);
@@ -642,7 +671,7 @@ function lagerkeller() {
   kiste(x, ax, ay, aw, ah, ['#4a3a2a', '#6e5a40', '#86704e']);
   R(x, '#f4efe6', ax + 4, ay - 4, 30, 5);
   R(x, '#e8dcc0', ax + 6, ay - 6, 26, 3);
-  R(x, '#e8dcc0', ax + 6, ay + 12, 28, 8);
+  R(x, '#e8dcc0', ax + 3, ay + 12, aw - 6, 8);
   pixelTextMitte(x, 'ORDNUNG', ax + aw / 2, ay + 14, '#3a2416');
   for (let k = 0; k < 30; k++) P(x, '#2a2420', Math.floor(r() * W), L.boden + Math.floor(r() * (H - L.boden)));
   return c;
