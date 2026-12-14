@@ -1,5 +1,29 @@
 # Dialoge Kapitel 2: Wunschbuch und Kufe
 
+## Umsetzung im Spiel (Stand Kapitel 2 spielbar)
+
+Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel2.js`.
+
+- **Karte:** Der Hof ist die Mitte. Von dort geht es ins Büro, in die Backstube (Hintertür), ins
+  Archiv (Turm) und rechts hinaus in die Schmiede.
+- **Christbaum und Herr Frost:** Der Baum steht im Hof, Herr Frost direkt daneben. Wer die
+  Wärmflasche am Baum benutzt, solange Frost dort steht, bringt ihn zum Schmelzen: Er wird für ein
+  paar Sekunden vergesslich, danach gibt es im Gespräch die neue Frage „Könnten Sie kurz in den
+  Schatten gehen?“. Dann rutscht er in den Turmschatten, und das Lametta lässt sich auftauen.
+  Wärme im Inventar allein schadet ihm nicht (sonst gäbe es eine Sackgasse).
+- **Huhu:** Beim Uhrschlag fliegt sie etwa 8 Sekunden eine Runde durchs Archiv. Das Buch lässt sich
+  auch dann nicht greifen (sie sieht alles von oben). Nur wenn man das Lametta während des Flugs in
+  die staubige Ecke legt, stürzt sie sich darauf und bleibt dort.
+- **Tee:** Marzipas Kessel steht auf dem Ofensims. Der Tee bleibt 30 Sekunden heiß (Warnung bei
+  10 Sekunden), kalter Tee wird am Kessel wieder heiß gemacht.
+- **Amboss:** Nach dem Tee hört er dauerhaft zu. Den Glückshammer kann man ihm jederzeit geben.
+  Sobald Zeichnung, Hammer und heiße Esse zusammenkommen, schmiedet er die Kufe und gibt den
+  Hammer zurück. Fragt man vorher, sagt er, was noch fehlt.
+- **Nest:** Fips klettert mit der brennenden Laterne den Balken hinauf, aber erst, wenn Huhu nicht
+  mehr auf dem Buch sitzt.
+- **Schluss:** Sobald Wunschbuch und Kufe beide dabei sind, reicht eins davon (oder ein Klick auf den
+  Weihnachtsmann) für die Schlussszene.
+
 ## Eröffnung (Büro des Weihnachtsmanns)
 
 **Weihnachtsmann:** Das Wunschbuch, Wichtler. Ohne Buch weiß ich nicht, wer was bekommt. Und

@@ -807,7 +807,7 @@ const buero = {
         `Gelöste Rätsel: ${anzahl} von ${RAETSEL_ANZAHL}`,
         '',
         'Wichtler hat es zum Weihnachtsmann geschafft.',
-        'Kapitel 2: Wunschbuch und Kufe folgt bald.',
+        'Weiter geht es mit Kapitel 2: Wunschbuch und Kufe.',
       ],
     });
   },
@@ -927,7 +927,11 @@ async function intro(g) {
   g.hinweis('Klick: gehen, benutzen, reden. Rechtsklick (am Tablet: lange drücken): ansehen. Gegenstand unten anklicken, dann auf etwas anderes: zusammen benutzen. Nicht weiter? Klick auf Wichtler.', 14);
 }
 
+export { gegenstaende, sprecher, ZUFALL };
+
 export const kapitel1 = {
+  nummer: 1,
+  titel: 'Die Werkstatt',
   start: { ort: 'sockenkammer', x: 162, y: 164, inventar: [] },
   gegenstaende,
   sprecher,

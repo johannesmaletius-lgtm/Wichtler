@@ -587,7 +587,7 @@ function laterneBild(x, X, Y, an) {
 
 // ---------- Büro ----------
 
-function buero() {
+function buero(mitWeihnachtsmann = true) {
   const { c, x } = leinwand(W, H);
   const r = zufall(61);
   decke(x, r);
@@ -616,7 +616,8 @@ function buero() {
   for (let k = 0; k < 40; k++) R(x, '#9ab08a', 124 + Math.floor(r() * 60), 30 + Math.floor(r() * 32), 3, 2);
   for (let k = 0; k < 12; k++) P(x, '#c8323c', 124 + Math.floor(r() * 62), 30 + Math.floor(r() * 34));
   linie(x, '#c8323c', 128, 34, 180, 60);
-  x.drawImage(weihnachtsmannImSessel(), 166, 88);
+  if (mitWeihnachtsmann) x.drawImage(weihnachtsmannImSessel(), 166, 88);
+  tuer(x, 294, 48, 22, 72); // Tür zum Hof
   // Beistelltisch mit Tee
   R(x, '#5e3c24', 246, 128, 30, 4); R(x, '#4a2e1c', 258, 132, 6, 28);
   R(x, '#f4efe6', 254, 122, 8, 6); R(x, '#c8323c', 255, 124, 6, 2);
@@ -737,6 +738,7 @@ export const ORTE = {
   },
   buero: {
     hintergrund: () => bild('buero', buero),
+    leer: () => bild('buero_leer', () => buero(false)),
     hinten(x, g, t) {
       for (let i = 0; i < 38; i++) {
         const h = 10 + Math.round(Math.sin(t * 8 + i * 1.3) * 4);
@@ -748,4 +750,4 @@ export const ORTE = {
   },
 };
 
-export { schnee, laterneBild };
+export { schnee, laterneBild, bild, decke, putz, taefelung, dielen, fliesenBoden, fenster, tuer, bogen, brettRegal, kiste, lampe, schein };

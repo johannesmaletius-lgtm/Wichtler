@@ -1,5 +1,5 @@
 // Inventar-Symbole (16 × 16). Themen sehen aus wie Sprechblasen.
-import { leinwand, R, P, linie, kreis, umriss } from '../engine/pixel.js';
+import { leinwand, R, P, linie, kreis, ellipse, umriss } from '../engine/pixel.js';
 
 function blase(x) {
   R(x, '#f4efe6', 1, 2, 14, 10);
@@ -126,11 +126,107 @@ const MALER = {
     R(x, '#f4efe6', 13, 0, 2, 2);
     P(x, '#f2c29c', 3, 8); P(x, '#f2c29c', 12, 8); P(x, '#f2c29c', 2, 7); P(x, '#f2c29c', 13, 7);
   },
+  waermflasche(x) {
+    R(x, '#c8323c', 3, 5, 10, 9);
+    R(x, '#c8323c', 4, 4, 8, 11);
+    R(x, '#e04a4a', 4, 5, 2, 8);
+    R(x, '#8e1f2b', 6, 1, 4, 3);
+    for (let j = 7; j < 13; j += 2) R(x, '#a02530', 6, j, 5, 1);
+    P(x, '#ffd0a0', 13, 3); P(x, '#ffd0a0', 14, 1);
+  },
+  lametta(x) {
+    for (let i = 0; i < 12; i++) {
+      const y = 4 + Math.round(Math.sin(i * 0.9) * 2);
+      R(x, i % 3 === 0 ? '#ffffff' : '#c8ccd8', 2 + i, y, 1, 8 + (i % 3));
+    }
+    P(x, '#ffffff', 5, 3); P(x, '#ffffff', 11, 13);
+  },
+  wunschbuch_leer(x) {
+    R(x, '#6a1e2a', 2, 3, 12, 11);
+    R(x, '#8a2a3a', 3, 4, 10, 9);
+    R(x, '#e7b84a', 6, 6, 4, 4);
+    R(x, '#f4efe6', 13, 4, 1, 9);
+    R(x, '#3a3a3a', 10, 2, 3, 1);
+  },
+  wunschbuch(x) {
+    R(x, '#6a1e2a', 2, 3, 12, 11);
+    R(x, '#8a2a3a', 3, 4, 10, 9);
+    R(x, '#e7b84a', 6, 6, 4, 4);
+    R(x, '#f4efe6', 13, 3, 2, 11);
+    P(x, '#fff2b0', 7, 7);
+    P(x, '#fff2b0', 1, 2); P(x, '#fff2b0', 14, 1);
+  },
+  schlittenzeichnung(x) {
+    R(x, '#e8dcc0', 1, 3, 14, 10);
+    R(x, '#d8c8a8', 1, 12, 14, 1);
+    linie(x, '#3a3550', 3, 10, 11, 10);
+    linie(x, '#3a3550', 11, 10, 13, 7);
+    R(x, '#3a3550', 4, 6, 7, 3);
+  },
+  laterne_an(x) {
+    R(x, '#3a3a3a', 6, 1, 4, 1); R(x, '#3a3a3a', 7, 0, 2, 1);
+    R(x, '#4a4a4a', 4, 2, 8, 2);
+    R(x, '#ffe08a', 5, 4, 6, 8);
+    R(x, '#fff4c0', 7, 6, 2, 4);
+    R(x, '#f08a30', 7, 9, 2, 2);
+    R(x, '#4a4a4a', 4, 12, 8, 2);
+    R(x, '#4a4a4a', 5, 4, 1, 8); R(x, '#4a4a4a', 10, 4, 1, 8);
+    P(x, '#fff2b0', 2, 5); P(x, '#fff2b0', 13, 6);
+  },
+  salz(x) {
+    R(x, '#d8c8a8', 3, 4, 10, 10);
+    R(x, '#e8dcc0', 4, 5, 8, 8);
+    R(x, '#b8a888', 5, 2, 6, 2);
+    R(x, '#3d6db5', 5, 8, 6, 3);
+    R(x, '#f4efe6', 6, 9, 4, 1);
+  },
+  gluekshammer(x) {
+    linie(x, '#7a4a2a', 3, 14, 10, 7);
+    linie(x, '#5a3420', 4, 14, 11, 7);
+    R(x, '#6a6a72', 8, 2, 7, 5);
+    R(x, '#9a9aa2', 8, 2, 7, 1);
+    P(x, '#e7b84a', 11, 4);
+    kreis(x, '#e7b84a', 4, 13, 1);
+  },
+  tee_heiss(x) {
+    R(x, '#e8dcc0', 3, 7, 9, 7);
+    R(x, '#e8dcc0', 12, 8, 2, 4);
+    R(x, '#8a4a22', 4, 7, 7, 2);
+    R(x, '#c8323c', 4, 11, 7, 1);
+    P(x, '#ffffff', 5, 5); P(x, '#ffffff', 6, 3); P(x, '#ffffff', 9, 4); P(x, '#ffffff', 8, 2);
+  },
+  tee_kalt(x) {
+    R(x, '#e8dcc0', 3, 7, 9, 7);
+    R(x, '#e8dcc0', 12, 8, 2, 4);
+    R(x, '#6a4a32', 4, 7, 7, 2);
+    R(x, '#3d6db5', 4, 11, 7, 1);
+  },
+  kufe(x) {
+    for (let i = 0; i < 13; i++) {
+      const hoch = i > 9 ? (i - 9) * 2 : 0;
+      R(x, '#9a9aa2', 1 + i, 11 - hoch, 1, 2);
+      P(x, '#d8d8e0', 1 + i, 11 - hoch);
+    }
+    R(x, '#6a4428', 4, 7, 2, 4); R(x, '#6a4428', 9, 7, 2, 4);
+    P(x, '#ffffff', 3, 11); P(x, '#ffffff', 8, 11);
+  },
   // Themen
   t_hilferuf(x) {
     blase(x);
     R(x, '#c8323c', 7, 3, 2, 6);
     R(x, '#c8323c', 7, 10, 2, 2);
+  },
+  t_baum(x) {
+    blase(x);
+    for (let j = 0; j < 8; j++) R(x, '#2e6a4a', 8 - Math.floor(j / 2), 3 + j, 1 + Math.floor(j / 2) * 2, 1);
+    R(x, '#5a3420', 7, 11, 2, 1);
+    R(x, '#a8d0ea', 5, 7, 7, 1); P(x, '#ffffff', 6, 6);
+  },
+  t_eulennest(x) {
+    blase(x);
+    ellipse(x, '#6a4a2a', 8, 8, 5, 2);
+    P(x, '#e7b84a', 6, 6); P(x, '#c8c8d0', 9, 6); P(x, '#ffffff', 10, 5);
+    R(x, '#8a6a4a', 5, 3, 3, 2); P(x, '#fff2b0', 6, 3);
   },
   t_maus(x) {
     blase(x);

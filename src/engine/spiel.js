@@ -17,8 +17,9 @@ export const OPT = {
 function warte(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
 export class Spiel {
-  constructor(geschichte) {
-    this.g = geschichte;
+  constructor(kapitelListe) {
+    this.alle = kapitelListe;
+    this.g = kapitelListe[0];
     this.zustand = null;
     this.modus = 'titel';
     this.t = 0;
@@ -40,23 +41,46 @@ export class Spiel {
 
   // ---------- Spielstand ----------
 
-  neu() {
+  neu(nummer = 1) {
+    this.g = this.alle[nummer - 1] || this.alle[0];
     const s = this.g.start;
     this.zustand = {
-      ort: s.ort, x: s.x, y: s.y, inventar: [...s.inventar], flags: {}, geloest: {},
-      spielzeit: 0, letzterSchlag: 0, timer: {}, tippStufe: {},
+      kapitel: this.g.nummer, ort: s.ort, x: s.x, y: s.y, inventar: [...s.inventar], flags: { ...(s.flags || {}) },
+      geloest: {}, spielzeit: 0, letzterSchlag: 0, timer: {}, tippStufe: {},
     };
+    this.endeDaten = null;
     this.platziere();
   }
 
+  naechstes() { return this.alle[this.g.nummer] || null; }
+
   hatSpielstand() {
     try { return !!localStorage.getItem(SPEICHER); } catch { return false; }
+  }
+
+  // Kapitel des gespeicherten Spiels, ohne es zu laden (für den Titel).
+  gespeichertesKapitel() {
+    try {
+      const z = JSON.parse(localStorage.getItem(SPEICHER));
+      if (!z) return null;
+      const nr = z.kapitel || 1;
+      return z.flags && z.flags.kapitel_fertig && this.alle[nr] ? nr + 1 : nr;
+    } catch { return null; }
   }
 
   laden() {
     try {
       const z = JSON.parse(localStorage.getItem(SPEICHER));
       if (!z || !z.ort) return false;
+      const nr = z.kapitel || 1;
+      if (z.flags && z.flags.kapitel_fertig) {
+        if (!this.alle[nr]) return false;
+        this.neu(nr + 1);
+        return true;
+      }
+      this.g = this.alle[nr - 1];
+      if (!this.g.orte[z.ort]) return false;
+      z.kapitel = nr;
       this.zustand = z;
       this.platziere();
       return true;
@@ -274,7 +298,7 @@ export class Spiel {
   async handle(f, mit, doppelt) {
     if (f.ausgang && !mit) {
       if (!doppelt) {
-        const [gx, gy] = f.geh || this.mitte(f);
+        const [gx, gy] = (typeof f.geh === 'function' ? f.geh(this) : f.geh) || this.mitte(f);
         if (!(await this.geh(gx, gy))) return;
       }
       this.aktion(async () => {
@@ -284,7 +308,8 @@ export class Spiel {
       return;
     }
     if (f.geh) {
-      if (!(await this.geh(f.geh[0], f.geh[1]))) return;
+      const [gx, gy] = typeof f.geh === 'function' ? f.geh(this) : f.geh;
+      if (!(await this.geh(gx, gy))) return;
     }
     if (f.blick) this.schau(f.blick);
     else this.schauZu(f);

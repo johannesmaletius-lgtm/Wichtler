@@ -112,13 +112,13 @@ nicht zu.
 | --- | --- | --- | --- |
 | `mittagsschlaf` | Dem Weihnachtsmann Lebkuchen geben, er schläft ein, Wärmflasche nehmen | 13, 5 | mittel |
 | `frost` | Herr Frost erzählt, dass das Lametta am Christbaum festgefroren ist | 20 | leicht |
-| `lametta` | Lametta mit der Wärmflasche vom vereisten Baum lösen (nicht neben Herrn Frost!) | 10, 11 | mittel |
+| `lametta` | Lametta am Christbaum im Hof mit der Wärmflasche auftauen; vorher Herrn Frost bitten, in den Schatten zu gehen, sonst schmilzt er | 10, 11 | mittel |
 | `eule` | Lametta beim Uhrschlag in die Ecke legen, Huhu fliegt hin | 12, 1 | schwer |
 | `laterne_an` | Laterne an der Esse anzünden | 9 | leicht |
 | `nest` | Fips holt die Seiten aus dem dunklen Nest, nur mit Laterne | 6, 15 | mittel |
 | `klatsch` | Marzipa gibt Salz gegen die Neuigkeit, was die Eule alles sammelt | 21, 4 | mittel |
 | `eis` | Glückshammer mit Salz aus dem vereisten Brunnen lösen | 22 | leicht |
-| `tee` | Amboss hört nur in der Teepause zu: Tee aus der Backstube bringen, bevor er kalt ist | 4, 14 | mittel |
+| `tee` | Amboss hört nur in der Teepause zu: Tee aus Marzipas Kessel holen und in 30 Sekunden durch den Hof in die Schmiede bringen | 4, 14 | mittel |
 | `zeigen` | Amboss die Schlittenzeichnung zeigen, er versteht den Auftrag | 3 | mittel |
 | `blasebalg` | Blasebalg mit Teigresten abdichten, Esse wird heiß | 16, 10 | schwer |
 | `kufe` | Amboss schmiedet die Kufe mit dem Glückshammer | 4 | mittel |

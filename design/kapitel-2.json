@@ -53,7 +53,7 @@
     },
     {
       "id": "lametta",
-      "name": "Lametta mit der Wärmflasche vom vereisten Baum lösen (nicht neben Herrn Frost!)",
+      "name": "Lametta am Christbaum im Hof mit der Wärmflasche auftauen; vorher Herrn Frost bitten, in den Schatten zu gehen, sonst schmilzt er",
       "muster": [
         10,
         11
@@ -147,7 +147,7 @@
     },
     {
       "id": "tee",
-      "name": "Amboss hört nur in der Teepause zu: Tee aus der Backstube bringen, bevor er kalt ist",
+      "name": "Amboss hört nur in der Teepause zu: Tee aus Marzipas Kessel holen und in 30 Sekunden durch den Hof in die Schmiede bringen",
       "muster": [
         4,
         14

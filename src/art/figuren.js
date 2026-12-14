@@ -26,6 +26,11 @@ export const TYPEN = {
     hut: '#2f7f7a', hutD: '#1f5652', kittel: '#9a5a2a', kittelD: '#6e3e1c', beine: '#3a3a5a', beineD: '#2a2a42',
     stiefel: '#3a2414', haar: '#6a4a2a', kopf: 7, kopfB: 7, koerper: 7, koerperB: 8, bein: 3, hutH: 8, schuerze: '#7a6a5a', schuerzeD: '#5a4c40',
   },
+  amboss: {
+    hut: '#4a4a52', hutD: '#2e2e36', kittel: '#8a4a2a', kittelD: '#5e301a', beine: '#3a3030', beineD: '#262020',
+    stiefel: '#1e1612', haar: '#2a1c14', kopf: 8, kopfB: 9, koerper: 12, koerperB: 13, bein: 4, hutH: 6,
+    schuerze: '#3a2a1e', schuerzeD: '#261a12', bart: '#2a1c14', bartD: '#140c08', bartLang: 4,
+  },
   werkel2: {
     hut: '#d58a2a', hutD: '#a0621a', kittel: '#4a6aa0', kittelD: '#344c78', beine: '#5a3a2a', beineD: '#402a1e',
     stiefel: '#3a2414', haar: '#2a2a2a', kopf: 7, kopfB: 7, koerper: 7, koerperB: 8, bein: 3, hutH: 8, bart: '#7a5a3a', bartD: '#5a402a', bartLang: 3,
@@ -232,7 +237,7 @@ export function mausBild(gespiegelt_ = false) {
 }
 
 // Der Weihnachtsmann im Sessel (nur für die Schlussszene).
-export function weihnachtsmannImSessel() {
+export function weihnachtsmannImSessel(schlaeft = false) {
   const { c, x } = leinwand(70, 72);
   // Sessel
   R(x, '#6a1e2a', 4, 10, 62, 50);
@@ -265,7 +270,7 @@ export function weihnachtsmannImSessel() {
   R(x, '#f4efe6', 25, 34, 20, 6);
   R(x, '#f4efe6', 29, 40, 12, 4);
   R(x, HAUT, 29, 17, 12, 6);
-  P(x, AUGE, 31, 18); P(x, AUGE, 38, 18);
+  if (schlaeft) { R(x, AUGE, 30, 18, 3, 1); R(x, AUGE, 37, 18, 3, 1); } else { P(x, AUGE, 31, 18); P(x, AUGE, 38, 18); }
   R(x, '#e98a86', 33, 20, 4, 3); // rote Nase (erkältet)
   R(x, '#f4efe6', 28, 22, 14, 3);
   R(x, '#cfc8bd', 30, 25, 10, 1);

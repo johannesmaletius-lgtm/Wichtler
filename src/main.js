@@ -4,10 +4,12 @@ import { Spiel, OPT } from './engine/spiel.js';
 import { klangStart, stummSchalten } from './engine/klang.js';
 import { symbol } from './art/symbole.js';
 import { kapitel1 } from './story/kapitel1.js';
+import { kapitel2 } from './story/kapitel2.js';
 
 const canvas = document.getElementById('spiel');
 const ctx = canvas.getContext('2d');
-const spiel = new Spiel(kapitel1);
+const spiel = new Spiel([kapitel1, kapitel2]);
+const START_KAPITEL = Math.max(1, Math.min(2, Number(new URLSearchParams(location.search).get('kapitel')) || 1));
 window.wichtler = spiel; // für Tests und Neugierige
 
 let s = 1, ox = 0, oy = 0, dpr = 1;
@@ -71,7 +73,7 @@ function kasten(lx, ly, lw, lh, farbe = 'rgba(20,12,14,0.82)') {
 function zeichneBlase() {
   const b = spiel.blase;
   if (!b) return;
-  const sp = kapitel1.sprecher[b.wer] || { farbe: '#fff' };
+  const sp = spiel.g.sprecher[b.wer] || { farbe: '#fff' };
   const zeilen = umbrechen(b.text, 170);
   const zh = 8.5;
   let [x, y] = spiel.sprecherPos(b.wer);
@@ -109,7 +111,7 @@ function zeichneHinweis() {
 
 function zeichneZeiger() {
   if (!spiel.gewaehlt || spiel.maus.x < 0) return;
-  const b = symbol(kapitel1.gegenstaende[spiel.gewaehlt].symbol);
+  const b = symbol(spiel.g.gegenstaende[spiel.gewaehlt].symbol);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(b, (ox + (spiel.maus.x - 8) * s) * dpr, (oy + (spiel.maus.y - 8) * s) * dpr, 16 * s * dpr, 16 * s * dpr);
 }
@@ -142,7 +144,9 @@ function zeichneTitel() {
   knoepfe.length = 0;
   kasten(0, 0, W, H + BAR, 'rgba(10,8,16,0.55)');
   text('Wichtler', W / 2, 62, { groesse: 30, farbe: '#ffe08a' });
-  text('Kapitel 1: Die Werkstatt', W / 2, 80, { groesse: 8, farbe: '#f4efe6' });
+  const nr = spiel.gespeichertesKapitel() || START_KAPITEL;
+  const k = spiel.alle[nr - 1];
+  text(`Kapitel ${k.nummer}: ${k.titel}`, W / 2, 80, { groesse: 8, farbe: '#f4efe6' });
   if (spiel.hatSpielstand()) {
     knopf('weiter', 'Weiterspielen', 112);
     knopf('neu', 'Neues Spiel', 130);
@@ -157,9 +161,13 @@ function zeichneEnde() {
   knoepfe.length = 0;
   kasten(0, 0, W, H + BAR, 'rgba(10,8,16,0.82)');
   const e = spiel.endeDaten || {};
-  text('Ende von Kapitel 1', W / 2, 50, { groesse: 16, farbe: '#ffe08a' });
+  text(`Ende von Kapitel ${spiel.g.nummer}`, W / 2, 50, { groesse: 16, farbe: '#ffe08a' });
   (e.zeilen || []).forEach((z, i) => text(z, W / 2, 74 + i * 11, { groesse: 7, farbe: '#f4efe6', fett: false }));
-  knopf('nochmal', 'Nochmal von vorn', 160);
+  const n = spiel.naechstes();
+  if (n) {
+    knopf('naechstes', `Weiter: Kapitel ${n.nummer}`, 150);
+    knopf('nochmal', 'Nochmal von vorn', 166);
+  } else knopf('nochmal', 'Nochmal von vorn', 160);
 }
 
 // ---------- Schleife ----------
@@ -172,7 +180,7 @@ function schleife(jetzt) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#0c080a';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  if (!spiel.zustand) spiel.neu();
+  if (!spiel.zustand) spiel.neu(spiel.gespeichertesKapitel() || START_KAPITEL);
   spiel.zeichneWelt();
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(spiel.welt.c, ox * dpr, oy * dpr, W * s * dpr, (H + BAR) * s * dpr);
@@ -197,11 +205,11 @@ function knopfBei(x, y) {
   return knoepfe.find((k) => x >= k.x && x < k.x + k.w && y >= k.y && y < k.y + k.h);
 }
 
-async function starten(neu) {
+async function starten(neu, nummer = START_KAPITEL) {
   klangStart();
-  if (neu) { spiel.loeschen(); spiel.neu(); } else if (!spiel.laden()) spiel.neu();
+  if (neu) { spiel.loeschen(); spiel.neu(nummer); } else if (!spiel.laden()) spiel.neu(nummer);
   spiel.modus = 'spiel';
-  if (neu || !spiel.zustand.flags.intro_gesehen) spiel.aktion(() => kapitel1.intro(spiel));
+  if (!spiel.zustand.flags.intro_gesehen) spiel.aktion(() => spiel.g.intro(spiel));
   else spiel.hinweis('Willkommen zurück!', 3);
 }
 window.wichtlerStart = starten;
@@ -217,6 +225,7 @@ canvas.addEventListener('pointerdown', (e) => {
     if (!k) return;
     if (k.id === 'neu') starten(true);
     else if (k.id === 'weiter') starten(false);
+    else if (k.id === 'naechstes') { spiel.neu(spiel.g.nummer + 1); spiel.speichern(); starten(false); }
     else if (k.id === 'nochmal') { spiel.loeschen(); spiel.zustand = null; spiel.modus = 'titel'; }
     return;
   }

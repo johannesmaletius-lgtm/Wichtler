@@ -1,6 +1,6 @@
 # Wichtler
 
-Point-and-Click-Adventure im Pixel-Stil. Kapitel 1 ist spielbar, Kapitel 2 bis 4 sind entworfen.
+Point-and-Click-Adventure im Pixel-Stil. Kapitel 1 und 2 sind spielbar, Kapitel 3 und 4 sind entworfen.
 
 Wichtler, der kleinste Wichtel am Nordpol, muss am 24. Dezember dem Weihnachtsmann helfen, damit der
 Schlitten in der Nacht abheben kann.
@@ -30,8 +30,9 @@ Der Spielstand wird automatisch im Browser gespeichert.
 
 Zum Testen gibt es URL-Schalter, kombinierbar: `?debug` zeigt Klickflächen und die Zeit bis zum
 nächsten Uhrschlag, `?schnell` verkürzt die Sprechblasen, `?uhr=20` lässt die große Uhr alle
-20 Sekunden schlagen statt alle 90. Beispiel: `http://localhost:8150/?debug&schnell&uhr=20`.
-`node tools/durchlauf-kapitel-1.js` spielt Kapitel 1 automatisch durch.
+20 Sekunden schlagen statt alle 90, `?kapitel=2` startet ein neues Spiel direkt in Kapitel 2.
+Beispiel: `http://localhost:8150/?debug&schnell&uhr=20&kapitel=2`.
+`node tools/durchlauf-kapitel-1.js` und `node tools/durchlauf-kapitel-2.js` spielen die Kapitel automatisch durch.
 
 ## Ordner
 
