@@ -182,6 +182,101 @@ function schnee(x, t, [X, Y, w, h], n = 10, seed = 1) {
   }
 }
 
+// ---------- Socken ----------
+
+// Eine Socke, 8 × 11 Pixel: Bündchen oben, Bein, Ferse unten links, Fuß nach rechts.
+const SOCKE = [
+  'CCCCC...',
+  'ccccc...',
+  'LMMMS...',
+  'LMMMS...',
+  'LMMMS...',
+  'LMMMS...',
+  'LMMMS...',
+  'LMMMMMS.',
+  'HMMMMMMT',
+  'HHMMMMTT',
+  '.HHSSST.',
+];
+const SOCKEN_FARBEN = [
+  ['#e0545c', '#c8323c', '#8e2230'],
+  ['#5aae62', '#3f8f4a', '#2a6234'],
+  ['#5c8ad0', '#3d6db5', '#2a4a82'],
+  ['#f2cc5a', '#e2b33c', '#a87e22'],
+  ['#f2aac4', '#e58fb0', '#b2607e'],
+  ['#ffffff', '#e8e0d0', '#b8ac98'],
+  ['#9a7aba', '#7a5a9a', '#54406e'],
+];
+const sockenCache = {};
+
+// farbe, akzent: Index in SOCKEN_FARBEN. ringel: Streifen am Bein. lage 0–7: gedreht und gespiegelt.
+function sockeBild(farbe, akzent, ringel, lage) {
+  const key = [farbe, akzent, ringel, lage].join('/');
+  if (sockenCache[key]) return sockenCache[key];
+  const m = SOCKEN_FARBEN[farbe], a = SOCKEN_FARBEN[akzent];
+  const bund = farbe === 5 ? a : SOCKEN_FARBEN[5];
+  const quer = lage & 4, fx = lage & 1, fy = lage & 2;
+  const sw = 8, sh = 11;
+  const w = quer ? sh : sw, h = quer ? sw : sh;
+  const { c, x } = leinwand(w + 2, h + 2);
+  for (let j = 0; j < sh; j++) {
+    for (let i = 0; i < sw; i++) {
+      let z = SOCKE[j][i];
+      if (z === '.') continue;
+      if (ringel && (j === 3 || j === 5) && 'LMS'.includes(z)) z = 'r' + z;
+      const farbeVon = {
+        C: bund[1], c: bund[2], L: m[0], M: m[1], S: m[2],
+        H: ringel ? a[1] : m[2], T: ringel ? a[1] : m[2],
+        rL: a[0], rM: a[1], rS: a[2],
+      }[z];
+      let px = fx ? sw - 1 - i : i, py = fy ? sh - 1 - j : j;
+      if (quer) [px, py] = [py, px];
+      P(x, farbeVon, px + 1, py + 1);
+    }
+  }
+  sockenCache[key] = umriss(c, '#2a1a20');
+  return sockenCache[key];
+}
+
+function sockenberg(x, [sx, sy, sw, sh]) {
+  const r = zufall(23);
+  const mitte = sx + sw / 2;
+  const hoehe = (px) => {
+    const rel = (px - mitte) / (sw / 2);
+    return sh * Math.sqrt(Math.max(0, 1 - rel * rel)) * (0.9 + 0.1 * Math.sin(px * 0.17));
+  };
+  const boden = sy + sh;
+  // Schatten auf den Dielen
+  ellipse(x, '#3a2214', mitte + 2, boden - 1, sw / 2 + 6, 4);
+  // Grundform etwas kleiner, damit die Socken den Rand bilden
+  for (let i = sx + 2; i < sx + sw - 2; i++) {
+    const hh = hoehe(i) * 0.9;
+    R(x, '#3a2a30', i, boden - hh, 1, hh);
+    R(x, '#2e2026', i, boden - hh * 0.35, 1, hh * 0.35);
+  }
+  const socken = [];
+  for (let y = sy - 1, zeile = 0; y < boden - 6; y += 7, zeile++) {
+    for (let px = sx - 2 + (zeile % 2) * 6; px < sx + sw - 4; px += 12) {
+      const qx = px + Math.floor(r() * 4), qy = y + Math.floor(r() * 3);
+      const lage = Math.floor(r() * 8);
+      const [w, h] = lage & 4 ? [11, 8] : [8, 11];
+      const oben = boden - hoehe(qx + w / 2);
+      if (qy + h / 2 < oben || qx < sx - 2 || qx + w > sx + sw + 2) continue;
+      socken.push([qx, qy, lage, Math.floor(r() * 7), Math.floor(r() * 7), r() < 0.3]);
+    }
+  }
+  // Ganz oben eine Socke, die senkrecht aus dem Berg ragt
+  socken.push([Math.round(mitte) - 6, sy - 1, 0, 0, 5, true]);
+  // Einzelne Socken auf dem Boden davor
+  socken.push([sx + 6, boden - 6, 4, 2, 5, false]);
+  socken.push([sx + sw - 18, boden - 5, 5, 3, 0, true]);
+  socken.push([sx + sw / 2 - 4, boden - 4, 6, 4, 2, false]);
+  socken.sort((p, q) => p[1] - q[1]);
+  for (const [qx, qy, lage, f, a, ringel] of socken) {
+    x.drawImage(sockeBild(f, a === f ? (a + 3) % 7 : a, ringel, lage), Math.round(qx) - 1, Math.round(qy) - 1);
+  }
+}
+
 // ---------- Sockenkammer ----------
 
 function sockenkammer() {
@@ -205,31 +300,8 @@ function sockenkammer() {
       R(x, farben[(i * 3 + by) % farben.length], bx + 8, L.regal[1] + by - 1, 4, 2);
     }
   }
-  // Sockenberg: dunkle Grundform, darauf einzelne Socken mit Umriss
-  const [sx, sy, sw, sh] = L.sockenberg;
-  const mitte = sx + sw / 2;
-  const hoehe = (px) => {
-    const rel = (px - mitte) / (sw / 2);
-    return sh * Math.sqrt(Math.max(0, 1 - rel * rel)) * (0.88 + 0.12 * Math.sin(px * 0.21));
-  };
-  for (let i = sx; i < sx + sw; i++) R(x, '#3a2a30', i, sy + sh - hoehe(i), 1, hoehe(i));
-  const sockFarben = ['#b8434b', '#4f8a55', '#4a6fa8', '#d1a845', '#d58aa8', '#e8e0d0', '#8a5a3a', '#7a5a9a'];
-  const socken = [];
-  for (let i = 0; i < 230; i++) {
-    const px = sx + 4 + r() * (sw - 8);
-    const py = sy + sh - 3 - r() * (hoehe(px) - 4);
-    socken.push([px, py, sockFarben[Math.floor(r() * sockFarben.length)], r() < 0.5, r() < 0.4]);
-  }
-  socken.sort((a, b) => a[1] - b[1]);
-  for (const [px, py, f, quer, streifen] of socken) {
-    const [w, h, fx, fy, fw, fh] = quer ? [8, 3, 6, 3, 3, 2] : [3, 8, 3, 6, 2, 3];
-    R(x, '#2a1a20', px - 1, py - 1, w + 2, h + 2);
-    R(x, '#2a1a20', px + fx - 1, py + fy - 1, fw + 2, fh + 2);
-    R(x, f, px, py, w, h);
-    R(x, f, px + fx, py + fy, fw, fh);
-    if (streifen) R(x, '#f4efe6', px + (quer ? 2 : 0), py + (quer ? 0 : 2), quer ? 1 : 3, quer ? 3 : 1);
-    P(x, '#ffffff33', px, py);
-  }
+  // Sockenberg: Schatten, dunkle Grundform, darauf einzelne Socken in acht Lagen
+  sockenberg(x, L.sockenberg);
   // Ausschusskiste
   kiste(x, ...L.kiste);
   R(x, '#e8dcc0', L.kiste[0] + 3, L.kiste[1] + 13, 36, 9);
