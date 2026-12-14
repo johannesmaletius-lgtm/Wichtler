@@ -7,6 +7,11 @@
     "Wärmflasche"
   ],
   "ziel": "Heimweg",
+  "orte": [
+    "Schlitten im Nebel",
+    "Ankunft Nordpol"
+  ],
+  "story_minuten": 6,
   "raetsel": [
     {
       "id": "zuegel",
@@ -19,7 +24,8 @@
       ],
       "ergibt": [
         "Zügel"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "leuchtfeuer",
@@ -33,7 +39,8 @@
       ],
       "ergibt": [
         "Leuchtfeuer"
-      ]
+      ],
+      "aufwand": "leicht"
     },
     {
       "id": "leitsignal",
@@ -46,7 +53,8 @@
       ],
       "ergibt": [
         "Polka folgt Klang"
-      ]
+      ],
+      "aufwand": "leicht"
     },
     {
       "id": "sternkarte",
@@ -59,7 +67,8 @@
       ],
       "ergibt": [
         "Sternenkarte"
-      ]
+      ],
+      "aufwand": "leicht"
     },
     {
       "id": "route",
@@ -75,7 +84,8 @@
       ],
       "ergibt": [
         "Heimweg"
-      ]
+      ],
+      "aufwand": "kopf"
     }
   ]
 }

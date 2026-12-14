@@ -8,6 +8,13 @@
     "Wärmflasche"
   ],
   "ziel": "Zurück am Schlitten",
+  "orte": [
+    "Dach",
+    "Wohnzimmer",
+    "Küche",
+    "Balkon"
+  ],
+  "story_minuten": 4,
   "raetsel": [
     {
       "id": "ablenken",
@@ -21,7 +28,8 @@
       ],
       "ergibt": [
         "Im Kamin"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "hund",
@@ -36,7 +44,8 @@
       ],
       "ergibt": [
         "Hund schläft"
-      ]
+      ],
+      "aufwand": "schwer"
     },
     {
       "id": "verstecken",
@@ -49,7 +58,8 @@
       ],
       "ergibt": [
         "Im Wohnzimmer"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "wunschzettel",
@@ -64,7 +74,8 @@
       ],
       "ergibt": [
         "Thema: richtiger Wunsch"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "geschenk_finden",
@@ -77,7 +88,8 @@
       ],
       "ergibt": [
         "Falsches Geschenk"
-      ]
+      ],
+      "aufwand": "leicht"
     },
     {
       "id": "balkontuer",
@@ -92,7 +104,8 @@
       ],
       "ergibt": [
         "Balkontür offen"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "umpacken",
@@ -108,7 +121,8 @@
       ],
       "ergibt": [
         "Geschenk richtig"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "balkon",
@@ -123,7 +137,8 @@
       ],
       "ergibt": [
         "Zurück am Schlitten"
-      ]
+      ],
+      "aufwand": "leicht"
     }
   ]
 }

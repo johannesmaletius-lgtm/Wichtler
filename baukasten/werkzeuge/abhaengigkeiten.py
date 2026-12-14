@@ -4,14 +4,19 @@
 Aufruf:
     python3 werkzeuge/abhaengigkeiten.py vorlagen/kapitel-beispiel.json
     python3 werkzeuge/abhaengigkeiten.py kapitel.json --mermaid > kapitel.mmd
+    python3 werkzeuge/abhaengigkeiten.py kapitel-1.json kapitel-2.json ...   (Spielzeit gesamt)
 
 Format der JSON-Datei: siehe vorlagen/kapitel-beispiel.json.
 Jedes Rätsel hat "braucht" und "ergibt" (Gegenstände, Themen, Weltzustände als Text),
 "muster" (Nummern aus docs/03-raetselmuster.md) und optional "code": true für
 Zahlen-/Buchstabenschlösser.
 
-Ausgabe: Wellen (was ist wann lösbar), Tiefe, Breite, Sackgassen, unlösbare Rätsel
-und die Mischregel aus docs/04-schwierigkeit.md.
+Ausgabe: Wellen (was ist wann lösbar), Tiefe, Breite, Sackgassen, unlösbare Rätsel,
+die Mischregel aus docs/04-schwierigkeit.md und eine Spielzeit-Schätzung.
+
+Spielzeit-Schätzung (grob, muss im Test gemessen werden): optional pro Rätsel
+"aufwand": leicht | mittel | schwer | kopf, pro Kapitel "orte" (Liste der Bildschirme)
+und "story_minuten" (Zwischensequenzen, Dialoge). Siehe MINUTEN unten.
 """
 import json
 import sys
@@ -24,6 +29,27 @@ GRUPPEN = {
     "E": range(20, 23),
     "F": range(23, 25),
 }
+
+
+# Minuten für eine durchschnittliche Erstspielerin/einen Erstspieler, ohne Komplettlösung.
+# Abgestimmt auf gemessene Zeiten aus Detective Joseph (Median 11-16 min für einen Wagen mit
+# 4-5 Rätselschritten, also rund 3 min pro Schritt einschließlich Umsehen und Dialog).
+MINUTEN = {"leicht": 1.5, "mittel": 2.5, "schwer": 4, "kopf": 6}
+MINUTEN_PRO_ORT = 1.5      # erstes Umsehen, alles anklicken
+MINUTEN_LAUFEN = 0.5       # pro Ort und gleichzeitig offenem Rätsel (Hin- und Herlaufen)
+SCHNELL, LANGSAM = 0.75, 1.4   # ungefähr das untere und obere Viertel der gemessenen Zeiten
+
+
+def spielzeit(kapitel, breite):
+    raetsel = sum(MINUTEN[r.get("aufwand", "mittel")] for r in kapitel["raetsel"])
+    orte = len(kapitel.get("orte", []))
+    teile = {
+        "Rätsel": raetsel,
+        "Orte erkunden": orte * MINUTEN_PRO_ORT,
+        "Laufen": orte * breite * MINUTEN_LAUFEN,
+        "Story": kapitel.get("story_minuten", 0),
+    }
+    return teile, sum(teile.values())
 
 
 def gruppe(nr):
@@ -115,12 +141,35 @@ def mermaid(kapitel):
     return "\n".join(zeilen)
 
 
+def laden(pfad):
+    with open(pfad, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def gesamt(pfade):
+    print("| Kapitel | Rätsel | Orte | schnell | mittel | langsam |")
+    print("| --- | --- | --- | --- | --- | --- |")
+    summe = 0
+    for pfad in pfade:
+        k = laden(pfad)
+        w, _, _ = wellen(k)
+        _, minuten = spielzeit(k, max((len(x) for x in w), default=1))
+        summe += minuten
+        print(f"| {k.get('kapitel', pfad)} | {len(k['raetsel'])} | {len(k.get('orte', []))} "
+              f"| {minuten * SCHNELL:.0f} min | {minuten:.0f} min | {minuten * LANGSAM:.0f} min |")
+    h = lambda m: f"{int(m // 60)} h {int(m % 60):02d} min"
+    print(f"| **Gesamt** | | | **{h(summe * SCHNELL)}** | **{h(summe)}** | **{h(summe * LANGSAM)}** |")
+
+
 def main():
-    if len(sys.argv) < 2:
+    pfade = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not pfade:
         print(__doc__)
         sys.exit(1)
-    with open(sys.argv[1], encoding="utf-8") as f:
-        kapitel = json.load(f)
+    if len(pfade) > 1:
+        gesamt(pfade)
+        return
+    kapitel = laden(pfade[0])
     if "--mermaid" in sys.argv:
         print(mermaid(kapitel))
         return
@@ -130,7 +179,11 @@ def main():
     for i, welle in enumerate(w, 1):
         print(f"Welle {i}: " + " | ".join(r["id"] for r in welle))
     t = tiefe(kapitel)
-    print(f"\nTiefe (längste Kette): {max(t.values(), default=0)}")
+    teile, minuten = spielzeit(kapitel, max((len(x) for x in w), default=1))
+    print(f"\nSpielzeit (Schätzung): ca. {minuten:.0f} min "
+          f"(schnell {minuten * SCHNELL:.0f}, langsam {minuten * LANGSAM:.0f}); "
+          + ", ".join(f"{k} {v:.0f}" for k, v in teile.items()))
+    print(f"Tiefe (längste Kette): {max(t.values(), default=0)}")
     print(f"Breite (max. gleichzeitig lösbar): {max((len(x) for x in w), default=0)}")
     print(f"Ziel erreichbar: {'ja' if kapitel.get('ziel') in vorhanden else 'NEIN'}")
 

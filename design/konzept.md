@@ -25,6 +25,9 @@ python3 baukasten/werkzeuge/abhaengigkeiten.py design/kapitel-2.json
 | 3 Die Nacht | 8 | 6 | 2 | A–F |
 | 4 Sternenweg | 5 | 2 | 4 | A, B, C, E, F |
 
+**Spielzeit:** etwa 2¼–2¾ Stunden, geschätzt und an gemessenen Zeiten aus Detective Joseph
+abgeglichen. Details in [`spielzeit.md`](spielzeit.md).
+
 ## Die Uhr des Spiels
 
 Statt des Zuges aus Detective Joseph gibt die **große Werkstattuhr** den Takt vor. Sie schlägt im

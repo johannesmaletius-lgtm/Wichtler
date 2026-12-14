@@ -7,6 +7,13 @@
     "Thema: Hilferuf"
   ],
   "ziel": "Passierschein",
+  "orte": [
+    "Sockenkammer",
+    "Werkstatt",
+    "Backstube",
+    "Vorzimmer Knorz"
+  ],
+  "story_minuten": 6,
   "raetsel": [
     {
       "id": "socken_weg",
@@ -22,7 +29,8 @@
       "ergibt": [
         "Frei in der Werkstatt",
         "Thema: Knorz und die Maus"
-      ]
+      ],
+      "aufwand": "schwer"
     },
     {
       "id": "formular",
@@ -35,7 +43,8 @@
       ],
       "ergibt": [
         "Leeres Formular"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "zimt",
@@ -49,7 +58,8 @@
       ],
       "ergibt": [
         "Zimtstange"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "teig",
@@ -62,7 +72,8 @@
       ],
       "ergibt": [
         "Weicher Teig"
-      ]
+      ],
+      "aufwand": "leicht"
     },
     {
       "id": "abdruck",
@@ -77,7 +88,8 @@
       ],
       "ergibt": [
         "Teigstempel weich"
-      ]
+      ],
+      "aufwand": "schwer"
     },
     {
       "id": "backen",
@@ -93,7 +105,8 @@
         "Eigener Stempel",
         "Teigreste",
         "Lebkuchen"
-      ]
+      ],
+      "aufwand": "mittel"
     },
     {
       "id": "passierschein",
@@ -107,7 +120,8 @@
       ],
       "ergibt": [
         "Passierschein"
-      ]
+      ],
+      "aufwand": "leicht"
     }
   ]
 }
