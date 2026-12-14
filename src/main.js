@@ -5,11 +5,12 @@ import { klangStart, stummSchalten } from './engine/klang.js';
 import { symbol } from './art/symbole.js';
 import { kapitel1 } from './story/kapitel1.js';
 import { kapitel2 } from './story/kapitel2.js';
+import { kapitel3 } from './story/kapitel3.js';
 
 const canvas = document.getElementById('spiel');
 const ctx = canvas.getContext('2d');
-const spiel = new Spiel([kapitel1, kapitel2]);
-const START_KAPITEL = Math.max(1, Math.min(2, Number(new URLSearchParams(location.search).get('kapitel')) || 1));
+const spiel = new Spiel([kapitel1, kapitel2, kapitel3]);
+const START_KAPITEL = Math.max(1, Math.min(3, Number(new URLSearchParams(location.search).get('kapitel')) || 1));
 window.wichtler = spiel; // für Tests und Neugierige
 
 let s = 1, ox = 0, oy = 0, dpr = 1;

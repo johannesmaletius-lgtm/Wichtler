@@ -134,20 +134,22 @@ dem Abflug geht es im ersten Haus schief.
 **Stränge:** Am Nordpol sind Glöckchen, Moos (über den Kompass) und der Weg in den Stall
 gleichzeitig offen. Im Haus teilt sich der Weg nach dem Hund in Küche und Wohnzimmer.
 
+Wie es im Spiel umgesetzt ist, steht in [`dialoge-kapitel-3.md`](dialoge-kapitel-3.md) unter „Umsetzung im Spiel“.
+
 | Rätsel | Lösung | Muster | Aufwand |
 | --- | --- | --- | --- |
 | `glocke` | Glöckchen vom Uhrwerk nehmen, solange das Pendel beim Schlag steht | 13, 23 | schwer |
 | `kompass` | Kompass im Hammergriff zeigt Norden | 10 | mittel |
 | `moos` | Moos an der Nordseite der Felsen suchen | 19 | mittel |
 | `stall_rein` | Über den Heuboden: Fips öffnet den Riegel, mit Laterne gegen die Angst | 17, 6 | mittel |
-| `polka` | Polka mit Glöckchen und Moos aus dem Stall locken und anspannen | 12 | leicht |
+| `polka` | Moos ans Glöckchen binden (Lockglocke) und Polka damit aus dem Stall locken | 12 | leicht |
 | `ablenken` | Glöckchen läuten, der Weihnachtsmann sieht nach Polka, Wichtler klettert selbst in den Kamin | 1, 6 | mittel |
 | `hund` | Spieluhr mit der Kurbel aufziehen, der Hund schläft 60 Sekunden | 12, 23 | schwer |
-| `verstecken` | Hinter dem Vorhang warten, bis das Kind wieder schläft | 18 | mittel |
+| `verstecken` | Hinter dem Vorhang warten, bis das Kind wieder schläft; es schürt das Feuer, der Hund schläft weiter | 18 | mittel |
 | `wunschzettel` | In der Küche den Wunschzettel am Kühlschrank mit der Laterne lesen | 19, 15 | mittel |
 | `geschenk_finden` | Unter dem Baum das falsche Geschenk finden | 19 | leicht |
-| `balkontuer` | Zugefrorene Balkontür mit der Wärmflasche auftauen | 10, 14 | mittel |
-| `umpacken` | Im Wunschbuch das richtige Geschenk finden, im alten Papier neu einpacken | 11, 22 | mittel |
+| `balkontuer` | Zugefrorene Balkontür mit der Wärmflasche auftauen (45 Sekunden offen) | 10, 14 | mittel |
+| `umpacken` | Im Wunschbuch das richtige Geschenk finden, den Sternenprojektor aus dem Sack im alten Papier neu einpacken | 11, 22 | mittel |
 | `balkon` | Der Kamin ist jetzt heiß: über den Balkon zurück | 17, 14 | leicht |
 
 ## Kapitel 4: Der Sternenweg
