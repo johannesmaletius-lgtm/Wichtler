@@ -31,6 +31,11 @@ export const TYPEN = {
     stiefel: '#1e1612', haar: '#2a1c14', kopf: 8, kopfB: 9, koerper: 12, koerperB: 13, bein: 4, hutH: 6,
     schuerze: '#3a2a1e', schuerzeD: '#261a12', bart: '#2a1c14', bartD: '#140c08', bartLang: 4,
   },
+  brummbart: {
+    hut: '#4a5a8a', hutD: '#2e3a62', kittel: '#5a4a6e', kittelD: '#3e3250', beine: '#3a3040', beineD: '#28202e',
+    stiefel: '#2a1c14', haar: '#e8e4dc', kopf: 8, kopfB: 8, koerper: 11, koerperB: 10, bein: 3, hutH: 12,
+    bart: '#f4f0e8', bartD: '#c8c2b8', bartLang: 13, brille: '#c8c0a0',
+  },
   werkel2: {
     hut: '#d58a2a', hutD: '#a0621a', kittel: '#4a6aa0', kittelD: '#344c78', beine: '#5a3a2a', beineD: '#402a1e',
     stiefel: '#3a2414', haar: '#2a2a2a', kopf: 7, kopfB: 7, koerper: 7, koerperB: 8, bein: 3, hutH: 8, bart: '#7a5a3a', bartD: '#5a402a', bartLang: 3,

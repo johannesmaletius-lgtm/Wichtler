@@ -60,7 +60,8 @@
         "Thema: Losung"
       ],
       "ergibt": [
-        "Brummbart hilft"
+        "Brummbart hilft",
+        "Thema: Reim"
       ]
     },
     {
@@ -143,7 +144,7 @@
     },
     {
       "id": "eislinse",
-      "name": "Fernrohrlinse ist zersprungen: Eiszapfen mit der Wärmflasche zur Linse schmelzen",
+      "name": "Fernrohrlinse ist zersprungen: Eiszapfen mit der Wärmflasche zur Linse schmelzen; die Wärmflasche ist nach dem Flug eiskalt und muss erst am Kessel auf Brummbarts Ofen neu gefüllt werden",
       "muster": [
         8,
         11
@@ -151,7 +152,8 @@
       "aufwand": "schwer",
       "braucht": [
         "Eiszapfen",
-        "Wärmflasche"
+        "Wärmflasche",
+        "Ofen warm"
       ],
       "ergibt": [
         "Eislinse"
@@ -175,7 +177,7 @@
     },
     {
       "id": "fernrohr",
-      "name": "Eislinse einsetzen und die Sternbilder beobachten, bevor sie schmilzt",
+      "name": "Eislinse einsetzen und die Sternbilder beobachten, bevor sie schmilzt; die Laterne blendet, Fips nimmt sie mit nach unten",
       "muster": [
         15,
         14
@@ -214,6 +216,7 @@
       "aufwand": "kopf",
       "braucht": [
         "Thema: Sternbilder",
+        "Thema: Reim",
         "Wunschbuch",
         "Leuchtfeuer",
         "Polka beschlagen",

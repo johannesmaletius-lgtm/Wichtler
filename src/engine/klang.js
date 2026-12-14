@@ -42,6 +42,9 @@ export const klang = {
     glocke(196, 0.9, 0.16);
     glocke(1568, 1.7, 0.05);
   },
+  bimmel() {
+    for (let i = 0; i < 4; i++) glocke(1318 + (i % 2) * 180, i * 0.22, 0.05);
+  },
   aufheben() {
     ton(660, 0, 0.12, 0.06, 'triangle');
     ton(990, 0.07, 0.15, 0.05, 'triangle');

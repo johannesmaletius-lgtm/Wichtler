@@ -210,6 +210,83 @@ const MALER = {
     R(x, '#6a4428', 4, 7, 2, 4); R(x, '#6a4428', 9, 7, 2, 4);
     P(x, '#ffffff', 3, 11); P(x, '#ffffff', 8, 11);
   },
+  // Kapitel 4
+  gloeckchen(x) {
+    R(x, '#c8323c', 7, 1, 2, 3);
+    for (let j = 0; j < 8; j++) R(x, j < 2 ? '#e7c35a' : '#e7b84a', 8 - Math.floor(j / 2) - 2, 4 + j, 4 + Math.floor(j / 2) * 2, 1);
+    R(x, '#c9962a', 3, 12, 10, 1);
+    R(x, '#fff2b0', 6, 5, 1, 5);
+    kreis(x, '#8a5a1a', 8, 14, 1);
+  },
+  waermflasche_kalt(x) {
+    R(x, '#9a5a6a', 3, 5, 10, 9);
+    R(x, '#9a5a6a', 4, 4, 8, 11);
+    R(x, '#b07a8a', 4, 5, 2, 8);
+    R(x, '#6a3a4a', 6, 1, 4, 3);
+    for (let j = 7; j < 13; j += 2) R(x, '#804a5a', 6, j, 5, 1);
+    P(x, '#cfe6f4', 3, 4); P(x, '#ffffff', 12, 6); P(x, '#cfe6f4', 11, 13); R(x, '#e6f4fc', 4, 14, 3, 1);
+  },
+  kakao_heiss(x) {
+    R(x, '#3d6db5', 3, 7, 9, 7);
+    R(x, '#3d6db5', 12, 8, 2, 4);
+    R(x, '#6a3a1a', 4, 7, 7, 2);
+    R(x, '#f4efe6', 5, 11, 2, 1); R(x, '#f4efe6', 8, 11, 2, 1);
+    P(x, '#ffffff', 5, 5); P(x, '#ffffff', 6, 3); P(x, '#ffffff', 9, 4); P(x, '#ffffff', 8, 2);
+  },
+  kakao_kalt(x) {
+    R(x, '#3d6db5', 3, 7, 9, 7);
+    R(x, '#3d6db5', 12, 8, 2, 4);
+    R(x, '#8a6a5a', 4, 7, 7, 2);
+    R(x, '#cfe6f4', 4, 7, 3, 1); P(x, '#ffffff', 9, 7);
+  },
+  zuegel(x) {
+    linie(x, '#8a4a22', 1, 3, 7, 9);
+    linie(x, '#8a4a22', 7, 9, 14, 4);
+    linie(x, '#6a3416', 1, 4, 7, 10);
+    linie(x, '#6a3416', 7, 10, 14, 5);
+    R(x, '#c8323c', 5, 10, 5, 4); P(x, '#e7b84a', 7, 11);
+    P(x, '#e7b84a', 3, 5); P(x, '#e7b84a', 12, 6);
+  },
+  hufeisen(x) {
+    R(x, '#8a8a92', 3, 3, 3, 10); R(x, '#8a8a92', 10, 3, 3, 10);
+    R(x, '#8a8a92', 4, 12, 8, 2); R(x, '#8a8a92', 5, 13, 6, 1);
+    R(x, '#c8c8d0', 3, 3, 1, 9); R(x, '#c8c8d0', 10, 3, 1, 9);
+    P(x, '#2a2a32', 4, 5); P(x, '#2a2a32', 11, 5); P(x, '#2a2a32', 4, 9); P(x, '#2a2a32', 11, 9);
+  },
+  eiszapfen(x) {
+    for (let j = 0; j < 14; j++) {
+      const w = Math.max(1, 5 - Math.floor(j / 3));
+      R(x, '#a8d0ea', 8 - Math.floor(w / 2), 1 + j, w, 1);
+    }
+    R(x, '#e6f4fc', 7, 2, 1, 8); P(x, '#ffffff', 8, 3);
+  },
+  eislinse(x) {
+    ellipse(x, '#a8d0ea', 8, 8, 6, 5);
+    ellipse(x, '#cfe6f4', 7, 7, 4, 3);
+    R(x, '#ffffff', 5, 5, 2, 1); P(x, '#ffffff', 4, 6);
+    P(x, '#fff2b0', 13, 2); P(x, '#fff2b0', 2, 13);
+  },
+  t_losung(x) {
+    blase(x);
+    R(x, '#6a1e2a', 4, 3, 8, 8);
+    R(x, '#e8dcc0', 5, 4, 6, 6);
+    R(x, '#8a7a60', 6, 5, 4, 1); R(x, '#8a7a60', 6, 7, 3, 1); R(x, '#8a7a60', 6, 9, 4, 1);
+  },
+  t_sternbilder(x) {
+    R(x, '#2a3458', 1, 2, 14, 10);
+    R(x, '#2a3458', 2, 1, 12, 12);
+    R(x, '#2a3458', 4, 13, 3, 1);
+    R(x, '#2a3458', 3, 14, 2, 1);
+    linie(x, '#6a7ab0', 3, 4, 6, 8); linie(x, '#6a7ab0', 6, 8, 11, 5); linie(x, '#6a7ab0', 11, 5, 12, 10);
+    P(x, '#fff8d0', 3, 4); P(x, '#fff8d0', 6, 8); P(x, '#fff8d0', 11, 5); P(x, '#fff8d0', 12, 10); P(x, '#ffffff', 8, 2);
+  },
+  t_reim(x) {
+    blase(x);
+    R(x, '#3a3550', 4, 4, 2, 5); kreis(x, '#3a3550', 4, 9, 1);
+    R(x, '#3a3550', 9, 3, 2, 5); kreis(x, '#3a3550', 9, 8, 1);
+    R(x, '#3a3550', 5, 3, 5, 1);
+    P(x, '#e7b84a', 12, 10);
+  },
   // Themen
   t_hilferuf(x) {
     blase(x);

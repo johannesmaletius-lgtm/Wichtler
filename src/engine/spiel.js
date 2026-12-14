@@ -29,6 +29,7 @@ export class Spiel {
     this.blase = null;        // aktuelle Sprechblase
     this.auswahl = null;      // offene Antwortauswahl
     this.gewaehlt = null;     // ausgewählter Gegenstand
+    this.overlay = null;      // Ansicht über der Welt (Sternenkarte, Fernrohr), vom Kapitel gesetzt
     this.beschaeftigt = 0;
     this.laufMarke = 0;
     this.blende = 0;
@@ -49,6 +50,7 @@ export class Spiel {
       geloest: {}, spielzeit: 0, letzterSchlag: 0, timer: {}, tippStufe: {},
     };
     this.endeDaten = null;
+    this.overlay = null;
     this.platziere();
   }
 
@@ -82,6 +84,7 @@ export class Spiel {
       if (!this.g.orte[z.ort]) return false;
       z.kapitel = nr;
       this.zustand = z;
+      this.overlay = null;
       this.platziere();
       return true;
     } catch { return false; }
@@ -259,6 +262,7 @@ export class Spiel {
     if (this.blase) { this.blaseWeiter(); return; }
     if (this.beschaeftigt) return;
     this.hinweisText = null;
+    if (this.overlay) { this.overlay.klick(this, x, y, ansehen); return; }
 
     const slot = this.slotBei(x, y);
     if (y >= H) {
@@ -361,6 +365,7 @@ export class Spiel {
     this.maus.y = y;
     if (this.modus !== 'spiel') return;
     if (this.auswahl) { this.auswahl.ueber = this.auswahlBei(x, y); return; }
+    if (this.overlay) { this.ueber = null; this.ueberSlot = -1; return; }
     this.ueber = y < H ? this.treffer(x, y) : null;
     const slot = this.slotBei(x, y);
     this.ueberSlot = slot;
@@ -375,7 +380,7 @@ export class Spiel {
     z.spielzeit += dt;
     if (z.spielzeit - z.letzterSchlag >= OPT.uhr) {
       z.letzterSchlag = z.spielzeit;
-      klang.uhrschlag();
+      if (!this.g.ohneUhr) klang.uhrschlag();
       if (this.g.uhrschlag) this.g.uhrschlag(this);
     }
     this.laufe(this.wichtler, dt, 48);
@@ -421,6 +426,7 @@ export class Spiel {
     if (this.fipsDabei()) dinge.push({ y: this.fips.y, mal: () => this.malFigur(x, this.fips, 'fips') });
     dinge.sort((a, b) => a.y - b.y).forEach((d) => d.mal());
     if (o.vorn) o.vorn(x, this, this.t);
+    if (this.overlay) this.overlay.zeichne(x, this, this.t);
     if (this.blende > 0) {
       x.save(); x.globalAlpha = this.blende; R(x, '#000', 0, 0, W, H); x.restore();
     }
@@ -474,6 +480,7 @@ export class Spiel {
 
   hoverText() {
     if (this.auswahl || this.beschaeftigt || this.blase) return null;
+    if (this.overlay) return this.overlay.hover ? this.overlay.hover(this) : null;
     let ziel = null;
     if (this.ueberSlot >= 0 && this.maus.y >= H) ziel = this.g.gegenstaende[this.zustand.inventar[this.ueberSlot]].name;
     else if (this.ueber) ziel = this.ueber.ausgang ? `→ ${this.ueber.name}` : this.ueber.name;

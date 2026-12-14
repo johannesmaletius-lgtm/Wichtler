@@ -5,11 +5,15 @@ import { klangStart, stummSchalten } from './engine/klang.js';
 import { symbol } from './art/symbole.js';
 import { kapitel1 } from './story/kapitel1.js';
 import { kapitel2 } from './story/kapitel2.js';
+import { kapitel4 } from './story/kapitel4.js';
 
 const canvas = document.getElementById('spiel');
 const ctx = canvas.getContext('2d');
-const spiel = new Spiel([kapitel1, kapitel2]);
-const START_KAPITEL = Math.max(1, Math.min(2, Number(new URLSearchParams(location.search).get('kapitel')) || 1));
+// Kapitel 3 fehlt noch (null): Nach Kapitel 2 endet das Spiel vorerst, ?kapitel=4 startet Kapitel 4 direkt.
+const KAPITEL = [kapitel1, kapitel2, null, kapitel4];
+const spiel = new Spiel(KAPITEL);
+const WUNSCH_KAPITEL = Number(new URLSearchParams(location.search).get('kapitel')) || 1;
+const START_KAPITEL = KAPITEL[WUNSCH_KAPITEL - 1] ? WUNSCH_KAPITEL : 1;
 window.wichtler = spiel; // für Tests und Neugierige
 
 let s = 1, ox = 0, oy = 0, dpr = 1;
@@ -109,6 +113,12 @@ function zeichneHinweis() {
   zeilen.forEach((z, i) => text(z, W / 2, H - 4 - (zeilen.length - 1 - i) * 8, { groesse: 6, farbe: '#e8dcc0', rand: false, fett: false }));
 }
 
+function zeichneOverlayTexte() {
+  const o = spiel.overlay;
+  if (!o || !o.texte) return;
+  for (const t of o.texte(spiel)) text(t.text, t.x, t.y, t);
+}
+
 function zeichneZeiger() {
   if (!spiel.gewaehlt || spiel.maus.x < 0) return;
   const b = symbol(spiel.g.gegenstaende[spiel.gewaehlt].symbol);
@@ -161,7 +171,7 @@ function zeichneEnde() {
   knoepfe.length = 0;
   kasten(0, 0, W, H + BAR, 'rgba(10,8,16,0.82)');
   const e = spiel.endeDaten || {};
-  text(`Ende von Kapitel ${spiel.g.nummer}`, W / 2, 50, { groesse: 16, farbe: '#ffe08a' });
+  text(e.titel || `Ende von Kapitel ${spiel.g.nummer}`, W / 2, 50, { groesse: 16, farbe: '#ffe08a' });
   (e.zeilen || []).forEach((z, i) => text(z, W / 2, 74 + i * 11, { groesse: 7, farbe: '#f4efe6', fett: false }));
   const n = spiel.naechstes();
   if (n) {
@@ -187,6 +197,7 @@ function schleife(jetzt) {
   if (spiel.modus === 'titel') zeichneTitel();
   else if (spiel.modus === 'ende') zeichneEnde();
   else {
+    zeichneOverlayTexte();
     zeichneHinweis();
     zeichneBlase();
     zeichneAuswahl();
@@ -194,7 +205,7 @@ function schleife(jetzt) {
     zeichneDebug();
     zeichneZeiger();
   }
-  canvas.style.cursor = spiel.modus === 'spiel' && spiel.gewaehlt ? 'none' : (spiel.ueber || spiel.ueberSlot >= 0 || spiel.modus !== 'spiel' ? 'pointer' : 'default');
+  canvas.style.cursor = spiel.modus === 'spiel' && spiel.gewaehlt ? 'none' : (spiel.ueber || spiel.ueberSlot >= 0 || (spiel.overlay && spiel.overlay.zeiger) || spiel.modus !== 'spiel' ? 'pointer' : 'default');
   requestAnimationFrame(schleife);
 }
 requestAnimationFrame(schleife);
@@ -210,7 +221,10 @@ async function starten(neu, nummer = START_KAPITEL) {
   if (neu) { spiel.loeschen(); spiel.neu(nummer); } else if (!spiel.laden()) spiel.neu(nummer);
   spiel.modus = 'spiel';
   if (!spiel.zustand.flags.intro_gesehen) spiel.aktion(() => spiel.g.intro(spiel));
-  else spiel.hinweis('Willkommen zurück!', 3);
+  else {
+    spiel.hinweis('Willkommen zurück!', 3);
+    if (spiel.g.fortsetzen) spiel.aktion(() => spiel.g.fortsetzen(spiel));
+  }
 }
 window.wichtlerStart = starten;
 
@@ -250,6 +264,6 @@ function klicke(x, y) {
 
 addEventListener('keydown', (e) => {
   if (e.key === 'm' || e.key === 'M') spiel.hinweis(stummSchalten() ? 'Ton aus' : 'Ton an', 2);
-  if (e.key === 'Escape') { spiel.gewaehlt = null; }
+  if (e.key === 'Escape') { spiel.gewaehlt = null; if (spiel.overlay && !spiel.beschaeftigt && !spiel.blase) spiel.overlay = null; }
   if (e.key === ' ' && spiel.blase) spiel.blaseWeiter();
 });

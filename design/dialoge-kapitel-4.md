@@ -115,8 +115,21 @@ richtigen Reim am falschen Ort.
 | Über die Mütze geflogen | **Polka** scheut und bleibt in der Luft stehen. **Wichtler:** Da wollte sie nicht drüber. |
 | Richtig gedreht und gelegt ✔ | *Der Nebel reißt auf, unter ihnen leuchtet die Werkstatt.* |
 
-Das Raster und die genaue Lage der Sternbilder werden beim Bau festgelegt und dann mit Testern geprüft.
-Es soll genau einen Weg geben, der alle drei Reimzeilen erfüllt.
+**So ist es gebaut** (`src/story/kapitel4.js`, geprüft mit `python3 tools/sternenkarte.py`):
+
+- Das Raster ist aufs Papier gedruckt: Eisinsel unten links, Nordpol oben rechts. Die Sternbilder liegen
+  auf einer **drehbaren Sternenscheibe** darüber, mit einer kleinen Sonne in der Ecke (Sommerkarte).
+  Gedreht wird mit dem Knopf „Sternenscheibe drehen“.
+- Polka fliegt nur Richtung Nordpol: jedes Feld eins nach oben oder eins nach rechts.
+- „Links“ heißt: links in Flugrichtung, im Feld direkt daneben. Durch die Glocke fliegen zählt nicht.
+- Ungedreht (Sommer): Glocke (2,1), Tanne (1,4), Mütze (3,1), Schlitten (0,3), Spalte und Zeile ab 0,
+  von oben links. Auf dieser Karte passt nur der Weg R U U R R R U U, und der ist am Winterhimmel falsch.
+- Gedreht (Winter, der echte Himmel): genau ein Weg, **R R R U U U U R**.
+- Hinweis auf die Drehung: Die Glocke steht im Fernrohr kopfüber; Brummbart sagt, das Sternbild Schlitten
+  steht immer beim Nordpol (ungedreht liegt es bei der Eisinsel); Brummbart mit dem Wunschbuch:
+  „Sommerwichtel“; im Regal der Sternwarte liegt eine Karte „Gezeichnet im Juli“.
+- Gewertet wird am echten Himmel. Ist der Weg falsch, kommt die Meldung zur Karte, die der Spieler gerade
+  sieht; passt er nur auf die ungedrehte Karte, kommt der Satz vom Sommerhimmel.
 
 ## Schluss (Nordpol)
 
@@ -135,6 +148,21 @@ jemanden, der vorne sitzt.
 
 *Letztes Bild: Polka mit Glöckchen, die Werkstatt im Schnee. Abspann.*
 
+## Was beim Bau dazukam
+
+- **Wärmflasche:** Nach dem Flug ist sie eiskalt. Erst am Wasserkessel auf Brummbarts warmem Ofen neu
+  füllen, dann schmilzt sie den Eiszapfen zur Linse.
+- **Die Laterne blendet:** Wer mit der brennenden Laterne durchs Fernrohr schaut, sieht nur ihr Spiegelbild
+  in der Eislinse. Fips nimmt die Laterne und wartet unten bei Brummbart; er gibt sie zurück, sobald
+  Wichtler wieder herunterkommt (Muster 15 und 6). Wer das Leuchtfeuer schon aufgehängt hat, hat das Problem nicht.
+- **Brummbarts Bart** ist am Schaukelstuhl festgefroren. Erst wenn der Ofen brennt, kann er zum Beschlagen
+  mit hinaus.
+- **Der Reim** ist ein Thema: Brummbart sagt ihn auf, wenn man ihn nach dem Heimweg fragt. Er steht dann
+  auch auf der Kartenseite.
+- **Zeitfenster:** Kakao 30 Sekunden, Eislinse 75 Sekunden. Kalter Kakao lässt sich im Topf wieder
+  aufwärmen, für eine neue Linse holt man einen neuen Eiszapfen.
+- **Schluss:** Amboss bekommt seinen Glückshammer zurück, mit Brummbarts Gruß.
+
 ## Hinweise von Fips
 
 | Rätsel | Stufe 1 | Stufe 2 |
@@ -148,4 +176,4 @@ jemanden, der vorne sitzt.
 | `kuppel` | Die Welle braucht eine Kurbel. | Wir hatten schon mal eine Kurbel. Ganz am Anfang. |
 | `eislinse` | Ein Eiszapfen ist zu spitz für eine Linse. | Ein bisschen schmelzen. Mit was Warmem. Nicht zu viel. |
 | `fernrohr` | Schnell gucken, bevor es tropft. | Merk dir, wie die Glocke steht. |
-| `route` | Die Karte und der Himmel passen nicht zusammen. | Brummbart hat was über den Sommer gesagt. Dreh die Karte. |
+| `route` | Die Karte und der Himmel passen nicht zusammen. | Brummbart hat was über den Sommer gesagt. Dreh die Sternenscheibe. |
