@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Figuren</title>
+<body style="background:#556;margin:0">
+<canvas id="c" width="420" height="190" style="width:1680px;height:760px;image-rendering:pixelated"></canvas>
+<script type="module">
+import { figurBilder, mausBild, weihnachtsmannImSessel } from '../src/art/figuren.js';
+const x = document.getElementById('c').getContext('2d');
+['wichtler','fips','knorz','marzipa','werkel1','werkel2'].forEach((n, zeile) => {
+  const f = figurBilder(n);
+  const bilder = [...f.rechts, f.links[0], f.vorn, f.hinten];
+  const y = (zeile % 3) * 62 + 4, x0 = zeile < 3 ? 0 : 200;
+  bilder.forEach((b, i) => x.drawImage(b, x0 + i * 22 - 4, y + 58 - f.ankerY));
+});
+x.drawImage(mausBild(), 300, 150);
+x.drawImage(weihnachtsmannImSessel(), 340, 110);
+document.title = 'fertig';
+</script>

@@ -1,0 +1,478 @@
+// Der Spielmotor: Zustand, Figuren, Klicks, Inventar, Sprechblasen, Auswahl, Uhr, Spielstand.
+import { W, H, BAR, leinwand, R } from './pixel.js';
+import { zeichneFigur, figur } from '../art/orte.js';
+import { symbol } from '../art/symbole.js';
+import { klang } from './klang.js';
+
+const SPEICHER = 'wichtler-spielstand-1';
+const SLOT = 18;
+
+const params = new URLSearchParams(location.search);
+export const OPT = {
+  uhr: Number(params.get('uhr')) || 90,           // Sekunden zwischen zwei Uhrschlägen
+  schnell: params.has('schnell'),                  // Texte laufen schneller (Tests)
+  debug: params.has('debug'),                      // Klickflächen anzeigen
+};
+
+function warte(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
+export class Spiel {
+  constructor(geschichte) {
+    this.g = geschichte;
+    this.zustand = null;
+    this.modus = 'titel';
+    this.t = 0;
+    this.welt = leinwand(W, H + BAR);
+    this.wichtler = { x: 0, y: 0, richtung: 'rechts', ziel: null, laufZeit: 0, name: 'wichtler' };
+    this.fips = { x: 0, y: 0, richtung: 'rechts', ziel: null, laufZeit: 0, name: 'fips' };
+    this.blase = null;        // aktuelle Sprechblase
+    this.auswahl = null;      // offene Antwortauswahl
+    this.gewaehlt = null;     // ausgewählter Gegenstand
+    this.beschaeftigt = 0;
+    this.laufMarke = 0;
+    this.blende = 0;
+    this.hinweisText = null;
+    this.maus = { x: -1, y: -1 };
+    this.ueber = null;
+    this.tippZeit = {};
+    this.speicherZeit = 0;
+  }
+
+  // ---------- Spielstand ----------
+
+  neu() {
+    const s = this.g.start;
+    this.zustand = {
+      ort: s.ort, x: s.x, y: s.y, inventar: [...s.inventar], flags: {}, geloest: {},
+      spielzeit: 0, letzterSchlag: 0, timer: {}, tippStufe: {},
+    };
+    this.platziere();
+  }
+
+  hatSpielstand() {
+    try { return !!localStorage.getItem(SPEICHER); } catch { return false; }
+  }
+
+  laden() {
+    try {
+      const z = JSON.parse(localStorage.getItem(SPEICHER));
+      if (!z || !z.ort) return false;
+      this.zustand = z;
+      this.platziere();
+      return true;
+    } catch { return false; }
+  }
+
+  speichern() {
+    if (!this.zustand) return;
+    this.zustand.x = Math.round(this.wichtler.x);
+    this.zustand.y = Math.round(this.wichtler.y);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(this.zustand)); } catch { /* privat-Modus */ }
+  }
+
+  loeschen() {
+    try { localStorage.removeItem(SPEICHER); } catch { /* egal */ }
+  }
+
+  platziere() {
+    this.wichtler.x = this.zustand.x;
+    this.wichtler.y = this.zustand.y;
+    this.wichtler.ziel = null;
+    this.fips.x = this.wichtler.x - 16;
+    this.fips.y = this.wichtler.y + 2;
+    this.fips.ziel = null;
+  }
+
+  get ort() { return this.g.orte[this.zustand.ort]; }
+
+  // ---------- Abfragen für die Geschichte ----------
+
+  hat(id) { return this.zustand.inventar.includes(id); }
+  flag(k) { return !!this.zustand.flags[k]; }
+  setze(k, v = true) { this.zustand.flags[k] = v; }
+  geloest(id) { return !!this.zustand.geloest[id]; }
+  loese(id) {
+    if (!this.zustand.geloest[id]) {
+      this.zustand.geloest[id] = Math.round(this.zustand.spielzeit);
+      this.speichern();
+    }
+  }
+  gib(id, leise = false) {
+    if (!this.hat(id)) this.zustand.inventar.push(id);
+    if (!leise) klang.aufheben();
+    this.speichern();
+  }
+  nimm(id) {
+    this.zustand.inventar = this.zustand.inventar.filter((i) => i !== id);
+    if (this.gewaehlt === id) this.gewaehlt = null;
+  }
+  tausche(alt, neu) {
+    const i = this.zustand.inventar.indexOf(alt);
+    if (i >= 0) this.zustand.inventar[i] = neu; else this.gib(neu, true);
+    if (this.gewaehlt === alt) this.gewaehlt = null;
+    klang.aufheben();
+  }
+  seitSchlag() { return this.zustand.spielzeit - this.zustand.letzterSchlag; }
+  uhrPhase() { return this.seitSchlag() / OPT.uhr; }
+  fipsDabei() { return this.flag('fips_dabei') && !(this.ort.ohneFips && this.ort.ohneFips(this)); }
+
+  // ---------- Abläufe (geben Promises zurück) ----------
+
+  async sag(wer, text) {
+    const dauer = OPT.schnell ? 120 + text.length * 4 : 1300 + text.length * 55;
+    await new Promise((fertig) => {
+      this.blase = { wer, text, bis: performance.now() + dauer, fertig };
+    });
+  }
+
+  async sagAlle(zeilen) {
+    for (const [wer, text] of zeilen) await this.sag(wer, text);
+  }
+
+  blaseWeiter() {
+    if (this.blase) {
+      const f = this.blase.fertig;
+      this.blase = null;
+      f();
+    }
+  }
+
+  async waehle(optionen) {
+    return new Promise((fertig) => {
+      this.auswahl = { optionen, fertig, ueber: -1 };
+    });
+  }
+
+  async geh(x, y) {
+    const [x1, y1, x2, y2] = this.ort.laufen;
+    const marke = ++this.laufMarke;
+    this.wichtler.ziel = [Math.max(x1, Math.min(x2, x)), Math.max(y1, Math.min(y2, y))];
+    while (this.wichtler.ziel) {
+      if (marke !== this.laufMarke) return false;
+      await warte(16);
+    }
+    return marke === this.laufMarke;
+  }
+
+  schau(richtung) { this.wichtler.richtung = richtung; }
+
+  async warte(sek) { await warte(OPT.schnell ? sek * 150 : sek * 1000); }
+
+  async geheZu(ortId, eingang) {
+    for (let i = 1; i <= 8; i++) { this.blende = i / 8; await warte(25); }
+    this.zustand.ort = ortId;
+    const e = (this.ort.eingaenge && this.ort.eingaenge[eingang]) || this.ort.eingaenge.start;
+    this.wichtler.x = e[0];
+    this.wichtler.y = e[1];
+    this.wichtler.richtung = e[2] || 'rechts';
+    this.wichtler.ziel = null;
+    this.fips.x = e[0] + (this.wichtler.richtung === 'rechts' ? -16 : 16);
+    this.fips.y = e[1] + 2;
+    this.fips.ziel = null;
+    this.ueber = null;
+    this.speichern();
+    for (let i = 7; i >= 0; i--) { this.blende = i / 8; await warte(25); }
+    if (this.ort.betreten) await this.ort.betreten(this);
+  }
+
+  async aktion(f) {
+    this.beschaeftigt++;
+    try { await f(); } catch (e) { console.error(e); } finally {
+      this.beschaeftigt--;
+      this.speichern();
+    }
+  }
+
+  ende(daten) {
+    this.endeDaten = daten;
+    this.setze('kapitel_fertig');
+    this.speichern();
+    this.modus = 'ende';
+    klang.geschafft();
+  }
+
+  hinweis(text, sek = 6) {
+    this.hinweisText = { text, bis: performance.now() + sek * 1000 };
+  }
+
+  // ---------- Klickflächen ----------
+
+  flaechen() {
+    return (this.ort.flaechen || []).filter((f) => !f.wenn || f.wenn(this));
+  }
+
+  rechteck(f) { return typeof f.rechteck === 'function' ? f.rechteck(this) : f.rechteck; }
+
+  figurRechteck(a, name) {
+    const f = figur(name);
+    return [a.x - 6, a.y - (f.ankerY - f.kopfY) - 2, 12, f.ankerY - f.kopfY + 2];
+  }
+
+  treffer(x, y) {
+    if (y >= H) return null;
+    const drin = ([rx, ry, rw, rh]) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
+    if (drin(this.figurRechteck(this.wichtler, 'wichtler'))) return { figur: 'wichtler', name: 'Wichtler' };
+    if (this.fipsDabei() && drin(this.figurRechteck(this.fips, 'fips'))) return { figur: 'fips', name: 'Fips' };
+    for (const f of this.flaechen()) if (drin(this.rechteck(f))) return f;
+    return null;
+  }
+
+  slotBei(x, y) {
+    if (y < H + 2 || y > H + 2 + SLOT) return -1;
+    const i = Math.floor((x - 4) / SLOT);
+    return i >= 0 && i < this.zustand.inventar.length ? i : -1;
+  }
+
+  // ---------- Eingaben ----------
+
+  klick(x, y, ansehen, doppelt) {
+    if (this.modus !== 'spiel') return;
+    if (this.auswahl) {
+      const i = this.auswahlBei(x, y);
+      if (i >= 0) { const f = this.auswahl.fertig; this.auswahl = null; f(i); }
+      return;
+    }
+    if (this.blase) { this.blaseWeiter(); return; }
+    if (this.beschaeftigt) return;
+    this.hinweisText = null;
+
+    const slot = this.slotBei(x, y);
+    if (y >= H) {
+      if (slot < 0) { this.gewaehlt = null; return; }
+      const id = this.zustand.inventar[slot];
+      if (ansehen) { this.gewaehlt = null; this.aktion(() => this.ansehenGegenstand(id)); return; }
+      if (!this.gewaehlt) { this.gewaehlt = id; return; }
+      if (this.gewaehlt === id) { this.gewaehlt = null; return; }
+      const a = this.gewaehlt;
+      this.gewaehlt = null;
+      this.aktion(() => this.kombiniere(a, id));
+      return;
+    }
+
+    const f = this.treffer(x, y);
+    if (ansehen) {
+      this.gewaehlt = null;
+      if (f) this.aktion(() => this.ansehen(f));
+      return;
+    }
+    if (f && f.figur) {
+      const mit = this.gewaehlt;
+      this.gewaehlt = null;
+      this.aktion(() => (mit ? this.g.mitFigur(this, f.figur, mit) : this.g.tipp(this, f.figur)));
+      return;
+    }
+    if (!f) {
+      this.gewaehlt = null;
+      this.geh(x, y);
+      return;
+    }
+    const mit = this.gewaehlt;
+    this.gewaehlt = null;
+    this.handle(f, mit, doppelt);
+  }
+
+  async handle(f, mit, doppelt) {
+    if (f.ausgang && !mit) {
+      if (!doppelt) {
+        const [gx, gy] = f.geh || this.mitte(f);
+        if (!(await this.geh(gx, gy))) return;
+      }
+      this.aktion(async () => {
+        if (f.darf && !(await f.darf(this))) return;
+        await this.geheZu(f.ausgang, f.eingang || this.zustand.ort);
+      });
+      return;
+    }
+    if (f.geh) {
+      if (!(await this.geh(f.geh[0], f.geh[1]))) return;
+    }
+    if (f.blick) this.schau(f.blick);
+    else this.schauZu(f);
+    this.aktion(async () => {
+      if (mit) {
+        const h = f.mit && f.mit[mit];
+        if (h) await h(this);
+        else if (f.mitSonst) await f.mitSonst(this, mit);
+        else await this.g.passtNicht(this, mit, f);
+      } else if (f.benutzen) await f.benutzen(this);
+      else await this.ansehen(f);
+    });
+  }
+
+  mitte(f) {
+    const [x, y, w, h] = this.rechteck(f);
+    return [x + w / 2, y + h];
+  }
+
+  schauZu(f) {
+    const [x, , w] = this.rechteck(f);
+    this.wichtler.richtung = x + w / 2 < this.wichtler.x ? 'links' : 'rechts';
+  }
+
+  async ansehen(f) {
+    if (f.figur) return this.g.tipp(this, f.figur);
+    if (!f.figur && this.rechteck(f)) this.schauZu(f);
+    const a = typeof f.ansehen === 'function' ? f.ansehen : null;
+    if (a) await a(this);
+    else await this.sag('wichtler', f.ansehen || `${f.name}.`);
+  }
+
+  async ansehenGegenstand(id) {
+    const g = this.g.gegenstaende[id];
+    const a = g.ansehen;
+    if (typeof a === 'function') await a(this);
+    else await this.sag('wichtler', a);
+  }
+
+  async kombiniere(a, b) {
+    const k = this.g.kombinieren;
+    const h = k[`${a}+${b}`] || k[`${b}+${a}`];
+    if (h) await h(this);
+    else await this.g.passtNicht(this, a, null, b);
+  }
+
+  bewege(x, y) {
+    this.maus.x = x;
+    this.maus.y = y;
+    if (this.modus !== 'spiel') return;
+    if (this.auswahl) { this.auswahl.ueber = this.auswahlBei(x, y); return; }
+    this.ueber = y < H ? this.treffer(x, y) : null;
+    const slot = this.slotBei(x, y);
+    this.ueberSlot = slot;
+  }
+
+  // ---------- Takt ----------
+
+  update(dt) {
+    if (this.modus !== 'spiel') return;
+    this.t += dt;
+    const z = this.zustand;
+    z.spielzeit += dt;
+    if (z.spielzeit - z.letzterSchlag >= OPT.uhr) {
+      z.letzterSchlag = z.spielzeit;
+      klang.uhrschlag();
+      if (this.g.uhrschlag) this.g.uhrschlag(this);
+    }
+    this.laufe(this.wichtler, dt, 48);
+    if (this.flag('fips_dabei')) {
+      const d = this.wichtler.richtung === 'rechts' ? -16 : 16;
+      const zx = this.wichtler.x + d, zy = this.wichtler.y + 2;
+      if (Math.hypot(zx - this.fips.x, zy - this.fips.y) > 10 && !this.fips.ziel) this.fips.ziel = [zx, zy];
+      if (this.fips.ziel) this.fips.ziel = [zx, zy];
+      this.laufe(this.fips, dt, 52, 3);
+    }
+    if (this.blase && performance.now() > this.blase.bis) this.blaseWeiter();
+    if (this.g.takt) this.g.takt(this, dt);
+    this.speicherZeit += dt;
+    if (this.speicherZeit > 5) { this.speicherZeit = 0; this.speichern(); }
+  }
+
+  laufe(a, dt, tempo, nah = 0.8) {
+    if (!a.ziel) return;
+    const [zx, zy] = a.ziel;
+    const dx = zx - a.x, dy = zy - a.y;
+    const d = Math.hypot(dx, dy);
+    if (d <= nah) {
+      a.ziel = null;
+      return;
+    }
+    const s = Math.min(d, tempo * dt);
+    a.x += (dx / d) * s;
+    a.y += (dy / d) * s;
+    if (Math.abs(dx) > 0.5) a.richtung = dx > 0 ? 'rechts' : 'links';
+    a.laufZeit += dt;
+  }
+
+  // ---------- Zeichnen (Welt in Pixeln) ----------
+
+  zeichneWelt() {
+    const { x } = this.welt;
+    const o = this.ort;
+    x.clearRect(0, 0, W, H + BAR);
+    x.drawImage(o.hintergrund(), 0, 0);
+    if (o.hinten) o.hinten(x, this, this.t);
+    const dinge = o.figuren ? o.figuren(this, this.t) : [];
+    dinge.push({ y: this.wichtler.y, mal: () => this.malFigur(x, this.wichtler, 'wichtler') });
+    if (this.fipsDabei()) dinge.push({ y: this.fips.y, mal: () => this.malFigur(x, this.fips, 'fips') });
+    dinge.sort((a, b) => a.y - b.y).forEach((d) => d.mal());
+    if (o.vorn) o.vorn(x, this, this.t);
+    if (this.blende > 0) {
+      x.save(); x.globalAlpha = this.blende; R(x, '#000', 0, 0, W, H); x.restore();
+    }
+    this.zeichneLeiste(x);
+  }
+
+  malFigur(x, a, name) {
+    const laeuft = !!a.ziel;
+    const bild = laeuft ? 1 + (Math.floor(a.laufZeit * 8) % 4) : 0;
+    zeichneFigur(x, name, a.richtung, bild, a.x, a.y);
+  }
+
+  zeichneLeiste(x) {
+    R(x, '#2a1a10', 0, H, W, BAR);
+    R(x, '#4a2e1c', 0, H, W, 1);
+    R(x, '#1a100a', 0, H + 1, W, 1);
+    this.zustand.inventar.forEach((id, i) => {
+      const sx = 4 + i * SLOT, sy = H + 3;
+      const thema = this.g.gegenstaende[id].thema;
+      R(x, this.gewaehlt === id ? '#8a6a3a' : (this.ueberSlot === i ? '#5a3a24' : '#3a2416'), sx, sy, SLOT - 2, SLOT - 2);
+      if (thema) R(x, '#4a3a5a', sx, sy + SLOT - 3, SLOT - 2, 1);
+      if (this.gewaehlt !== id) x.drawImage(symbol(this.g.gegenstaende[id].symbol), sx, sy);
+    });
+  }
+
+  // ---------- Hilfen für die Oberfläche ----------
+
+  sprecherPos(wer) {
+    if (wer === 'wichtler' || wer === 'fips') {
+      const a = wer === 'wichtler' ? this.wichtler : this.fips;
+      const f = figur(wer);
+      return [a.x, a.y - (f.ankerY - f.kopfY) - 4];
+    }
+    const s = this.g.sprecher[wer];
+    return s && s.pos ? s.pos(this) : [W / 2, 30];
+  }
+
+  auswahlZeilen() {
+    if (!this.auswahl) return [];
+    const n = this.auswahl.optionen.length;
+    const zh = 12;
+    const y0 = H + BAR - 4 - n * zh;
+    return this.auswahl.optionen.map((text, i) => ({ text, x: 8, y: y0 + i * zh, h: zh }));
+  }
+
+  auswahlBei(x, y) {
+    const z = this.auswahlZeilen();
+    for (let i = 0; i < z.length; i++) if (y >= z[i].y && y < z[i].y + z[i].h && x < W - 4) return i;
+    return -1;
+  }
+
+  hoverText() {
+    if (this.auswahl || this.beschaeftigt || this.blase) return null;
+    let ziel = null;
+    if (this.ueberSlot >= 0 && this.maus.y >= H) ziel = this.g.gegenstaende[this.zustand.inventar[this.ueberSlot]].name;
+    else if (this.ueber) ziel = this.ueber.ausgang ? `→ ${this.ueber.name}` : this.ueber.name;
+    if (this.gewaehlt) {
+      const g = this.g.gegenstaende[this.gewaehlt];
+      const verb = g.thema ? 'Sprich über' : 'Benutze';
+      const bind = g.thema ? 'mit' : 'mit';
+      return ziel && this.ueberSlot !== this.zustand.inventar.indexOf(this.gewaehlt) ? `${verb} „${g.name}“ ${bind} ${ziel}` : `${verb} „${g.name}“ …`;
+    }
+    return ziel;
+  }
+
+  // Für Tests: Bildschirm-Mitte einer Klickfläche in Welt-Pixeln.
+  flaecheMitte(id) {
+    if (id === 'wichtler') { const r = this.figurRechteck(this.wichtler, 'wichtler'); return [r[0] + r[2] / 2, r[1] + r[3] / 2]; }
+    if (id === 'fips') { const r = this.figurRechteck(this.fips, 'fips'); return [r[0] + r[2] / 2, r[1] + r[3] / 2]; }
+    const f = this.flaechen().find((k) => k.id === id);
+    if (!f) return null;
+    const [x, y, w, h] = this.rechteck(f);
+    return [x + w / 2, y + h / 2];
+  }
+
+  slotMitte(id) {
+    const i = this.zustand.inventar.indexOf(id);
+    return i < 0 ? null : [4 + i * SLOT + 8, H + 3 + 8];
+  }
+}

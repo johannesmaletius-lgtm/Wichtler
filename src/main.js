@@ -1,0 +1,246 @@
+// Start, Bildschirmgröße, Schleife, Eingaben und die Oberfläche in hoher Auflösung (Text).
+import { W, H, BAR } from './engine/pixel.js';
+import { Spiel, OPT } from './engine/spiel.js';
+import { klangStart, stummSchalten } from './engine/klang.js';
+import { symbol } from './art/symbole.js';
+import { kapitel1 } from './story/kapitel1.js';
+
+const canvas = document.getElementById('spiel');
+const ctx = canvas.getContext('2d');
+const spiel = new Spiel(kapitel1);
+window.wichtler = spiel; // für Tests und Neugierige
+
+let s = 1, ox = 0, oy = 0, dpr = 1;
+const SCHRIFT = '"Trebuchet MS", "Segoe UI", Arial, sans-serif';
+
+function groesse() {
+  dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(innerWidth * dpr);
+  canvas.height = Math.round(innerHeight * dpr);
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+  let k = Math.min(innerWidth / W, innerHeight / (H + BAR));
+  s = k;
+  ox = Math.round((innerWidth - W * s) / 2);
+  oy = Math.round((innerHeight - (H + BAR) * s) / 2);
+}
+addEventListener('resize', groesse);
+groesse();
+
+function welt(e) {
+  return [(e.clientX - ox) / s, (e.clientY - oy) / s];
+}
+
+// ---------- Text in hoher Auflösung ----------
+
+function text(t, lx, ly, { groesse: g = 7, farbe = '#fff', ausrichtung = 'center', rand = true, fett = true } = {}) {
+  ctx.font = `${fett ? 'bold ' : ''}${Math.round(g * s * dpr)}px ${SCHRIFT}`;
+  ctx.textAlign = ausrichtung;
+  ctx.textBaseline = 'alphabetic';
+  const px = (ox + lx * s) * dpr, py = (oy + ly * s) * dpr;
+  if (rand) {
+    ctx.lineWidth = Math.max(2, s * dpr * 0.9);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#120c0e';
+    ctx.strokeText(t, px, py);
+  }
+  ctx.fillStyle = farbe;
+  ctx.fillText(t, px, py);
+}
+
+function umbrechen(t, breite, g = 7) {
+  ctx.font = `bold ${Math.round(g * s * dpr)}px ${SCHRIFT}`;
+  const max = breite * s * dpr;
+  const zeilen = [];
+  let z = '';
+  for (const wort of t.split(' ')) {
+    const probe = z ? z + ' ' + wort : wort;
+    if (ctx.measureText(probe).width > max && z) { zeilen.push(z); z = wort; } else z = probe;
+  }
+  if (z) zeilen.push(z);
+  return zeilen;
+}
+
+function kasten(lx, ly, lw, lh, farbe = 'rgba(20,12,14,0.82)') {
+  ctx.fillStyle = farbe;
+  ctx.fillRect((ox + lx * s) * dpr, (oy + ly * s) * dpr, lw * s * dpr, lh * s * dpr);
+}
+
+// ---------- Oberfläche ----------
+
+function zeichneBlase() {
+  const b = spiel.blase;
+  if (!b) return;
+  const sp = kapitel1.sprecher[b.wer] || { farbe: '#fff' };
+  const zeilen = umbrechen(b.text, 170);
+  const zh = 8.5;
+  let [x, y] = spiel.sprecherPos(b.wer);
+  ctx.font = `bold ${Math.round(7 * s * dpr)}px ${SCHRIFT}`;
+  const halb = Math.max(...zeilen.map((z) => ctx.measureText(z).width)) / (s * dpr) / 2;
+  x = Math.max(halb + 3, Math.min(W - halb - 3, x));
+  y = Math.max(zeilen.length * zh + 4, y);
+  zeilen.forEach((z, i) => text(z, x, y - (zeilen.length - 1 - i) * zh, { farbe: sp.farbe }));
+}
+
+function zeichneAuswahl() {
+  const zeilen = spiel.auswahlZeilen();
+  if (!zeilen.length) return;
+  kasten(0, zeilen[0].y - 4, W, H + BAR - zeilen[0].y + 4, 'rgba(18,10,12,0.9)');
+  zeilen.forEach((z, i) => {
+    const ueber = spiel.auswahl.ueber === i;
+    text(`${ueber ? '▸ ' : '   '}${z.text}`, z.x, z.y + 9, { ausrichtung: 'left', farbe: ueber ? '#ffe08a' : '#e8dcc0', groesse: 7, rand: false });
+  });
+}
+
+function zeichneHover() {
+  const t = spiel.hoverText();
+  if (!t) return;
+  const y = spiel.maus.y >= H ? H - 4 : Math.max(10, spiel.maus.y - 12);
+  text(t, Math.max(30, Math.min(W - 30, spiel.maus.x)), y, { farbe: '#f4efe6', groesse: 6.5 });
+}
+
+function zeichneHinweis() {
+  const h = spiel.hinweisText;
+  if (!h || performance.now() > h.bis || spiel.blase || spiel.auswahl) return;
+  const zeilen = umbrechen(h.text, 290, 6);
+  kasten(0, H - 6 - zeilen.length * 8, W, zeilen.length * 8 + 4, 'rgba(18,10,12,0.75)');
+  zeilen.forEach((z, i) => text(z, W / 2, H - 4 - (zeilen.length - 1 - i) * 8, { groesse: 6, farbe: '#e8dcc0', rand: false, fett: false }));
+}
+
+function zeichneZeiger() {
+  if (!spiel.gewaehlt || spiel.maus.x < 0) return;
+  const b = symbol(kapitel1.gegenstaende[spiel.gewaehlt].symbol);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(b, (ox + (spiel.maus.x - 8) * s) * dpr, (oy + (spiel.maus.y - 8) * s) * dpr, 16 * s * dpr, 16 * s * dpr);
+}
+
+function zeichneDebug() {
+  if (!OPT.debug || spiel.modus !== 'spiel') return;
+  ctx.strokeStyle = 'rgba(0,255,120,0.8)';
+  ctx.lineWidth = 1;
+  for (const f of spiel.flaechen()) {
+    const [x, y, w, h] = spiel.rechteck(f);
+    ctx.strokeRect((ox + x * s) * dpr, (oy + y * s) * dpr, w * s * dpr, h * s * dpr);
+  }
+  const [x1, y1, x2, y2] = spiel.ort.laufen;
+  ctx.strokeStyle = 'rgba(255,200,0,0.8)';
+  ctx.strokeRect((ox + x1 * s) * dpr, (oy + y1 * s) * dpr, (x2 - x1) * s * dpr, (y2 - y1) * s * dpr);
+  text(`Uhr: ${Math.round(OPT.uhr - spiel.seitSchlag())} s`, W - 4, 10, { ausrichtung: 'right', groesse: 6 });
+}
+
+// ---------- Titel und Ende ----------
+
+const knoepfe = [];
+function knopf(id, t, ly) {
+  knoepfe.push({ id, x: W / 2 - 50, y: ly - 9, w: 100, h: 13 });
+  const ueber = spiel.maus.x >= W / 2 - 50 && spiel.maus.x < W / 2 + 50 && spiel.maus.y >= ly - 9 && spiel.maus.y < ly + 4;
+  kasten(W / 2 - 50, ly - 9, 100, 13, ueber ? 'rgba(138,42,42,0.95)' : 'rgba(40,22,18,0.9)');
+  text(t, W / 2, ly, { groesse: 7, farbe: ueber ? '#ffe08a' : '#f4efe6' });
+}
+
+function zeichneTitel() {
+  knoepfe.length = 0;
+  kasten(0, 0, W, H + BAR, 'rgba(10,8,16,0.55)');
+  text('Wichtler', W / 2, 62, { groesse: 30, farbe: '#ffe08a' });
+  text('Kapitel 1: Die Werkstatt', W / 2, 80, { groesse: 8, farbe: '#f4efe6' });
+  if (spiel.hatSpielstand()) {
+    knopf('weiter', 'Weiterspielen', 112);
+    knopf('neu', 'Neues Spiel', 130);
+  } else {
+    knopf('neu', 'Spiel beginnen', 118);
+  }
+  text('Klick: gehen, benutzen, reden · Rechtsklick (oder lange drücken): ansehen', W / 2, 168, { groesse: 5.5, farbe: '#c8bca8', fett: false });
+  text('Nicht weiter? Klick auf Wichtler oder Fips. · Taste M: Ton aus/an', W / 2, 177, { groesse: 5.5, farbe: '#c8bca8', fett: false });
+}
+
+function zeichneEnde() {
+  knoepfe.length = 0;
+  kasten(0, 0, W, H + BAR, 'rgba(10,8,16,0.82)');
+  const e = spiel.endeDaten || {};
+  text('Ende von Kapitel 1', W / 2, 50, { groesse: 16, farbe: '#ffe08a' });
+  (e.zeilen || []).forEach((z, i) => text(z, W / 2, 74 + i * 11, { groesse: 7, farbe: '#f4efe6', fett: false }));
+  knopf('nochmal', 'Nochmal von vorn', 160);
+}
+
+// ---------- Schleife ----------
+
+let letzte = performance.now();
+function schleife(jetzt) {
+  const dt = Math.min(0.1, (jetzt - letzte) / 1000);
+  letzte = jetzt;
+  if (spiel.modus === 'spiel' && !document.hidden) spiel.update(dt);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#0c080a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (!spiel.zustand) spiel.neu();
+  spiel.zeichneWelt();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(spiel.welt.c, ox * dpr, oy * dpr, W * s * dpr, (H + BAR) * s * dpr);
+  if (spiel.modus === 'titel') zeichneTitel();
+  else if (spiel.modus === 'ende') zeichneEnde();
+  else {
+    zeichneHinweis();
+    zeichneBlase();
+    zeichneAuswahl();
+    zeichneHover();
+    zeichneDebug();
+    zeichneZeiger();
+  }
+  canvas.style.cursor = spiel.modus === 'spiel' && spiel.gewaehlt ? 'none' : (spiel.ueber || spiel.ueberSlot >= 0 || spiel.modus !== 'spiel' ? 'pointer' : 'default');
+  requestAnimationFrame(schleife);
+}
+requestAnimationFrame(schleife);
+
+// ---------- Eingaben ----------
+
+function knopfBei(x, y) {
+  return knoepfe.find((k) => x >= k.x && x < k.x + k.w && y >= k.y && y < k.y + k.h);
+}
+
+async function starten(neu) {
+  klangStart();
+  if (neu) { spiel.loeschen(); spiel.neu(); } else if (!spiel.laden()) spiel.neu();
+  spiel.modus = 'spiel';
+  if (neu || !spiel.zustand.flags.intro_gesehen) spiel.aktion(() => kapitel1.intro(spiel));
+  else spiel.hinweis('Willkommen zurück!', 3);
+}
+window.wichtlerStart = starten;
+
+let druck = null, letzterKlick = { t: 0, x: -9, y: -9 };
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+canvas.addEventListener('pointermove', (e) => { const [x, y] = welt(e); spiel.bewege(x, y); });
+canvas.addEventListener('pointerdown', (e) => {
+  const [x, y] = welt(e);
+  spiel.bewege(x, y);
+  if (spiel.modus !== 'spiel') {
+    const k = knopfBei(x, y);
+    if (!k) return;
+    if (k.id === 'neu') starten(true);
+    else if (k.id === 'weiter') starten(false);
+    else if (k.id === 'nochmal') { spiel.loeschen(); spiel.zustand = null; spiel.modus = 'titel'; }
+    return;
+  }
+  klangStart();
+  if (e.button === 2) { spiel.klick(x, y, true, false); return; }
+  if (e.pointerType === 'touch') {
+    druck = { x, y, zeit: setTimeout(() => { druck = null; spiel.klick(x, y, true, false); }, 450) };
+    return;
+  }
+  klicke(x, y);
+});
+canvas.addEventListener('pointerup', () => {
+  if (druck) { clearTimeout(druck.zeit); const { x, y } = druck; druck = null; klicke(x, y); }
+});
+
+function klicke(x, y) {
+  const jetzt = performance.now();
+  const doppelt = jetzt - letzterKlick.t < 350 && Math.hypot(x - letzterKlick.x, y - letzterKlick.y) < 6;
+  letzterKlick = { t: jetzt, x, y };
+  spiel.klick(x, y, false, doppelt);
+}
+
+addEventListener('keydown', (e) => {
+  if (e.key === 'm' || e.key === 'M') spiel.hinweis(stummSchalten() ? 'Ton aus' : 'Ton an', 2);
+  if (e.key === 'Escape') { spiel.gewaehlt = null; }
+  if (e.key === ' ' && spiel.blase) spiel.blaseWeiter();
+});

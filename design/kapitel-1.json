@@ -83,7 +83,7 @@
     },
     {
       "id": "formular",
-      "name": "Schublade öffnen, während Knorz beim Uhrschlag stempelt",
+      "name": "Schublade öffnen, während Knorz beim Uhrschlag stempelt: Kellerschlüssel",
       "muster": [
         13
       ],
@@ -92,7 +92,7 @@
         "Frei in der Werkstatt"
       ],
       "ergibt": [
-        "Leeres Formular"
+        "Kellerschlüssel"
       ]
     },
     {
@@ -155,18 +155,19 @@
     },
     {
       "id": "laterne",
-      "name": "Lagerkeller ist dunkel: Schnee mit der Zuckerstange vom Kellerfenster kratzen, dann die Laterne finden",
+      "name": "Falltür aufschließen; der Lagerkeller ist dunkel: Schnee mit der Zuckerstange vom Kellerfenster kratzen, dann Laterne und Formularkiste finden",
       "muster": [
         15,
         10
       ],
       "aufwand": "mittel",
       "braucht": [
-        "Zuckerstange",
-        "Fips dabei"
+        "Kellerschlüssel",
+        "Zuckerstange"
       ],
       "ergibt": [
-        "Laterne"
+        "Laterne",
+        "Leeres Formular"
       ]
     },
     {

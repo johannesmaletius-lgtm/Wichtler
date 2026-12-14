@@ -73,9 +73,10 @@ um Hilfe, aber Knorz lässt niemanden ohne gestempelten Passierschein in sein B�
 
 **Ziel:** mit einem Passierschein zum Weihnachtsmann.
 
-**Stränge:** Nach der Ablenkung von Knorz laufen drei Dinge parallel: das leere Formular, Marzipas
-Rezept, das über Zimt und Teig zum eigenen Stempel führt, und der Klatsch über Knorz' Bart. Dazu
-kommt die Laterne im Lagerkeller, die erst in Kapitel 2 gebraucht wird.
+**Stränge:** Nach der Ablenkung von Knorz laufen drei Dinge parallel: der Kellerschlüssel aus
+Knorz' Schublade, der in den dunklen Lagerkeller zu Formularkiste und Laterne führt, Marzipas Rezept,
+das über Zimt und Teig zum eigenen Stempel führt, und der Klatsch über Knorz' Bart. Die Laterne
+liegt neben den Formularen, so wird sie nicht übersehen; gebraucht wird sie erst in Kapitel 2.
 
 | Rätsel | Lösung | Muster | Aufwand |
 | --- | --- | --- | --- |
@@ -83,12 +84,12 @@ kommt die Laterne im Lagerkeller, die erst in Kapitel 2 gebraucht wird.
 | `fips` | Fips versteckt sich in der Geschenkpapierrolle: mit dem Staubwedel kitzeln, bis er kichernd herauskommt | 6, 8 | mittel |
 | `kurbel` | Fips greift durch das Loch der kaputten Spieluhr und holt Kurbel und Aufziehmaus heraus | 6 | mittel |
 | `socken_weg` | Aufziehmaus mit der Kurbel aufziehen, Knorz springt auf den Tisch | 8, 1 | schwer |
-| `formular` | Schublade öffnen, während Knorz beim Uhrschlag stempelt | 13 | mittel |
+| `formular` | Schublade öffnen, während Knorz beim Uhrschlag stempelt: Kellerschlüssel | 13 | mittel |
 | `rezept` | Marzipas neuen Keks probieren und im Gespräch herausfinden, was fehlt: Zimt | 21 | mittel |
 | `zimt` | Zimtstange mit der Zuckerstange vom oberen Regal angeln | 9 | mittel |
 | `teig` | Marzipa tauscht weichen Teig gegen die Zimtstange | 4 | leicht |
 | `bart` | Marzipa erzählt Knorz' Bartgeheimnis im Tausch gegen die Mausgeschichte | 21, 4 | mittel |
-| `laterne` | Lagerkeller ist dunkel: Schnee mit der Zuckerstange vom Kellerfenster kratzen, dann die Laterne finden | 15, 10 | mittel |
+| `laterne` | Falltür aufschließen; der Lagerkeller ist dunkel: Schnee mit der Zuckerstange vom Kellerfenster kratzen, dann Laterne und Formularkiste finden | 15, 10 | mittel |
 | `abdruck` | Teig beim Uhrschlag auf Knorz' Stempel drücken | 7, 13 | schwer |
 | `backen` | Teigstempel im Ofen härten, bevor er verläuft | 11, 14 | mittel |
 | `passierschein` | Formular stempeln; Knorz wird misstrauisch, das Kompliment über seinen Bart lenkt ihn ab | 3, 21 | mittel |

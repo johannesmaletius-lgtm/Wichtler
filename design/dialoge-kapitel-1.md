@@ -117,11 +117,20 @@ Aber … das riecht nach Lebkuchen.
 | „Ich hab Hunger.“ | **Knorz:** Hier wird nicht gegessen. Hier wird gestempelt. |
 | „Ihr Bart sieht heute besonders lockig aus.“ ✔ (nur mit Thema „Knorz' Bart“) | *Knorz streicht sich durch den Bart.* **Knorz:** Hundertmal. Jeden Morgen. Man sieht es, nicht wahr? *(stempelt ab, ohne hinzusehen)* Na gut. Gestempelt ist gestempelt. Geh schon. |
 
-## Lagerkeller (Laterne, für Kapitel 2)
+## Schublade und Lagerkeller (Formular und Laterne)
 
-**Fips:** Da unten ist es dunkel. Ich warte hier. Ich warte sehr gut.
-**Wichtler:** Das Kellerfenster ist voller Schnee. *(mit Zuckerstange)* Kratz, kratz … Licht!
-**Wichtler:** Eine alte Laterne. Ohne Flamme. Aber eine Laterne ohne Flamme ist immer noch eine halbe Laterne.
+*Beim Uhrschlag dreht Knorz dem Raum den Rücken zu und stempelt an der Stempeluhr.*
+
+| Versuch | Reaktion |
+| --- | --- |
+| Schublade, Knorz sitzt | **Knorz:** Finger weg von meiner Schublade! |
+| Schublade beim Uhrschlag ✔ | **Wichtler:** Schnell … keine Formulare. Nur ein Schlüssel. „KELLER“ steht auf dem Anhänger. **Fips:** Die Formulare sind bestimmt im Keller. Knorz hebt alles im Keller auf. |
+| Kellerschlüssel an der Falltür (Werkstatt) ✔ | **Wichtler:** Klack. Offen. Da unten ist es aber dunkel. |
+
+**Fips:** Da unten ist es dunkel. Ich warte hier oben. Ich warte sehr gut.
+**Wichtler:** Das Kellerfenster ist voller Schnee. *(mit Zuckerstange)* Kratz, kratz … Licht! Kisten, Regale … und eine Laterne!
+**Wichtler:** *(Formularkiste)* Passierscheine, Typ W. Knorz hat bis zum Jahr 2600 vorgesorgt. Eins reicht mir.
+**Wichtler:** *(Laterne)* Eine Laterne ohne Flamme. Aber eine Laterne ohne Flamme ist immer noch eine halbe Laterne.
 
 ## Schluss (Büro des Weihnachtsmanns)
 
@@ -140,11 +149,12 @@ Amboss hört mich nicht. Und drittens …
 | `fips` (vor Fips: Wichtlers Selbstgespräch) | Die Papierrolle hat gekichert. Wer kichert, ist kitzlig. | Womit kitzelt man jemanden in einer Rolle? Mit etwas Weichem, Langem. |
 | `kurbel` | In der Spieluhr klappert was. Ich pass da durch. | Wende mich auf die Spieluhr an. |
 | `socken_weg` | Knorz hat vor irgendwas Angst. Hast du gesehen, wie er beim Rascheln zusammenzuckt? | Eine Maus, die sich bewegt. Die Blechmaus braucht nur Schwung. |
-| `formular` | Wenn die Uhr schlägt, dreht sich Knorz weg. Jedes Mal. | In seiner Schublade liegen Formulare. Beim nächsten Schlag. |
+| `formular` | Knorz’ Schublade. Wenn die große Uhr schlägt, dreht er sich weg. | Warte vor seinem Tisch, bis die Uhr schlägt. Dann schnell die Schublade. |
 | `rezept` | Marzipa will eine ehrliche Antwort. Schnupper mal im Gewürzregal. | Ein Glas ist leer. Das, was drin war, fehlt im Keks. |
 | `zimt` | Das Regal ist zu hoch für uns beide. | Etwas Langes mit einem Haken dran. Etwas Gestreiftes. |
 | `bart` | Marzipa liebt Neuigkeiten. Und wir haben eine ziemlich gute. | Erzähl ihr, was mit Knorz und der Maus passiert ist. |
 | `abdruck` | Wir bräuchten Knorz' Stempel. Oder einen genau wie seinen. | Etwas Weiches, in das man etwas hineindrücken kann. Beim Uhrschlag. |
 | `backen` | Weicher Teig hält keine Form. | Was macht Teig hart? Marzipa hat so ein Ding. Ein heißes. |
 | `passierschein` | Knorz schnuppert an allem. Er riecht den Lebkuchen. | Er mag nur eins mehr als Ordnung: seinen Bart. |
+| `falltuer` | Der Schlüssel ist für den Keller. | Die Falltür ist in der Werkstatt. Benutz den Schlüssel mit ihr. |
 | `laterne` | Im Keller ist es dunkel. Das Fenster ist voll Schnee. | Kratz den Schnee weg. Mit etwas Langem. |
