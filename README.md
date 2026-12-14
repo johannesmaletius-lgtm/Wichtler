@@ -33,6 +33,8 @@ nächsten Uhrschlag, `?schnell` verkürzt die Sprechblasen, `?uhr=20` lässt die
 20 Sekunden schlagen statt alle 90, `?kapitel=2`, `?kapitel=3` oder `?kapitel=4` startet ein neues Spiel direkt in diesem Kapitel.
 Beispiel: `http://localhost:8150/?debug&schnell&uhr=20&kapitel=2`.
 `node tools/durchlauf-kapitel-1.js` bis `-4.js` spielen die Kapitel automatisch durch (Server auf Port 8150).
+`node tools/durchlauf-komplett.js` spielt das ganze Spiel am Stück von Kapitel 1 bis 4 durch und klickt
+dazwischen auf „Weiter: Kapitel N“. Er nimmt die Schritte aus den vier Kapitel-Durchläufen.
 `python3 tools/sternenkarte.py` prüft, dass das Kopfrätsel in Kapitel 4 genau eine Lösung hat.
 
 ## Ordner
