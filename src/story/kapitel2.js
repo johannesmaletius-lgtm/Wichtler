@@ -3,6 +3,7 @@ import { R, P, kreis, ellipse } from '../engine/pixel.js';
 import { LAGE, ORTE, zeichneFigur } from '../art/orte.js';
 import { LAGE2, ORTE2 } from '../art/orte2.js';
 import { klang } from '../engine/klang.js';
+import { OPT } from '../engine/spiel.js';
 import { gegenstaende as gegenstaende1, sprecher as sprecher1, ZUFALL } from './kapitel1.js';
 
 const L = LAGE2;
@@ -31,6 +32,9 @@ const gegenstaende = {
 // ---------- Huhu, Herr Frost, Amboss ----------
 
 const FLUG = 7.7;
+// So lange (Spielzeit) traut Huhu der Ecke nicht, nachdem man sie mit dem Lametta erwischt hat:
+// ein Viertel der Zeit zwischen zwei Uhrschlägen.
+const MISSTRAUEN = () => OPT.uhr / 4;
 
 function huhuLage(g) {
   if (g.flag('lametta_ecke')) return { modus: 'ecke', x: L.archiv.huhuEcke[0], y: L.archiv.huhuEcke[1] };
@@ -113,6 +117,7 @@ const buero = {
       id: 'weihnachtsmann', name: 'Weihnachtsmann', rechteck: [172, 90, 60, 62], geh: [160, 164], blick: 'rechts',
       ansehen: 'Der Weihnachtsmann. Schal bis zur Nase, Decke bis zum Bauch. Er gähnt alle zehn Sekunden.',
       async benutzen(g) {
+        if (g.geloest('abschluss')) return abschlussSzene(g);
         if (g.flag('wm_schlaeft')) return g.sag('weihnachtsmann', ZUFALL(['Chrrrr … Pfffft …', '*murmelt im Schlaf* … ein Pferd … dreimal dasselbe Pferd …']));
         if (g.hat('wunschbuch') && g.hat('kufe')) return abschluss(g);
         await wmGespraech(g);
@@ -120,12 +125,14 @@ const buero = {
       mit: {
         async lebkuchen(g) {
           if (g.flag('wm_schlaeft')) return g.sag('wichtler', 'Er schläft schon.');
+          // Erst den ganzen Zustand ändern, dann reden: Wer mitten im Satz neu lädt, verliert nichts.
           g.nimm('lebkuchen');
+          g.setze('wm_schlaeft');
+          g.speichern();
           await g.sagAlle([
             ['weihnachtsmann', 'Lebkuchen! Ein krummer. Die krummen schmecken am besten.'],
             ['weihnachtsmann', '*mampf* … Und jetzt … nur ganz kurz … die Augen …'],
           ]);
-          g.setze('wm_schlaeft');
           await g.warte(0.8);
           await g.sag('weihnachtsmann', 'Chrrrr … Pfffft …');
           if (g.fipsDabei()) await g.sag('fips', 'Er schläft! Die Wärmflasche!');
@@ -194,6 +201,11 @@ async function abschluss(g) {
   g.setze('kufe_da');
   g.loese('abschluss');
   klang.geschafft();
+  await abschlussSzene(g);
+}
+
+// Die Schlussszene. Läuft nach dem Neuladen noch einmal (fortsetzen), falls sie unterbrochen wurde.
+async function abschlussSzene(g) {
   await g.sagAlle([
     ['weihnachtsmann', 'Wichtler. Du hast … beides?'],
     ['wichtler', 'Und Ihre Wärmflasche hab ich mir nur geliehen.'],
@@ -267,6 +279,13 @@ const hof = {
       mit: {
         async waermflasche(g) {
           if (g.flag('lametta_genommen')) return g.sag('wichtler', 'Das Lametta hab ich schon.');
+          // Ohne das Gespräch über Huhu und den Glitzer weiß Wichtler nicht, wozu das Lametta gut ist.
+          if (!g.hat('t_baum')) {
+            return g.sagAlle([
+              ['wichtler', 'Das Lametta auftauen? Wozu? Am Baum sieht es doch schön aus.'],
+              ['wichtler', 'Außer, jemand hier mag Glitzer ganz besonders. Dann wär’s was anderes.'],
+            ]);
+          }
           if (!g.flag('frost_schatten')) {
             await g.sag('wichtler', 'Ganz vorsichtig auftauen …');
             await frostSchmilzt(g);
@@ -296,11 +315,12 @@ const hof = {
       mit: {
         async salz(g) {
           g.nimm('salz');
+          g.gib('gluekshammer', true);
+          g.loese('eis');
           klang.surren();
           await g.sag('wichtler', 'Salz drauf … es knistert … das Eis wird matschig …');
           await g.warte(0.6);
-          g.gib('gluekshammer');
-          g.loese('eis');
+          klang.aufheben();
           await g.sag('wichtler', 'Ambosses Glückshammer! Schwer. Und im Griff ist ein … Kompass?');
           if (g.fipsDabei()) await g.sag('fips', 'Ein Hammer mit Kompass. Damit verläuft man sich nicht beim Hämmern.');
         },
@@ -486,9 +506,21 @@ const archiv = {
       },
       mit: {
         async lametta(g) {
+          const z = g.zustand;
           if (huhuLage(g).modus !== 'fliegt') {
+            // Wer das Lametta hinlegt, während Huhu zusieht, macht sie misstrauisch. Dauerklicken hilft
+            // so nie: Man muss sie in Ruhe lassen und den Moment abpassen, in dem sie nicht hinsieht.
+            z.flags.huhu_misstrauisch_bis = z.spielzeit + MISSTRAUEN();
             await g.sag('huhu', 'Huu?');
-            return g.sag('wichtler', 'Sie sieht mir genau zu. Wenn ich es jetzt hinlege, weiß sie, dass es ein Trick ist.');
+            return g.sagAlle([
+              ['wichtler', 'Sie sieht mir genau zu. Jetzt hat sie das Lametta gesehen und weiß, dass es ein Trick ist.'],
+              ['wichtler', 'Ich lass sie lieber eine Weile in Ruhe. Und leg es hin, wenn sie gerade nicht hinschaut.'],
+            ]);
+          }
+          if ((z.flags.huhu_misstrauisch_bis || 0) > z.spielzeit) {
+            z.flags.huhu_misstrauisch_bis = z.spielzeit + MISSTRAUEN();
+            await g.sag('huhu', 'Huu! Huu!');
+            return g.sag('wichtler', 'Sie fliegt einen Bogen um die Ecke. Sie hat das Lametta vorhin gesehen und traut mir nicht. Erst mal in Ruhe lassen.');
           }
           g.nimm('lametta');
           g.setze('lametta_ecke');
@@ -529,6 +561,7 @@ const archiv = {
 async function buchNehmen(g) {
   g.gib('wunschbuch_leer');
   g.gib('schlittenzeichnung', true);
+  g.gib('t_eulennest', true);
   g.loese('eule');
   await g.sagAlle([
     ['wichtler', 'Das Wunschbuch! … Moment.'],
@@ -536,7 +569,7 @@ async function buchNehmen(g) {
     ['wichtler', 'Und da steckt eine Zeichnung drin. Vom Schlitten. Mit der Kufe!'],
   ]);
   if (g.fipsDabei()) await g.sag('fips', 'Da oben. Im Nest. Da glitzert’s auch. Und es ist … dunkel.');
-  g.gib('t_eulennest');
+  klang.aufheben();
 }
 
 async function nestKlettern(g) {
@@ -756,14 +789,14 @@ async function kufeBereit(g, leise = false, gefragt = false) {
   await g.warte(2.2);
   funken = 0;
   g.setze('tasse_zurueck');
+  g.setze('hammer_bei_amboss', false);
   g.gib('kufe');
+  g.gib('gluekshammer', true);
   g.loese('kufe');
   await g.sagAlle([
     ['amboss', 'Fertig. Mit Bogen vorne. Schöner als die alte.'],
     ['amboss', 'Und den hier nimm mit. *gibt den Glückshammer zurück* Ein Glückshammer gehört dahin, wo Glück gebraucht wird.'],
   ]);
-  g.gib('gluekshammer', true);
-  g.setze('hammer_bei_amboss', false);
 }
 
 // ---------- Backstube ----------
@@ -804,7 +837,7 @@ const backstube = {
           if (g.geloest('klatsch')) return g.sag('marzipa', 'Meine Brille! Ich hol sie mir nachher. Mit einer Leiter. Und Knorz hält.');
           await g.sagAlle([
             ['marzipa', 'Huhus Nest? Was ist drin? Erzähl!'],
-            ['wichtler', 'Glitzerkram. Löffel, Knöpfe … und Fips sagt, da blitzt eine Brille.'],
+            ['wichtler', g.geloest('nest') ? 'Glitzerkram. Löffel, Knöpfe … und Fips sagt, da blitzt eine Brille.' : 'Glitzerkram. Huhu schleppt alles hoch, was glänzt. Löffel, Knöpfe, bestimmt auch Brillen.'],
             ['marzipa', 'Meine Brille! Die such ich seit Ostern! Oh, dafür bekommst du, was du willst.'],
             ['wichtler', 'Salz? Für den Brunnen.'],
             ['marzipa', 'Salz. Endlich will mal einer Salz. Hier, ein ganzer Sack.'],
@@ -894,6 +927,7 @@ const TIPPS = [
   ['tee0', (g) => !g.geloest('tee'), ['Amboss hört nicht zu. Aber er macht Pausen.', 'Seine Teetasse ist leer. Marzipa hat Tee. Schnell, bevor er kalt wird.']],
 ];
 const RAETSEL_ANZAHL = 13;
+const TIPP_PAUSE = 20; // Sekunden Spielzeit zwischen erster und zweiter Hinweisstufe
 
 async function tipp(g, wer) {
   const fipsDa = g.fipsDabei();
@@ -903,10 +937,21 @@ async function tipp(g, wer) {
   if (!t) return g.sag(sprecherId, 'Ich weiß auch nicht weiter. Schau dich nochmal überall um.');
   const [id, , texte] = t;
   const st = g.zustand.tippStufe;
-  const stufe = Math.min(st[id] || 0, texte.length - 1);
-  st[id] = (st[id] || 0) + 1;
+  const zeit = g.zustand.tippZeit || (g.zustand.tippZeit = {});
+  let stufe = Math.min(st[id] || 0, texte.length - 1);
+  // Die nächste Stufe gibt es erst nach einer Denkpause (Spielzeit). Wer schnell zweimal klickt,
+  // hört die erste Stufe noch einmal, nicht gleich die Lösung.
+  let vorweg = '';
+  if (stufe > 0 && g.zustand.spielzeit - (zeit[id] || 0) < TIPP_PAUSE) {
+    stufe -= 1;
+    vorweg = 'Lass mich noch kurz nachdenken. ';
+  } else {
+    st[id] = stufe + 1;
+    zeit[id] = g.zustand.spielzeit;
+  }
   let text = texte[stufe];
   if (typeof text === 'function') text = text(g);
+  text = vorweg + text;
   if (sprecherId === 'wichtler') text = 'Hmm … ' + text;
   await g.sag(sprecherId, text);
 }
@@ -943,17 +988,25 @@ async function mitFigur(g, figurId, item) {
 
 function takt(g) {
   const z = g.zustand;
+  const frei = !g.beschaeftigt && !g.blase && !g.auswahl;
   if (z.timer.tee && g.hat('tee_heiss')) {
     const rest = z.timer.tee - z.spielzeit;
-    if (rest < 10 && !z.timer.teeWarnung && !g.beschaeftigt && !g.blase) {
+    if (rest < 10 && !z.timer.teeWarnung && frei) {
       z.timer.teeWarnung = true;
       g.aktion(() => g.sag('wichtler', 'Der Tee dampft kaum noch. Schnell!'));
     }
-    if (rest <= 0 && !g.beschaeftigt && !g.blase) {
+    // Der Tee wird pünktlich kalt, auch mitten in einem Gespräch oder auf dem Weg.
+    // Nur die Meldung wartet, bis das Spiel frei ist.
+    if (rest <= 0) {
       g.tausche('tee_heiss', 'tee_kalt');
       delete z.timer.tee;
-      g.aktion(() => g.sag('wichtler', 'Zu spät. Der Tee ist kalt geworden.'));
+      z.timer.teeKaltMelden = true;
+      g.speichern();
     }
+  }
+  if (z.timer.teeKaltMelden && frei) {
+    delete z.timer.teeKaltMelden;
+    if (g.hat('tee_kalt')) g.aktion(() => g.sag('wichtler', 'Zu spät. Der Tee ist kalt geworden.'));
   }
 }
 
@@ -978,6 +1031,22 @@ async function intro(g) {
   g.hinweis('Kapitel 2: Wunschbuch und Kufe. Die Tür rechts führt in den Hof. Nicht weiter? Klick auf Fips.', 8);
 }
 
+// Nach dem Laden: Zustände reparieren, die ein Neuladen mitten in einer Szene (oder ein alter
+// Spielstand) halb fertig hinterlassen hat, und eine unterbrochene Schlussszene zu Ende spielen.
+async function fortsetzen(g) {
+  const z = g.zustand;
+  if (!g.geloest('mittagsschlaf') && !g.hat('lebkuchen') && !g.flag('wm_schlaeft')) g.setze('wm_schlaeft');
+  if (g.geloest('eule') && !g.geloest('klatsch') && !g.hat('t_eulennest')) g.gib('t_eulennest', true);
+  if (g.geloest('eis') && !g.hat('gluekshammer') && !g.flag('hammer_bei_amboss')) g.gib('gluekshammer', true);
+  if (g.geloest('kufe') && g.flag('hammer_bei_amboss')) { g.setze('hammer_bei_amboss', false); g.gib('gluekshammer', true); }
+  if (z.timer.tee && !g.hat('tee_heiss')) delete z.timer.tee;
+  g.speichern();
+  if (g.geloest('abschluss')) {
+    if (z.ort !== 'buero') await g.geheZu('buero', 'hof');
+    await abschlussSzene(g);
+  }
+}
+
 export const kapitel2 = {
   nummer: 2,
   titel: 'Wunschbuch und Kufe',
@@ -996,6 +1065,7 @@ export const kapitel2 = {
   takt,
   uhrschlag,
   intro,
+  fortsetzen,
 };
 
 export { huhuLage, gegenstaende, sprecher, passtNicht };

@@ -66,6 +66,7 @@ export class Spiel {
       const z = JSON.parse(localStorage.getItem(SPEICHER));
       if (!z) return null;
       const nr = z.kapitel || 1;
+      if (!this.alle[nr - 1]) return null; // Kapitel gibt es nicht (kaputter Spielstand)
       return z.flags && z.flags.kapitel_fertig && this.alle[nr] ? nr + 1 : nr;
     } catch { return null; }
   }
@@ -80,8 +81,15 @@ export class Spiel {
         this.neu(nr + 1);
         return true;
       }
+      if (!this.alle[nr - 1] || !this.alle[nr - 1].orte[z.ort]) return false;
       this.g = this.alle[nr - 1];
-      if (!this.g.orte[z.ort]) return false;
+      // Plausibel machen: unbekannte Gegenstände (alter oder von Hand geänderter Spielstand)
+      // würden sonst das Zeichnen der Leiste in jedem Bild abstürzen lassen.
+      z.inventar = (Array.isArray(z.inventar) ? z.inventar : []).filter((id, i, a) => this.g.gegenstaende[id] && a.indexOf(id) === i);
+      for (const k of ['flags', 'geloest', 'timer', 'tippStufe']) if (!z[k] || typeof z[k] !== 'object') z[k] = {};
+      for (const k of ['spielzeit', 'letzterSchlag', 'x', 'y']) if (!Number.isFinite(z[k])) z[k] = 0;
+      if (z.letzterSchlag > z.spielzeit) z.letzterSchlag = z.spielzeit;
+      if (!z.x && !z.y) { const e = this.g.orte[z.ort].eingaenge.start; z.x = e[0]; z.y = e[1]; }
       z.kapitel = nr;
       this.zustand = z;
       this.overlay = null;
@@ -147,6 +155,8 @@ export class Spiel {
 
   async sag(wer, text) {
     const dauer = OPT.schnell ? 120 + text.length * 4 : 1300 + text.length * 55;
+    // Eine noch offene Sprechblase erst beenden, sonst wartet ihr Ablauf ewig (Spiel hängt).
+    if (this.blase) this.blaseWeiter();
     await new Promise((fertig) => {
       this.blase = { wer, text, bis: performance.now() + dauer, fertig };
     });
@@ -179,6 +189,12 @@ export class Spiel {
       await warte(16);
     }
     return marke === this.laufMarke;
+  }
+
+  // Bricht einen laufenden Weg ab (und damit die Aktion, die nach dem Weg kommen sollte).
+  halt() {
+    this.laufMarke++;
+    this.wichtler.ziel = null;
   }
 
   schau(richtung) { this.wichtler.richtung = richtung; }
@@ -264,15 +280,18 @@ export class Spiel {
     this.hinweisText = null;
     if (this.overlay) { this.overlay.klick(this, x, y, ansehen); return; }
 
+    // Alles, was sofort eine Aktion startet, hält vorher einen laufenden Weg an. Sonst kämen
+    // am Ziel zwei Aktionen gleichzeitig durch (und eine davon bliebe hängen).
     const slot = this.slotBei(x, y);
     if (y >= H) {
       if (slot < 0) { this.gewaehlt = null; return; }
       const id = this.zustand.inventar[slot];
-      if (ansehen) { this.gewaehlt = null; this.aktion(() => this.ansehenGegenstand(id)); return; }
+      if (ansehen) { this.gewaehlt = null; this.halt(); this.aktion(() => this.ansehenGegenstand(id)); return; }
       if (!this.gewaehlt) { this.gewaehlt = id; return; }
       if (this.gewaehlt === id) { this.gewaehlt = null; return; }
       const a = this.gewaehlt;
       this.gewaehlt = null;
+      this.halt();
       this.aktion(() => this.kombiniere(a, id));
       return;
     }
@@ -280,12 +299,13 @@ export class Spiel {
     const f = this.treffer(x, y);
     if (ansehen) {
       this.gewaehlt = null;
-      if (f) this.aktion(() => this.ansehen(f));
+      if (f) { this.halt(); this.aktion(() => this.ansehen(f)); }
       return;
     }
     if (f && f.figur) {
       const mit = this.gewaehlt;
       this.gewaehlt = null;
+      this.halt();
       this.aktion(() => (mit ? this.g.mitFigur(this, f.figur, mit) : this.g.tipp(this, f.figur)));
       return;
     }
@@ -299,12 +319,23 @@ export class Spiel {
     this.handle(f, mit, doppelt);
   }
 
+  // Nach dem Weg: warten, bis eine Aktion, die unterwegs dazwischengekommen ist (z. B. „Der Tee
+  // wird kalt“), fertig ist. Falsch, wenn der Spieler inzwischen etwas anderes angeklickt hat.
+  async angekommen() {
+    const marke = this.laufMarke;
+    while (this.beschaeftigt || this.blase || this.auswahl) {
+      await warte(16);
+      if (marke !== this.laufMarke) return false;
+    }
+    return marke === this.laufMarke;
+  }
+
   async handle(f, mit, doppelt) {
     if (f.ausgang && !mit) {
       if (!doppelt) {
         const [gx, gy] = (typeof f.geh === 'function' ? f.geh(this) : f.geh) || this.mitte(f);
-        if (!(await this.geh(gx, gy))) return;
-      }
+        if (!(await this.geh(gx, gy)) || !(await this.angekommen())) return;
+      } else this.halt(); // ein früherer Klick auf denselben Ausgang darf nicht noch einmal wechseln
       this.aktion(async () => {
         if (f.darf && !(await f.darf(this))) return;
         await this.geheZu(f.ausgang, f.eingang || this.zustand.ort);
@@ -313,8 +344,10 @@ export class Spiel {
     }
     if (f.geh) {
       const [gx, gy] = typeof f.geh === 'function' ? f.geh(this) : f.geh;
-      if (!(await this.geh(gx, gy))) return;
+      if (!(await this.geh(gx, gy)) || !(await this.angekommen())) return;
     }
+    // Gegenstand unterwegs verloren oder verwandelt (heißer Tee ist kalt geworden): nichts tun.
+    if (mit && !this.hat(mit)) return;
     if (f.blick) this.schau(f.blick);
     else this.schauZu(f);
     this.aktion(async () => {
