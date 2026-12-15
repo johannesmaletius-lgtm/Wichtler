@@ -149,7 +149,6 @@ beim Bot zufällig gelöst worden, belastbar ist der gezielte Dauerklick-Angriff
 - `python3 baukasten/werkzeuge/abhaengigkeiten.py design/kapitel-1.json … kapitel-4.json`: in Ordnung.
 - `python3 tools/sternenkarte.py`: OK (genau eine Lösung).
 
-
 ## 15. Dezember 2026: Kapitel 2 (Wunschbuch und Kufe)
 
 ### Umfang
