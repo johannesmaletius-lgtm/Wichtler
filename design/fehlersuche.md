@@ -45,7 +45,7 @@ jede Lücke zu. Neue Läufe kommen oben dazu.
 | niedrig | Backstube / `klatsch` | Wichtler sagt „Fips sagt, da blitzt eine Brille“, obwohl Fips noch gar nicht im Nest war. | behoben |
 | niedrig | Engine, Laden | Spielstand mit unbekanntem Gegenstand lässt das Zeichnen in jedem Bild abstürzen; Spielstand mit Kapitel 9 wirft Fehler im Titel. | behoben |
 | niedrig | Engine | `localStorage` und `window.wichtler` per Entwicklerkonsole ändern; zwei Tabs mit demselben Spielstand (der zuletzt speichernde gewinnt). | offen (bewusst) |
-| mittel | alle Kapitel / URL | `?kapitel=4` springt für jeden ans Ende, `?uhr=1` lässt Huhu fast ständig fliegen, `?debug` zeigt alle Klickflächen. | offen (Design-Entscheidung, betrifft alle Kapitel) |
+| mittel | alle Kapitel / URL | `?kapitel=4` springt für jeden ans Ende, `?uhr=1` lässt Huhu fast ständig fliegen, `?debug` zeigt alle Klickflächen. | behoben (Schalter nur noch auf localhost) |
 | Verdacht | Büro / `mittagsschlaf` | Der blinde Bot gibt den Lebkuchen nach 12 Versuchen (von 82 Möglichkeiten, 15 %). Er probiert den neuesten Gegenstand zuerst. Der Hinweis aus dem Gespräch („ich schlafe erst nach dem Essen“) wird nie gebraucht. | offen (Design-Entscheidung) |
 
 ### Was geändert wurde
@@ -64,6 +64,13 @@ jede Lücke zu. Neue Läufe kommen oben dazu.
 - `laden`/`gespeichertesKapitel`: Kapitel und Ort müssen existieren; unbekannte und doppelte
   Gegenstände fliegen raus; fehlende Felder bekommen Standardwerte. Bei Unsinn startet das Spiel
   sauber neu.
+
+- **URL-Schalter** (`?kapitel`, `?uhr`, `?debug`, `?schnell`) wirken nur noch, wenn die Seite von
+  `localhost`, `127.0.0.1` oder `::1` kommt (`TESTRECHNER` in `spiel.js`). Auf der veröffentlichten
+  Seite werden sie ignoriert. Kapitel 2 und 3 lesen `?schnell` jetzt über `OPT`, nicht mehr selbst
+  aus der URL. Geprüft mit einem fremden Hostnamen, der auf denselben Server zeigt
+  (`wichtler.test`): Kapitel 1, Uhr 90, kein Debug. Auf `127.0.0.1` und `localhost` wirken die
+  Schalter wie bisher.
 
 **Kapitel 2 (`src/story/kapitel2.js`)**
 
@@ -159,9 +166,6 @@ Prüfwerkzeuge:
   Browser-Einzelspielerspiel nicht verhindern. Abgesichert ist nur, dass Unsinn beim Laden nichts
   kaputt macht.
 - **Zwei Tabs:** Jeder Tab spielt für sich, der zuletzt speichernde gewinnt. Kein Vorteil.
-- **URL-Schalter** (`?kapitel`, `?uhr`, `?debug`, `?schnell`): betreffen alle Kapitel. Vorschlag: nur
-  auf `localhost`/`127.0.0.1` wirken lassen; die Tests laufen dort ohnehin. Das ist eine
-  Entscheidung für das ganze Spiel und wartet auf Rückmeldung.
 - **`mittagsschlaf`:** Vorschlag: Der Weihnachtsmann schläft nach dem Lebkuchen nur ein, wenn
   Wichtler ihn vorher nach der Wärmflasche gefragt hat; sonst isst er ihn nicht, sondern legt ihn
   beiseite („Den ess ich nach der Arbeit. Was willst du eigentlich, Wichtler?“). Das ist ein

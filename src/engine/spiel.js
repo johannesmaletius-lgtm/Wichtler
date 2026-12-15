@@ -7,7 +7,11 @@ import { klang } from './klang.js';
 const SPEICHER = 'wichtler-spielstand-1';
 const SLOT = 18;
 
-const params = new URLSearchParams(location.search);
+// Test-Schalter in der URL wirken nur auf dem eigenen Rechner (localhost). Auf der
+// veröffentlichten Seite werden sie ignoriert, damit niemand per URL ein Kapitel überspringt,
+// die Uhr verstellt oder sich die Klickflächen anzeigen lässt.
+export const TESTRECHNER = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname);
+export const params = new URLSearchParams(TESTRECHNER ? location.search : '');
 export const OPT = {
   uhr: Number(params.get('uhr')) || 90,           // Sekunden zwischen zwei Uhrschlägen
   schnell: params.has('schnell'),                  // Texte laufen schneller (Tests)

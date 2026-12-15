@@ -403,7 +403,7 @@ async function frostGeht(g) {
   }
   frostGang = null;
 }
-const OPT_SCHNELL = () => new URLSearchParams(location.search).has('schnell');
+const OPT_SCHNELL = () => OPT.schnell;
 
 // ---------- Archiv ----------
 
