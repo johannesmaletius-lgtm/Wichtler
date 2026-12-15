@@ -16,6 +16,7 @@ const warte = (ms) => new Promise((r) => setTimeout(r, OPT.schnell ? Math.min(ms
 const KAKAO_SEKUNDEN = 30;
 const LINSE_SEKUNDEN = 75;
 const RAETSEL_ANZAHL = 13;
+const TIPP_PAUSE = 20; // Sekunden Spielzeit zwischen zwei Hinweisstufen
 
 // ---------- Die Sternenkarte ----------
 // Raster 5 × 5, x nach rechts, y nach unten. Start Eisinsel unten links, Ziel Nordpol oben rechts.
@@ -415,8 +416,8 @@ async function hufeisenSuchen(g, i) {
 }
 
 async function beschlagen(g) {
-  g.loese('beschlagen');
   g.setze('hufeisen_bei_brummbart', false);
+  g.loese('beschlagen');
   await g.sag('wichtler', 'Polka steht still und lauscht. Jetzt!');
   await g.sag('brummbart', 'Halt sie so. Und gib mir mal den Hammer da.');
   klang.uhrschlag();
@@ -445,15 +446,17 @@ async function wmGespraech(g) {
 }
 
 async function kakaoBringen(g) {
+  // erst den Zustand ganz ändern, dann reden: Neu laden mitten im Gespräch verliert sonst den Kakao
   g.nimm('kakao_heiss');
   delete g.zustand.timer.kakao;
+  g.gib('zuegel', true);
+  g.loese('kakao');
   await g.sagAlle([
     ['weihnachtsmann', '*trinkt, schließt die Augen* Ahh.'],
     ['weihnachtsmann', '… Wichtler. Ich kann die Zügel heute Nacht nicht mehr halten. Meine Hände sind zu kalt.'],
     ['weihnachtsmann', '*reicht sie ihm* Bring uns nach Hause.'],
   ]);
-  g.gib('zuegel');
-  g.loese('kakao');
+  klang.aufheben();
   if (g.fipsDabei()) await g.sag('fips', 'Du lenkst den Schlitten! DU!');
   await g.sag('wichtler', 'Ich … lenke den Schlitten.');
 }
@@ -466,7 +469,7 @@ async function sommerwichtel(g) {
 // ---------- Route: Schlitten und Sternenkarte ----------
 
 async function schlittenBenutzen(g) {
-  if (g.geloest('route')) return;
+  if (g.geloest('route')) return g.geheZu('flug', 'start');
   if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Wohin denn, Wichtler? Ohne Kompass fliegen wir im Kreis. Und mit diesen Händen halt ich die Zügel nicht mehr lange. *zittert*');
   if (!g.geloest('beschlagen')) return g.sag('wichtler', 'Polka hinkt. Mit drei Hufeisen fliegt sie keine Meile.');
   if (!g.flag('leuchtfeuer')) return g.sag('wichtler', 'Da draußen ist es stockdunkel. Polka fliegt nicht ins Dunkle. Wir brauchen vorne ein Licht.');
@@ -674,8 +677,11 @@ async function losfliegen(g, ov) {
   }[meldung];
   for (const [wer, text] of texte) await g.sag(wer === 'fips' && !g.fipsDabei() ? 'wichtler' : wer, text);
   if (meldung === 'sommer') g.setze('sommer_tipp');
-  await g.sag('wichtler', 'Zurück zur Insel. Nochmal.');
+  // Zurück auf die Insel heißt: Der Weg muss neu gelegt werden. So ist Raten teurer als Nachdenken.
+  ov.weg = [START];
+  ov.speichereWeg();
   ov.schlittenBei = null;
+  await g.sag('wichtler', 'Zurück zur Insel. Den Weg muss ich neu legen.');
 }
 
 async function heimflug(g) {
@@ -1068,15 +1074,16 @@ async function fernrohrGucken(g) {
     return;
   }
   himmelZeigen(g);
+  const neu = !g.hat('t_sternbilder');
+  if (neu) {
+    g.gib('t_sternbilder', true);
+    g.loese('fernrohr');
+  }
   await g.sagAlle([
     ['wichtler', 'Sterne! Hunderte! Und da … ein Sternbild wie eine Glocke. Aber kopfüber!'],
     ['wichtler', 'Eine Tanne, eine Mütze … und ein Schlitten. Ganz oben rechts.'],
   ]);
-  if (!g.hat('t_sternbilder')) {
-    g.gib('t_sternbilder');
-    g.loese('fernrohr');
-    if (g.fipsDabei()) await g.sag('fips', 'Merk dir, wie die Glocke steht!');
-  }
+  if (neu && g.fipsDabei()) await g.sag('fips', 'Merk dir, wie die Glocke steht!');
 }
 
 function himmelZeigen(g) {
@@ -1217,10 +1224,16 @@ async function tipp(g, wer) {
   if (!t) return g.sag(sprecherId, 'Ich weiß auch nicht weiter. Schau dich nochmal überall um.');
   const [id, , texte] = t;
   const st = g.zustand.tippStufe;
-  const stufe = Math.min(st[id] || 0, texte.length - 1);
-  st[id] = (st[id] || 0) + 1;
+  const zeit = g.zustand.tippZeit || (g.zustand.tippZeit = {});
+  const n = st[id] || 0;
+  // Die nächste Stufe gibt es erst nach einer kurzen Denkpause, sonst holt man sich mit zwei
+  // schnellen Klicks gleich die Lösung. Davor wird die letzte Stufe wiederholt.
+  const zuFrueh = n > 0 && n < texte.length && g.zustand.spielzeit - (zeit[id] || 0) < TIPP_PAUSE;
+  const stufe = zuFrueh ? n - 1 : Math.min(n, texte.length - 1);
+  if (!zuFrueh) { st[id] = n + 1; zeit[id] = g.zustand.spielzeit; }
   let text = texte[stufe];
   if (typeof text === 'function') text = text(g);
+  if (zuFrueh) text = (sprecherId === 'fips' ? 'Denk erst mal kurz drüber nach. ' : 'Erst mal nachdenken. ') + text;
   if (sprecherId === 'wichtler') text = 'Hmm … ' + text;
   await g.sag(sprecherId, text);
 }
@@ -1278,16 +1291,17 @@ async function mitFigur(g, figurId, item) {
 
 // ---------- Takt ----------
 
+// Die Zeit läuft nach Spielzeit ab, egal ob gerade jemand redet oder eine Auswahl offen ist.
+// Die Sätze dazu reihen sich hinter die laufende Aktion (g.aktion wartet).
 function takt(g) {
   const z = g.zustand;
-  const frei = !g.beschaeftigt && !g.blase && !g.auswahl;
   if (z.timer.kakao && g.hat('kakao_heiss')) {
     const rest = z.timer.kakao - z.spielzeit;
-    if (rest < 8 && !z.timer.kakaoWarnung && frei && !g.overlay) {
+    if (rest < 8 && !z.timer.kakaoWarnung) {
       z.timer.kakaoWarnung = true;
-      g.aktion(() => g.sag('wichtler', 'Der Kakao dampft kaum noch. Schnell!'));
+      g.aktion(() => (g.hat('kakao_heiss') ? g.sag('wichtler', 'Der Kakao dampft kaum noch. Schnell!') : null));
     }
-    if (rest <= 0 && frei) {
+    if (rest <= 0) {
       g.tausche('kakao_heiss', 'kakao_kalt');
       delete z.timer.kakao;
       g.aktion(() => g.sag('wichtler', 'Zu spät. Der Kakao ist kalt geworden. Oben schwimmt Eis.'));
@@ -1295,7 +1309,7 @@ function takt(g) {
   }
   if (z.timer.linse && g.flag('linse_drin')) {
     const rest = z.timer.linse - z.spielzeit;
-    if (rest <= 0 && frei) {
+    if (rest <= 0) {
       g.setze('linse_drin', false);
       delete z.timer.linse;
       if (g.overlay && g.overlay.art === 'himmel') g.overlay = null;
@@ -1318,9 +1332,14 @@ async function intro(g) {
 }
 
 // Nach dem Laden mitten in einer Zwischenszene: Szene neu abspielen.
+// Halbe Zustände nach dem Neuladen reparieren.
 async function fortsetzen(g) {
   const o = g.zustand.ort;
-  if (o === 'flug' || o === 'nordpol') await g.ort.betreten(g);
+  if (o === 'flug' || o === 'nordpol') return g.ort.betreten(g);
+  // Brummbart ist nach dem Beschlagen nicht mehr reingegangen: sonst bekommt man den Reim nie.
+  if (g.flag('brummbart_draussen') && !g.flag('hufeisen_bei_brummbart') && !g.flag('abschied')) g.setze('brummbart_draussen', false);
+  if (g.geloest('route')) return g.geheZu('flug', 'start');
+  if (o === 'nebel' && g.geloest('landung')) return g.geheZu('eisinsel', 'landung');
 }
 
 export const kapitel4 = {
