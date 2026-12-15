@@ -164,7 +164,7 @@ const ANGRIFFE = {
     await p.ev(() => { const g = window.wichtler; const alt = g.sag.bind(g); window.T = []; g.sag = (w, t) => { window.T.push(t); return alt(w, t); }; });
     for (let i = 0; i < 2; i++) { await p.klick('fips'); await p.ruhig(); }
     const t = await p.ev(() => window.T);
-    return [!t.some((s) => s.includes('Gib mir die Laterne')), t.join(' / ')];
+    return [!t.some((s) => s.includes('Give me the lantern')), t.join(' / ')];
   },
   // Rechtsklick, während Wichtler zu einer Fläche läuft: das Spiel darf nicht hängen bleiben
   async ansehenImLaufen(b) {

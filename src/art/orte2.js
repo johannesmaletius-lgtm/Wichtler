@@ -68,7 +68,7 @@ function hof() {
   tuer(x, ...L.tuerBuero);
   tuer(x, ...L.tuerBackstube, '#8a5a32', '#6a4228', '#a06e44');
   R(x, '#e8dcc0', L.tuerBuero[0] + 1, L.tuerBuero[1] - 9, 24, 7);
-  pixelTextMitte(x, 'BÜRO', L.tuerBuero[0] + 13, L.tuerBuero[1] - 8, '#8a2a2a');
+  pixelTextMitte(x, 'OFFICE', L.tuerBuero[0] + 13, L.tuerBuero[1] - 8, '#8a2a2a');
   // Backstuben-Schild: Brezel
   R(x, '#3a2416', L.tuerBackstube[0] + 12, L.tuerBackstube[1] - 14, 2, 4);
   kreis(x, '#c8a060', L.tuerBackstube[0] + 13, L.tuerBackstube[1] - 6, 4);
@@ -92,7 +92,7 @@ function hof() {
   R(x, '#5a3a22', L.tuerArchiv[0] + 4, L.tuerArchiv[1] + 8, L.tuerArchiv[2] - 8, L.tuerArchiv[3] - 8);
   for (let i = L.tuerArchiv[0] + 8; i < L.tuerArchiv[0] + L.tuerArchiv[2] - 4; i += 5) R(x, '#3e2616', i, L.tuerArchiv[1] + 8, 1, L.tuerArchiv[3] - 8);
   R(x, '#e8dcc0', tx + 7, ty + 52, 40, 8);
-  pixelTextMitte(x, 'ARCHIV', tx + 27, ty + 54, '#3a3550');
+  pixelTextMitte(x, 'ARCHIVE', tx + 27, ty + 54, '#3a3550');
   R(x, '#2a2a3a', tx + 20, ty + 26, 12, 16); R(x, '#ffe08a', tx + 22, ty + 28, 8, 12); R(x, '#2a2a3a', tx + 25, ty + 26, 2, 16);
   // Schatten des Turms, schräg auf dem Schnee
   for (let j = 0; j < 30; j++) {

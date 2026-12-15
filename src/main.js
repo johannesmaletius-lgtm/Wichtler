@@ -136,7 +136,7 @@ function zeichneDebug() {
   const [x1, y1, x2, y2] = spiel.ort.laufen;
   ctx.strokeStyle = 'rgba(255,200,0,0.8)';
   ctx.strokeRect((ox + x1 * s) * dpr, (oy + y1 * s) * dpr, (x2 - x1) * s * dpr, (y2 - y1) * s * dpr);
-  text(`Uhr: ${Math.round(OPT.uhr - spiel.seitSchlag())} s`, W - 4, 10, { ausrichtung: 'right', groesse: 6 });
+  text(`Clock: ${Math.round(OPT.uhr - spiel.seitSchlag())} s`, W - 4, 10, { ausrichtung: 'right', groesse: 6 });
 }
 
 // ---------- Titel und Ende ----------
@@ -155,28 +155,28 @@ function zeichneTitel() {
   text('Wichtler', W / 2, 62, { groesse: 30, farbe: '#ffe08a' });
   const nr = spiel.gespeichertesKapitel() || START_KAPITEL;
   const k = spiel.alle[nr - 1];
-  text(`Kapitel ${k.nummer}: ${k.titel}`, W / 2, 80, { groesse: 8, farbe: '#f4efe6' });
+  text(`Chapter ${k.nummer}: ${k.titel}`, W / 2, 80, { groesse: 8, farbe: '#f4efe6' });
   if (spiel.hatSpielstand()) {
-    knopf('weiter', 'Weiterspielen', 112);
-    knopf('neu', 'Neues Spiel', 130);
+    knopf('weiter', 'Continue', 112);
+    knopf('neu', 'New game', 130);
   } else {
-    knopf('neu', 'Spiel beginnen', 118);
+    knopf('neu', 'Start game', 118);
   }
-  text('Klick: gehen, benutzen, reden · Rechtsklick (oder lange drücken): ansehen', W / 2, 168, { groesse: 5.5, farbe: '#c8bca8', fett: false });
-  text('Nicht weiter? Klick auf Wichtler oder Fips. · Taste M: Ton aus/an', W / 2, 177, { groesse: 5.5, farbe: '#c8bca8', fett: false });
+  text('Click: walk, use, talk · Right-click (or long press): look', W / 2, 168, { groesse: 5.5, farbe: '#c8bca8', fett: false });
+  text('Stuck? Click on Wichtler or Fips. · M key: sound on/off', W / 2, 177, { groesse: 5.5, farbe: '#c8bca8', fett: false });
 }
 
 function zeichneEnde() {
   knoepfe.length = 0;
   kasten(0, 0, W, H + BAR, 'rgba(10,8,16,0.82)');
   const e = spiel.endeDaten || {};
-  text(e.titel || `Ende von Kapitel ${spiel.g.nummer}`, W / 2, 50, { groesse: 16, farbe: '#ffe08a' });
+  text(e.titel || `End of chapter ${spiel.g.nummer}`, W / 2, 50, { groesse: 16, farbe: '#ffe08a' });
   (e.zeilen || []).forEach((z, i) => text(z, W / 2, 74 + i * 11, { groesse: 7, farbe: '#f4efe6', fett: false }));
   const n = spiel.naechstes();
   if (n) {
-    knopf('naechstes', `Weiter: Kapitel ${n.nummer}`, 150);
-    knopf('nochmal', 'Nochmal von vorn', 166);
-  } else knopf('nochmal', 'Nochmal von vorn', 160);
+    knopf('naechstes', `Next: Chapter ${n.nummer}`, 150);
+    knopf('nochmal', 'Start over', 166);
+  } else knopf('nochmal', 'Start over', 160);
 }
 
 // ---------- Schleife ----------
@@ -221,7 +221,7 @@ async function starten(neu, nummer = START_KAPITEL) {
   spiel.modus = 'spiel';
   if (!spiel.zustand.flags.intro_gesehen) spiel.aktion(() => spiel.g.intro(spiel));
   else {
-    spiel.hinweis('Willkommen zurück!', 3);
+    spiel.hinweis('Welcome back!', 3);
     if (spiel.g.fortsetzen) spiel.aktion(() => spiel.g.fortsetzen(spiel));
   }
 }
@@ -262,7 +262,7 @@ function klicke(x, y) {
 }
 
 addEventListener('keydown', (e) => {
-  if (e.key === 'm' || e.key === 'M') spiel.hinweis(stummSchalten() ? 'Ton aus' : 'Ton an', 2);
+  if (e.key === 'm' || e.key === 'M') spiel.hinweis(stummSchalten() ? 'Sound off' : 'Sound on', 2);
   if (e.key === 'Escape') { spiel.gewaehlt = null; if (spiel.overlay && !spiel.beschaeftigt && !spiel.blase) spiel.overlay = null; }
   if (e.key === ' ' && spiel.blase) spiel.blaseWeiter();
 });

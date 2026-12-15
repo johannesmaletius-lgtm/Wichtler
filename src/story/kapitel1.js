@@ -42,35 +42,35 @@ function knorzWeg(g) {
 async function erwischt(g, satz) {
   const amTisch = knorzLage(g).modus === 'sitzt';
   g.zustand.flags.erwischt = Math.round(g.zustand.spielzeit * 10) / 10;
-  if (!amTisch) return g.sag('knorz', 'Ich seh dich, Wichtler! Finger weg! Heute hab ich Augen im Hinterkopf.');
+  if (!amTisch) return g.sag('knorz', 'I see you, Wichtler! Hands off! Today I have eyes in the back of my head.');
   await g.sag('knorz', satz);
-  await g.sag('knorz', 'Dich behalte ich im Auge. Auch nachher beim Stempeln.');
+  await g.sag('knorz', 'I\'m keeping an eye on you. Later, while I clock in, too.');
 }
 
 // ---------- Gegenstände und Themen ----------
 
 const gegenstaende = {
-  staubwedel: { name: 'Staubwedel', symbol: 'staubwedel', ansehen: 'Knorz staubt damit jeden Morgen die Socken ab. Einzeln. Weich und federig.' },
-  zuckerstange: { name: 'Zuckerstange', symbol: 'zuckerstange', ansehen: 'Eine Zuckerstange mit Haken. Zum Essen zu schade, zum Angeln genau richtig.' },
-  kurbel: { name: 'Spieluhr-Kurbel', symbol: 'kurbel', ansehen: 'Eine kleine Messingkurbel. Sie passt in alles, was ein kleines Loch hat und sich drehen will.' },
-  maus: { name: 'Blechmaus', symbol: 'maus', ansehen: 'Eine Aufziehmaus aus Blech. An der Seite ist ein Loch für eine Kurbel.' },
-  maus_auf: { name: 'Aufgezogene Blechmaus', symbol: 'maus_auf', ansehen: 'Sie surrt in meiner Hand. Sie will laufen. Irgendwohin, wo sie jemanden erschrecken kann.' },
-  fips: { name: 'Fips', symbol: 'fips', ansehen: 'Fips. Mein bester Freund. Klein genug für jedes Loch, mutig genug für fast jedes.' },
-  kellerschluessel: { name: 'Kellerschlüssel', symbol: 'kellerschluessel', ansehen: '„KELLER“ steht auf dem Anhänger. In Knorz-Schrift, also sehr ordentlich.' },
-  formular: { name: 'Leeres Formular', symbol: 'formular', ansehen: '„Passierschein, Typ W. Genehmigt durch: ____.“ Fehlt nur der Stempel.' },
-  formular_gestempelt: { name: 'Gestempeltes Formular', symbol: 'formular_gestempelt', ansehen: 'Gestempelt! Der Stern sieht fast echt aus. Und er riecht ein bisschen nach Lebkuchen.' },
-  passierschein: { name: 'Passierschein', symbol: 'passierschein', ansehen: 'Ein echter Passierschein, von Knorz abgezeichnet. Ich bin jetzt offiziell jemand.' },
-  zimtstange: { name: 'Zimtstange', symbol: 'zimtstange', ansehen: 'Marzipas letzte Zimtstange. Riecht nach Weihnachten.' },
-  teig: { name: 'Weicher Teig', symbol: 'teig', ansehen: 'Weicher Lebkuchenteig. Man kann alles Mögliche hineindrücken.' },
-  teigstempel_weich: { name: 'Weicher Teigstempel', symbol: 'teigstempel_weich', ansehen: 'Der Abdruck von Knorz’ Stempel, in Teig. Noch ganz weich. Lange hält der nicht.' },
-  stempel: { name: 'Lebkuchenstempel', symbol: 'stempel', ansehen: 'Mein eigener Stempel. Aus Lebkuchen, hart gebacken. Der Stern ist perfekt.' },
-  teigreste: { name: 'Teigreste', symbol: 'teigreste', ansehen: 'Klebrige Teigreste. Marzipa sagt, Teig ist das beste Flickzeug.' },
-  lebkuchen: { name: 'Krummer Lebkuchen', symbol: 'lebkuchen', ansehen: 'Zu krumm für den Verkauf. Ich heb ihn für jemanden auf, der krumme mag.' },
-  laterne: { name: 'Laterne', symbol: 'laterne', ansehen: 'Eine alte Laterne ohne Flamme. Eine Laterne ohne Flamme ist immer noch eine halbe Laterne.' },
-  t_hilferuf: { name: 'Thema: Hilferuf', symbol: 't_hilferuf', thema: true, ansehen: 'Der Weihnachtsmann braucht Hilfe. Heute noch. Von jedem, der etwas kann.' },
-  t_maus: { name: 'Thema: Knorz und die Maus', symbol: 't_maus', thema: true, ansehen: 'Knorz ist vor einer Blechmaus auf den Tisch gesprungen. Das ist die beste Geschichte des Jahres.' },
-  t_zimt: { name: 'Thema: Zimt fehlt', symbol: 't_zimt', thema: true, ansehen: 'In Marzipas Sternkeksen fehlt Zimt. Die letzte Stange liegt ganz oben im Regal.' },
-  t_bart: { name: 'Thema: Knorz’ Bart', symbol: 't_bart', thema: true, ansehen: 'Knorz kämmt seinen Bart jeden Morgen hundertmal. Wer ihn lobt, bekommt alles.' },
+  staubwedel: { name: 'Feather duster', symbol: 'staubwedel', ansehen: 'Knorz dusts the socks with it every morning. One by one. Soft and feathery.' },
+  zuckerstange: { name: 'Candy cane', symbol: 'zuckerstange', ansehen: 'A candy cane with a hook. Too good to eat, just right for fishing.' },
+  kurbel: { name: 'Music box crank', symbol: 'kurbel', ansehen: 'A small brass crank. It fits anything that has a little hole and wants to turn.' },
+  maus: { name: 'Tin mouse', symbol: 'maus', ansehen: 'A wind-up mouse made of tin. There\'s a hole in its side for a crank.' },
+  maus_auf: { name: 'Wound-up tin mouse', symbol: 'maus_auf', ansehen: 'It\'s whirring in my hand. It wants to run. Somewhere it can scare somebody.' },
+  fips: { name: 'Fips', symbol: 'fips', ansehen: 'Fips. My best friend. Small enough for any hole, brave enough for almost any.' },
+  kellerschluessel: { name: 'Cellar key', symbol: 'kellerschluessel', ansehen: 'The tag says "Cellar". In Knorz\'s handwriting, so very neat.' },
+  formular: { name: 'Blank form', symbol: 'formular', ansehen: '"Pass, type W. Approved by:" and then nothing. It just needs the stamp.' },
+  formular_gestempelt: { name: 'Stamped form', symbol: 'formular_gestempelt', ansehen: 'Stamped! The star looks almost real. And it smells a little like gingerbread.' },
+  passierschein: { name: 'Pass', symbol: 'passierschein', ansehen: 'A real pass, signed off by Knorz. Now I\'m officially somebody.' },
+  zimtstange: { name: 'Cinnamon stick', symbol: 'zimtstange', ansehen: 'Marzipa\'s last cinnamon stick. It smells like Christmas.' },
+  teig: { name: 'Soft dough', symbol: 'teig', ansehen: 'Soft gingerbread dough. You can press all kinds of things into it.' },
+  teigstempel_weich: { name: 'Soft dough stamp', symbol: 'teigstempel_weich', ansehen: 'The print of Knorz\'s stamp, in dough. Still very soft. It won\'t last long.' },
+  stempel: { name: 'Gingerbread stamp', symbol: 'stempel', ansehen: 'My very own stamp. Made of gingerbread, baked hard. The star is perfect.' },
+  teigreste: { name: 'Dough scraps', symbol: 'teigreste', ansehen: 'Sticky dough scraps. Marzipa says dough is the best thing for patching.' },
+  lebkuchen: { name: 'Crooked gingerbread', symbol: 'lebkuchen', ansehen: 'Too crooked to sell. I\'ll save it for someone who likes crooked ones.' },
+  laterne: { name: 'Lantern', symbol: 'laterne', ansehen: 'An old lantern without a flame. A lantern without a flame is still half a lantern.' },
+  t_hilferuf: { name: 'Topic: Call for help', symbol: 't_hilferuf', thema: true, ansehen: 'Santa needs help. Today. From anyone who can do something.' },
+  t_maus: { name: 'Topic: Knorz and the mouse', symbol: 't_maus', thema: true, ansehen: 'Knorz jumped onto his desk because of a tin mouse. That\'s the best story of the year.' },
+  t_zimt: { name: 'Topic: Missing cinnamon', symbol: 't_zimt', thema: true, ansehen: 'Marzipa\'s star cookies are missing cinnamon. The last stick is at the very top of the shelf.' },
+  t_bart: { name: 'Topic: Knorz\'s beard', symbol: 't_bart', thema: true, ansehen: 'Knorz combs his beard a hundred times every morning. Praise it, and he\'ll give you anything.' },
 };
 
 const sprecher = {
@@ -86,26 +86,26 @@ const sprecher = {
   },
   marzipa: { name: 'Marzipa', farbe: '#ff9fc8', pos: () => [128, 116] },
   weihnachtsmann: {
-    name: 'Weihnachtsmann', farbe: '#ff8a7e',
+    name: 'Santa', farbe: '#ff8a7e',
     pos(g) {
       if (g.zustand.ort === 'buero') return [200, 84];
       if (g.zustand.ort === 'vorzimmer') return [289, 46];
       return [263, 30];
     },
   },
-  hobel: { name: 'Hobel', farbe: '#c8b4ff', pos: () => [44, 60] },
-  feile: { name: 'Feile', farbe: '#ffc08a', pos: () => [94, 60] },
+  hobel: { name: 'Chisel', farbe: '#c8b4ff', pos: () => [44, 60] },
+  feile: { name: 'Rasp', farbe: '#ffc08a', pos: () => [94, 60] },
 };
 
 // ---------- gemeinsame Klickflächen ----------
 
 function sprachrohr(rechteck) {
   return {
-    id: 'rohr', name: 'Sprachrohr', rechteck,
-    ansehen: 'Ein Sprachrohr. Damit redet der Weihnachtsmann mit der ganzen Werkstatt. Zurückreden ist verboten.',
+    id: 'rohr', name: 'Speaking tube', rechteck,
+    ansehen: 'A speaking tube. Santa uses it to talk to the whole workshop. Talking back is not allowed.',
     async benutzen(g) {
-      await g.sag('wichtler', 'Hallo? Weihnachtsmann?');
-      await g.sag('knorz', 'Das Sprachrohr ist für Durchsagen. Nicht für Sockensortierer.');
+      await g.sag('wichtler', 'Hello? Santa?');
+      await g.sag('knorz', 'The speaking tube is for announcements. Not for sock sorters.');
     },
   };
 }
@@ -115,7 +115,7 @@ function sprachrohr(rechteck) {
 let mausLauf = null;
 
 const sockenkammer = {
-  name: 'Sockenkammer',
+  name: 'Sock room',
   hintergrund: ORTE.sockenkammer.hintergrund,
   hinten: ORTE.sockenkammer.hinten,
   laufen: [20, 150, 304, 172],
@@ -126,104 +126,104 @@ const sockenkammer = {
   },
   flaechen: [
     {
-      id: 'rolle', name: 'Geschenkpapierrolle', rechteck: [124, 96, 18, 56], geh: [134, 162], wenn: (g) => !g.flag('fips_gefunden'),
-      ansehen: 'Eine Rolle Geschenkpapier. Sie hat gerade gekichert. Papier kichert nicht. Normalerweise.',
+      id: 'rolle', name: 'Roll of wrapping paper', rechteck: [124, 96, 18, 56], geh: [134, 162], wenn: (g) => !g.flag('fips_gefunden'),
+      ansehen: 'A roll of wrapping paper. It just giggled. Paper doesn\'t giggle. Usually.',
       async benutzen(g) {
-        await g.sag('wichtler', 'Hallo?');
-        await g.sag('fips', 'Hier ist niemand. Nur Papier. Raschel.');
-        await g.sag('wichtler', 'Papier, das redet. Und kichert. Und sich von innen festhält.');
+        await g.sag('wichtler', 'Hello?');
+        await g.sag('fips', 'Nobody here. Just paper. Rustle, rustle.');
+        await g.sag('wichtler', 'Paper that talks. And giggles. And holds on from the inside.');
       },
       mit: {
         async staubwedel(g) {
           klang.kichern();
-          await g.sag('fips', 'Hihi! Nicht! Hahaha! Hör auf, hör auf!');
+          await g.sag('fips', 'Hee hee! Don\'t! Stop it, stop it, that tickles!');
           g.setze('fips_gefunden');
           g.setze('fips_dabei');
           g.fips.x = 150; g.fips.y = 164;
           g.gib('fips', true);
           g.loese('fips');
           await g.sagAlle([
-            ['fips', 'Ich hab mich nicht versteckt. Ich hab … Papier getestet.'],
-            ['wichtler', 'Fips, der Weihnachtsmann braucht Hilfe. Machst du mit?'],
-            ['fips', 'Ein Abenteuer? Ein sicheres?'],
-            ['wichtler', 'Ganz sicher. Fast.'],
-            ['fips', 'Fast ist gut. Fast ist fast ganz.'],
+            ['fips', 'I wasn\'t hiding. I was testing the paper.'],
+            ['wichtler', 'Fips, Santa needs help. Are you in?'],
+            ['fips', 'An adventure? A safe one?'],
+            ['wichtler', 'Totally safe. Almost.'],
+            ['fips', 'Almost is good. Almost is nearly all the way.'],
           ]);
           klang.aufheben();
-          g.hinweis('Fips ist jetzt dabei. Du kannst ihn wie einen Gegenstand auf Dinge anwenden.', 7);
+          g.hinweis('Fips is with you now. You can use him on things, just like an item.', 7);
         },
-        async zuckerstange(g) { await g.sag('wichtler', 'Mit der Zuckerstange reinstochern? Wer weiß, wen ich da treffe.'); },
+        async zuckerstange(g) { await g.sag('wichtler', 'Poke around in there with the candy cane? Who knows who I\'d hit.'); },
       },
     },
     {
-      id: 'wedel', name: 'Staubwedel', rechteck: [204, 44, 18, 46], geh: [212, 162], wenn: (g) => !g.flag('wedel_genommen'),
-      ansehen: 'Ein Staubwedel. Knorz staubt damit jeden Morgen die Socken ab. Einzeln.',
+      id: 'wedel', name: 'Feather duster', rechteck: [204, 44, 18, 46], geh: [212, 162], wenn: (g) => !g.flag('wedel_genommen'),
+      ansehen: 'A feather duster. Knorz dusts the socks with it every morning. One by one.',
       async benutzen(g) {
         g.setze('wedel_genommen');
         g.gib('staubwedel');
-        await g.sag('wichtler', 'Hatschi! Weich und federig. Federn kitzeln.');
+        await g.sag('wichtler', 'Achoo! Soft and feathery. Feathers tickle.');
       },
     },
     {
-      id: 'spieluhr', name: 'Kaputte Spieluhr', rechteck: [234, 104, 18, 14], geh: [240, 162],
-      ansehen: 'Eine kaputte Spieluhr. Drinnen klappert etwas. Das Loch ist zu klein für meine Hand.',
+      id: 'spieluhr', name: 'Broken music box', rechteck: [234, 104, 18, 14], geh: [240, 162],
+      ansehen: 'A broken music box. Something is rattling inside. The hole is too small for my hand.',
       async benutzen(g) {
-        if (g.geloest('kurbel')) return g.sag('wichtler', 'Leer. Sie spielt nicht mehr. Sie hat ja auch keine Kurbel mehr.');
-        await g.sag('wichtler', 'Ich krieg die Hand nicht rein. Da braucht es kleinere Finger.');
+        if (g.geloest('kurbel')) return g.sag('wichtler', 'Empty. It doesn\'t play anymore. Well, it doesn\'t have a crank anymore either.');
+        await g.sag('wichtler', 'I can\'t get my hand in. This needs smaller fingers.');
       },
       mit: {
         async fips(g) {
-          if (g.geloest('kurbel')) return g.sag('fips', 'Da ist nichts mehr drin. Nur Staub. Und ein Knopf. Willst du einen Knopf?');
-          await g.sag('fips', 'Lass mich mal. Ich pass da durch.');
-          await g.sag('fips', 'Ich seh was! Eine Kurbel … und eine Maus! Keine Angst, sie ist aus Blech.');
+          if (g.geloest('kurbel')) return g.sag('fips', 'There\'s nothing left in there. Just dust. And a button. Do you want a button?');
+          await g.sag('fips', 'Let me try. I can fit through there.');
+          await g.sag('fips', 'I see something! A crank, and a mouse! Don\'t worry, it\'s made of tin.');
           g.gib('kurbel');
           g.gib('maus', true);
           g.loese('kurbel');
         },
-        async zuckerstange(g) { await g.sag('wichtler', 'Die Zuckerstange ist zu dick für das Loch.'); },
-        async staubwedel(g) { await g.sag('wichtler', 'Der Wedel kommt nicht um die Ecke. Da braucht es Finger. Kleine Finger.'); },
+        async zuckerstange(g) { await g.sag('wichtler', 'The candy cane is too thick for the hole.'); },
+        async staubwedel(g) { await g.sag('wichtler', 'The duster won\'t go around the corner. This needs fingers. Small fingers.'); },
       },
     },
     {
-      id: 'kiste', name: 'Ausschusskiste', rechteck: [220, 116, 46, 40], geh: [240, 162],
-      ansehen: 'Die Ausschusskiste. Alles, was nicht in Ordnung ist. Ich glaub, Knorz hätte mich auch gern da drin.',
+      id: 'kiste', name: 'Reject box', rechteck: [220, 116, 46, 40], geh: [240, 162],
+      ansehen: 'The reject box. Everything that isn\'t in order. I think Knorz would like me in there too.',
       async benutzen(g) {
-        await g.sag('wichtler', ZUFALL(['Ein Kreisel ohne Spitze. Ein Teddy ohne Brummen. Und oben drauf eine kaputte Spieluhr.', 'Kaputtes Spielzeug. Alles mit dem Stempel „AUSSCHUSS“.']));
+        await g.sag('wichtler', ZUFALL(['A spinning top without a tip. A teddy bear without a growl. And on top, a broken music box.', 'Broken toys. Every one of them stamped "Reject".']));
       },
     },
     {
-      id: 'sockenberg', name: 'Sockenberg', rechteck: [12, 96, 108, 62], geh: [70, 164],
-      ansehen: 'Zweitausendvierhundert Paar Socken. Ungefähr. Ich hab bei elf aufgehört zu zählen.',
+      id: 'sockenberg', name: 'Sock mountain', rechteck: [12, 96, 108, 62], geh: [70, 164],
+      ansehen: 'Two thousand four hundred pairs of socks. Roughly. I stopped counting at eleven.',
       async benutzen(g) {
-        if (g.geloest('zuckerstange')) return g.sag('wichtler', ZUFALL(['Nur noch Socken. Rote, grüne, kratzige.', 'Eine Socke mit Loch. Eine Socke mit zwei Löchern. Eine Socke, die nur noch Loch ist.']));
-        await g.sag('wichtler', 'Wühl, wühl …');
-        await g.sag('knorz', 'Was raschelt da? Wichtler! Sag mir, dass da keine Maus ist!');
-        await g.sag('wichtler', 'Nur Socken. Und …');
+        if (g.geloest('zuckerstange')) return g.sag('wichtler', ZUFALL(['Nothing but socks. Red ones, green ones, scratchy ones.', 'A sock with a hole. A sock with two holes. A sock that is nothing but hole.']));
+        await g.sag('wichtler', 'Dig, dig, dig.');
+        await g.sag('knorz', 'What\'s rustling over there? Wichtler! Tell me that\'s not a mouse!');
+        await g.sag('wichtler', 'Just socks. And...');
         g.gib('zuckerstange');
         g.loese('zuckerstange');
-        await g.sag('wichtler', '… eine Zuckerstange! Wer versteckt denn eine Zuckerstange in einem Sockenberg?');
-        await g.sag('knorz', 'Mäuse sind gegen die Ordnung. Merk dir das.');
-        await g.sag('wichtler', 'Er hat Angst vor Mäusen. Merk ich mir.');
+        await g.sag('wichtler', 'A candy cane! Who hides a candy cane in a mountain of socks?');
+        await g.sag('knorz', 'Mice are against the rules. Remember that.');
+        await g.sag('wichtler', 'He\'s scared of mice. I\'ll remember that.');
       },
       mit: {
-        async staubwedel(g) { await g.sag('wichtler', 'Den Sockenberg abstauben? Dann staubt er nur woanders.'); },
-        async maus_auf(g) { await g.sag('wichtler', 'Im Sockenberg bleibt die Maus nur stecken. Sie braucht freie Bahn. Und jemanden, der kreischt.'); },
+        async staubwedel(g) { await g.sag('wichtler', 'Dust the sock mountain? Then the dust just goes somewhere else.'); },
+        async maus_auf(g) { await g.sag('wichtler', 'In the sock mountain, the mouse would just get stuck. It needs a clear path. And somebody who screams.'); },
       },
     },
-    { id: 'regal', name: 'Sockenregal', rechteck: [12, 20, 98, 60], ansehen: 'Sockenkisten. Sortiert nach Farbe, Größe und Geruch. Knorz’ ganzer Stolz.' },
-    { id: 'fenster', name: 'Fenster', rechteck: [147, 25, 52, 44], ansehen: 'Draußen schneit es. Heute Nacht muss der Schlitten fliegen. Mit oder ohne Socken.' },
+    { id: 'regal', name: 'Sock shelf', rechteck: [12, 20, 98, 60], ansehen: 'Sock boxes. Sorted by color, size and smell. Knorz\'s pride and joy.' },
+    { id: 'fenster', name: 'Window', rechteck: [147, 25, 52, 44], ansehen: 'It\'s snowing outside. Tonight the sleigh has to fly. With or without socks.' },
     sprachrohr([256, 34, 14, 18]),
     {
-      id: 'tuer', name: 'Vorzimmer', rechteck: [274, 46, 36, 80], geh: [290, 158], ausgang: 'vorzimmer', eingang: 'sockenkammer',
+      id: 'tuer', name: 'Front office', rechteck: [274, 46, 36, 80], geh: [290, 158], ausgang: 'vorzimmer', eingang: 'sockenkammer',
       async darf(g) {
         if (g.geloest('socken_weg')) return true;
-        await g.sag('knorz', ZUFALL(['Socken, Wichtler. Die laufen nicht von allein weg.', 'Wohin, Wichtler? Die Socken sortieren sich nicht von allein.']));
+        await g.sag('knorz', ZUFALL(['Socks, Wichtler. They won\'t walk away on their own.', 'Where are you going, Wichtler? The socks won\'t sort themselves.']));
         return false;
       },
       mit: {
         async maus_auf(g) {
           g.schau('rechts');
-          await g.sag('wichtler', 'Lauf, kleine Maus. Lauf zu Knorz.');
+          await g.sag('wichtler', 'Run, little mouse. Run to Knorz.');
           // Erst den Zustand, dann Lauf und Geschrei: Wer mittendrin neu lädt, verliert die Maus nicht.
           g.nimm('maus_auf');
           g.gib('t_maus', true);
@@ -234,14 +234,14 @@ const sockenkammer = {
           mausLauf = null;
           klang.piep();
           await g.sagAlle([
-            ['knorz', 'EINE MAUS! EINE MAUS!'],
-            ['knorz', 'Wichtler! Tu was! Nein, tu nichts! Bleib, wo du bist!'],
-            ['wichtler', 'Ich bleib, wo ich bin. Und wo ich bin, ist gleich woanders.'],
+            ['knorz', 'A mouse! A mouse!'],
+            ['knorz', 'Wichtler! Do something! No, don\'t do anything! Stay where you are!'],
+            ['wichtler', 'I\'ll stay where I am. And where I am is about to be somewhere else.'],
           ]);
           klang.aufheben();
-          if (g.flag('fips_dabei')) await g.sag('fips', 'Jetzt aber schnell!');
+          if (g.flag('fips_dabei')) await g.sag('fips', 'Now, quick!');
         },
-        async maus(g) { await g.sag('wichtler', 'Die Maus will nicht. Sie ist aus Blech, und Blech hat keine Lust. Sie braucht Schwung.'); },
+        async maus(g) { await g.sag('wichtler', 'The mouse won\'t go. It\'s made of tin, and tin isn\'t in the mood. It needs a wind-up.'); },
       },
     },
   ],
@@ -250,7 +250,7 @@ const sockenkammer = {
 // ---------- Vorzimmer ----------
 
 const vorzimmer = {
-  name: 'Vorzimmer',
+  name: 'Front office',
   hintergrund: ORTE.vorzimmer.hintergrund,
   laufen: [16, 150, 312, 172],
   eingaenge: { sockenkammer: [30, 158, 'rechts'], werkstatt: [302, 160, 'links'], start: [160, 160, 'rechts'] },
@@ -283,91 +283,91 @@ const vorzimmer = {
     if (g.geloest('socken_weg') && !g.flag('knorz_nach_maus')) {
       g.setze('knorz_nach_maus');
       await g.sagAlle([
-        ['knorz', 'Sie ist noch hier. Irgendwo. Unter dem Schrank. Ich spüre es.'],
-        ['knorz', 'Ich behalte den Boden im Auge. Den ganzen Boden.'],
-        ['fips', 'Dann behält er uns nicht im Auge.'],
+        ['knorz', 'It\'s still here. Somewhere. Under the cabinet. I can feel it.'],
+        ['knorz', 'I\'m keeping my eyes on the floor. The whole floor.'],
+        ['fips', 'Then he\'s not keeping his eyes on us.'],
       ]);
     }
   },
   flaechen: [
     {
-      id: 'stempel', name: 'Knorz’ Stempel', rechteck: [184, 93, 13, 15], geh: [192, 156],
-      ansehen: 'Der Stempel der Ordnung. Ein Stern, und drumherum ganz klein: „Genehmigt“. Er ist mit einem Kettchen am Tisch festgemacht.',
+      id: 'stempel', name: 'Knorz\'s stamp', rechteck: [184, 93, 13, 15], geh: [192, 156],
+      ansehen: 'The Stamp of Order. A star, with tiny letters around it that say "Approved". It\'s chained to the desk.',
       async benutzen(g) {
-        if (!knorzWeg(g)) return erwischt(g, 'Finger weg. Der Stempel ist Eigentum der Ordnung.');
-        await g.sag('wichtler', 'Festgekettet. Natürlich. Ich bräuchte … einen eigenen. Einen genau wie diesen.');
+        if (!knorzWeg(g)) return erwischt(g, 'Hands off. The stamp is property of Order.');
+        await g.sag('wichtler', 'Chained down. Of course. I would need my own. One exactly like this.');
       },
       mit: {
         async teig(g) {
-          if (!knorzWeg(g)) return erwischt(g, 'Wichtler. Was. Machst. Du. Mit. Teig.');
+          if (!knorzWeg(g)) return erwischt(g, 'Wichtler. What. Are. You. Doing. With. Dough.');
           g.tausche('teig', 'teigstempel_weich');
           g.zustand.timer.teig = g.zustand.spielzeit + 80;
           g.zustand.timer.teigWarnung = false;
           g.loese('abdruck');
-          await g.sag('wichtler', 'Drück … und hoch. Ein perfekter Abdruck. Jetzt muss er hart werden, bevor er zerläuft!');
+          await g.sag('wichtler', 'Press, and lift. A perfect print. Now it has to get hard before it melts away!');
         },
         async formular(g) {
-          if (!knorzWeg(g)) return erwischt(g, 'Finger weg von meinem Stempel. Und von meinen Formularen.');
-          await g.sag('wichtler', 'Der Stempel ist festgekettet, und das Formular passt nicht drunter. Ich brauch einen eigenen.');
+          if (!knorzWeg(g)) return erwischt(g, 'Hands off my stamp. And off my forms.');
+          await g.sag('wichtler', 'The stamp is chained down, and the form won\'t fit under it. I need my own.');
         },
-        async teigstempel_weich(g) { await g.sag('wichtler', 'Den Abdruck hab ich schon. Jetzt muss er in den Ofen.'); },
+        async teigstempel_weich(g) { await g.sag('wichtler', 'I already have the print. Now it has to go in the oven.'); },
       },
     },
     {
-      id: 'schublade', name: 'Schublade', rechteck: [176, 116, 30, 16], geh: [191, 156],
-      ansehen: 'Knorz’ Schublade. Da drin ist alles, was er nicht herausgibt.',
+      id: 'schublade', name: 'Drawer', rechteck: [176, 116, 30, 16], geh: [191, 156],
+      ansehen: 'Knorz\'s drawer. Everything he won\'t hand out is in there.',
       async benutzen(g) {
-        if (!knorzWeg(g)) return erwischt(g, 'Finger weg von meiner Schublade!');
-        if (g.geloest('formular')) return g.sag('wichtler', 'Nur noch Büroklammern. Sortiert nach Größe.');
+        if (!knorzWeg(g)) return erwischt(g, 'Hands off my drawer!');
+        if (g.geloest('formular')) return g.sag('wichtler', 'Only paper clips. Sorted by size.');
         g.setze('schublade_offen');
-        await g.sag('wichtler', 'Schnell … keine Formulare. Nur ein Schlüssel. „KELLER“ steht auf dem Anhänger.');
+        await g.sag('wichtler', 'Quick, no forms. Just a key. The tag says "Cellar".');
         g.gib('kellerschluessel');
         g.setze('schublade_offen', false);
         g.loese('formular');
-        if (g.flag('fips_dabei')) await g.sag('fips', 'Die Formulare sind bestimmt im Keller. Knorz hebt alles im Keller auf.');
+        if (g.flag('fips_dabei')) await g.sag('fips', 'The forms must be in the cellar. Knorz keeps everything in the cellar.');
       },
     },
     {
-      id: 'knorz', name: 'Oberwichtel Knorz', geh: [168, 156],
+      id: 'knorz', name: 'Head Elf Knorz', geh: [168, 156],
       rechteck: (g) => {
         const k = knorzLage(g);
         return k.modus === 'sitzt' ? [148, 78, 30, 30] : [k.x - 8, KNORZ_Y - 38, 16, 38];
       },
-      ansehen: 'Oberwichtel Knorz. Er sieht aus, als hätte er heute schon drei Leute abgestempelt.',
+      ansehen: 'Head Elf Knorz. He looks like he\'s already stamped three people today.',
       async benutzen(g) {
-        if (knorzLage(g).modus !== 'sitzt') return g.sag('knorz', 'Nicht stören. Ich stempele.');
+        if (knorzLage(g).modus !== 'sitzt') return g.sag('knorz', 'Do not disturb. I am stamping.');
         await knorzGespraech(g);
       },
       mit: {
         async formular_gestempelt(g) { await passierscheinPruefen(g); },
-        async formular(g) { await g.sag('knorz', 'Ein leeres Formular. Das muss gestempelt werden. Von mir. Und ich stempele nichts. Heute nicht.'); },
-        async t_hilferuf(g) { await g.sag('knorz', 'Der Weihnachtsmann braucht Hilfe von Fachkräften. Du bist eine Sockenkraft.'); },
-        async t_maus(g) { await g.sag('knorz', 'Sprich. Dieses. Wort. Nicht. Aus.'); },
-        async t_bart(g) { await g.sag('knorz', 'Mein Bart geht dich nichts an. Hundert Striche. Jeden Morgen. Geht dich nichts an.'); },
-        async t_zimt(g) { await g.sag('knorz', 'Zimt ist eine Angelegenheit der Backstube. Ich bin Ordnung.'); },
-        async staubwedel(g) { await g.sag('knorz', 'Mein Staubwedel! Häng ihn zurück, wo er hingehört. Irgendwann.'); },
-        async stempel(g) { await g.sag('knorz', 'Ein Keks? Ich esse nicht im Dienst.'); },
-        async lebkuchen(g) { await g.sag('knorz', 'Ich esse nicht im Dienst. Und schon gar nichts Krummes.'); },
-        async teig(g) { await g.sag('knorz', 'Teig auf meinem Schreibtisch? Niemals.'); },
-        async fips(g) { await g.sagAlle([['fips', 'Hallo, Herr Knorz!'], ['knorz', 'Zwei Sockensortierer. Doppelte Unordnung.']]); },
-        async passierschein(g) { await g.sag('knorz', 'Ja, ja. Gestempelt ist gestempelt. Geh schon.'); },
+        async formular(g) { await g.sag('knorz', 'A blank form. That has to be stamped. By me. And I am not stamping anything. Not today.'); },
+        async t_hilferuf(g) { await g.sag('knorz', 'Santa needs help from skilled workers. You are a sock worker.'); },
+        async t_maus(g) { await g.sag('knorz', 'Do. Not. Say. That. Word.'); },
+        async t_bart(g) { await g.sag('knorz', 'My beard is none of your business. A hundred strokes. Every morning. None of your business.'); },
+        async t_zimt(g) { await g.sag('knorz', 'Cinnamon is a matter for the bakery. I am Order.'); },
+        async staubwedel(g) { await g.sag('knorz', 'My feather duster! Hang it back where it belongs. Eventually.'); },
+        async stempel(g) { await g.sag('knorz', 'A cookie? I don\'t eat on duty.'); },
+        async lebkuchen(g) { await g.sag('knorz', 'I don\'t eat on duty. And certainly nothing crooked.'); },
+        async teig(g) { await g.sag('knorz', 'Dough on my desk? Never.'); },
+        async fips(g) { await g.sagAlle([['fips', 'Hello, Mister Knorz!'], ['knorz', 'Two sock sorters. Twice the mess.']]); },
+        async passierschein(g) { await g.sag('knorz', 'Yes, yes. Stamped is stamped. Off you go.'); },
       },
-      async mitSonst(g) { await g.sag('knorz', 'Das gehört nicht auf meinen Schreibtisch.'); },
+      async mitSonst(g) { await g.sag('knorz', 'That doesn\'t belong on my desk.'); },
     },
     {
-      id: 'stempeluhr', name: 'Stempeluhr', rechteck: [48, 72, 28, 48], geh: [70, 158],
-      ansehen: 'Die Stempeluhr. Jedes Mal, wenn die große Werkstattuhr schlägt, stempelt Knorz hier seine Karte. Jedes. Mal.',
-      async benutzen(g) { await g.sag('wichtler', 'Ich hab keine Karte. Ich bin nur ein Sockensortierer.'); },
+      id: 'stempeluhr', name: 'Time clock', rechteck: [48, 72, 28, 48], geh: [70, 158],
+      ansehen: 'The time clock. Every time the big workshop clock strikes, Knorz punches his card here. Every. Single. Time.',
+      async benutzen(g) { await g.sag('wichtler', 'I don\'t have a card. I\'m just a sock sorter.'); },
     },
-    { id: 'kissen', name: 'Stempelkissen', rechteck: [168, 101, 16, 6], ansehen: 'Ein Stempelkissen. Rote Tinte. Roter als Knorz, wenn er eine Maus sieht.' },
-    { id: 'papier', name: 'Papierstapel', rechteck: [125, 97, 22, 9], ansehen: 'Formulare. Ausgefüllt, gestempelt, abgeheftet. Alle schon benutzt.' },
-    { id: 'schild', name: 'Schild', rechteck: [98, 14, 124, 23], ansehen: '„Ordnung ist das halbe Weihnachten.“ Und die andere Hälfte? Steht da nicht.' },
+    { id: 'kissen', name: 'Ink pad', rechteck: [168, 101, 16, 6], ansehen: 'An ink pad. Red ink. Redder than Knorz when he sees a mouse.' },
+    { id: 'papier', name: 'Stack of papers', rechteck: [125, 97, 22, 9], ansehen: 'Forms. Filled out, stamped, filed away. All of them already used.' },
+    { id: 'schild', name: 'Sign', rechteck: [98, 14, 124, 23], ansehen: '"Order is half of Christmas." And the other half? It doesn\'t say.' },
     {
-      id: 'buero', name: 'Büro des Weihnachtsmanns', rechteck: [228, 30, 52, 96], geh: [254, 156],
-      ansehen: 'Die Tür zum Büro. Dahinter hustet jemand sehr Wichtiges.',
+      id: 'buero', name: 'Santa\'s office', rechteck: [228, 30, 52, 96], geh: [254, 156],
+      ansehen: 'The door to the office. Somebody very important is coughing behind it.',
       async benutzen(g) {
         if (g.hat('passierschein')) return zumWeihnachtsmann(g);
-        await g.sag('knorz', 'Halt! Ohne Passierschein kommt niemand ins Büro. Nie-mand.');
+        await g.sag('knorz', 'Stop! Nobody gets into the office without a pass. Nobody. At all.');
       },
       mit: {
         async passierschein(g) { await zumWeihnachtsmann(g); },
@@ -375,71 +375,71 @@ const vorzimmer = {
       },
     },
     sprachrohr([282, 50, 14, 20]),
-    { id: 'tuerLinks', name: 'Sockenkammer', rechteck: [4, 46, 34, 80], geh: [22, 158], ausgang: 'sockenkammer', eingang: 'vorzimmer' },
-    { id: 'durchgang', name: 'Werkstatt', rechteck: [296, 42, 24, 84], geh: [310, 160], ausgang: 'werkstatt', eingang: 'vorzimmer' },
+    { id: 'tuerLinks', name: 'Sock room', rechteck: [4, 46, 34, 80], geh: [22, 158], ausgang: 'sockenkammer', eingang: 'vorzimmer' },
+    { id: 'durchgang', name: 'Workshop', rechteck: [296, 42, 24, 84], geh: [310, 160], ausgang: 'werkstatt', eingang: 'vorzimmer' },
   ],
 };
 
 async function knorzGespraech(g) {
-  await g.sag('knorz', 'Was?');
+  await g.sag('knorz', 'What?');
   for (;;) {
     const opt = [
-      ['zum', 'Ich will zum Weihnachtsmann.'],
-      ['pass', 'Was ist ein Passierschein?'],
-      ['uhr', 'Warum stempeln Sie an der Uhr?'],
+      ['zum', 'I want to see Santa.'],
+      ['pass', 'What is a pass?'],
+      ['uhr', 'Why do you clock in at the clock?'],
     ];
-    if (g.geloest('socken_weg')) opt.push(['maus', 'Ist die Maus noch da?']);
-    opt.push(['tschuess', 'Nichts. Tschüss.']);
+    if (g.geloest('socken_weg')) opt.push(['maus', 'Is the mouse still here?']);
+    opt.push(['tschuess', 'Nothing. Bye.']);
     const i = await g.waehle(opt.map((o) => o[1]));
     const k = opt[i][0];
     if (k === 'tschuess') return;
     if (k === 'zum') {
-      await g.sag('wichtler', 'Ich will zum Weihnachtsmann. Er hat um Hilfe gerufen.');
-      await g.sag('knorz', 'Ohne Passierschein: nein. Mit Passierschein: vielleicht.');
+      await g.sag('wichtler', 'I want to see Santa. He called for help.');
+      await g.sag('knorz', 'Without a pass: no. With a pass: maybe.');
     } else if (k === 'pass') {
       await g.sagAlle([
-        ['knorz', 'Ein Formular. Gestempelt. Mit meinem Stempel.'],
-        ['wichtler', 'Und wie krieg ich einen?'],
-        ['knorz', 'Gar nicht.'],
+        ['knorz', 'A form. Stamped. With my stamp.'],
+        ['wichtler', 'And how do I get one?'],
+        ['knorz', 'You don\'t.'],
       ]);
     } else if (k === 'uhr') {
       await g.sagAlle([
-        ['knorz', 'Jede Viertelstunde, wenn die große Uhr schlägt, stempele ich, dass ich da bin. Ordnung.'],
-        ['wichtler', 'Und dabei drehen Sie dem ganzen Raum den Rücken zu?'],
-        ['knorz', 'Ordnung braucht keine Augen im Hinterkopf.'],
+        ['knorz', 'Every quarter of an hour, when the big clock strikes, I clock in to show that I am here. Order.'],
+        ['wichtler', 'And while you do that, you turn your back on the whole room?'],
+        ['knorz', 'Order doesn\'t need eyes in the back of its head.'],
       ]);
     } else if (k === 'maus') {
-      await g.sag('knorz', 'Sprich. Dieses. Wort. Nicht. Aus.');
+      await g.sag('knorz', 'Do. Not. Say. That. Word.');
     }
   }
 }
 
 async function passierscheinPruefen(g) {
-  if (knorzLage(g).modus !== 'sitzt') return g.sag('knorz', 'Nicht jetzt. Ich stempele.');
+  if (knorzLage(g).modus !== 'sitzt') return g.sag('knorz', 'Not now. I am stamping.');
   await g.sagAlle([
-    ['wichtler', 'Hier. Mein Passierschein. Gestempelt.'],
-    ['knorz', 'Hm. Gestempelt. Ordnungsgemäß.'],
-    ['knorz', '*schnupper* … Das riecht nach Lebkuchen.'],
+    ['wichtler', 'Here. My pass. Stamped.'],
+    ['knorz', 'Hmm. Stamped. All in order.'],
+    ['knorz', 'Sniff, sniff. That smells like gingerbread.'],
   ]);
-  const opt = [['duft', 'Das ist der neue Weihnachtsduft für Formulare.'], ['hunger', 'Ich hab Hunger.']];
-  if (g.hat('t_bart')) opt.push(['bart', 'Ihr Bart sieht heute besonders lockig aus.']);
+  const opt = [['duft', 'That\'s the new Christmas scent for forms.'], ['hunger', 'I\'m hungry.']];
+  if (g.hat('t_bart')) opt.push(['bart', 'Your beard looks especially curly today.']);
   const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
   if (k === 'bart') {
-    await g.sag('wichtler', 'Ihr Bart sieht heute besonders lockig aus.');
-    await g.sag('knorz', '*streicht sich durch den Bart* Hundertmal. Jeden Morgen. Man sieht es, nicht wahr?');
-    await g.sag('knorz', 'Na gut. Gestempelt ist gestempelt. Geh schon.');
+    await g.sag('wichtler', 'Your beard looks especially curly today.');
+    await g.sag('knorz', 'Why, thank you. A hundred times. Every morning. You can tell, can\'t you?');
+    await g.sag('knorz', 'Oh, all right. Stamped is stamped. Off you go.');
     g.tausche('formular_gestempelt', 'passierschein');
     g.loese('passierschein');
     return;
   }
   await g.sag('wichtler', opt.find((o) => o[0] === k)[1]);
-  await g.sag('knorz', k === 'duft' ? 'Es gibt keinen neuen Duft. Ich hätte ihn genehmigt.' : 'Hier wird nicht gegessen. Hier wird gestempelt.');
-  await g.sag('knorz', 'Abgelehnt. Wegtreten.');
-  if (g.flag('fips_dabei')) await g.sag('fips', 'Wir müssen ihn ablenken. Womit er nicht rechnet.');
+  await g.sag('knorz', k === 'duft' ? 'There is no new scent. I would have approved it.' : 'There\'s no eating here. Here, we stamp.');
+  await g.sag('knorz', 'Denied. Dismissed.');
+  if (g.flag('fips_dabei')) await g.sag('fips', 'We have to distract him. With something he doesn\'t expect.');
 }
 
 async function zumWeihnachtsmann(g) {
-  await g.sag('knorz', 'Mit Passierschein. Na bitte. Aber leise. Er ist erkältet.');
+  await g.sag('knorz', 'With a pass. Well, there you go. But keep it quiet. He has a cold.');
   await g.geheZu('buero', 'vorzimmer');
 }
 
@@ -447,37 +447,37 @@ async function zumWeihnachtsmann(g) {
 
 const werkelSaetze = {
   hobel: [
-    'Knorz? Der dreht sich nur weg, wenn die große Uhr schlägt. Dann stempelt er. Wie ein Uhrwerk, nur grummeliger.',
-    'Marzipa backt heute Sternkekse. Die riecht man bis hier. Irgendwas fehlt aber, sagt sie.',
-    'Der Weihnachtsmann ist erkältet. Ausgerechnet heute.',
+    'Knorz? He only turns away when the big clock strikes. Then he clocks in. Like clockwork, only grumpier.',
+    'Marzipa is baking star cookies today. You can smell them all the way over here. But she says something is missing.',
+    'Santa has a cold. Today of all days.',
   ],
   feile: [
-    'Ich schnitz Holzpferde. Pferd Nummer 312. Nur noch 9688.',
-    'Im Keller liegen Formulare bis zum Jahr 2600. Knorz sorgt vor. Den Schlüssel hat er natürlich in seiner Schublade.',
-    'Psst. Wenn du Marzipa was Neues erzählst, schenkt sie dir alles. Sie liebt Klatsch.',
+    'I carve wooden horses. Horse number three hundred twelve. Only nine thousand six hundred eighty-eight to go.',
+    'There are forms in the cellar to last until the year twenty-six hundred. Knorz plans ahead. And of course he keeps the key in his drawer.',
+    'Hey, listen. If you tell Marzipa something new, she\'ll give you anything. She loves gossip.',
   ],
 };
 
 function werkel(id, name, rechteck) {
   return {
     id, name, rechteck, geh: [id === 'hobel' ? 60 : 108, 150],
-    ansehen: id === 'hobel' ? 'Hobel. Baut Schaukelpferde, seit es Schaukelpferde gibt.' : 'Feile. Schnitzt Holzpferde und weiß alles über alle.',
+    ansehen: id === 'hobel' ? 'Chisel. He has been building rocking horses for as long as there have been rocking horses.' : 'Rasp. She carves wooden horses and knows everything about everybody.',
     async benutzen(g) {
       const n = (g.zustand.flags[`satz_${id}`] || 0) % werkelSaetze[id].length;
       g.setze(`satz_${id}`, n + 1);
       await g.sag(id, werkelSaetze[id][n]);
     },
     mit: {
-      async t_maus(g) { await g.sag(id, 'Knorz auf dem Tisch? Das hätte ich gern gesehen!'); },
-      async t_hilferuf(g) { await g.sag(id, 'Wir haben’s gehört. Aber wir haben keinen Passierschein. Keiner hat einen.'); },
-      async lebkuchen(g) { await g.sag(id, 'Danke, aber ich hab schon drei gegessen. Heb ihn auf.'); },
+      async t_maus(g) { await g.sag(id, 'Knorz up on his desk? I would have loved to see that!'); },
+      async t_hilferuf(g) { await g.sag(id, 'We heard about it. But we don\'t have a pass. Nobody does.'); },
+      async lebkuchen(g) { await g.sag(id, 'Thanks, but I\'ve already had three. Save it.'); },
     },
-    async mitSonst(g) { await g.sag(id, 'Was soll ich damit? Ich hab genug Werkzeug.'); },
+    async mitSonst(g) { await g.sag(id, 'What would I do with that? I have enough tools.'); },
   };
 }
 
 const werkstatt = {
-  name: 'Werkstatt',
+  name: 'Workshop',
   hintergrund: ORTE.werkstatt.hintergrund,
   laufen: [12, 140, 314, 174],
   eingaenge: { vorzimmer: [20, 158, 'rechts'], backstube: [300, 158, 'links'], keller: [214, 168, 'rechts'], start: [160, 160] },
@@ -494,38 +494,38 @@ const werkstatt = {
     x.drawImage(ORTE.werkstatt.werkbankVorn(), 0, 0);
   },
   flaechen: [
-    werkel('hobel', 'Hobel', [36, 66, 18, 30]),
-    werkel('feile', 'Feile', [86, 66, 18, 30]),
+    werkel('hobel', 'Chisel', [36, 66, 18, 30]),
+    werkel('feile', 'Rasp', [86, 66, 18, 30]),
     {
-      id: 'uhr', name: 'Große Werkstattuhr', rechteck: [142, 4, 36, 106], geh: [160, 150],
+      id: 'uhr', name: 'Big workshop clock', rechteck: [142, 4, 36, 106], geh: [160, 150],
       async ansehen(g) {
-        await g.sag('wichtler', 'Die große Werkstattuhr. Alle Viertelstunde schlägt sie, und dann bleibt das Pendel kurz stehen, als müsste es nachdenken.');
-        if (g.uhrPhase() > 0.7) await g.sag('wichtler', 'Der Zeiger ist schon fast oben. Gleich schlägt sie wieder.');
-        else await g.sag('wichtler', 'Oben hängt ein kleines Glöckchen. Das macht das „kling“ nach dem „Bong“.');
+        await g.sag('wichtler', 'The big workshop clock. It strikes every quarter of an hour, and then the pendulum stops for a moment, as if it had to think.');
+        if (g.uhrPhase() > 0.7) await g.sag('wichtler', 'The hand is almost at the top. It\'s about to strike again.');
+        else await g.sag('wichtler', 'There\'s a little bell at the top. That makes the "ding" after the "bong".');
       },
-      async benutzen(g) { await g.sag('wichtler', 'Anfassen ist verboten. Steht zwar nirgends, aber es ist so.'); },
+      async benutzen(g) { await g.sag('wichtler', 'Touching it is forbidden. It doesn\'t say so anywhere, but it is.'); },
     },
-    { id: 'werkbank', name: 'Werkbank', rechteck: [16, 90, 108, 32], ansehen: 'Hammer, Feilen, Leim. Und ein Holzpferd ohne Schwanz.' },
-    { id: 'regal', name: 'Spielzeugregal', rechteck: [190, 18, 84, 62], ansehen: 'Fertiges Spielzeug. Alles geprüft und gestempelt. Sogar die Bälle.' },
+    { id: 'werkbank', name: 'Workbench', rechteck: [16, 90, 108, 32], ansehen: 'Hammer, files, glue. And a wooden horse without a tail.' },
+    { id: 'regal', name: 'Toy shelf', rechteck: [190, 18, 84, 62], ansehen: 'Finished toys. All checked and stamped. Even the balls.' },
     {
-      id: 'falltuerZu', name: 'Falltür', rechteck: [204, 146, 44, 18], geh: [196, 164], wenn: (g) => !g.flag('falltuer_offen'),
-      ansehen: 'Die Falltür zum Lagerkeller. Abgeschlossen. Natürlich.',
-      async benutzen(g) { await g.sag('wichtler', 'Abgeschlossen. Knorz hat den Schlüssel. Knorz hat alle Schlüssel.'); },
+      id: 'falltuerZu', name: 'Trapdoor', rechteck: [204, 146, 44, 18], geh: [196, 164], wenn: (g) => !g.flag('falltuer_offen'),
+      ansehen: 'The trapdoor to the storage cellar. Locked. Of course.',
+      async benutzen(g) { await g.sag('wichtler', 'Locked. Knorz has the key. Knorz has all the keys.'); },
       mit: {
         async kellerschluessel(g) {
           g.nimm('kellerschluessel');
           g.setze('falltuer_offen');
           klang.aufheben();
-          await g.sag('wichtler', 'Klack. Offen. Da unten ist es aber dunkel.');
+          await g.sag('wichtler', 'Click. It\'s open. But it\'s dark down there.');
         },
       },
     },
     {
-      id: 'falltuerOffen', name: 'Lagerkeller', rechteck: [204, 136, 44, 28], geh: [214, 166], wenn: (g) => g.flag('falltuer_offen'),
+      id: 'falltuerOffen', name: 'Storage cellar', rechteck: [204, 136, 44, 28], geh: [214, 166], wenn: (g) => g.flag('falltuer_offen'),
       ausgang: 'lagerkeller', eingang: 'werkstatt',
     },
-    { id: 'tuerLinks', name: 'Vorzimmer', rechteck: [0, 40, 26, 74], geh: [14, 158], ausgang: 'vorzimmer', eingang: 'werkstatt' },
-    { id: 'tuerRechts', name: 'Backstube', rechteck: [292, 40, 28, 74], geh: [306, 158], ausgang: 'backstube', eingang: 'werkstatt' },
+    { id: 'tuerLinks', name: 'Front office', rechteck: [0, 40, 26, 74], geh: [14, 158], ausgang: 'vorzimmer', eingang: 'werkstatt' },
+    { id: 'tuerRechts', name: 'Bakery', rechteck: [292, 40, 28, 74], geh: [306, 158], ausgang: 'backstube', eingang: 'werkstatt' },
   ],
 };
 
@@ -534,7 +534,7 @@ const werkstatt = {
 const MARZIPA = [128, 158];
 
 const backstube = {
-  name: 'Backstube',
+  name: 'Bakery',
   hintergrund: ORTE.backstube.hintergrund,
   laufen: [12, 146, 312, 174],
   eingaenge: { werkstatt: [20, 160, 'rechts'], start: [160, 160] },
@@ -549,155 +549,155 @@ const backstube = {
   async betreten(g) {
     if (!g.flag('marzipa_hallo')) {
       g.setze('marzipa_hallo');
-      await g.sag('marzipa', 'Wichtler! Genau dich brauch ich. Komm her, probier mal!');
+      await g.sag('marzipa', 'Wichtler! You\'re just the one I need. Come here, have a taste!');
     }
   },
   flaechen: [
     {
       id: 'marzipa', name: 'Marzipa', rechteck: [118, 120, 20, 40], geh: [150, 162], blick: 'links',
-      ansehen: 'Marzipa, die Bäckerin. Sie riecht nach Zucker und weiß alles, was gestern passiert ist.',
+      ansehen: 'Marzipa, the baker. She smells like sugar and knows everything that happened yesterday.',
       benutzen: (g) => marzipaGespraech(g),
       mit: {
         async zimtstange(g) {
           await g.sagAlle([
-            ['marzipa', 'Meine Zimtstange! Du bist ein Schatz. Was willst du dafür?'],
-            ['wichtler', 'Ein bisschen Teig?'],
-            ['marzipa', 'Teig? Zum Naschen? Nimm. Der Rest bleibt in der Schüssel, falls du mehr brauchst.'],
+            ['marzipa', 'My cinnamon stick! You\'re a treasure. What do you want for it?'],
+            ['wichtler', 'A little dough?'],
+            ['marzipa', 'Dough? To snack on? Take some. The rest stays in the bowl, in case you need more.'],
           ]);
           g.tausche('zimtstange', 'teig');
           g.loese('teig');
         },
         async t_maus(g) {
-          if (g.hat('t_bart')) return g.sag('marzipa', 'Die kenn ich schon. Alte Neuigkeit. Altes Brot.');
+          if (g.hat('t_bart')) return g.sag('marzipa', 'I already know that one. Old news. Old bread.');
           await g.sagAlle([
-            ['wichtler', 'Knorz ist auf den Tisch gesprungen. Wegen einer Blechmaus.'],
-            ['marzipa', '*prustet* Nein! Der große Knorz! Weißt du was? Dafür verrat ich dir auch was.'],
-            ['marzipa', 'Er kämmt seinen Bart jeden Morgen hundertmal. Er zählt laut mit.'],
-            ['marzipa', 'Und wenn ihm jemand sagt, wie schön lockig er ist, dann vergisst er alles andere. Alles.'],
+            ['wichtler', 'Knorz jumped up on his desk. Because of a tin mouse.'],
+            ['marzipa', 'No! The great Knorz! You know what? For that, I\'ll tell you something too.'],
+            ['marzipa', 'He combs his beard a hundred times every morning. He counts out loud.'],
+            ['marzipa', 'And if someone tells him how lovely and curly it is, he forgets everything else. Everything.'],
           ]);
           g.gib('t_bart');
           g.loese('bart');
         },
-        async t_hilferuf(g) { await g.sag('marzipa', 'Der arme Weihnachtsmann. Ich hab ihm Tee geschickt, mit Honig. Knorz hat ihn nicht durchgelassen. Den Tee!'); },
-        async t_zimt(g) { await g.sag('marzipa', 'Ja, Zimt! Die Stange liegt ganz oben auf dem Regal, und ich komm nicht ran. Seit Oktober.'); },
-        async t_bart(g) { await g.sag('marzipa', 'Hundertmal! Jeden Morgen! *kichert*'); },
-        async teigstempel_weich(g) { await g.sag('marzipa', 'Ein Lebkuchenstempel? Was für eine Idee! Schnell in den Ofen damit, bevor er zerläuft!'); },
-        async staubwedel(g) { await g.sag('marzipa', 'Nicht in meiner Backstube stauben! Hier fliegt schon genug Mehl.'); },
-        async lebkuchen(g) { await g.sag('marzipa', 'Den krummen hab ich dir geschenkt. Heb ihn auf für jemanden, der krumme mag.'); },
-        async fips(g) { await g.sagAlle([['fips', 'Hallo, Marzipa! Darf ich einen Keks?'], ['marzipa', 'Wenn sie Zimt haben. Vorher nicht.']]); },
-        async stempel(g) { await g.sag('marzipa', 'Wunderschön geworden. Und knusprig. Nicht anbeißen!'); },
+        async t_hilferuf(g) { await g.sag('marzipa', 'Poor Santa. I sent him tea with honey. Knorz wouldn\'t let it through. The tea!'); },
+        async t_zimt(g) { await g.sag('marzipa', 'Yes, cinnamon! The stick is at the very top of the shelf, and I can\'t reach it. Not since October.'); },
+        async t_bart(g) { await g.sag('marzipa', 'A hundred times! Every morning! Hee hee.'); },
+        async teigstempel_weich(g) { await g.sag('marzipa', 'A gingerbread stamp? What an idea! Quick, into the oven before it melts!'); },
+        async staubwedel(g) { await g.sag('marzipa', 'No dusting in my bakery! There\'s enough flour flying around already.'); },
+        async lebkuchen(g) { await g.sag('marzipa', 'I gave you the crooked one. Save it for someone who likes crooked ones.'); },
+        async fips(g) { await g.sagAlle([['fips', 'Hello, Marzipa! Can I have a cookie?'], ['marzipa', 'When they have cinnamon. Not before.']]); },
+        async stempel(g) { await g.sag('marzipa', 'That turned out beautifully. And crunchy. Don\'t bite it!'); },
       },
-      async mitSonst(g) { await g.sag('marzipa', 'Was soll ich damit, Schätzchen?'); },
+      async mitSonst(g) { await g.sag('marzipa', 'What would I do with that, sweetie?'); },
     },
     {
-      id: 'regalOben', name: 'Oberes Regalbrett', rechteck: [14, 10, 66, 16], geh: [48, 160],
+      id: 'regalOben', name: 'Top shelf', rechteck: [14, 10, 66, 16], geh: [48, 160],
       async ansehen(g) {
-        await g.sag('wichtler', g.flag('zimt_genommen') ? 'Da oben ist jetzt nur noch Staub.' : 'Ganz oben liegt eine Zimtstange. So weit oben, dass sogar die Zimtstange Höhenangst hat.');
+        await g.sag('wichtler', g.flag('zimt_genommen') ? 'There\'s nothing up there now but dust.' : 'A cinnamon stick is lying at the very top. So high up that even the cinnamon stick is afraid of heights.');
       },
-      async benutzen(g) { await g.sag('wichtler', 'Zu hoch. Ich bin zu kurz. Alles an mir ist zu kurz.'); },
+      async benutzen(g) { await g.sag('wichtler', 'Too high. I\'m too short. Everything about me is too short.'); },
       mit: {
         async zuckerstange(g) {
-          if (g.flag('zimt_genommen')) return g.sag('wichtler', 'Da oben ist nichts mehr.');
-          if (!g.geloest('rezept')) return g.sag('wichtler', 'Marzipas Zimt einfach runterangeln? Ohne zu fragen? Nee.');
+          if (g.flag('zimt_genommen')) return g.sag('wichtler', 'There\'s nothing up there anymore.');
+          if (!g.geloest('rezept')) return g.sag('wichtler', 'Just fish down Marzipa\'s cinnamon? Without asking? Nope.');
           g.setze('zimt_genommen');
           g.gib('zimtstange');
           g.loese('zimt');
-          await g.sag('wichtler', 'Hab sie! Die Zuckerstange ist der beste Haken der Welt.');
+          await g.sag('wichtler', 'Got it! A candy cane is the best hook in the world.');
         },
-        async staubwedel(g) { await g.sag('wichtler', 'Der Wedel ist zu weich. Damit schubse ich die Zimtstange nur weiter nach hinten.'); },
-        async fips(g) { await g.sag('fips', 'Da hochklettern? Ich bin klein, nicht lebensmüde.'); },
+        async staubwedel(g) { await g.sag('wichtler', 'The duster is too soft. It just pushes the cinnamon stick further back.'); },
+        async fips(g) { await g.sag('fips', 'Climb up there? I\'m small, not reckless.'); },
       },
     },
     {
-      id: 'gewuerz', name: 'Gewürzregal', rechteck: [90, 44, 50, 24], geh: [116, 160],
+      id: 'gewuerz', name: 'Spice rack', rechteck: [90, 44, 50, 24], geh: [116, 160],
       async ansehen(g) {
         g.setze('zimtglas_gesehen');
-        await g.sag('wichtler', 'Anis, Kardamom, Nelken, Muskat … und ein Glas, auf dem „Zimt“ steht. Leer. Es riecht nur noch nach Zimt.');
+        await g.sag('wichtler', 'Anise, cardamom, cloves, nutmeg, and a jar labeled "Cinnamon". Empty. It only smells like cinnamon now.');
       },
       async benutzen(g) { await this.ansehen(g); },
     },
-    { id: 'regal', name: 'Vorratsregal', rechteck: [14, 28, 66, 82], ansehen: 'Mehl, Zucker, Honig und Gläser mit Dingen, die Marzipa „Geheimnis“ nennt.' },
+    { id: 'regal', name: 'Pantry shelf', rechteck: [14, 28, 66, 82], ansehen: 'Flour, sugar, honey, and jars of things Marzipa calls "secret".' },
     {
-      id: 'schuessel', name: 'Teigschüssel', rechteck: [162, 92, 32, 13], geh: [178, 160],
-      ansehen: 'Lebkuchenteig. Weich und duftend.',
+      id: 'schuessel', name: 'Dough bowl', rechteck: [162, 92, 32, 13], geh: [178, 160],
+      ansehen: 'Gingerbread dough. Soft and fragrant.',
       async benutzen(g) {
-        if (!g.geloest('teig')) return g.sag('marzipa', 'Finger weg von meinem Teig! Den brauch ich für die Sternkekse.');
-        if (g.hat('teig') || g.hat('teigstempel_weich')) return g.sag('wichtler', 'Ich hab schon Teig.');
+        if (!g.geloest('teig')) return g.sag('marzipa', 'Hands off my dough! I need it for the star cookies.');
+        if (g.hat('teig') || g.hat('teigstempel_weich')) return g.sag('wichtler', 'I already have dough.');
         g.gib('teig');
-        await g.sag('wichtler', 'Noch ein Klumpen. Marzipa hat ja gesagt, ich darf.');
+        await g.sag('wichtler', 'Another lump. Marzipa did say I could.');
       },
     },
     {
-      id: 'blech', name: 'Sternkekse', rechteck: [194, 96, 26, 10], geh: [206, 160],
-      ansehen: 'Sternkekse. Sie gucken ein bisschen traurig. Als würde ihnen was fehlen.',
-      async benutzen(g) { await g.sag('marzipa', 'Probieren ja, klauen nein! Frag mich, dann darfst du probieren.'); },
+      id: 'blech', name: 'Star cookies', rechteck: [194, 96, 26, 10], geh: [206, 160],
+      ansehen: 'Star cookies. They look a little sad. As if they were missing something.',
+      async benutzen(g) { await g.sag('marzipa', 'Tasting, yes. Stealing, no! Ask me, and you can have a taste.'); },
     },
     {
-      id: 'ofen', name: 'Backofen', rechteck: [234, 36, 70, 116], geh: [250, 162], blick: 'rechts',
-      ansehen: 'Der große Ofen. Darin wird alles hart und knusprig.',
-      async benutzen(g) { await g.sag('wichtler', 'Heiß! Hier wird alles hart. Fast alles. Knorz nicht, der ist schon hart.'); },
+      id: 'ofen', name: 'Oven', rechteck: [234, 36, 70, 116], geh: [250, 162], blick: 'rechts',
+      ansehen: 'The big oven. Everything in it gets hard and crunchy.',
+      async benutzen(g) { await g.sag('wichtler', 'Hot! Everything gets hard in here. Almost everything. Not Knorz, he\'s already hard.'); },
       mit: {
         async teigstempel_weich(g) {
           delete g.zustand.timer.teig; // im Ofen zerläuft nichts mehr
-          await g.sag('wichtler', 'Rein damit … und warten …');
+          await g.sag('wichtler', 'In it goes. And now we wait.');
           await g.warte(1.2);
           g.tausche('teigstempel_weich', 'stempel');
           g.gib('teigreste', true);
           g.gib('lebkuchen', true);
           g.loese('backen');
           await g.sagAlle([
-            ['marzipa', 'Ein Lebkuchenstempel! Was für eine Idee. Hart wie ein Stein, und riechen tut er wie Weihnachten.'],
-            ['marzipa', 'Nimm die Teigreste mit. Und den hier, der ist zu krumm für den Verkauf.'],
+            ['marzipa', 'A gingerbread stamp! What an idea. Hard as a rock, and it smells like Christmas.'],
+            ['marzipa', 'Take the dough scraps with you. And this one, it\'s too crooked to sell.'],
           ]);
         },
-        async teig(g) { await g.sag('wichtler', 'Einfach nur Teig backen? Dann hab ich einen Keks. Ich brauch aber was anderes.'); },
-        async formular(g) { await g.sag('wichtler', 'Das Formular verbrennen? Knorz würde mich gleich hinterherwerfen.'); },
+        async teig(g) { await g.sag('wichtler', 'Just bake some dough? Then I\'d have a cookie. But I need something else.'); },
+        async formular(g) { await g.sag('wichtler', 'Burn the form? Knorz would throw me in right after it.'); },
       },
     },
-    { id: 'tisch', name: 'Backtisch', rechteck: [138, 104, 84, 30], ansehen: 'Mehl überall. Auf dem Tisch, auf dem Boden, auf Marzipa.' },
-    { id: 'tuerLinks', name: 'Werkstatt', rechteck: [0, 40, 26, 74], geh: [14, 160], ausgang: 'werkstatt', eingang: 'backstube' },
+    { id: 'tisch', name: 'Baking table', rechteck: [138, 104, 84, 30], ansehen: 'Flour everywhere. On the table, on the floor, on Marzipa.' },
+    { id: 'tuerLinks', name: 'Workshop', rechteck: [0, 40, 26, 74], geh: [14, 160], ausgang: 'werkstatt', eingang: 'backstube' },
   ],
 };
 
 async function marzipaGespraech(g) {
-  await g.sag('marzipa', ZUFALL(['Na, Schätzchen?', 'Was gibt’s, Wichtler?']));
+  await g.sag('marzipa', ZUFALL(['Well, sweetie?', 'What\'s up, Wichtler?']));
   for (;;) {
     const opt = [];
-    if (!g.geloest('rezept')) opt.push(['rezept', 'Was backst du da?']);
-    if (g.geloest('rezept') && !g.geloest('teig')) opt.push(['teig1', 'Kann ich etwas Teig haben?']);
-    if (g.geloest('teig')) opt.push(['teig2', 'Kann ich noch Teig haben?']);
-    opt.push(['neu', 'Was gibt’s Neues?']);
-    opt.push(['tschuess', 'Bis später!']);
+    if (!g.geloest('rezept')) opt.push(['rezept', 'What are you baking?']);
+    if (g.geloest('rezept') && !g.geloest('teig')) opt.push(['teig1', 'Can I have some dough?']);
+    if (g.geloest('teig')) opt.push(['teig2', 'Can I have some more dough?']);
+    opt.push(['neu', 'What\'s new?']);
+    opt.push(['tschuess', 'See you later!']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
     if (k === 'rezept') await rezeptRaetsel(g);
-    else if (k === 'teig1') await g.sag('marzipa', 'Erst die Zimtstange, Schatz. Ganz oben auf dem Regal.');
-    else if (k === 'teig2') await g.sag('marzipa', g.hat('teig') || g.hat('teigstempel_weich') ? 'Du hast doch schon welchen.' : 'Nimm dir aus der Schüssel.');
+    else if (k === 'teig1') await g.sag('marzipa', 'First the cinnamon stick, dear. At the very top of the shelf.');
+    else if (k === 'teig2') await g.sag('marzipa', g.hat('teig') || g.hat('teigstempel_weich') ? 'You already have some.' : 'Help yourself from the bowl.');
     else if (k === 'neu') {
-      if (g.hat('t_maus') && !g.hat('t_bart')) await g.sag('marzipa', 'Erzähl du mir lieber was! Was war das für ein Geschrei vorhin aus dem Vorzimmer?');
-      else await g.sag('marzipa', ZUFALL(['Knorz? Der stempelt sogar seine Träume.', 'Hobel hat ein Schaukelpferd mit drei Beinen gebaut. Es schaukelt im Kreis.']));
+      if (g.hat('t_maus') && !g.hat('t_bart')) await g.sag('marzipa', 'You tell me something instead! What was all that screaming from the front office earlier?');
+      else await g.sag('marzipa', ZUFALL(['Knorz? He even stamps his dreams.', 'Chisel built a rocking horse with three legs. It rocks in circles.']));
     }
   }
 }
 
 async function rezeptRaetsel(g) {
-  await g.sag('marzipa', 'Sternkekse! Probier! *hält dir einen hin* Mein neues Rezept. Was fehlt?');
-  const opt = [['zucker', 'Mehr Zucker.'], ['salz', 'Salz?'], ['gut', 'Schmeckt gut so.']];
-  if (g.flag('zimtglas_gesehen')) opt.push(['zimt', 'Zimt!']);
-  opt.push(['weiss', 'Ich weiß nicht.']);
+  await g.sag('marzipa', 'Star cookies! Have a taste! My new recipe. What\'s missing?');
+  const opt = [['zucker', 'More sugar.'], ['salz', 'Salt?'], ['gut', 'It tastes fine like this.']];
+  if (g.flag('zimtglas_gesehen')) opt.push(['zimt', 'Cinnamon!']);
+  opt.push(['weiss', 'I don\'t know.']);
   const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
   if (k === 'zimt') {
-    await g.sag('wichtler', 'Zimt!');
-    await g.sag('marzipa', 'Zimt! Natürlich! *schlägt sich an die Stirn* Die letzte Zimtstange liegt da oben auf dem Regal, und ich komm nicht ran. Seit Oktober.');
+    await g.sag('wichtler', 'Cinnamon!');
+    await g.sag('marzipa', 'Cinnamon! Of course! The last cinnamon stick is up there on the shelf, and I can\'t reach it. Not since October.');
     g.gib('t_zimt');
     g.loese('rezept');
     return;
   }
   const antwort = {
-    zucker: 'Mehr Zucker geht nicht. Dann kleben die Sterne am Himmel fest.',
-    salz: 'Salz! In Sternkeksen! Du bist ja schlimmer als Knorz.',
-    gut: 'Das sagt jeder. Ich will die Wahrheit, nicht Höflichkeit.',
-    weiss: 'Dann schnupper mal herum. Irgendwas riecht hier nach dem, was fehlt.',
+    zucker: 'More sugar is impossible. Then the stars would stick to the sky.',
+    salz: 'Salt! In star cookies! You\'re worse than Knorz.',
+    gut: 'Everybody says that. I want the truth, not politeness.',
+    weiss: 'Then have a sniff around. Something in here smells like what\'s missing.',
   };
   await g.sag('marzipa', antwort[k]);
 }
@@ -705,7 +705,7 @@ async function rezeptRaetsel(g) {
 // ---------- Lagerkeller ----------
 
 const lagerkeller = {
-  name: 'Lagerkeller',
+  name: 'Storage cellar',
   hintergrund: ORTE.lagerkeller.hintergrund,
   laufen: [30, 146, 300, 172],
   eingaenge: { werkstatt: [52, 160, 'rechts'], start: [60, 160] },
@@ -769,60 +769,60 @@ const lagerkeller = {
     if (g.flag('fips_dabei') && !g.flag('fips_keller')) {
       g.setze('fips_keller');
       g.fips.x = 40; g.fips.y = 60;
-      await g.sag('fips', 'Da unten ist es dunkel. Ich warte hier oben. Ich warte sehr gut.');
+      await g.sag('fips', 'It\'s dark down there. I\'ll wait up here. I\'m very good at waiting.');
     }
   },
   flaechen: [
     {
-      id: 'fenster', name: 'Kellerfenster', rechteck: [230, 18, 40, 28], geh: [252, 162],
+      id: 'fenster', name: 'Cellar window', rechteck: [230, 18, 40, 28], geh: [252, 162],
       async ansehen(g) {
-        await g.sag('wichtler', g.flag('keller_licht') ? 'Jetzt kommt Licht rein. Und ein bisschen Schnee.' : 'Ein kleines Fenster, ganz oben. Voller Schnee. Deshalb ist es hier so dunkel.');
+        await g.sag('wichtler', g.flag('keller_licht') ? 'Now the light comes in. And a little snow.' : 'A small window, way up high. Full of snow. That\'s why it\'s so dark in here.');
       },
-      async benutzen(g) { await g.sag('wichtler', g.flag('keller_licht') ? 'Schön hell.' : 'Zu hoch. Und zu viel Schnee. Ich bräuchte was Langes.'); },
+      async benutzen(g) { await g.sag('wichtler', g.flag('keller_licht') ? 'Nice and bright.' : 'Too high. And too much snow. I would need something long.'); },
       mit: {
         async zuckerstange(g) {
-          if (g.flag('keller_licht')) return g.sag('wichtler', 'Das Fenster ist schon frei.');
-          await g.sag('wichtler', 'Kratz, kratz …');
+          if (g.flag('keller_licht')) return g.sag('wichtler', 'The window is already clear.');
+          await g.sag('wichtler', 'Scrape, scrape.');
           g.setze('keller_licht');
-          await g.sag('wichtler', 'Licht! Jetzt seh ich was. Kisten, Regale … und eine Laterne!');
+          await g.sag('wichtler', 'Light! Now I can see something. Boxes, shelves, and a lantern!');
         },
-        async staubwedel(g) { await g.sag('wichtler', 'Der Wedel ist zu weich für den festen Schnee.'); },
+        async staubwedel(g) { await g.sag('wichtler', 'The duster is too soft for the packed snow.'); },
       },
     },
     {
-      id: 'dunkel', name: 'Dunkelheit', rechteck: [76, 30, 150, 112], wenn: (g) => !g.flag('keller_licht'),
-      ansehen: 'Zu dunkel. Ich seh nur Dunkel, und das Dunkel sieht mich.',
-      async benutzen(g) { await g.sag('wichtler', 'Ich taste … Holz. Noch mehr Holz. Ich brauche Licht.'); },
+      id: 'dunkel', name: 'Darkness', rechteck: [76, 30, 150, 112], wenn: (g) => !g.flag('keller_licht'),
+      ansehen: 'Too dark. All I see is darkness, and the darkness sees me.',
+      async benutzen(g) { await g.sag('wichtler', 'I\'m feeling around. Wood. More wood. I need light.'); },
     },
     {
-      id: 'laterne', name: 'Laterne', rechteck: [177, 99, 18, 22], geh: [186, 162], wenn: (g) => g.flag('keller_licht') && !g.flag('laterne_genommen'),
-      ansehen: 'Eine alte Laterne auf einer Kiste.',
+      id: 'laterne', name: 'Lantern', rechteck: [177, 99, 18, 22], geh: [186, 162], wenn: (g) => g.flag('keller_licht') && !g.flag('laterne_genommen'),
+      ansehen: 'An old lantern on a box.',
       async benutzen(g) {
         g.setze('laterne_genommen');
         g.gib('laterne');
         g.loese('laterne');
-        await g.sag('wichtler', 'Eine Laterne ohne Flamme. Aber eine Laterne ohne Flamme ist immer noch eine halbe Laterne.');
+        await g.sag('wichtler', 'A lantern without a flame. But a lantern without a flame is still half a lantern.');
       },
     },
     {
-      id: 'formulare', name: 'Formularkiste', rechteck: [94, 104, 44, 40], geh: [116, 162], wenn: (g) => g.flag('keller_licht'),
-      ansehen: '„ORDNUNG“ steht drauf. Darin: leere Formulare. Hunderte.',
+      id: 'formulare', name: 'Box of forms', rechteck: [94, 104, 44, 40], geh: [116, 162], wenn: (g) => g.flag('keller_licht'),
+      ansehen: 'It says "Order" on it. Inside: blank forms. Hundreds of them.',
       async benutzen(g) {
-        if (g.hat('formular') || g.hat('formular_gestempelt') || g.hat('passierschein')) return g.sag('wichtler', 'Eins reicht. Knorz zählt die bestimmt nach.');
+        if (g.hat('formular') || g.hat('formular_gestempelt') || g.hat('passierschein')) return g.sag('wichtler', 'One is enough. Knorz is sure to count them.');
         g.gib('formular');
-        await g.sag('wichtler', 'Passierscheine, Typ W. Knorz hat bis zum Jahr 2600 vorgesorgt. Eins reicht mir.');
+        await g.sag('wichtler', 'Passes, type W. Knorz has planned ahead until the year twenty-six hundred. One is enough for me.');
       },
     },
-    { id: 'regal', name: 'Kellerregal', rechteck: [92, 58, 72, 46], wenn: (g) => g.flag('keller_licht'), ansehen: 'Einmachgläser, Kerzenstummel, alte Stempelkarten von 1953.' },
-    { id: 'kisten', name: 'Kisten', rechteck: [208, 82, 44, 64], wenn: (g) => g.flag('keller_licht'), ansehen: 'Kisten mit der Aufschrift „Weihnachten 1900 bis 1950. Nicht öffnen.“ Ich öffne sie nicht.' },
-    { id: 'treppe', name: 'Werkstatt', rechteck: [4, 16, 66, 110], geh: [40, 160], ausgang: 'werkstatt', eingang: 'keller' },
+    { id: 'regal', name: 'Cellar shelf', rechteck: [92, 58, 72, 46], wenn: (g) => g.flag('keller_licht'), ansehen: 'Canning jars, candle stubs, old time cards from nineteen fifty-three.' },
+    { id: 'kisten', name: 'Boxes', rechteck: [208, 82, 44, 64], wenn: (g) => g.flag('keller_licht'), ansehen: 'Boxes labeled "Christmas, nineteen hundred to nineteen fifty. Do not open." I\'m not opening them.' },
+    { id: 'treppe', name: 'Workshop', rechteck: [4, 16, 66, 110], geh: [40, 160], ausgang: 'werkstatt', eingang: 'keller' },
   ],
 };
 
 // ---------- Büro (Schluss) ----------
 
 const buero = {
-  name: 'Büro des Weihnachtsmanns',
+  name: 'Santa\'s office',
   hintergrund: ORTE.buero.hintergrund,
   hinten: ORTE.buero.hinten,
   laufen: [100, 150, 160, 172],
@@ -831,25 +831,25 @@ const buero = {
   async betreten(g) {
     await g.geh(146, 162);
     await g.sagAlle([
-      ['weihnachtsmann', 'Ein Wichtel! Endlich! Hatschi! Wie heißt du?'],
+      ['weihnachtsmann', 'An elf! Finally! Achoo! What\'s your name?'],
       ['wichtler', 'Wichtler.'],
-      ['weihnachtsmann', 'Wichtler. Gut. Hör zu, Wichtler, heute geht alles schief.'],
-      ['weihnachtsmann', 'Erstens: Das Wunschbuch ist im Archiv, und die Eule Huhu sitzt darauf und gibt es nicht her.'],
-      ['weihnachtsmann', 'Zweitens: Eine Schlittenkufe ist gebrochen, und Amboss, der Schmied, hört mich nicht.'],
-      ['weihnachtsmann', 'Und drittens …'],
-      ['wichtler', 'Drittens?'],
-      ['weihnachtsmann', 'Zwei reichen für so einen kleinen Wichtel. *hust* Fang an.'],
+      ['weihnachtsmann', 'Wichtler. Good. Listen, Wichtler, everything is going wrong today.'],
+      ['weihnachtsmann', 'First: the Wish Book is in the archive, and Hoohoo the owl is sitting on it and won\'t give it back.'],
+      ['weihnachtsmann', 'Second: one of the sleigh runners is broken, and Anvil, the blacksmith, can\'t hear me.'],
+      ['weihnachtsmann', 'And third...'],
+      ['wichtler', 'Third?'],
+      ['weihnachtsmann', 'Two is plenty for such a small elf. Go on, get started.'],
     ]);
-    if (g.flag('fips_dabei')) await g.sag('fips', 'Zwei Abenteuer. Beide sicher?');
+    if (g.flag('fips_dabei')) await g.sag('fips', 'Two adventures. Are both of them safe?');
     const min = Math.round(g.zustand.spielzeit / 60);
     const anzahl = Object.keys(g.zustand.geloest).length;
     g.ende({
       zeilen: [
-        `Gespielt: ${min} Minuten`,
-        `Gelöste Rätsel: ${anzahl} von ${RAETSEL_ANZAHL}`,
+        `Time played: ${min} minutes`,
+        `Puzzles solved: ${anzahl} of ${RAETSEL_ANZAHL}`,
         '',
-        'Wichtler hat es zum Weihnachtsmann geschafft.',
-        'Weiter geht es mit Kapitel 2: Wunschbuch und Kufe.',
+        'Wichtler made it to Santa.',
+        'Up next, chapter two: The Wish Book and the Runner.',
       ],
     });
   },
@@ -858,24 +858,24 @@ const buero = {
 // ---------- Hinweise (Klick auf Wichtler oder Fips) ----------
 
 const TIPPS = [
-  ['backen', (g) => g.hat('teigstempel_weich'), ['Der Abdruck ist noch weich. Weicher Teig hält keine Form.', 'Was macht Teig hart? Marzipa hat so ein Ding. Ein heißes.']],
-  ['passierschein', (g) => g.hat('formular_gestempelt'), ['Knorz muss das Formular abnicken. Zeig es ihm.', (g) => (g.hat('t_bart') ? 'Wenn er schnuppert: Er mag nur eins mehr als Ordnung. Seinen Bart.' : 'Er riecht den Lebkuchen. Wir müssen ihn ablenken. Marzipa weiß bestimmt was über ihn.')]],
-  ['stempeln', (g) => g.hat('stempel') && g.hat('formular'), ['Wir haben einen Stempel und ein Formular.', 'Stempel aufs Formular: im Inventar erst den Stempel anklicken, dann das Formular.']],
-  ['abdruck', (g) => g.hat('teig'), ['Wir bräuchten Knorz’ Stempel. Oder einen genau wie seinen.', 'Drück den weichen Teig auf seinen Stempel. Wenn die Uhr schlägt und er sich wegdreht. Vorher nichts anfassen, sonst behält er dich im Auge.']],
-  ['teig', (g) => g.hat('zimtstange'), ['Marzipa wartet auf ihre Zimtstange.', 'Gib Marzipa die Zimtstange.']],
-  ['zimt', (g) => g.geloest('rezept') && !g.flag('zimt_genommen'), ['Die Zimtstange liegt zu hoch.', 'Etwas Langes mit einem Haken dran. Etwas Gestreiftes.']],
-  ['kurbel', (g) => g.geloest('fips') && !g.geloest('kurbel'), ['In der kaputten Spieluhr klappert was. Ich pass da durch.', 'Nimm mich aus dem Inventar und wende mich auf die Spieluhr an.']],
-  ['aufziehen', (g) => g.hat('maus') && g.hat('kurbel'), ['Die Blechmaus hat ein Loch für eine Kurbel.', 'Kurbel und Maus im Inventar zusammen benutzen.']],
-  ['socken_weg', (g) => g.hat('maus_auf'), ['Knorz hat Angst vor Mäusen. Du hast gehört, wie er gezittert hat.', 'Lass die aufgezogene Maus durch die Tür zu ihm laufen.']],
-  ['zuckerstange', (g) => !g.geloest('zuckerstange'), ['Der Sockenberg ist riesig. Wer weiß, was da alles drinsteckt.', 'Wühl mal im Sockenberg. Einfach draufklicken.']],
-  ['fips', (g) => !g.geloest('fips'), ['Die Papierrolle hat gekichert. Wer kichert, ist kitzlig.', 'Womit kitzelt man jemanden in einer Rolle? Mit etwas Weichem, Federigem. Hängt da nicht was an der Wand?']],
-  ['falltuer', (g) => g.hat('kellerschluessel'), ['Der Schlüssel ist für den Keller.', 'Die Falltür ist in der Werkstatt. Benutz den Schlüssel mit ihr.']],
-  ['laterne', (g) => g.flag('falltuer_offen') && !g.flag('keller_licht'), ['Im Keller ist es dunkel. Das Fenster ist voller Schnee.', 'Kratz den Schnee weg. Mit etwas Langem.']],
-  ['kellerholen', (g) => g.flag('keller_licht') && (!g.flag('laterne_genommen') || !(g.hat('formular') || g.hat('formular_gestempelt') || g.hat('passierschein'))), ['Im Keller liegt noch was, das wir brauchen.', 'Eine Laterne und die Formularkiste. Beides mitnehmen.']],
-  ['rezept', (g) => g.geloest('socken_weg') && !g.geloest('rezept'), ['Marzipa will eine ehrliche Antwort. Schnupper mal im Gewürzregal.', 'Ein Gewürzglas ist leer. Das, was drin war, fehlt im Keks.']],
-  ['formular', (g) => g.geloest('socken_weg') && !g.geloest('formular'), ['Knorz’ Schublade. Wenn die große Uhr schlägt, dreht er sich weg.', 'Warte vor seinem Tisch, bis die Uhr schlägt. Dann schnell die Schublade. Vorher nichts anfassen, sonst behält er dich im Auge.']],
-  ['bart', (g) => g.geloest('socken_weg') && !g.hat('t_bart'), ['Marzipa liebt Neuigkeiten. Und wir haben eine ziemlich gute.', 'Erzähl Marzipa, was mit Knorz und der Maus passiert ist. Das Thema ist im Inventar.']],
-  ['zum_buero', (g) => g.hat('passierschein'), ['Wir haben den Passierschein!', 'Ab ins Büro. Die große Tür im Vorzimmer.']],
+  ['backen', (g) => g.hat('teigstempel_weich'), ['The print is still soft. Soft dough doesn\'t hold its shape.', 'What makes dough hard? Marzipa has a thing for that. A hot thing.']],
+  ['passierschein', (g) => g.hat('formular_gestempelt'), ['Knorz has to approve the form. Show it to him.', (g) => (g.hat('t_bart') ? 'If he starts sniffing: there\'s only one thing he loves more than order. His beard.' : 'He can smell the gingerbread. We have to distract him. I bet Marzipa knows something about him.')]],
+  ['stempeln', (g) => g.hat('stempel') && g.hat('formular'), ['We have a stamp and a form.', 'Stamp on the form: in your inventory, first click the stamp, then the form.']],
+  ['abdruck', (g) => g.hat('teig'), ['We would need Knorz\'s stamp. Or one exactly like his.', 'Press the soft dough onto his stamp. When the clock strikes and he turns away. Don\'t touch anything before that, or he\'ll keep an eye on you.']],
+  ['teig', (g) => g.hat('zimtstange'), ['Marzipa is waiting for her cinnamon stick.', 'Give Marzipa the cinnamon stick.']],
+  ['zimt', (g) => g.geloest('rezept') && !g.flag('zimt_genommen'), ['The cinnamon stick is too high up.', 'Something long with a hook on it. Something striped.']],
+  ['kurbel', (g) => g.geloest('fips') && !g.geloest('kurbel'), ['Something is rattling in the broken music box. I can fit through there.', 'Take me from the inventory and use me on the music box.']],
+  ['aufziehen', (g) => g.hat('maus') && g.hat('kurbel'), ['The tin mouse has a hole for a crank.', 'Use the crank and the mouse together in the inventory.']],
+  ['socken_weg', (g) => g.hat('maus_auf'), ['Knorz is afraid of mice. You heard how he was shaking.', 'Let the wound-up mouse run through the door to him.']],
+  ['zuckerstange', (g) => !g.geloest('zuckerstange'), ['The sock mountain is huge. Who knows what\'s hidden in there.', 'Dig around in the sock mountain. Just click on it.']],
+  ['fips', (g) => !g.geloest('fips'), ['The paper roll giggled. Whoever giggles is ticklish.', 'How do you tickle someone inside a roll? With something soft and feathery. Isn\'t there something hanging on the wall?']],
+  ['falltuer', (g) => g.hat('kellerschluessel'), ['The key is for the cellar.', 'The trapdoor is in the workshop. Use the key on it.']],
+  ['laterne', (g) => g.flag('falltuer_offen') && !g.flag('keller_licht'), ['It\'s dark in the cellar. The window is full of snow.', 'Scrape the snow away. With something long.']],
+  ['kellerholen', (g) => g.flag('keller_licht') && (!g.flag('laterne_genommen') || !(g.hat('formular') || g.hat('formular_gestempelt') || g.hat('passierschein'))), ['There\'s still something in the cellar that we need.', 'A lantern and the box of forms. Take both.']],
+  ['rezept', (g) => g.geloest('socken_weg') && !g.geloest('rezept'), ['Marzipa wants an honest answer. Have a sniff at the spice rack.', 'One spice jar is empty. Whatever was in it is missing from the cookie.']],
+  ['formular', (g) => g.geloest('socken_weg') && !g.geloest('formular'), ['Knorz\'s drawer. When the big clock strikes, he turns away.', 'Wait in front of his desk until the clock strikes. Then quick, the drawer. Don\'t touch anything before that, or he\'ll keep an eye on you.']],
+  ['bart', (g) => g.geloest('socken_weg') && !g.hat('t_bart'), ['Marzipa loves news. And we have some pretty good news.', 'Tell Marzipa what happened with Knorz and the mouse. The topic is in your inventory.']],
+  ['zum_buero', (g) => g.hat('passierschein'), ['We have the pass!', 'Off to the office. The big door in the front office.']],
 ];
 const RAETSEL_ANZAHL = 13;
 const TIPP_PAUSE = 20; // Sekunden Spielzeit zwischen erster und zweiter Hinweisstufe
@@ -885,7 +885,7 @@ async function tipp(g, wer) {
   if (wer === 'fips' && !fipsDa) return;
   const sprecherId = fipsDa ? 'fips' : 'wichtler';
   const t = TIPPS.find(([, offen]) => offen(g));
-  if (!t) return g.sag(sprecherId, 'Ich weiß auch nicht weiter. Schau dich nochmal überall um.');
+  if (!t) return g.sag(sprecherId, 'I\'m stuck too. Let\'s look around everywhere again.');
   const [id, , texte] = t;
   const st = g.zustand.tippStufe;
   const n = st[id] || 0;
@@ -897,8 +897,8 @@ async function tipp(g, wer) {
   if (n === 0) st[id + '@'] = g.zustand.spielzeit;
   let text = texte[stufe];
   if (typeof text === 'function') text = text(g);
-  if (zuFrueh) text = 'Lass uns erst selbst überlegen. ' + text;
-  if (sprecherId === 'wichtler') text = 'Hmm … ' + text;
+  if (zuFrueh) text = 'Let\'s think it through ourselves first. ' + text;
+  if (sprecherId === 'wichtler') text = 'Hmm. ' + text;
   await g.sag(sprecherId, text);
 }
 
@@ -908,32 +908,32 @@ const kombinieren = {
   async 'kurbel+maus'(g) {
     g.tausche('maus', 'maus_auf');
     klang.surren();
-    await g.sag('wichtler', 'Klick, klick, klick … sie surrt. Sie will laufen.');
+    await g.sag('wichtler', 'Click, click, click. It\'s whirring. It wants to run.');
   },
   async 'stempel+formular'(g) {
     g.tausche('formular', 'formular_gestempelt');
-    await g.sag('wichtler', 'Stempel drauf … ein Stern! Sieht fast echt aus. Riecht ein bisschen nach Lebkuchen.');
+    await g.sag('wichtler', 'Stamp it, and there\'s a star! It looks almost real. It smells a little like gingerbread.');
   },
-  async 'teig+formular'(g) { await g.sag('wichtler', 'Teig aufs Formular? Dann klebt es. Ich brauch einen Stempel, keinen Klecks.'); },
-  async 'teigstempel_weich+formular'(g) { await g.sag('wichtler', 'Zu weich. Der Abdruck würde verlaufen. Er muss erst hart werden.'); },
-  async 'staubwedel+fips'(g) { klang.kichern(); await g.sag('fips', 'Nicht schon wieder! Hihi!'); },
+  async 'teig+formular'(g) { await g.sag('wichtler', 'Dough on the form? Then it gets sticky. I need a stamp, not a blob.'); },
+  async 'teigstempel_weich+formular'(g) { await g.sag('wichtler', 'Too soft. The print would smudge. It has to get hard first.'); },
+  async 'staubwedel+fips'(g) { klang.kichern(); await g.sag('fips', 'Not again! Hee hee!'); },
 };
 
 async function passtNicht(g, item, flaeche, item2) {
   const gg = gegenstaende[item];
   if (item === 'fips') {
-    if (!g.fipsDabei()) return g.sag('wichtler', 'Fips ist oben geblieben.');
-    return g.sag('fips', ZUFALL(['Da kann ich nicht helfen.', 'Was soll ich da? Das ist nicht klein genug für mich.', 'Ich schau’s mir an … nö.']));
+    if (!g.fipsDabei()) return g.sag('wichtler', 'Fips stayed up there.');
+    return g.sag('fips', ZUFALL(['I can\'t help with that.', 'What would I do there? That\'s not small enough for me.', 'Let me take a look. Nope.']));
   }
-  if (gg && gg.thema && flaeche) return g.sag('wichtler', `Mit ${flaeche.name.replace(/^(Knorz’ )/, '')} kann man nicht reden.`);
-  await g.sag('wichtler', ZUFALL(['Das passt nicht zusammen.', 'Nee.', 'Das würde nicht mal Fips versuchen.', 'Ich glaub, das bringt nichts.', 'Hmm. Nein.']));
+  if (gg && gg.thema && flaeche) return g.sag('wichtler', `You can't talk to that.`);
+  await g.sag('wichtler', ZUFALL(['Those don\'t go together.', 'Nope.', 'Not even Fips would try that.', 'I don\'t think that would do anything.', 'Hmm. No.']));
 }
 
 async function mitFigur(g, figurId, item) {
   if (item === 'staubwedel' && figurId === 'fips') return kombinieren['staubwedel+fips'](g);
-  if (item === 'lebkuchen') return g.sag('wichtler', 'Den heb ich auf. Für jemanden, der krumme mag.');
-  if (figurId === 'fips') return g.sag('fips', 'Das brauch ich nicht. Behalt du es.');
-  return g.sag('wichtler', 'Damit kann ich mir auch nicht helfen.');
+  if (item === 'lebkuchen') return g.sag('wichtler', 'I\'ll save it. For someone who likes crooked ones.');
+  if (figurId === 'fips') return g.sag('fips', 'I don\'t need that. You keep it.');
+  return g.sag('wichtler', 'That doesn\'t help me either.');
 }
 
 // ---------- Takt und Uhr ----------
@@ -952,12 +952,12 @@ function takt(g) {
       g.speichern();
     } else if (rest < 35 && !z.timer.teigWarnung && g.frei()) {
       z.timer.teigWarnung = true;
-      g.aktion(() => g.sag('wichtler', 'Der Teigstempel wird am Rand schon ganz weich. Schnell in den Ofen!'));
+      g.aktion(() => g.sag('wichtler', 'The edges of the dough stamp are getting soft. Quick, into the oven!'));
     }
   }
   if (z.timer.teigZerlaufen && g.frei()) {
     delete z.timer.teigZerlaufen;
-    g.aktion(() => g.sag('wichtler', 'Oh nein! Der Abdruck ist zerlaufen. Ich brauch neuen Teig und muss es nochmal machen.'));
+    g.aktion(() => g.sag('wichtler', 'Oh no! The print has melted away. I need new dough and have to do it again.'));
   }
 }
 
@@ -965,8 +965,8 @@ function uhrschlag(g) {
   const e = g.zustand.flags.erwischt, s = g.zustand.letzterSchlag;
   if (typeof e === 'number' && e < s && e >= s - OPT.uhr * WACH_ANTEIL) g.zustand.flags.wachsamBei = s;
   if (g.blase || g.auswahl) return;
-  if (g.zustand.ort === 'vorzimmer' && wachsam(g)) g.hinweis('Bong … Bong … kling. Knorz stempelt, aber er schielt dabei über die Schulter zu dir.', 5);
-  else g.hinweis('Die große Uhr schlägt: Bong … Bong … kling.', 3);
+  if (g.zustand.ort === 'vorzimmer' && wachsam(g)) g.hinweis('Bong, bong, ding. Knorz is clocking in, but he\'s squinting at you over his shoulder.', 5);
+  else g.hinweis('The big clock strikes: bong, bong, ding.', 3);
 }
 
 // Nach dem Neuladen: halbe Zustände reparieren (falls mitten in einem Ablauf neu geladen wurde)
@@ -985,25 +985,25 @@ async function intro(g) {
   g.setze('intro_gesehen');
   g.schau('rechts');
   await g.sagAlle([
-    ['wichtler', 'Die hier passen zusammen. Beide sind … Socken.'],
-    ['knorz', 'Paarweise, Wichtler. Gleiche Farbe, gleiche Größe, gleicher Geruch.'],
-    ['wichtler', 'Gleicher GERUCH?'],
-    ['knorz', 'Zweitausendvierhundert Paar bis zum Mittagsläuten. Ordnung ist das halbe Weihnachten.'],
-    ['weihnachtsmann', 'Ho … ho … HATSCHI! Hier spricht der Weihnachtsmann. Ich brauche Hilfe. Heute noch.'],
-    ['weihnachtsmann', 'Jeder, der etwas kann, kommt sofort in mein Büro.'],
-    ['wichtler', 'Jeder, der etwas kann! Das bin ich!'],
-    ['knorz', 'Du kannst Socken. Und ohne gestempelten Passierschein kommt niemand an mir vorbei. Nie-mand.'],
-    ['wichtler', 'Dann muss ich eben … jemand anders sein. Oder schlauer.'],
+    ['wichtler', 'These two go together. They\'re both socks.'],
+    ['knorz', 'In pairs, Wichtler. Same color, same size, same smell.'],
+    ['wichtler', 'Same smell?'],
+    ['knorz', 'Twenty-four hundred pairs by the noon bell. Order is half of Christmas.'],
+    ['weihnachtsmann', 'Ho, ho, achoo! This is Santa speaking. I need help. Today.'],
+    ['weihnachtsmann', 'Anyone who can do something, come to my office right away.'],
+    ['wichtler', 'Anyone who can do something! That\'s me!'],
+    ['knorz', 'You can do socks. And without a stamped pass, nobody gets past me. Nobody. At all.'],
+    ['wichtler', 'Then I\'ll just have to be somebody else. Or smarter.'],
   ]);
   g.gib('t_hilferuf');
-  g.hinweis('Klick: gehen, benutzen, reden. Rechtsklick (am Tablet: lange drücken): ansehen. Gegenstand unten anklicken, dann auf etwas anderes: zusammen benutzen. Nicht weiter? Klick auf Wichtler.', 14);
+  g.hinweis('Click: walk, use, talk. Right-click (on a tablet: long press): look. Click an item below, then something else: use together. Stuck? Click on Wichtler.', 14);
 }
 
 export { gegenstaende, sprecher, ZUFALL };
 
 export const kapitel1 = {
   nummer: 1,
-  titel: 'Die Werkstatt',
+  titel: 'The Workshop',
   start: { ort: 'sockenkammer', x: 162, y: 164, inventar: [] },
   gegenstaende,
   sprecher,

@@ -662,22 +662,22 @@ function spaltOffen(x, k, t) {
 // Sternbilder als Punkte und Linien in einem 16er-Feld, aufrecht.
 export const STERNBILDER = {
   glocke: {
-    name: 'Glocke',
+    name: 'Bell',
     punkte: [[8, 0], [6, 2], [10, 2], [5, 6], [11, 6], [3, 11], [13, 11], [8, 15]],
     linien: [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 6]],
   },
   tanne: {
-    name: 'Tanne',
+    name: 'Fir Tree',
     punkte: [[8, 0], [4, 6], [12, 6], [2, 12], [14, 12], [8, 12], [8, 16]],
     linien: [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4], [5, 6]],
   },
   muetze: {
-    name: 'Mütze',
+    name: 'Hat',
     punkte: [[2, 14], [14, 14], [9, 5], [13, 1], [16, 3]],
     linien: [[0, 1], [0, 2], [1, 2], [2, 3], [3, 4]],
   },
   schlitten: {
-    name: 'Schlitten',
+    name: 'Sleigh',
     punkte: [[1, 6], [3, 11], [14, 11], [15, 8], [12, 6], [5, 8]],
     linien: [[0, 1], [1, 2], [2, 3], [4, 5], [5, 1]],
   },
