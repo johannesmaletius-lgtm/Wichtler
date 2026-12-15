@@ -3,6 +3,7 @@ import { R, P, kreis, ellipse } from '../engine/pixel.js';
 import { LAGE, ORTE, zeichneFigur } from '../art/orte.js';
 import { LAGE2, ORTE2 } from '../art/orte2.js';
 import { klang } from '../engine/klang.js';
+import { OPT } from '../engine/spiel.js';
 import { gegenstaende as gegenstaende1, sprecher as sprecher1, ZUFALL } from './kapitel1.js';
 
 const L = LAGE2;
@@ -383,7 +384,7 @@ async function frostGeht(g) {
   }
   frostGang = null;
 }
-const OPT_SCHNELL = () => new URLSearchParams(location.search).has('schnell');
+const OPT_SCHNELL = () => OPT.schnell;
 
 // ---------- Archiv ----------
 
