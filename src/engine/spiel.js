@@ -35,6 +35,7 @@ export class Spiel {
     this.gewaehlt = null;     // ausgewählter Gegenstand
     this.overlay = null;      // Ansicht über der Welt (Sternenkarte, Fernrohr), vom Kapitel gesetzt
     this.beschaeftigt = 0;
+    this.kette = Promise.resolve(); // Aktionen laufen nacheinander, nie gleichzeitig
     this.unterwegs = 0;       // Wichtler läuft gerade zu einer Fläche, um sie danach zu benutzen
     this.laufMarke = 0;
     this.blende = 0;
@@ -218,6 +219,7 @@ export class Spiel {
   async warte(sek) { await warte(OPT.schnell ? sek * 150 : sek * 1000); }
 
   async geheZu(ortId, eingang) {
+    this.halt(); // ein angefangener Weg zu einer Fläche gilt am neuen Ort nicht mehr
     for (let i = 1; i <= 8; i++) { this.blende = i / 8; await warte(25); }
     this.zustand.ort = ortId;
     const e = (this.ort.eingaenge && this.ort.eingaenge[eingang]) || this.ort.eingaenge.start;
@@ -234,10 +236,16 @@ export class Spiel {
     if (this.ort.betreten) await this.ort.betreten(this);
   }
 
+  // Jede Aktion wartet, bis die vorige fertig ist. So reihen sich z. B. eine Warnung aus dem Takt
+  // und ein Gespräch hintereinander, statt sich gegenseitig die Sprechblasen wegzunehmen.
   async aktion(f) {
     this.beschaeftigt++;
-    try { await f(); } catch (e) { console.error(e); } finally {
+    const vorher = this.kette;
+    let fertig;
+    this.kette = new Promise((r) => { fertig = r; });
+    try { await vorher; await f(); } catch (e) { console.error(e); } finally {
       this.beschaeftigt--;
+      fertig();
       this.speichern();
     }
   }
@@ -320,7 +328,10 @@ export class Spiel {
       const mit = this.gewaehlt;
       this.gewaehlt = null;
       this.halt();
-      this.aktion(() => (mit ? this.g.mitFigur(this, f.figur, mit) : this.g.tipp(this, f.figur)));
+      this.aktion(async () => {
+        if (!mit) await this.g.tipp(this, f.figur);
+        else if (this.hat(mit)) await this.g.mitFigur(this, f.figur, mit);
+      });
       return;
     }
     if (!f) {
@@ -359,10 +370,10 @@ export class Spiel {
       const [gx, gy] = typeof f.geh === 'function' ? f.geh(this) : f.geh;
       if (!(await this.hinUndFrei(gx, gy))) return;
     } else if (this.beschaeftigt) return;
-    if (mit && !this.hat(mit)) return; // Gegenstand unterwegs verwandelt (heißer Tee kalt)
     if (f.blick) this.schau(f.blick);
     else this.schauZu(f);
     this.aktion(async () => {
+      if (mit && !this.hat(mit)) return; // unterwegs verbraucht oder verwandelt (z. B. Kakao kalt geworden)
       if (mit) {
         const h = f.mit && f.mit[mit];
         if (h) await h(this);
@@ -392,6 +403,7 @@ export class Spiel {
   }
 
   async ansehenGegenstand(id) {
+    if (!this.hat(id)) return;
     const g = this.g.gegenstaende[id];
     const a = g.ansehen;
     if (typeof a === 'function') await a(this);
@@ -399,6 +411,7 @@ export class Spiel {
   }
 
   async kombiniere(a, b) {
+    if (!this.hat(a) || !this.hat(b)) return;
     const k = this.g.kombinieren;
     const h = k[`${a}+${b}`] || k[`${b}+${a}`];
     if (h) await h(this);
