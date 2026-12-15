@@ -46,7 +46,7 @@ jede Lücke zu. Neue Läufe kommen oben dazu.
 | niedrig | Engine, Laden | Spielstand mit unbekanntem Gegenstand lässt das Zeichnen in jedem Bild abstürzen; Spielstand mit Kapitel 9 wirft Fehler im Titel. | behoben |
 | niedrig | Engine | `localStorage` und `window.wichtler` per Entwicklerkonsole ändern; zwei Tabs mit demselben Spielstand (der zuletzt speichernde gewinnt). | offen (bewusst) |
 | mittel | alle Kapitel / URL | `?kapitel=4` springt für jeden ans Ende, `?uhr=1` lässt Huhu fast ständig fliegen, `?debug` zeigt alle Klickflächen. | behoben (Schalter nur noch auf localhost) |
-| Verdacht | Büro / `mittagsschlaf` | Der blinde Bot gibt den Lebkuchen nach 12 Versuchen (von 82 Möglichkeiten, 15 %). Er probiert den neuesten Gegenstand zuerst. Der Hinweis aus dem Gespräch („ich schlafe erst nach dem Essen“) wird nie gebraucht. | offen (Design-Entscheidung) |
+| hoch | Büro / `mittagsschlaf` | Der blinde Bot gibt den Lebkuchen nach 12 Versuchen (von 82 Möglichkeiten, 15 %). Er probiert den neuesten Gegenstand zuerst. Der Hinweis aus dem Gespräch („ich schlafe erst nach dem Essen“) wird nie gebraucht. | behoben (erst fragen, dann Lebkuchen) |
 
 ### Was geändert wurde
 
@@ -97,6 +97,11 @@ jede Lücke zu. Neue Läufe kommen oben dazu.
   klickt, hört „Lass mich noch kurz nachdenken.“ und die erste Stufe. Die Hinweise selbst sind
   unverändert.
 - Klatsch-Text passt jetzt vor und nach dem Nest.
+- **Lebkuchen nur mit Einsicht:** Der Weihnachtsmann schläft nach dem Lebkuchen erst ein, wenn
+  Wichtler ihn vorher gefragt hat, ob er die Wärmflasche leihen darf („ich schlafe erst nach dem
+  Essen“). Vorher sagt er: „Aber den ess ich nach der Arbeit. *schiebt ihn zurück* Was willst du
+  eigentlich von mir, Wichtler?“, und der Lebkuchen bleibt im Inventar (keine Sackgasse). Die
+  Hinweise haben dafür eine Vorstufe (`mittagsschlaf0`: „Frag ihn doch, ob er sie dir leiht.“).
 
 Nachgezogen: `design/dialoge-kapitel-2.md`, `design/kapitel-2.json` (Rätseltexte `lametta` und
 `eule`), `tools/durchlauf-kapitel-2.js` (wartet nach dem gewollten Fehlversuch an der Ecke, bis Huhu
@@ -106,7 +111,7 @@ nicht mehr misstrauisch ist).
 
 | Rätsel | Aufwand | vorher | nachher | Bemerkung |
 | --- | --- | --- | --- | --- |
-| `mittagsschlaf` | mittel | 12 / 82 | 12 / 82 | Verdacht, siehe offen |
+| `mittagsschlaf` | mittel | 12 / 82 | 16 / 82 | Der Bot fragt jetzt zwangsläufig nach der Wärmflasche, sieht also die Information. Die Zahl bleibt niedrig, weil die Frage die erste Antwort im ersten Gespräch ist. Als Eröffnungsrätsel ist das gewollt. |
 | `frost` | leicht | 94 / 124 | 94 / 124 | Gesprächsrätsel, reihum lösbar, als leicht gewollt |
 | `lametta` | mittel | 342 / 163 | 342 / 163 | Der Bot hatte das Thema schon. Ohne Thema geht es jetzt gar nicht mehr (Beleg `lamettaOhneWissen`). |
 | `blasebalg` | schwer | 337 / 172 | 337 / 172 | |
@@ -121,7 +126,7 @@ nicht mehr misstrauisch ist).
 | `nest` | mittel | 727 / 148 | – | nachher nicht neu gemessen (Rätsel unverändert) |
 | `abschluss` | leicht | 376 / 136 | – | nachher nicht neu gemessen (Rätsel unverändert) |
 
-Die Läufe „nachher“ mit gleichem Stand und gleicher Reihenfolge ergeben bis zur Kufe dieselben Zahlen.
+Die Läufe „nachher“ mit gleichem Stand und gleicher Reihenfolge ergeben ab `frost` dieselben Zahlen.
 Das ist zu erwarten, weil diese Rätsel nicht geändert wurden und der Bot deterministisch ist. Die
 Reparaturen gegen Durchklicken greifen dort, wo der Bot zufällig nicht hinkommt (Dauerklicken,
 fehlendes Wissen, Hinweis-Spam). Das zeigen die Gegenproben unten.
@@ -135,6 +140,7 @@ Alle Beleg-Angriffe nach der Reparatur:
 | `ansehenBeimLaufen`, `tippBeimLaufen` | Spiel hängt (`beschaeftigt` bleibt 1) | läuft weiter |
 | `ladenLebkuchen`, `ladenBuch`, `ladenSalz`, `ladenAbschluss`, `ladenKufe` | Sackgasse bzw. Gegenstand verloren | Zustand vollständig, Schlussszene endet nach dem Laden |
 | `teeUnterwegs` | Rätsel mit kaltem Tee gelöst | nicht gelöst, kalter Tee bleibt |
+| Lebkuchen geben, ohne gefragt zu haben | – (wurde gegessen, Rätsel gelöst) | wird aufgehoben, Lebkuchen bleibt; nach der Frage klappt es |
 | `lamettaSpam` (Uhr 90) | gelöst nach 222 Klicks / 61 s | nicht gelöst nach 551 Klicks / 200 s |
 | `lamettaOhneWissen` | Lametta ohne Frost-Gespräch | Wichtler taut nicht auf |
 | `tippSpam` | Lösung beim 2. Klick | 2. Klick wiederholt Stufe 1 |
@@ -166,10 +172,6 @@ Prüfwerkzeuge:
   Browser-Einzelspielerspiel nicht verhindern. Abgesichert ist nur, dass Unsinn beim Laden nichts
   kaputt macht.
 - **Zwei Tabs:** Jeder Tab spielt für sich, der zuletzt speichernde gewinnt. Kein Vorteil.
-- **`mittagsschlaf`:** Vorschlag: Der Weihnachtsmann schläft nach dem Lebkuchen nur ein, wenn
-  Wichtler ihn vorher nach der Wärmflasche gefragt hat; sonst isst er ihn nicht, sondern legt ihn
-  beiseite („Den ess ich nach der Arbeit. Was willst du eigentlich, Wichtler?“). Das ist ein
-  Rätselumbau und wartet auf Rückmeldung.
 - **Andere Kapitel:** Der Hinweis-Spam (zwei schnelle Klicks = Lösung) und die Neulade-Muster
   (Zustand erst nach dem Gespräch ändern) gibt es dort vermutlich auch. Das wurde nicht geprüft,
   weil nur Kapitel 2 dran war.

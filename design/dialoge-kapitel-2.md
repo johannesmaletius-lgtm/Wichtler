@@ -49,7 +49,8 @@ ein Pferd bekommen. Dasselbe Pferd. Dreimal.
 | --- | --- |
 | Wärmflasche nehmen | **Weihnachtsmann:** Die bleibt hier. Ohne Wärmflasche friert mir der Bauch ein. |
 | Fragen: „Darf ich die Wärmflasche leihen?“ | **Weihnachtsmann:** Nach meinem Mittagsschlaf vielleicht. Aber ich schlafe erst nach dem Essen, und Marzipa backt heute nur für den Verkauf. |
-| Lebkuchen geben ✔ | **Weihnachtsmann:** Lebkuchen! Ein krummer. Die krummen schmecken am besten. *(isst, schläft schnarchend ein)* |
+| Lebkuchen geben, ohne vorher gefragt zu haben | **Weihnachtsmann:** Lebkuchen! Ein krummer. Die krummen schmecken am besten. Aber den ess ich nach der Arbeit. *(schiebt ihn zurück)* Was willst du eigentlich von mir, Wichtler? *(Wichtler behält den Lebkuchen.)* |
+| Lebkuchen geben, nachdem man nach der Wärmflasche gefragt hat ✔ | **Weihnachtsmann:** Lebkuchen! Ein krummer. Die krummen schmecken am besten. *(isst, schläft schnarchend ein)* |
 | Wärmflasche nehmen, während er schläft ✔ | **Wichtler:** Ich bring sie zurück. Ganz bestimmt. Fast. |
 
 *Der Weihnachtsmann schläft eine Weile und wacht dann von selbst wieder auf. Nach dem Aufwachen
@@ -158,7 +159,8 @@ Leitrentier, will nicht aus dem Stall. Ohne Polka findet keiner den Weg.
 
 | Rätsel | Stufe 1 | Stufe 2 |
 | --- | --- | --- |
-| `mittagsschlaf` | Der Weihnachtsmann gähnt die ganze Zeit. Er wartet nur auf einen Grund. | Nach dem Essen schläft er. Wir haben doch was zu essen dabei. |
+| `mittagsschlaf0` (noch nicht gefragt) | Die Wärmflasche vom Weihnachtsmann ist so schön warm. Sowas Warmes könnten wir bestimmt brauchen. | Frag ihn doch, ob er sie dir leiht. |
+| `mittagsschlaf` | Der Weihnachtsmann gähnt die ganze Zeit. Nach dem Essen schläft er, hat er gesagt. | Wir haben doch was zu essen dabei. Was Krummes. |
 | `frost` | Herr Frost weiß alles über den Hof. | Frag ihn, was Huhu mag. |
 | `lametta` | Das Lametta ist festgefroren. | Was ist warm und passt in eine Hand? Aber nicht neben Herrn Frost auspacken. |
 | `eule` | Huhu fliegt eine Runde, wenn die Uhr schlägt. | Wenn sie dann woanders was Glitzerndes sieht … |

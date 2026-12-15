@@ -125,6 +125,15 @@ const buero = {
       mit: {
         async lebkuchen(g) {
           if (g.flag('wm_schlaeft')) return g.sag('wichtler', 'Er schläft schon.');
+          // Einschlafen geht erst, wenn Wichtler weiß, wozu: Er muss vorher nach der Wärmflasche
+          // gefragt haben („ich schlafe erst nach dem Essen“). Sonst hebt der Weihnachtsmann den
+          // Lebkuchen für später auf, und Wichtler behält ihn.
+          if (!g.flag('wm_flasche_gefragt')) {
+            return g.sagAlle([
+              ['weihnachtsmann', 'Lebkuchen! Ein krummer. Die krummen schmecken am besten.'],
+              ['weihnachtsmann', 'Aber den ess ich nach der Arbeit. *schiebt ihn zurück* Was willst du eigentlich von mir, Wichtler?'],
+            ]);
+          }
           // Erst den ganzen Zustand ändern, dann reden: Wer mitten im Satz neu lädt, verliert nichts.
           g.nimm('lebkuchen');
           g.setze('wm_schlaeft');
@@ -172,6 +181,7 @@ async function wmGespraech(g) {
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
     if (k === 'flasche') {
+      g.setze('wm_flasche_gefragt');
       await g.sagAlle([
         ['weihnachtsmann', 'Nach meinem Mittagsschlaf vielleicht. Aber ich schlafe erst nach dem Essen.'],
         ['weihnachtsmann', 'Und Marzipa backt heute nur für den Verkauf. Keine Krümel für den Weihnachtsmann.'],
@@ -921,7 +931,8 @@ const TIPPS = [
   ['eule', (g) => g.hat('lametta'), ['Huhu fliegt eine Runde, wenn die große Uhr schlägt.', 'Stell dich vor die staubige Ecke. Wenn Huhu fliegt, leg das Lametta hin.']],
   ['lametta2', (g) => g.flag('frost_gewarnt') && !g.flag('frost_schatten'), ['Herr Frost schmilzt, wenn wir neben ihm auftauen.', 'Frag ihn, ob er kurz in den Schatten geht.']],
   ['lametta', (g) => g.hat('t_baum') && g.hat('waermflasche') && !g.flag('lametta_genommen'), ['Das Lametta ist festgefroren.', 'Was ist warm und passt in eine Hand? Die Wärmflasche!']],
-  ['mittagsschlaf', (g) => !g.geloest('mittagsschlaf'), ['Der Weihnachtsmann gähnt die ganze Zeit. Er wartet nur auf einen Grund.', 'Nach dem Essen schläft er. Wir haben doch was zu essen dabei. Was Krummes.']],
+  ['mittagsschlaf0', (g) => !g.geloest('mittagsschlaf') && !g.flag('wm_flasche_gefragt') && !g.flag('wm_schlaeft'), ['Die Wärmflasche vom Weihnachtsmann ist so schön warm. Sowas Warmes könnten wir bestimmt brauchen.', 'Frag ihn doch, ob er sie dir leiht.']],
+  ['mittagsschlaf', (g) => !g.geloest('mittagsschlaf'), ['Der Weihnachtsmann gähnt die ganze Zeit. Nach dem Essen schläft er, hat er gesagt.', 'Wir haben doch was zu essen dabei. Was Krummes.']],
   ['frost', (g) => !g.geloest('frost'), ['Herr Frost im Hof weiß alles.', 'Frag ihn nach dem Wunschbuch. Und dann nach dem, was Huhu so mag.']],
   ['nest0', (g) => g.hat('wunschbuch_leer') && !g.hat('laterne_an'), ['Ich geh da nicht ins Dunkle. Mit richtigem Licht schon.', 'Wo brennt am Nordpol immer ein Feuer? In der Schmiede. Aber die Esse ist kalt, solange der Blasebalg pfeift.']],
   ['tee0', (g) => !g.geloest('tee'), ['Amboss hört nicht zu. Aber er macht Pausen.', 'Seine Teetasse ist leer. Marzipa hat Tee. Schnell, bevor er kalt wird.']],

@@ -97,6 +97,10 @@ const OUT = process.argv[2] || '.';
     await bild('k2_01_buero');
     await klick('wichtler');
     await klick('flasche');
+    await klick('weihnachtsmann', 'lebkuchen');   // noch nicht gefragt: er hebt ihn auf
+    await klick('weihnachtsmann');
+    await waehle('Wärmflasche');
+    await waehle('Bis gleich');
     await klick('weihnachtsmann', 'lebkuchen');
     await bild('k2_02_schlaeft');
     await klick('flasche');
