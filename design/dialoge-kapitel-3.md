@@ -7,20 +7,28 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die
 
 - **Karte am Nordpol:** Der Stallhof ist die Mitte. Links geht es in die Werkstatt (dieselbe wie in
   Kapitel 1, jetzt in der Abenddämmerung), rechts zu den Felsen unter dem Nordlicht.
-- **Stall:** Die brennende Laterne am Heubodenfenster, an der Tür oder an Fips benutzen. Fips klettert
-  hinein und schiebt den Riegel auf.
+- **Stall:** Erst muss Fips gefragt werden, ob er durchs Heubodenfenster klettert (Fips aufs Fenster);
+  er hat Angst im Dunkeln. Danach die brennende Laterne am Heubodenfenster, an der Tür oder an Fips
+  benutzen. Fips klettert hinein und schiebt den Riegel auf. Vorher sagt die Laterne an der Tür „Licht
+  hilft nicht gegen einen Riegel“, am Fenster „Für jemand Kleinen wär das Fenster gerade richtig“.
 - **Glöckchen:** Es hängt am Pendel. Greifen geht nur in den ersten gut drei Sekunden nach dem
-  Uhrschlag, solange das Pendel steht; sonst zieht Wichtler die Hand zurück. Knorz steht in dieser
-  Nacht neben der Uhr, sagt aber nur etwas. Ab dem nächsten Schlag fehlt das „Kling“, und Knorz ruft
+  Uhrschlag, solange das Pendel steht; sonst zieht Wichtler die Hand zurück. Es zählt der Moment des
+  Klicks, nicht die Ankunft am Pendel. Nach einem Fehlgriff passt Knorz auf (er schaut nach vorn statt
+  zur Uhr), ein Drittel eines Uhrschlag-Abstands lang (30 Sekunden). Wer in der Zeit wieder hingreift,
+  wird gesehen, und die Wache beginnt von vorn. Dauerklicken hilft deshalb nicht: Man muss warten, bis
+  Knorz wieder zur Uhr schaut, und dann den Schlag abpassen. Ab dem nächsten Schlag fehlt das „Kling“, und Knorz ruft
   „WICHTLER!“ (der Uhrschlag ist nur am Nordpol zu hören, nicht im Haus).
-- **Kompass und Moos:** Den Glückshammer bei den Felsen ansehen oder an Felsen oder Moos benutzen.
+- **Kompass und Moos:** Den Glückshammer bei den Felsen ansehen. Am Felsen oder Moos benutzt, liest
+  Wichtler den Kompass nur, wenn er schon weiß, dass einer im Griff steckt (Hammer irgendwo angesehen
+  oder den Weihnachtsmann nach Norden gefragt); sonst macht es nur „Klong“.
   Danach markiert ein kleines „N“ das Nordmoos im Schatten rechts. Süd- und Ostmoos nimmt Wichtler
   nicht, und das Nordmoos erst nach dem Kompass.
 - **Polka:** Moos und Glöckchen werden im Inventar zur **Lockglocke** kombiniert (Moos ans Glöckchen
   gebunden). Moos oder Glöckchen allein locken Polka nur einen Schritt; die Lockglocke an Polka bringt
   sie zum Schlitten. Danach kurzer Flug über die Werkstatt (etwa 9 Sekunden), weiter aufs Dach.
-- **Dach:** Das Glöckchen am Weihnachtsmann, am Kamin, an Polka oder am Schlitten läuten: Er dreht
-  sich um, und Wichtler rutscht in den Kamin.
+- **Dach:** Das Glöckchen an Polka oder am Schlitten läuten, als würde Polka rufen: Er dreht sich um,
+  und Wichtler rutscht in den Kamin. Direkt vor ihm, am Kamin oder an Wichtler und Fips geläutet, sieht
+  er, wer klingelt, und verrät dabei: „Für Polka lass ich alles stehen.“
 - **Hund:** Er liegt zwischen Kamin und Zimmer. Solange er wach ist, knurrt er, sobald Wichtler zu
   weit ins Zimmer geht, und Wichtler springt zurück in den Kamin. Kurbel an der Spieluhr: 60 Sekunden
   Musik, der Hund schläft. Die Kurbel steckt so lange in der Spieluhr. Läuft die Musik aus, wacht er
@@ -40,7 +48,12 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die
   45 Sekunden auf, dann friert sie wieder zu (man kann sie erneut auftauen). Geht man mit dem Geschenk
   unter dem Baum durch die offene Tür, kommt die Schlussszene: Der Schlitten sinkt zum Balkon herunter.
 - **Hinweise:** Fips gibt zum jeweils nächsten offenen Schritt einen Hinweis in zwei Stufen, erst
-  vage, dann genau. Die Texte stehen in `TIPPS` in `src/story/kapitel3.js`.
+  vage, dann genau. Die zweite Stufe kommt frühestens 20 Sekunden Spielzeit nach der ersten; wer
+  vorher wieder fragt, hört die erste Stufe noch einmal („Denk kurz drüber nach.“). Die Texte stehen in
+  `TIPPS` in `src/story/kapitel3.js`.
+- **Neuladen:** Polka, die Kurbel und der Abstieg in den Kamin werden auf einmal gespeichert. Wer
+  mitten in einer Szene neu lädt, kommt dort weiter (Abflug vom Stall, Rutsche vom Dach), und
+  `fortsetzen` repariert halbe Spielstände (fehlende Kurbel oder fehlendes Glöckchen, halbes Verstecken).
 
 ## Eröffnung (Stall, von außen)
 
@@ -56,7 +69,9 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 
 | Versuch | Reaktion |
 | --- | --- |
-| Glöckchen nehmen, Pendel schwingt | **Wichtler:** *(zieht die Hand zurück)* Das Pendel hätte mir fast die Mütze abgeschlagen. |
+| Glöckchen nehmen, Pendel schwingt | **Wichtler:** *(zieht die Hand zurück)* Das Pendel hätte mir fast die Mütze abgeschlagen. **Knorz:** Finger weg von der Uhr! … *(beim zweiten Mal)* Schon wieder! Ab jetzt hab ich dich im Auge. |
+| Nochmal greifen, während Knorz aufpasst | **Knorz:** Ich seh dich, Wichtler. **Wichtler:** Solange er herguckt, wird das nichts. Ich warte, bis er wieder zur Uhr schaut. |
+| Knorz ansehen, während er aufpasst | **Wichtler:** Knorz zählt nicht. Knorz guckt. Mich. Ganz genau. |
 | Knorz fragen | **Knorz:** Das Glöckchen gehört zur Uhr. Die Uhr gehört zur Ordnung. Die Ordnung gehört mir. |
 | Beim Uhrschlag nehmen ✔ | *Für einen Moment steht das Pendel still.* **Wichtler:** Jetzt! *(Kling.)* |
 
@@ -68,6 +83,7 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 
 | Versuch | Reaktion |
 | --- | --- |
+| Hammer an einen Felsen, ohne vom Kompass zu wissen | **Wichtler:** Klong. Der Felsen hat nicht mal einen Kratzer. Amboss hat mir den Hammer bestimmt nicht zum Felsenklopfen mitgegeben. |
 | Hammergriff ansehen ✔ | **Wichtler:** Ein Kompass im Griff. Amboss wollte immer wissen, wo Norden ist, auch beim Hämmern. |
 | Moos an der Südseite der Felsen | **Wichtler:** Moos. Aber Polka will nur Nordmoos. Sie merkt das. |
 | Mit Kompass an die Felsen ✔ | **Wichtler:** Norden ist … da. Und da ist auch das dickste Moos. Natürlich. |
@@ -79,6 +95,12 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 **Fips:** *(nimmt die Laterne, atmet tief)* Mit Laterne ist es nur ein Stall. Ohne ist es ein Maul.
 
 *Fips klettert durchs Heubodenfenster. Klack, der Riegel geht auf.*
+
+| Versuch, bevor Fips gefragt wurde | Reaktion |
+| --- | --- |
+| Laterne an die Tür | **Wichtler:** Licht hilft nicht gegen einen Riegel. Der ist innen. Da müsste jemand rein, der überall durchpasst. |
+| Laterne ans Fenster | **Wichtler:** Hinleuchten kann ich da oben. Hinklettern nicht. Für jemand Kleinen wär das Fenster gerade richtig. |
+| Laterne an Fips | **Fips:** Mit der Laterne trau ich mich fast überall hin. Sag mir nur, wohin. |
 
 | Versuch | Reaktion |
 | --- | --- |
@@ -103,9 +125,11 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 
 | Versuch | Reaktion |
 | --- | --- |
-| „Darf ich runter?“ | **Weihnachtsmann:** Ein Wichtel allein im Kamin? Niemals. Das ist meine Aufgabe. |
+| „Darf ich runter?“ | **Weihnachtsmann:** Ein Wichtel allein im Kamin? Niemals. Ich lass dich keine Sekunde aus den Augen. Höchstens, wenn Polka ruft. |
 | „Sie passen nicht.“ | **Weihnachtsmann:** Ich passe immer. Seit vierhundert Jahren. |
-| Glöckchen läuten ✔ | **Weihnachtsmann:** Polka? *(dreht sich zum Schlitten um)* Was ist, Mädchen? Hast du was gesehen? |
+| Glöckchen vor dem Weihnachtsmann läuten | **Weihnachtsmann:** Polka? … Ach, das bist ja du. Für einen Moment dachte ich, Polka ruft. Für Polka lass ich alles stehen. |
+| Glöckchen am Kamin, an Wichtler oder Fips | **Weihnachtsmann:** *(dreht sich kurz um)* Ach, du bist das, Wichtler. Ich hab dich im Auge. |
+| Glöckchen bei Polka oder am Schlitten läuten ✔ | **Weihnachtsmann:** Polka? *(dreht sich zum Schlitten um)* Was ist, Mädchen? Hast du was gesehen? |
 
 *Wichtler und Fips rutschen in den Kamin.*
 
@@ -166,12 +190,13 @@ ich verwechselt. Das hätte ich wirklich verwechselt.
 
 | Rätsel | Stufe 1 | Stufe 2 |
 | --- | --- | --- |
-| `glocke` | Das Pendel schwingt zu schnell. Fast immer. | Wenn die Uhr schlägt, bleibt es kurz stehen. |
+| `wache` | Knorz guckt gerade ganz genau hin. | Erst warten, bis Knorz wieder zur Uhr schaut. Dann auf den nächsten Schlag. |
+| `glocke` | Das Pendel schwingt zu schnell. Fast immer. | Wenn die Uhr schlägt, bleibt es kurz stehen. Genau dann zugreifen, nicht vorher! |
 | `kompass` | Woher wissen wir, wo Norden ist? | Amboss wollte es auch immer wissen, beim Hämmern. |
 | `moos` | Polka will Moos, aber nicht irgendeins. | Nordseite. Der Kompass weiß, wo das ist. |
 | `stall_rein` | Die Tür klemmt. Oben ist ein Fenster. | Ich pass da durch. Aber nicht ohne Licht. |
 | `polka` | Polka schnuppert am Moos und hört aufs Glöckchen. | Beides zusammen. |
-| `ablenken` | Der Weihnachtsmann lässt uns nicht runter. | Er dreht sich nur für eine um: für Polka. |
+| `ablenken` | Der Weihnachtsmann lässt uns nicht runter. | Er dreht sich nur für eine um: für Polka. Lass ihr Glöckchen bei ihr klingen. |
 | `hund` | Der Hund schläft nicht. Noch nicht. | Die Spieluhr da oben ist heil. Ihr fehlt nur was, was wir haben. |
 | `verstecken` | Da kommt wer! | Hinter den Vorhang, und still sein. Warten. |
 | `wunschzettel` | Am Kühlschrank hängt ein Zettel. | Zu dunkel? Wir haben Licht. |

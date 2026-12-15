@@ -25,7 +25,7 @@
   "raetsel": [
     {
       "id": "glocke",
-      "name": "Glöckchen vom Uhrwerk nehmen, solange das Pendel beim Schlag steht",
+      "name": "Glöckchen vom Uhrwerk nehmen, solange das Pendel beim Schlag steht und Knorz nicht aufpasst",
       "muster": [
         13,
         23
@@ -38,7 +38,7 @@
     },
     {
       "id": "kompass",
-      "name": "Kompass im Hammergriff zeigt Norden",
+      "name": "Kompass im Hammergriff entdecken (Hammer ansehen) und bei den Felsen lesen",
       "muster": [
         10
       ],
@@ -66,7 +66,7 @@
     },
     {
       "id": "stall_rein",
-      "name": "Über den Heuboden: Fips öffnet den Riegel, mit Laterne gegen die Angst",
+      "name": "Über den Heuboden: Fips fragen, ob er durchs Fenster klettert, dann mit Laterne gegen die Angst",
       "muster": [
         17,
         6
@@ -98,7 +98,7 @@
     },
     {
       "id": "ablenken",
-      "name": "Glöckchen läuten, der Weihnachtsmann sieht nach Polka, Wichtler klettert selbst in den Kamin",
+      "name": "Glöckchen bei Polka läuten, als ob sie ruft: der Weihnachtsmann sieht nach ihr, Wichtler klettert selbst in den Kamin",
       "muster": [
         1,
         6
