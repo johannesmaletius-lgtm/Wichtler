@@ -7,7 +7,10 @@ import { klang } from './klang.js';
 const SPEICHER = 'wichtler-spielstand-1';
 const SLOT = 18;
 
-const params = new URLSearchParams(location.search);
+// Test-Schalter in der Adresse wirken nur auf dem eigenen Rechner (lokaler Server für die Durchläufe),
+// nicht auf der veröffentlichten Seite: Dort soll niemand per ?kapitel=4 ans Ende springen.
+export const LOKAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const params = new URLSearchParams(LOKAL ? location.search : '');
 export const OPT = {
   uhr: Number(params.get('uhr')) || 90,           // Sekunden zwischen zwei Uhrschlägen
   schnell: params.has('schnell'),                  // Texte laufen schneller (Tests)
@@ -31,6 +34,7 @@ export class Spiel {
     this.gewaehlt = null;     // ausgewählter Gegenstand
     this.overlay = null;      // Ansicht über der Welt (Sternenkarte, Fernrohr), vom Kapitel gesetzt
     this.beschaeftigt = 0;
+    this.kette = Promise.resolve(); // Aktionen laufen nacheinander, nie gleichzeitig
     this.laufMarke = 0;
     this.blende = 0;
     this.hinweisText = null;
@@ -146,6 +150,7 @@ export class Spiel {
   // ---------- Abläufe (geben Promises zurück) ----------
 
   async sag(wer, text) {
+    if (this.blase) this.blaseWeiter(); // nie eine Blase überschreiben: ihr Ablauf würde sonst ewig warten
     const dauer = OPT.schnell ? 120 + text.length * 4 : 1300 + text.length * 55;
     await new Promise((fertig) => {
       this.blase = { wer, text, bis: performance.now() + dauer, fertig };
@@ -186,6 +191,8 @@ export class Spiel {
   async warte(sek) { await warte(OPT.schnell ? sek * 150 : sek * 1000); }
 
   async geheZu(ortId, eingang) {
+    this.laufMarke++; // ein angefangener Weg zu einer Fläche gilt am neuen Ort nicht mehr
+    this.wichtler.ziel = null;
     for (let i = 1; i <= 8; i++) { this.blende = i / 8; await warte(25); }
     this.zustand.ort = ortId;
     const e = (this.ort.eingaenge && this.ort.eingaenge[eingang]) || this.ort.eingaenge.start;
@@ -202,10 +209,16 @@ export class Spiel {
     if (this.ort.betreten) await this.ort.betreten(this);
   }
 
+  // Jede Aktion wartet, bis die vorige fertig ist. Sonst laufen z. B. eine Warnung aus dem Takt und
+  // ein Klick, der nach dem Laufen ausgeführt wird, gleichzeitig und das Spiel friert ein.
   async aktion(f) {
     this.beschaeftigt++;
-    try { await f(); } catch (e) { console.error(e); } finally {
+    const vorher = this.kette;
+    let fertig;
+    this.kette = new Promise((r) => { fertig = r; });
+    try { await vorher; await f(); } catch (e) { console.error(e); } finally {
       this.beschaeftigt--;
+      fertig();
       this.speichern();
     }
   }
@@ -286,7 +299,10 @@ export class Spiel {
     if (f && f.figur) {
       const mit = this.gewaehlt;
       this.gewaehlt = null;
-      this.aktion(() => (mit ? this.g.mitFigur(this, f.figur, mit) : this.g.tipp(this, f.figur)));
+      this.aktion(async () => {
+        if (!mit) await this.g.tipp(this, f.figur);
+        else if (this.hat(mit)) await this.g.mitFigur(this, f.figur, mit);
+      });
       return;
     }
     if (!f) {
@@ -318,6 +334,7 @@ export class Spiel {
     if (f.blick) this.schau(f.blick);
     else this.schauZu(f);
     this.aktion(async () => {
+      if (mit && !this.hat(mit)) return; // unterwegs verbraucht oder verwandelt (z. B. Kakao kalt geworden)
       if (mit) {
         const h = f.mit && f.mit[mit];
         if (h) await h(this);
@@ -347,6 +364,7 @@ export class Spiel {
   }
 
   async ansehenGegenstand(id) {
+    if (!this.hat(id)) return;
     const g = this.g.gegenstaende[id];
     const a = g.ansehen;
     if (typeof a === 'function') await a(this);
@@ -354,6 +372,7 @@ export class Spiel {
   }
 
   async kombiniere(a, b) {
+    if (!this.hat(a) || !this.hat(b)) return;
     const k = this.g.kombinieren;
     const h = k[`${a}+${b}`] || k[`${b}+${a}`];
     if (h) await h(this);

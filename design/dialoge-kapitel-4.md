@@ -130,6 +130,8 @@ richtigen Reim am falschen Ort.
   „Sommerwichtel“; im Regal der Sternwarte liegt eine Karte „Gezeichnet im Juli“.
 - Gewertet wird am echten Himmel. Ist der Weg falsch, kommt die Meldung zur Karte, die der Spieler gerade
   sieht; passt er nur auf die ungedrehte Karte, kommt der Satz vom Sommerhimmel.
+- Nach einem Fehlflug geht es zurück zur Insel, und der Weg ist gelöscht (**Wichtler:** Zurück zur Insel.
+  Den Weg muss ich neu legen.). So lohnt sich Raten nicht; wer nachdenkt, legt den Weg ohnehin neu.
 
 ## Schluss (Nordpol)
 
@@ -177,3 +179,7 @@ jemanden, der vorne sitzt.
 | `eislinse` | Ein Eiszapfen ist zu spitz für eine Linse. | Ein bisschen schmelzen. Mit was Warmem. Nicht zu viel. |
 | `fernrohr` | Schnell gucken, bevor es tropft. | Merk dir, wie die Glocke steht. |
 | `route` | Die Karte und der Himmel passen nicht zusammen. | Brummbart hat was über den Sommer gesagt. Dreh die Sternenscheibe. |
+
+Die nächste Stufe gibt es erst 20 Sekunden (Spielzeit) nach der vorigen. Wer früher wieder klickt, hört die
+letzte Stufe noch einmal: **Fips:** Denk erst mal kurz drüber nach. … (ohne Fips: **Wichtler:** Hmm … Erst
+mal nachdenken. …)

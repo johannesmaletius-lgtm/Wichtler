@@ -28,7 +28,8 @@ Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeite
 
 Der Spielstand wird automatisch im Browser gespeichert.
 
-Zum Testen gibt es URL-Schalter, kombinierbar: `?debug` zeigt Klickflächen und die Zeit bis zum
+Zum Testen gibt es URL-Schalter, kombinierbar (sie wirken nur auf dem eigenen Rechner, also unter
+`localhost` oder `127.0.0.1`, nicht auf der veröffentlichten Seite): `?debug` zeigt Klickflächen und die Zeit bis zum
 nächsten Uhrschlag, `?schnell` verkürzt die Sprechblasen, `?uhr=20` lässt die große Uhr alle
 20 Sekunden schlagen statt alle 90, `?kapitel=2`, `?kapitel=3` oder `?kapitel=4` startet ein neues Spiel direkt in diesem Kapitel.
 Beispiel: `http://localhost:8150/?debug&schnell&uhr=20&kapitel=2`.
