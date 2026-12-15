@@ -277,7 +277,7 @@ function stall() {
   R(x, '#e8ecf6', hx, hy - 6, hw + 4, 6);
   tuer(x, ...L.tuerWerkstatt);
   R(x, '#e8dcc0', 2, L.tuerWerkstatt[1] - 10, 42, 8);
-  pixelTextMitte(x, 'WERKSTATT', 23, L.tuerWerkstatt[1] - 9, '#8a2a2a');
+  pixelTextMitte(x, 'WORKSHOP', 23, L.tuerWerkstatt[1] - 9, '#8a2a2a');
   // Stall
   const [sx, sy, sw, sh] = L.stall;
   R(x, '#7a3a26', sx, sy + 24, sw, sh - 24);
@@ -313,7 +313,7 @@ function stall() {
   R(x, '#8a5a32', 286, wy + 10, 28, 9);
   R(x, '#8a5a32', 314, wy + 12, 2, 5); P(x, '#8a5a32', 316, wy + 14);
   R(x, '#f4f8fb', 286, wy + 9, 28, 1);
-  pixelTextMitte(x, 'FELSEN', 300, wy + 12, '#f4efe6');
+  pixelTextMitte(x, 'ROCKS', 300, wy + 12, '#f4efe6');
   return c;
 }
 
@@ -486,7 +486,7 @@ function felsen() {
   moos(x, ...L.moosOst, ['#3e6e2a', '#5e9a3a', '#9ac85a'], r);
   moos(x, ...L.moosNord, ['#1e4a24', '#2e6a2e', '#4e9a46'], r);
   // Wegweiser zurück zum Stall
-  wegweiser(x, 2, 116, 'STALL');
+  wegweiser(x, 2, 116, 'STABLE');
   // trockene Zweige, die aus dem Schnee ragen
   for (const [zx, zy] of [[200, 150], [116, 168], [256, 160]]) {
     linie(x, '#4a3a3a', zx, zy, zx - 3, zy - 8); linie(x, '#4a3a3a', zx, zy, zx + 3, zy - 6); linie(x, '#4a3a3a', zx - 2, zy - 5, zx - 5, zy - 7);

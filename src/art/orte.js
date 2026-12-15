@@ -305,7 +305,7 @@ function sockenkammer() {
   // Ausschusskiste
   kiste(x, ...L.kiste);
   R(x, '#e8dcc0', L.kiste[0] + 2, L.kiste[1] + 12, L.kiste[2] - 4, 10);
-  pixelTextMitte(x, 'AUSSCHUSS', L.kiste[0] + 21, L.kiste[1] + 15, '#8a2a2a');
+  pixelTextMitte(x, 'REJECTS', L.kiste[0] + 21, L.kiste[1] + 15, '#8a2a2a');
   // Spieluhr oben in der Kiste
   const [ux, uy] = L.spieluhr;
   R(x, '#b85f82', ux, uy + 2, 14, 8);
@@ -368,8 +368,8 @@ function vorzimmer() {
   const [kx, ky, kw, kh] = L.schild;
   R(x, '#2a1a10', kx - 1, ky - 1, kw + 2, kh + 2);
   R(x, '#e8dcc0', kx, ky, kw, kh);
-  pixelTextMitte(x, 'ORDNUNG IST DAS', kx + kw / 2, ky + 2, '#3a2416');
-  pixelTextMitte(x, 'HALBE WEIHNACHTEN', kx + kw / 2, ky + 11, '#8a2a2a');
+  pixelTextMitte(x, 'ORDER IS HALF', kx + kw / 2, ky + 2, '#3a2416');
+  pixelTextMitte(x, 'OF CHRISTMAS', kx + kw / 2, ky + 11, '#8a2a2a');
   // Bürotür
   const [bx, by, bw, bh] = L.bueroTuer;
   R(x, '#2a1a10', bx - 4, by - 4, bw + 8, bh + 4);
@@ -388,8 +388,8 @@ function vorzimmer() {
   P(x, '#fff2b0', scx - 1, scy - 2);
   kreis(x, '#e7b84a', bx + bw / 2 - 5, by + 50, 1);
   kreis(x, '#e7b84a', bx + bw / 2 + 4, by + 50, 1);
-  R(x, '#e8dcc0', bx + bw / 2 - 10, by - 12, 20, 8);
-  pixelTextMitte(x, 'BÜRO', bx + bw / 2, by - 11, '#8a2a2a');
+  R(x, '#e8dcc0', bx + bw / 2 - 12, by - 12, 24, 8);
+  pixelTextMitte(x, 'OFFICE', bx + bw / 2, by - 11, '#8a2a2a');
   // Sprachrohr
   const [rx, ry] = L.rohr;
   R(x, '#9a7a2a', rx + 4, 12, 2, ry - 12);
@@ -488,7 +488,7 @@ function werkstatt() {
   bogen(x, tx, ty, tw, th, '#c87a3a');
   raster(x, '#e09a4a', tx + 3, ty + 12, tw - 6, th - 12);
   R(x, '#e8dcc0', tx - 8, ty - 10, 38, 9);
-  pixelTextMitte(x, 'BACKSTUBE', tx + 11, ty - 8, '#8a2a2a');
+  pixelTextMitte(x, 'BAKERY', tx + 11, ty - 8, '#8a2a2a');
   // Spielzeugregal
   const [rx, ry, rw, rh] = L.regal;
   brettRegal(x, rx, ry, rw, rh, [18, 38, 55]);
@@ -672,7 +672,7 @@ function lagerkeller() {
   R(x, '#f4efe6', ax + 4, ay - 4, 30, 5);
   R(x, '#e8dcc0', ax + 6, ay - 6, 26, 3);
   R(x, '#e8dcc0', ax + 3, ay + 12, aw - 6, 8);
-  pixelTextMitte(x, 'ORDNUNG', ax + aw / 2, ay + 14, '#3a2416');
+  pixelTextMitte(x, 'ORDER', ax + aw / 2, ay + 14, '#3a2416');
   for (let k = 0; k < 30; k++) P(x, '#2a2420', Math.floor(r() * W), L.boden + Math.floor(r() * (H - L.boden)));
   return c;
 }

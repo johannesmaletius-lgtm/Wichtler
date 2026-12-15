@@ -545,9 +545,9 @@ export class Spiel {
     else if (this.ueber) ziel = this.ueber.ausgang ? `→ ${this.ueber.name}` : this.ueber.name;
     if (this.gewaehlt) {
       const g = this.g.gegenstaende[this.gewaehlt];
-      const verb = g.thema ? 'Sprich über' : 'Benutze';
-      const bind = g.thema ? 'mit' : 'mit';
-      return ziel && this.ueberSlot !== this.zustand.inventar.indexOf(this.gewaehlt) ? `${verb} „${g.name}“ ${bind} ${ziel}` : `${verb} „${g.name}“ …`;
+      const verb = g.thema ? 'Talk about' : 'Use';
+      const bind = g.thema ? 'with' : 'on';
+      return ziel && this.ueberSlot !== this.zustand.inventar.indexOf(this.gewaehlt) ? `${verb} “${g.name}” ${bind} ${ziel}` : `${verb} “${g.name}” …`;
     }
     return ziel;
   }

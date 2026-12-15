@@ -2,6 +2,9 @@
 
 Point-and-Click-Adventure im Pixel-Stil. Alle vier Kapitel sind spielbar.
 
+Das Spiel ist auf Englisch. Die Sätze sind für eine KI-Vertonung geschrieben: keine Regieanweisungen
+in Sternchen, keine Ziffern, keine Großbuchstaben-Rufe, Lautmalerei nur, wo eine Stimme sie sprechen kann.
+
 Wichtler, der kleinste Wichtel am Nordpol, muss am 24. Dezember dem Weihnachtsmann helfen, damit der
 Schlitten in der Nacht abheben kann.
 
@@ -42,6 +45,8 @@ Neuladen mitten im Gespräch, Dauerklicken auf Knorz' Schublade) und muss übera
 `node tools/angriffe-kapitel-3.js` greift Kapitel 3 mit bekannten Tricks an (Dauerklicken, Neuladen mitten in
 einer Szene, Klicks während des Laufens) und prüft, dass alle abgewehrt werden; Hintergrund in
 [`design/fehlersuche.md`](design/fehlersuche.md).
+`python3 tools/sprachskript.py` schreibt alle gesprochenen Sätze mit Sprecher nach
+[`design/sprachskript.csv`](design/sprachskript.csv) (Vorlage für die Vertonung) und zählt die Zeichen pro Stimme.
 `python3 tools/sternenkarte.py` prüft, dass das Kopfrätsel in Kapitel 4 genau eine Lösung hat.
 
 ## Ordner
