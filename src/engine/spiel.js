@@ -7,14 +7,15 @@ import { klang } from './klang.js';
 const SPEICHER = 'wichtler-spielstand-1';
 const SLOT = 18;
 
-// Test-Schalter in der Adresse wirken nur auf dem eigenen Rechner (lokaler Server für die Durchläufe),
-// nicht auf der veröffentlichten Seite: Dort soll niemand per ?kapitel=4 ans Ende springen.
-export const LOKAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-const params = new URLSearchParams(LOKAL ? location.search : '');
+// Die URL-Schalter sind Testwerkzeuge. Sie wirken nur lokal (localhost, 127.0.0.1, als Datei
+// geöffnet), nicht auf der veröffentlichten Seite: Dort wären sie ein Schummelweg.
+export const TESTBETRIEB = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
+const params = new URLSearchParams(TESTBETRIEB ? location.search : '');
 export const OPT = {
-  uhr: Number(params.get('uhr')) || 90,           // Sekunden zwischen zwei Uhrschlägen
+  uhr: Math.max(5, Number(params.get('uhr')) || 90), // Sekunden zwischen zwei Uhrschlägen
   schnell: params.has('schnell'),                  // Texte laufen schneller (Tests)
   debug: params.has('debug'),                      // Klickflächen anzeigen
+  kapitel: Number(params.get('kapitel')) || 1,     // neues Spiel in diesem Kapitel beginnen
 };
 
 function warte(ms) { return new Promise((r) => setTimeout(r, ms)); }
@@ -35,6 +36,7 @@ export class Spiel {
     this.overlay = null;      // Ansicht über der Welt (Sternenkarte, Fernrohr), vom Kapitel gesetzt
     this.beschaeftigt = 0;
     this.kette = Promise.resolve(); // Aktionen laufen nacheinander, nie gleichzeitig
+    this.unterwegs = 0;       // Wichtler läuft gerade zu einer Fläche, um sie danach zu benutzen
     this.laufMarke = 0;
     this.blende = 0;
     this.hinweisText = null;
@@ -64,34 +66,48 @@ export class Spiel {
     try { return !!localStorage.getItem(SPEICHER); } catch { return false; }
   }
 
-  // Kapitel des gespeicherten Spiels, ohne es zu laden (für den Titel).
-  gespeichertesKapitel() {
+  // Liest den Spielstand und prüft, ob er zu einem Kapitel passt. Unsinn (von Hand verändert,
+  // halb geschrieben, aus einer alten Version) gibt null, dann beginnt ein neues Spiel.
+  gelesenerStand() {
     try {
       const z = JSON.parse(localStorage.getItem(SPEICHER));
-      if (!z) return null;
-      const nr = z.kapitel || 1;
-      return z.flags && z.flags.kapitel_fertig && this.alle[nr] ? nr + 1 : nr;
+      if (!z || typeof z !== 'object') return null;
+      const nr = z.kapitel === undefined ? 1 : z.kapitel;
+      const k = Number.isInteger(nr) && this.alle[nr - 1];
+      if (!k || typeof z.ort !== 'string' || !k.orte[z.ort]) return null;
+      const objekt = (o) => o && typeof o === 'object' && !Array.isArray(o);
+      if (!Array.isArray(z.inventar) || !objekt(z.flags) || !objekt(z.geloest)) return null;
+      if (!Number.isFinite(z.x) || !Number.isFinite(z.y)) return null;
+      z.kapitel = nr;
+      z.inventar = [...new Set(z.inventar.filter((i) => typeof i === 'string' && k.gegenstaende[i]))];
+      z.spielzeit = Number.isFinite(z.spielzeit) && z.spielzeit >= 0 ? z.spielzeit : 0;
+      z.letzterSchlag = Number.isFinite(z.letzterSchlag) ? Math.min(z.letzterSchlag, z.spielzeit) : 0;
+      if (!objekt(z.timer)) z.timer = {};
+      if (!objekt(z.tippStufe)) z.tippStufe = {};
+      return z;
     } catch { return null; }
   }
 
+  // Kapitel des gespeicherten Spiels, ohne es zu laden (für den Titel).
+  gespeichertesKapitel() {
+    const z = this.gelesenerStand();
+    if (!z) return null;
+    return z.flags.kapitel_fertig && this.alle[z.kapitel] ? z.kapitel + 1 : z.kapitel;
+  }
+
   laden() {
-    try {
-      const z = JSON.parse(localStorage.getItem(SPEICHER));
-      if (!z || !z.ort) return false;
-      const nr = z.kapitel || 1;
-      if (z.flags && z.flags.kapitel_fertig) {
-        if (!this.alle[nr]) return false;
-        this.neu(nr + 1);
-        return true;
-      }
-      this.g = this.alle[nr - 1];
-      if (!this.g.orte[z.ort]) return false;
-      z.kapitel = nr;
-      this.zustand = z;
-      this.overlay = null;
-      this.platziere();
+    const z = this.gelesenerStand();
+    if (!z) return false;
+    if (z.flags.kapitel_fertig) {
+      if (!this.alle[z.kapitel]) return false;
+      this.neu(z.kapitel + 1);
       return true;
-    } catch { return false; }
+    }
+    this.g = this.alle[z.kapitel - 1];
+    this.zustand = z;
+    this.overlay = null;
+    this.platziere();
+    return true;
   }
 
   speichern() {
@@ -150,8 +166,9 @@ export class Spiel {
   // ---------- Abläufe (geben Promises zurück) ----------
 
   async sag(wer, text) {
-    if (this.blase) this.blaseWeiter(); // nie eine Blase überschreiben: ihr Ablauf würde sonst ewig warten
     const dauer = OPT.schnell ? 120 + text.length * 4 : 1300 + text.length * 55;
+    // Eine Blase, die noch steht, wird erst beendet: Sonst wartet ihr Ablauf für immer.
+    if (this.blase) this.blaseWeiter();
     await new Promise((fertig) => {
       this.blase = { wer, text, bis: performance.now() + dauer, fertig };
     });
@@ -186,13 +203,23 @@ export class Spiel {
     return marke === this.laufMarke;
   }
 
+  // Bricht einen angefangenen Weg ab, damit nach dem Ankommen keine zweite Aktion startet.
+  halt() {
+    this.laufMarke++;
+    this.wichtler.ziel = null;
+  }
+
+  // Frei für etwas, das die Geschichte von sich aus anstößt (Warnung, Ablauf eines Timers).
+  frei() {
+    return !this.beschaeftigt && !this.blase && !this.auswahl && !this.unterwegs;
+  }
+
   schau(richtung) { this.wichtler.richtung = richtung; }
 
   async warte(sek) { await warte(OPT.schnell ? sek * 150 : sek * 1000); }
 
   async geheZu(ortId, eingang) {
-    this.laufMarke++; // ein angefangener Weg zu einer Fläche gilt am neuen Ort nicht mehr
-    this.wichtler.ziel = null;
+    this.halt(); // ein angefangener Weg zu einer Fläche gilt am neuen Ort nicht mehr
     for (let i = 1; i <= 8; i++) { this.blende = i / 8; await warte(25); }
     this.zustand.ort = ortId;
     const e = (this.ort.eingaenge && this.ort.eingaenge[eingang]) || this.ort.eingaenge.start;
@@ -209,8 +236,8 @@ export class Spiel {
     if (this.ort.betreten) await this.ort.betreten(this);
   }
 
-  // Jede Aktion wartet, bis die vorige fertig ist. Sonst laufen z. B. eine Warnung aus dem Takt und
-  // ein Klick, der nach dem Laufen ausgeführt wird, gleichzeitig und das Spiel friert ein.
+  // Jede Aktion wartet, bis die vorige fertig ist. So reihen sich z. B. eine Warnung aus dem Takt
+  // und ein Gespräch hintereinander, statt sich gegenseitig die Sprechblasen wegzunehmen.
   async aktion(f) {
     this.beschaeftigt++;
     const vorher = this.kette;
@@ -281,11 +308,12 @@ export class Spiel {
     if (y >= H) {
       if (slot < 0) { this.gewaehlt = null; return; }
       const id = this.zustand.inventar[slot];
-      if (ansehen) { this.gewaehlt = null; this.aktion(() => this.ansehenGegenstand(id)); return; }
+      if (ansehen) { this.gewaehlt = null; this.halt(); this.aktion(() => this.ansehenGegenstand(id)); return; }
       if (!this.gewaehlt) { this.gewaehlt = id; return; }
       if (this.gewaehlt === id) { this.gewaehlt = null; return; }
       const a = this.gewaehlt;
       this.gewaehlt = null;
+      this.halt();
       this.aktion(() => this.kombiniere(a, id));
       return;
     }
@@ -293,12 +321,13 @@ export class Spiel {
     const f = this.treffer(x, y);
     if (ansehen) {
       this.gewaehlt = null;
-      if (f) this.aktion(() => this.ansehen(f));
+      if (f) { this.halt(); this.aktion(() => this.ansehen(f)); }
       return;
     }
     if (f && f.figur) {
       const mit = this.gewaehlt;
       this.gewaehlt = null;
+      this.halt();
       this.aktion(async () => {
         if (!mit) await this.g.tipp(this, f.figur);
         else if (this.hat(mit)) await this.g.mitFigur(this, f.figur, mit);
@@ -315,12 +344,22 @@ export class Spiel {
     this.handle(f, mit, doppelt);
   }
 
+  // Läuft zu (gx, gy) und meldet, ob danach die Aktion starten darf: nicht, wenn der Weg
+  // abgebrochen wurde oder inzwischen etwas anderes läuft (sonst laufen zwei Abläufe gleichzeitig).
+  async hinUndFrei(gx, gy) {
+    this.unterwegs++;
+    try {
+      if (!(await this.geh(gx, gy))) return false;
+    } finally { this.unterwegs--; }
+    return !this.beschaeftigt && !this.blase && !this.auswahl && this.modus === 'spiel';
+  }
+
   async handle(f, mit, doppelt) {
     if (f.ausgang && !mit) {
       if (!doppelt) {
         const [gx, gy] = (typeof f.geh === 'function' ? f.geh(this) : f.geh) || this.mitte(f);
-        if (!(await this.geh(gx, gy))) return;
-      }
+        if (!(await this.hinUndFrei(gx, gy))) return;
+      } else this.halt();
       this.aktion(async () => {
         if (f.darf && !(await f.darf(this))) return;
         await this.geheZu(f.ausgang, f.eingang || this.zustand.ort);
@@ -329,8 +368,8 @@ export class Spiel {
     }
     if (f.geh) {
       const [gx, gy] = typeof f.geh === 'function' ? f.geh(this) : f.geh;
-      if (!(await this.geh(gx, gy))) return;
-    }
+      if (!(await this.hinUndFrei(gx, gy))) return;
+    } else if (this.beschaeftigt) return;
     if (f.blick) this.schau(f.blick);
     else this.schauZu(f);
     this.aktion(async () => {

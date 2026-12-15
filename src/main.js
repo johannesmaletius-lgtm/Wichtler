@@ -1,6 +1,6 @@
 // Start, Bildschirmgröße, Schleife, Eingaben und die Oberfläche in hoher Auflösung (Text).
 import { W, H, BAR } from './engine/pixel.js';
-import { Spiel, OPT, LOKAL } from './engine/spiel.js';
+import { Spiel, OPT } from './engine/spiel.js';
 import { klangStart, stummSchalten } from './engine/klang.js';
 import { symbol } from './art/symbole.js';
 import { kapitel1 } from './story/kapitel1.js';
@@ -12,7 +12,7 @@ const canvas = document.getElementById('spiel');
 const ctx = canvas.getContext('2d');
 const KAPITEL = [kapitel1, kapitel2, kapitel3, kapitel4];
 const spiel = new Spiel(KAPITEL);
-const START_KAPITEL = LOKAL ? Math.max(1, Math.min(KAPITEL.length, Number(new URLSearchParams(location.search).get('kapitel')) || 1)) : 1;
+const START_KAPITEL = Math.max(1, Math.min(KAPITEL.length, OPT.kapitel));
 window.wichtler = spiel; // für Tests und Neugierige
 
 let s = 1, ox = 0, oy = 0, dpr = 1;

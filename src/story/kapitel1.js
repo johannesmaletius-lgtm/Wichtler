@@ -3,6 +3,7 @@ import { R, P, kreis } from '../engine/pixel.js';
 import { LAGE, ORTE, zeichneFigur, figur } from '../art/orte.js';
 import { mausBild } from '../art/figuren.js';
 import { klang } from '../engine/klang.js';
+import { OPT } from '../engine/spiel.js';
 
 const L = LAGE;
 const ZUFALL = (liste) => liste[Math.floor(Math.random() * liste.length)];
@@ -22,9 +23,28 @@ function knorzLage(g) {
   return { modus: 'sitzt', x: SITZ[0] };
 }
 
+// Wer Knorz' Sachen anfasst, während er hinsieht, den behält er im Auge: Wurde Wichtler im letzten
+// Drittel vor dem Uhrschlag erwischt, stempelt Knorz dieses Mal mit dem Blick über die Schulter.
+// So hilft Dauerklicken nicht, wer das Muster erkannt hat und ruhig wartet, verliert nichts.
+const WACH_ANTEIL = 0.35;
+
+// Beim Uhrschlag entschieden und gespeichert: Wird Wichtler danach nochmal erwischt, ändert das
+// nichts mehr an diesem Stempeln.
+function wachsam(g) {
+  return g.zustand.letzterSchlag > 0 && g.zustand.flags.wachsamBei === g.zustand.letzterSchlag;
+}
+
 function knorzWeg(g) {
   const t = g.seitSchlag();
-  return g.zustand.letzterSchlag > 0 && t >= 0.5 && t < 10.2;
+  return g.zustand.letzterSchlag > 0 && t >= 0.5 && t < 10.2 && !wachsam(g);
+}
+
+async function erwischt(g, satz) {
+  const amTisch = knorzLage(g).modus === 'sitzt';
+  g.zustand.flags.erwischt = Math.round(g.zustand.spielzeit * 10) / 10;
+  if (!amTisch) return g.sag('knorz', 'Ich seh dich, Wichtler! Finger weg! Heute hab ich Augen im Hinterkopf.');
+  await g.sag('knorz', satz);
+  await g.sag('knorz', 'Dich behalte ich im Auge. Auch nachher beim Stempeln.');
 }
 
 // ---------- Gegenstände und Themen ----------
@@ -120,6 +140,7 @@ const sockenkammer = {
           g.setze('fips_gefunden');
           g.setze('fips_dabei');
           g.fips.x = 150; g.fips.y = 164;
+          g.gib('fips', true);
           g.loese('fips');
           await g.sagAlle([
             ['fips', 'Ich hab mich nicht versteckt. Ich hab … Papier getestet.'],
@@ -128,7 +149,7 @@ const sockenkammer = {
             ['wichtler', 'Ganz sicher. Fast.'],
             ['fips', 'Fast ist gut. Fast ist fast ganz.'],
           ]);
-          g.gib('fips');
+          klang.aufheben();
           g.hinweis('Fips ist jetzt dabei. Du kannst ihn wie einen Gegenstand auf Dinge anwenden.', 7);
         },
         async zuckerstange(g) { await g.sag('wichtler', 'Mit der Zuckerstange reinstochern? Wer weiß, wen ich da treffe.'); },
@@ -203,7 +224,10 @@ const sockenkammer = {
         async maus_auf(g) {
           g.schau('rechts');
           await g.sag('wichtler', 'Lauf, kleine Maus. Lauf zu Knorz.');
+          // Erst den Zustand, dann Lauf und Geschrei: Wer mittendrin neu lädt, verliert die Maus nicht.
           g.nimm('maus_auf');
+          g.gib('t_maus', true);
+          g.loese('socken_weg');
           klang.surren();
           mausLauf = { x: 278 };
           while (mausLauf.x < 312) { mausLauf.x += 1.2; await new Promise((r) => setTimeout(r, 16)); }
@@ -214,8 +238,7 @@ const sockenkammer = {
             ['knorz', 'Wichtler! Tu was! Nein, tu nichts! Bleib, wo du bist!'],
             ['wichtler', 'Ich bleib, wo ich bin. Und wo ich bin, ist gleich woanders.'],
           ]);
-          g.gib('t_maus');
-          g.loese('socken_weg');
+          klang.aufheben();
           if (g.flag('fips_dabei')) await g.sag('fips', 'Jetzt aber schnell!');
         },
         async maus(g) { await g.sag('wichtler', 'Die Maus will nicht. Sie ist aus Blech, und Blech hat keine Lust. Sie braucht Schwung.'); },
@@ -251,7 +274,7 @@ const vorzimmer = {
     return [{
       y: KNORZ_Y,
       mal: () => {
-        if (k.modus === 'stempelt') zeichneFigur(g.welt.x, 'knorz', 'hinten', 0, k.x, KNORZ_Y);
+        if (k.modus === 'stempelt') zeichneFigur(g.welt.x, 'knorz', wachsam(g) ? 'vorn' : 'hinten', 0, k.x, KNORZ_Y);
         else zeichneFigur(g.welt.x, 'knorz', k.richtung, 1 + (Math.floor(t * 8) % 4), k.x, KNORZ_Y);
       },
     }];
@@ -271,12 +294,12 @@ const vorzimmer = {
       id: 'stempel', name: 'Knorz’ Stempel', rechteck: [184, 93, 13, 15], geh: [192, 156],
       ansehen: 'Der Stempel der Ordnung. Ein Stern, und drumherum ganz klein: „Genehmigt“. Er ist mit einem Kettchen am Tisch festgemacht.',
       async benutzen(g) {
-        if (!knorzWeg(g)) return g.sag('knorz', 'Finger weg. Der Stempel ist Eigentum der Ordnung.');
+        if (!knorzWeg(g)) return erwischt(g, 'Finger weg. Der Stempel ist Eigentum der Ordnung.');
         await g.sag('wichtler', 'Festgekettet. Natürlich. Ich bräuchte … einen eigenen. Einen genau wie diesen.');
       },
       mit: {
         async teig(g) {
-          if (!knorzWeg(g)) return g.sag('knorz', 'Wichtler. Was. Machst. Du. Mit. Teig.');
+          if (!knorzWeg(g)) return erwischt(g, 'Wichtler. Was. Machst. Du. Mit. Teig.');
           g.tausche('teig', 'teigstempel_weich');
           g.zustand.timer.teig = g.zustand.spielzeit + 80;
           g.zustand.timer.teigWarnung = false;
@@ -284,7 +307,7 @@ const vorzimmer = {
           await g.sag('wichtler', 'Drück … und hoch. Ein perfekter Abdruck. Jetzt muss er hart werden, bevor er zerläuft!');
         },
         async formular(g) {
-          if (!knorzWeg(g)) return g.sag('knorz', 'Finger weg von meinem Stempel. Und von meinen Formularen.');
+          if (!knorzWeg(g)) return erwischt(g, 'Finger weg von meinem Stempel. Und von meinen Formularen.');
           await g.sag('wichtler', 'Der Stempel ist festgekettet, und das Formular passt nicht drunter. Ich brauch einen eigenen.');
         },
         async teigstempel_weich(g) { await g.sag('wichtler', 'Den Abdruck hab ich schon. Jetzt muss er in den Ofen.'); },
@@ -294,7 +317,7 @@ const vorzimmer = {
       id: 'schublade', name: 'Schublade', rechteck: [176, 116, 30, 16], geh: [191, 156],
       ansehen: 'Knorz’ Schublade. Da drin ist alles, was er nicht herausgibt.',
       async benutzen(g) {
-        if (!knorzWeg(g)) return g.sag('knorz', 'Finger weg von meiner Schublade!');
+        if (!knorzWeg(g)) return erwischt(g, 'Finger weg von meiner Schublade!');
         if (g.geloest('formular')) return g.sag('wichtler', 'Nur noch Büroklammern. Sortiert nach Größe.');
         g.setze('schublade_offen');
         await g.sag('wichtler', 'Schnell … keine Formulare. Nur ein Schlüssel. „KELLER“ steht auf dem Anhänger.');
@@ -615,17 +638,17 @@ const backstube = {
       async benutzen(g) { await g.sag('wichtler', 'Heiß! Hier wird alles hart. Fast alles. Knorz nicht, der ist schon hart.'); },
       mit: {
         async teigstempel_weich(g) {
+          delete g.zustand.timer.teig; // im Ofen zerläuft nichts mehr
           await g.sag('wichtler', 'Rein damit … und warten …');
           await g.warte(1.2);
           g.tausche('teigstempel_weich', 'stempel');
-          delete g.zustand.timer.teig;
+          g.gib('teigreste', true);
+          g.gib('lebkuchen', true);
           g.loese('backen');
           await g.sagAlle([
             ['marzipa', 'Ein Lebkuchenstempel! Was für eine Idee. Hart wie ein Stein, und riechen tut er wie Weihnachten.'],
             ['marzipa', 'Nimm die Teigreste mit. Und den hier, der ist zu krumm für den Verkauf.'],
           ]);
-          g.gib('teigreste');
-          g.gib('lebkuchen');
         },
         async teig(g) { await g.sag('wichtler', 'Einfach nur Teig backen? Dann hab ich einen Keks. Ich brauch aber was anderes.'); },
         async formular(g) { await g.sag('wichtler', 'Das Formular verbrennen? Knorz würde mich gleich hinterherwerfen.'); },
@@ -838,7 +861,7 @@ const TIPPS = [
   ['backen', (g) => g.hat('teigstempel_weich'), ['Der Abdruck ist noch weich. Weicher Teig hält keine Form.', 'Was macht Teig hart? Marzipa hat so ein Ding. Ein heißes.']],
   ['passierschein', (g) => g.hat('formular_gestempelt'), ['Knorz muss das Formular abnicken. Zeig es ihm.', (g) => (g.hat('t_bart') ? 'Wenn er schnuppert: Er mag nur eins mehr als Ordnung. Seinen Bart.' : 'Er riecht den Lebkuchen. Wir müssen ihn ablenken. Marzipa weiß bestimmt was über ihn.')]],
   ['stempeln', (g) => g.hat('stempel') && g.hat('formular'), ['Wir haben einen Stempel und ein Formular.', 'Stempel aufs Formular: im Inventar erst den Stempel anklicken, dann das Formular.']],
-  ['abdruck', (g) => g.hat('teig'), ['Wir bräuchten Knorz’ Stempel. Oder einen genau wie seinen.', 'Drück den weichen Teig auf seinen Stempel. Wenn die Uhr schlägt und er sich wegdreht.']],
+  ['abdruck', (g) => g.hat('teig'), ['Wir bräuchten Knorz’ Stempel. Oder einen genau wie seinen.', 'Drück den weichen Teig auf seinen Stempel. Wenn die Uhr schlägt und er sich wegdreht. Vorher nichts anfassen, sonst behält er dich im Auge.']],
   ['teig', (g) => g.hat('zimtstange'), ['Marzipa wartet auf ihre Zimtstange.', 'Gib Marzipa die Zimtstange.']],
   ['zimt', (g) => g.geloest('rezept') && !g.flag('zimt_genommen'), ['Die Zimtstange liegt zu hoch.', 'Etwas Langes mit einem Haken dran. Etwas Gestreiftes.']],
   ['kurbel', (g) => g.geloest('fips') && !g.geloest('kurbel'), ['In der kaputten Spieluhr klappert was. Ich pass da durch.', 'Nimm mich aus dem Inventar und wende mich auf die Spieluhr an.']],
@@ -850,11 +873,12 @@ const TIPPS = [
   ['laterne', (g) => g.flag('falltuer_offen') && !g.flag('keller_licht'), ['Im Keller ist es dunkel. Das Fenster ist voller Schnee.', 'Kratz den Schnee weg. Mit etwas Langem.']],
   ['kellerholen', (g) => g.flag('keller_licht') && (!g.flag('laterne_genommen') || !(g.hat('formular') || g.hat('formular_gestempelt') || g.hat('passierschein'))), ['Im Keller liegt noch was, das wir brauchen.', 'Eine Laterne und die Formularkiste. Beides mitnehmen.']],
   ['rezept', (g) => g.geloest('socken_weg') && !g.geloest('rezept'), ['Marzipa will eine ehrliche Antwort. Schnupper mal im Gewürzregal.', 'Ein Gewürzglas ist leer. Das, was drin war, fehlt im Keks.']],
-  ['formular', (g) => g.geloest('socken_weg') && !g.geloest('formular'), ['Knorz’ Schublade. Wenn die große Uhr schlägt, dreht er sich weg.', 'Warte vor seinem Tisch, bis die Uhr schlägt. Dann schnell die Schublade.']],
+  ['formular', (g) => g.geloest('socken_weg') && !g.geloest('formular'), ['Knorz’ Schublade. Wenn die große Uhr schlägt, dreht er sich weg.', 'Warte vor seinem Tisch, bis die Uhr schlägt. Dann schnell die Schublade. Vorher nichts anfassen, sonst behält er dich im Auge.']],
   ['bart', (g) => g.geloest('socken_weg') && !g.hat('t_bart'), ['Marzipa liebt Neuigkeiten. Und wir haben eine ziemlich gute.', 'Erzähl Marzipa, was mit Knorz und der Maus passiert ist. Das Thema ist im Inventar.']],
   ['zum_buero', (g) => g.hat('passierschein'), ['Wir haben den Passierschein!', 'Ab ins Büro. Die große Tür im Vorzimmer.']],
 ];
 const RAETSEL_ANZAHL = 13;
+const TIPP_PAUSE = 20; // Sekunden Spielzeit zwischen erster und zweiter Hinweisstufe
 
 async function tipp(g, wer) {
   const fipsDa = g.fipsDabei();
@@ -864,10 +888,16 @@ async function tipp(g, wer) {
   if (!t) return g.sag(sprecherId, 'Ich weiß auch nicht weiter. Schau dich nochmal überall um.');
   const [id, , texte] = t;
   const st = g.zustand.tippStufe;
-  const stufe = Math.min(st[id] || 0, texte.length - 1);
-  st[id] = (st[id] || 0) + 1;
+  const n = st[id] || 0;
+  // Die zweite Stufe (fast die Lösung) gibt es erst eine Weile nach der ersten. Wer sofort
+  // nochmal klickt, hört die erste noch einmal: erst selbst überlegen.
+  const zuFrueh = n === 1 && texte.length > 1 && g.zustand.spielzeit - (st[id + '@'] || 0) < TIPP_PAUSE;
+  const stufe = zuFrueh ? 0 : Math.min(n, texte.length - 1);
+  if (!zuFrueh) st[id] = n + 1;
+  if (n === 0) st[id + '@'] = g.zustand.spielzeit;
   let text = texte[stufe];
   if (typeof text === 'function') text = text(g);
+  if (zuFrueh) text = 'Lass uns erst selbst überlegen. ' + text;
   if (sprecherId === 'wichtler') text = 'Hmm … ' + text;
   await g.sag(sprecherId, text);
 }
@@ -908,24 +938,47 @@ async function mitFigur(g, figurId, item) {
 
 // ---------- Takt und Uhr ----------
 
+// Der weiche Teigstempel zerläuft nach 80 Sekunden Spielzeit. Der Ablauf hängt nicht davon ab, ob
+// das Spiel gerade frei ist (sonst ließe er sich mit Dauerreden aufhalten); nur der Satz dazu
+// wartet, bis Wichtler wieder Luft hat.
 function takt(g) {
   const z = g.zustand;
   if (z.timer.teig && g.hat('teigstempel_weich')) {
     const rest = z.timer.teig - z.spielzeit;
-    if (rest < 35 && !z.timer.teigWarnung && !g.beschaeftigt && !g.blase) {
+    if (rest <= 0) {
+      g.nimm('teigstempel_weich');
+      delete z.timer.teig;
+      z.timer.teigZerlaufen = true;
+      g.speichern();
+    } else if (rest < 35 && !z.timer.teigWarnung && g.frei()) {
       z.timer.teigWarnung = true;
       g.aktion(() => g.sag('wichtler', 'Der Teigstempel wird am Rand schon ganz weich. Schnell in den Ofen!'));
     }
-    if (rest <= 0 && !g.beschaeftigt && !g.blase) {
-      g.nimm('teigstempel_weich');
-      delete z.timer.teig;
-      g.aktion(() => g.sag('wichtler', 'Oh nein! Der Abdruck ist zerlaufen. Ich brauch neuen Teig und muss es nochmal machen.'));
-    }
+  }
+  if (z.timer.teigZerlaufen && g.frei()) {
+    delete z.timer.teigZerlaufen;
+    g.aktion(() => g.sag('wichtler', 'Oh nein! Der Abdruck ist zerlaufen. Ich brauch neuen Teig und muss es nochmal machen.'));
   }
 }
 
 function uhrschlag(g) {
-  if (!g.blase && !g.auswahl) g.hinweis('Die große Uhr schlägt: Bong … Bong … kling.', 3);
+  const e = g.zustand.flags.erwischt, s = g.zustand.letzterSchlag;
+  if (typeof e === 'number' && e < s && e >= s - OPT.uhr * WACH_ANTEIL) g.zustand.flags.wachsamBei = s;
+  if (g.blase || g.auswahl) return;
+  if (g.zustand.ort === 'vorzimmer' && wachsam(g)) g.hinweis('Bong … Bong … kling. Knorz stempelt, aber er schielt dabei über die Schulter zu dir.', 5);
+  else g.hinweis('Die große Uhr schlägt: Bong … Bong … kling.', 3);
+}
+
+// Nach dem Neuladen: halbe Zustände reparieren (falls mitten in einem Ablauf neu geladen wurde)
+// und eine unterbrochene Schlussszene im Büro neu starten.
+async function fortsetzen(g) {
+  if (!g.hat('t_hilferuf')) g.gib('t_hilferuf', true);
+  if (g.flag('fips_gefunden') && !g.hat('fips')) { g.setze('fips_dabei'); g.gib('fips', true); }
+  if (g.geloest('socken_weg') && !g.hat('t_maus')) g.gib('t_maus', true);
+  if (g.geloest('kurbel') && !g.geloest('socken_weg') && !g.hat('maus') && !g.hat('maus_auf')) g.gib('maus', true);
+  if (g.geloest('backen')) { g.gib('teigreste', true); g.gib('lebkuchen', true); }
+  g.setze('schublade_offen', false);
+  if (g.zustand.ort === 'buero') await buero.betreten(g);
 }
 
 async function intro(g) {
@@ -962,5 +1015,6 @@ export const kapitel1 = {
   takt,
   uhrschlag,
   intro,
+  fortsetzen,
   knorzWeg,
 };

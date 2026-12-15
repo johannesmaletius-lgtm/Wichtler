@@ -83,7 +83,7 @@
     },
     {
       "id": "formular",
-      "name": "Schublade öffnen, während Knorz beim Uhrschlag stempelt: Kellerschlüssel",
+      "name": "Schublade öffnen, während Knorz beim Uhrschlag stempelt: Kellerschlüssel (wer kurz vorher erwischt wird, den behält Knorz beim Stempeln im Auge)",
       "muster": [
         13
       ],
@@ -172,7 +172,7 @@
     },
     {
       "id": "abdruck",
-      "name": "Teig beim Uhrschlag auf Knorz' Stempel drücken",
+      "name": "Teig beim Uhrschlag auf Knorz' Stempel drücken (wer kurz vorher erwischt wird, den behält Knorz beim Stempeln im Auge)",
       "muster": [
         7,
         13
