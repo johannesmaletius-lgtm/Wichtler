@@ -26,7 +26,7 @@
   "raetsel": [
     {
       "id": "mittagsschlaf",
-      "name": "Dem Weihnachtsmann Lebkuchen geben, er schläft ein, Wärmflasche nehmen",
+      "name": "Weihnachtsmann nach der Wärmflasche fragen (er schläft erst nach dem Essen), dann Lebkuchen geben, er schläft ein, Wärmflasche nehmen",
       "muster": [
         13,
         5
@@ -53,7 +53,7 @@
     },
     {
       "id": "lametta",
-      "name": "Lametta am Christbaum im Hof mit der Wärmflasche auftauen; vorher Herrn Frost bitten, in den Schatten zu gehen, sonst schmilzt er",
+      "name": "Lametta am Christbaum im Hof mit der Wärmflasche auftauen (erst, wenn man von Huhus Glitzer weiß); vorher Herrn Frost bitten, in den Schatten zu gehen, sonst schmilzt er",
       "muster": [
         10,
         11
@@ -69,7 +69,7 @@
     },
     {
       "id": "eule",
-      "name": "Lametta beim Uhrschlag in die Ecke legen, Huhu fliegt hin",
+      "name": "Lametta beim Uhrschlag in die Ecke legen, Huhu fliegt hin; wer es hinlegt, während sie zusieht, macht sie eine Weile misstrauisch",
       "muster": [
         12,
         1
