@@ -1,5 +1,8 @@
 # Dialoge Kapitel 1: Die Werkstatt
 
+Deutscher Entwurf. Maßgeblich für Spiel und Vertonung sind die englischen Texte in `src/story/` und
+[`sprachskript.csv`](sprachskript.csv); Regeln dazu in [`vertonung.md`](vertonung.md).
+
 Format: **Figur:** Text. *Kursiv* sind Regieanweisungen. Bei Gesprächsrätseln steht hinter jeder
 Antwortmöglichkeit die Reaktion; ✔ markiert den Weg, der weiterführt.
 
@@ -86,7 +89,7 @@ zu kurz.“).*
 **Gesprächsrätsel `bart`** (nur mit dem Thema „Knorz und die Maus“):
 
 **Marzipa:** Was war denn das für ein Geschrei vorhin aus dem Vorzimmer?
-**Wichtler:** *(Thema „Knorz und die Maus“ zeigen)* Knorz. Auf dem Tisch. Wegen einer Blechmaus.
+**Wichtler:** *(Thema „Knorz und die Maus“ zeigen)* Knorz ist wegen einer Blechmaus auf seinen Tisch gesprungen. Die beste Geschichte des Jahres.
 **Marzipa:** *(prustet)* Nein! Der große Knorz! Weißt du was? Dafür verrat ich dir auch was. Er kämmt
 seinen Bart jeden Morgen hundertmal. Er zählt laut mit. Und wenn ihm jemand sagt, wie schön lockig er
 ist, dann vergisst er alles andere. Alles.
@@ -129,13 +132,16 @@ Aber … das riecht nach Lebkuchen.
 
 *Dauerklicken hilft so nicht: Wer kurz vor dem Schlag noch an Knorz' Sachen war, verpasst dieses
 Fenster. Wer das Muster erkannt hat und ruhig vor dem Tisch wartet, verliert nichts.*
-| Schublade beim Uhrschlag ✔ | **Wichtler:** Schnell … keine Formulare. Nur ein Schlüssel. „KELLER“ steht auf dem Anhänger. **Fips:** Die Formulare sind bestimmt im Keller. Knorz hebt alles im Keller auf. |
+| Schublade beim Uhrschlag ✔ | **Wichtler:** Keine Formulare hier drin. Nur ein Schlüssel. „KELLER“ steht auf dem Anhänger. **Fips:** Die Formulare sind bestimmt im Keller. Knorz hebt alles im Keller auf. |
 | Kellerschlüssel an der Falltür (Werkstatt) ✔ | **Wichtler:** Klack. Offen. Da unten ist es aber dunkel. |
 
 **Fips:** Da unten ist es dunkel. Ich warte hier oben. Ich warte sehr gut.
+
+*Hinweise gibt Fips im Keller von oben an der Treppe.*
+
 **Wichtler:** Das Kellerfenster ist voller Schnee. *(mit Zuckerstange)* Kratz, kratz … Licht! Kisten, Regale … und eine Laterne!
 **Wichtler:** *(Formularkiste)* Passierscheine, Typ W. Knorz hat bis zum Jahr 2600 vorgesorgt. Eins reicht mir.
-**Wichtler:** *(Laterne)* Eine Laterne ohne Flamme. Aber eine Laterne ohne Flamme ist immer noch eine halbe Laterne.
+**Wichtler:** *(Laterne)* Eine alte Laterne ohne Flamme. Eine Laterne ohne Flamme ist immer noch eine halbe Laterne.
 
 ## Schluss (Büro des Weihnachtsmanns)
 
@@ -149,12 +155,15 @@ Amboss hört mich nicht. Und drittens …
 
 ## Hinweise von Fips
 
-Stufe 2 gibt es frühestens 20 Sekunden Spielzeit nach Stufe 1. Wer vorher nochmal klickt, hört
-„Lass uns erst selbst überlegen.“ und noch einmal Stufe 1.
+Bevor Fips dabei ist, überlegt Wichtler selbst laut (Zeilen „ohne Fips“). Danach gibt Fips die Hinweise, auch
+wenn er gerade nicht im Bild ist; seine Stimme kommt dann vom Bildrand. Stufe 2 gibt es frühestens 20 Sekunden
+Spielzeit nach Stufe 1. Wer vorher nochmal klickt, hört erst „Lass uns erst kurz überlegen.“ als eigenen Satz und
+danach noch einmal Stufe 1. Ist nichts mehr offen: „Ich häng auch fest. Lass uns nochmal überall nachsehen.“
 
 | Rätsel | Stufe 1 | Stufe 2 |
 | --- | --- | --- |
-| `fips` (vor Fips: Wichtlers Selbstgespräch) | Die Papierrolle hat gekichert. Wer kichert, ist kitzlig. | Womit kitzelt man jemanden in einer Rolle? Mit etwas Weichem, Langem. |
+| `zuckerstange` (ohne Fips) | Der Sockenberg ist riesig. Wer weiß, was da drin steckt. | Wühl im Sockenberg. Einfach draufklicken. |
+| `fips` (ohne Fips) | Die Papierrolle hat gekichert. Wer kichert, ist kitzlig. | Womit kitzelt man jemanden in einer Rolle? Mit etwas Weichem, Langem. |
 | `kurbel` | In der Spieluhr klappert was. Ich pass da durch. | Wende mich auf die Spieluhr an. |
 | `socken_weg` | Knorz hat vor irgendwas Angst. Hast du gesehen, wie er beim Rascheln zusammenzuckt? | Eine Maus, die sich bewegt. Die Blechmaus braucht nur Schwung. |
 | `formular` | Knorz’ Schublade. Wenn die große Uhr schlägt, dreht er sich weg. | Warte vor seinem Tisch, bis die Uhr schlägt. Dann schnell die Schublade. Vorher nichts anfassen, sonst behält er dich im Auge. |
@@ -166,3 +175,21 @@ Stufe 2 gibt es frühestens 20 Sekunden Spielzeit nach Stufe 1. Wer vorher nochm
 | `passierschein` | Knorz schnuppert an allem. Er riecht den Lebkuchen. | Er mag nur eins mehr als Ordnung: seinen Bart. |
 | `falltuer` | Der Schlüssel ist für den Keller. | Die Falltür ist in der Werkstatt. Benutz den Schlüssel mit ihr. |
 | `laterne` | Im Keller ist es dunkel. Das Fenster ist voll Schnee. | Kratz den Schnee weg. Mit etwas Langem. |
+
+## Gemeinsame Reaktionen (alle Kapitel)
+
+Stehen in `src/story/gemeinsam.js` und werden in jedem Kapitel einmal aufgenommen.
+
+| Fall | Reaktion |
+| --- | --- |
+| Gegenstand passt nicht | **Wichtler:** zufällig eins von: Das passt nicht zusammen. / Nö. / Nicht mal Fips würde das versuchen. / Ich glaub nicht, dass das was bringt. |
+| Fips auf etwas Unpassendes | **Fips:** Da kann ich nicht helfen. / Lass mal sehen. Nö. |
+| Fips anwenden, Fips ist nicht da | **Wichtler:** Fips ist gerade woanders. |
+| Thema auf einen Gegenstand | **Wichtler:** Damit kann man nicht reden. |
+| Krummen Lebkuchen jemandem geben | **Wichtler:** Den heb ich auf. Für jemanden, der krumme mag. |
+| Wärmflasche an Fips | **Fips:** Oh, warm! Darf ich sie behalten? Nein? Na gut. |
+| Sonstiges an Fips | **Fips:** Brauch ich nicht. Behalt du's. |
+| Sonstiges an andere Figuren | **Wichtler:** Das hilft mir auch nicht weiter. |
+| Brennende Laterne an Fips | **Fips:** Mit der Laterne trau ich mich fast überall hin. Sag einfach, wohin. |
+
+Ausgänge werden beim Ansehen nicht gesprochen; es erscheint nur „→ Name“.

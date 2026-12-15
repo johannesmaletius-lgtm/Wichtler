@@ -1,5 +1,8 @@
 # Dialoge Kapitel 4: Der Sternenweg
 
+Deutscher Entwurf. Maßgeblich für Spiel und Vertonung sind die englischen Texte in `src/story/` und
+[`sprachskript.csv`](sprachskript.csv); Regeln dazu in [`vertonung.md`](vertonung.md).
+
 ## Eröffnung (Schlitten im Nebel)
 
 *Alle Geschenke sind verteilt. Dann zieht Nebel auf, so dicht, dass man Polka nicht mehr sieht.*
@@ -26,7 +29,7 @@ festgefroren.*
 
 | Versuch | Reaktion |
 | --- | --- |
-| Ansprechen | **Brummbart:** Hmpf … *(schläft weiter)* |
+| Ansprechen | **Brummbart:** Hmm. Mmm. *(schläft weiter; dieselbe Aufnahme für alles, was man ihm vor der Losung gibt)* |
 | Glöckchen läuten | **Brummbart:** *(öffnet ein Auge)* Wer läutet? Keiner läutet hier. Seit dreißig Jahren keiner. Geht weg. *(schläft wieder ein)* |
 | Rütteln | **Brummbart:** Wer einen Wichtel weckt, muss wissen, wie man ihn grüßt. *(schnarcht)* |
 
@@ -65,7 +68,7 @@ der Ofen ist aus. Seit Jahren zünde ich ihn nicht mehr an, ich hab kein Feuer m
 | --- | --- |
 | Im Schnee wühlen | **Wichtler:** Schnee. Mehr Schnee. Schnee unter dem Schnee. |
 | Hammer mit Kompass über den Schnee halten ✔ | *Die Kompassnadel zittert und zeigt dann nach unten.* **Wichtler:** Norden findet er heute nicht, aber Eisen findet er! Deshalb hat er vorhin auf den Schlitten gezeigt. Hier! |
-| Brummbart das Hufeisen geben | **Brummbart:** Dann halt das Tier still. Ein Rentier, das zappelt, beschlägt keiner. |
+| Brummbart das Hufeisen geben | **Brummbart:** Halt das Tier still, Kleiner. Ein Rentier, das zappelt, beschlägt keiner. |
 | Glöckchen läuten, dann Hufeisen geben ✔ | *Polka steht still und lauscht. Brummbart nagelt das Eisen an, mit Ambosses Hammer.* **Brummbart:** Guter Hammer. Den kenn ich. Den hab ich Amboss geschenkt. Vor zweihundert Jahren. |
 
 ## Fernrohr (Kuppel)
@@ -80,8 +83,9 @@ die Kuppel klemmt. Seit dreißig Jahren schau ich nicht mehr nach oben.
 | Eiszapfen von Hand | **Wichtler:** Zu hoch. Alles hier ist zu hoch. |
 | Zuckerstange an Eiszapfen ✔ | *Knack, der Eiszapfen fällt.* |
 | Eiszapfen ins Fernrohr | **Wichtler:** Ein Eiszapfen ist keine Linse. Er ist zu spitz. |
-| Wärmflasche an Eiszapfen ✔ | **Wichtler:** Wenn ich ihn ein bisschen schmelze … rund. Ganz rund. Eine Linse aus Eis! |
-| Eislinse einsetzen ✔ | **Brummbart:** Schnell! Eis hält nicht lange in der Nähe von Wichtelatem. |
+| Wärmflasche an Eiszapfen ✔ | **Wichtler:** Ich schmelze ihn ein bisschen. Nicht zu viel. Rund. Ganz rund. Eine Linse aus Eis! |
+| Eislinse Brummbart zeigen | **Brummbart:** Eine Linse aus Eis! Schnell, nach oben damit. Eis hält nicht lange in der Nähe von Wichtelatem. |
+| Eislinse einsetzen ✔ | **Wichtler:** Passt! Eine Linse aus Eis. **Wichtler:** Schnell gucken! Eis hält nicht lange, wenn ich so nah dranhauche. |
 
 *Durch das Fernrohr sieht man vier Sternbilder: die **Glocke**, die **Tanne**, die **Mütze** und den
 **Schlitten**. Die Linse schmilzt nach etwa 60 Sekunden; dann muss man einen neuen Eiszapfen holen.*
@@ -180,6 +184,5 @@ jemanden, der vorne sitzt.
 | `fernrohr` | Schnell gucken, bevor es tropft. | Merk dir, wie die Glocke steht. |
 | `route` | Die Karte und der Himmel passen nicht zusammen. | Brummbart hat was über den Sommer gesagt. Dreh die Sternenscheibe. |
 
-Die nächste Stufe gibt es erst 20 Sekunden (Spielzeit) nach der vorigen. Wer früher wieder klickt, hört die
-letzte Stufe noch einmal: **Fips:** Denk erst mal kurz drüber nach. … (ohne Fips: **Wichtler:** Hmm … Erst
-mal nachdenken. …)
+Die nächste Stufe gibt es erst 20 Sekunden (Spielzeit) nach der vorigen. Wer früher wieder klickt, hört erst
+**Fips:** Lass uns erst kurz überlegen. (eigener Satz) und danach die letzte Stufe noch einmal.
