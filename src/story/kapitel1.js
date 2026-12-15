@@ -342,6 +342,7 @@ const vorzimmer = {
         async t_hilferuf(g) { await g.sag('knorz', 'Santa needs help from skilled workers. You are a sock worker.'); },
         async t_maus(g) { await g.sag('knorz', 'Do. Not. Say. That. Word.'); },
         async t_bart(g) { await g.sag('knorz', 'My beard is none of your business. A hundred strokes. Every morning. None of your business.'); },
+        async t_zimt(g) { await g.sag('knorz', 'Cinnamon is a matter for the bakery. I am Order.'); },
         async fips(g) { await g.sagAlle([['fips', 'Hello, Mister Knorz!'], ['knorz', 'Two sock sorters. Twice the mess.']]); },
       },
       async mitSonst(g) { await g.sag('knorz', 'That doesn\'t belong on my desk.'); },
@@ -545,7 +546,7 @@ const backstube = {
   async betreten(g) {
     if (!g.flag('marzipa_hallo')) {
       g.setze('marzipa_hallo');
-      await g.sag('marzipa', 'Wichtler! You\'re just the one I need. Come here, have a taste!');
+      await g.sag('marzipa', 'Wichtler! You\'re just the one I need.');
     }
   },
   flaechen: [
@@ -643,6 +644,7 @@ const backstube = {
           ]);
         },
         async teig(g) { await g.sag('wichtler', 'Just bake some dough? Then I\'d have a cookie. But I need something else.'); },
+        async formular(g) { await g.sag('wichtler', 'Burn the form? Knorz would throw me in right after it.'); },
       },
     },
     { id: 'tisch', name: 'Baking table', rechteck: [138, 104, 84, 30], ansehen: 'Flour everywhere. On the table, on the floor, on Marzipa.' },

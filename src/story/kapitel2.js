@@ -693,6 +693,7 @@ const schmiede = {
           await kufeBereit(g);
         },
         async kufe(g) { await g.sag('amboss', 'It\'s finished. Take it to Santa.'); },
+        async t_maus(g) { await g.sag('amboss', ambossPause(g) ? 'Knorz and a mouse? Ha ha ha!' : 'What? A mouse? Where?'); },
         async fips(g) { await g.sagAlle([['fips', 'Hello, Mister Anvil!'], ['amboss', ambossPause(g) ? 'Not so loud. I\'m on my break.' : 'What?']]); },
       },
       async mitSonst(g) { await g.sag('amboss', ambossPause(g) ? 'What would I do with that? I forge things, I don\'t collect them.' : 'What? I can\'t hear you!'); },
@@ -843,6 +844,7 @@ const backstube = {
           g.loese('klatsch');
         },
         async t_maus(g) { await g.sag('marzipa', 'I already know that one. Old news. Old bread.'); },
+        async t_baum(g) { await g.sag('marzipa', 'The tinsel freezes every year. And every year, Mister Frost is surprised.'); },
         async tee_kalt(g) { await g.sag('marzipa', 'Did it get cold? The kettle is on the stove. Take some more. And then run!'); },
         async tee_heiss(g) { await g.sag('marzipa', 'Why are you still standing here? It\'s getting cold!'); },
         async fips(g) { await g.sagAlle([['fips', 'Hello, Marzipa! Can I have a cookie?'], ['marzipa', 'Only for selling. But I\'m sure there\'s a crumb for you.']]); },

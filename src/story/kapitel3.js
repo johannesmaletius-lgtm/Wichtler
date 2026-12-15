@@ -659,7 +659,7 @@ const dach = {
       async benutzen(g) { await wmDach(g); },
       mit: {
         async gloeckchen(g) { await klingelnVorAugen(g, true); },
-        async fips(g) { await g.sagAlle([['fips', 'Can I go down? I\'m small!'], ['weihnachtsmann', 'Stop, stop! An elf alone in a chimney? Never. That\'s my job.']]); },
+        async fips(g) { await g.sagAlle([['fips', 'Can I go down? I\'m small!'], ['weihnachtsmann', 'An elf alone in a chimney? Not even a small one.']]); },
         async waermflasche(g) { await g.sag('weihnachtsmann', 'I\'m already warm. From getting stuck.'); },
       },
       async mitSonst(g) { await g.sag('weihnachtsmann', 'In a moment, Wichtler. I\'m taking a running start.'); },
@@ -825,6 +825,7 @@ const wohnzimmer = {
           if (hundSchlaeft(g)) return g.sag('wichtler', 'He\'s snoring. One ear is twitching.');
           await g.sag('hund', 'Grrr? Woof!');
         },
+        async wunschbuch(g) { await g.sag('wichtler', 'Dogs aren\'t in the Wish Book. I think. Although: "Buster: a bone".'); },
         async fips(g) { await g.sag('fips', hundSchlaeft(g) ? 'Shh. He\'s dreaming. About sausages. Definitely not about Fips.' : 'Me? Over to him? I\'m exactly sausage-sized!'); },
       },
       async mitSonst(g) {
