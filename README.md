@@ -8,6 +8,19 @@ in Sternchen, keine Ziffern, keine Großbuchstaben-Rufe, Lautmalerei nur, wo ein
 Wichtler, der kleinste Wichtel am Nordpol, muss am 24. Dezember dem Weihnachtsmann helfen, damit der
 Schlitten in der Nacht abheben kann.
 
+Im englischen Spiel heißen die Figuren anders, damit die Namen englisch klingen:
+
+| Entwurf (deutsch) | Im Spiel |
+| --- | --- |
+| Wichtler | Elfred (Spieltitel) |
+| Fips | Pip |
+| Oberwichtel Knorz | Head Elf Stampwell |
+| Bäckerin Marzipa | Sugarplum |
+
+Die übrigen Figuren hatten schon englische Namen: Santa, Anvil (Amboss), Hoohoo (Huhu), Mister Frost,
+Polka, Grumblebeard (Brummbart), Chisel und Rasp (Hobel und Feile), Nora.
+Im Code und in den Entwürfen unter `design/` stehen weiter die deutschen Namen (`'wichtler'`, `'fips'` …).
+
 Spielbar unter: https://johannesmaletius-lgtm.github.io/Wichtler/
 
 ## Spielen
@@ -25,7 +38,7 @@ Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeite
 | Klick | gehen, benutzen, reden |
 | Rechtsklick, am Tablet lange drücken | ansehen |
 | Gegenstand unten anklicken, dann auf etwas anderes | zusammen benutzen |
-| Klick auf Wichtler oder Fips | Hinweis (zweistufig) |
+| Klick auf Elfred (Wichtler) oder Pip (Fips) | Hinweis (zweistufig) |
 | Doppelklick auf einen Ausgang | sofort wechseln |
 | Leertaste / Escape / M | Text weiter / Auswahl aufheben / Ton aus |
 
@@ -47,6 +60,11 @@ einer Szene, Klicks während des Laufens) und prüft, dass alle abgewehrt werden
 [`design/fehlersuche.md`](design/fehlersuche.md).
 `python3 tools/sprachskript.py` schreibt alle gesprochenen Sätze mit Sprecher nach
 [`design/sprachskript.csv`](design/sprachskript.csv) (Vorlage für die Vertonung) und zählt die Zeichen pro Stimme.
+Es liest den Sprecher aus dem Code (`g.sag('fips', …)`, Paare `['knorz', …]`, `ansehen` = Wichtler) und bricht
+mit „Fehler“ ab, wenn ein Satz keinem Sprecher sicher zuzuordnen ist. Gegenprobe gegen das echte Spiel:
+`SAETZE=saetze.txt node tools/durchlauf-komplett.js <Bilderordner>`, dann
+`python3 tools/sprachskript.py --pruefe saetze.txt` – jeder im Durchlauf gesagte Satz muss im Skript stehen.
+Regeln für die Vertonung: [`design/vertonung.md`](design/vertonung.md).
 `python3 tools/sternenkarte.py` prüft, dass das Kopfrätsel in Kapitel 4 genau eine Lösung hat.
 
 ## Ordner

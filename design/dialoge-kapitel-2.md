@@ -1,5 +1,9 @@
 # Dialoge Kapitel 2: Wunschbuch und Kufe
 
+Deutscher Entwurf mit den deutschen Namen (im Spiel: Elfred, Pip, Stampwell, Sugarplum; siehe README). Maßgeblich
+für Spiel und Vertonung sind die englischen Texte in `src/story/` und
+[`sprachskript.csv`](sprachskript.csv); Regeln dazu in [`vertonung.md`](vertonung.md).
+
 ## Umsetzung im Spiel (Stand Kapitel 2 spielbar)
 
 Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel2.js`.
@@ -33,7 +37,7 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel2.js`.
   Weihnachtsmann) für die Schlussszene. Wird sie durch Neuladen unterbrochen, spielt sie beim
   Weiterspielen zu Ende.
 - **Hinweise:** Die zweite Stufe gibt es erst nach 20 Sekunden Spielzeit Denkpause. Wer schneller
-  noch einmal klickt, hört „Lass mich noch kurz nachdenken.“ und die erste Stufe.
+  noch einmal klickt, hört „Lass uns erst kurz überlegen.“ als eigenen Satz und danach die erste Stufe.
 
 ## Eröffnung (Büro des Weihnachtsmanns)
 
@@ -136,7 +140,7 @@ wieder, wenn man ein paar Schritte weggeht.)*
 | Kufe zeigen | **Amboss:** Kaputt. Seh ich. *(hämmert weiter)* |
 | Tee bringen, kalt | **Amboss:** *(nippt)* Kalt. Kalter Tee ist Wasser mit schlechter Laune. |
 | Heißen Tee bringen ✔ | **Amboss:** Tee! *(setzt sich)* Teepause. In der Teepause hör ich zu. Mit den Augen. |
-| Schlittenzeichnung zeigen ✔ | **Amboss:** *(nickt langsam)* So soll sie aussehen. Mit dem Bogen vorne. Aber ohne meinen Glückshammer schmiede ich keine Kufe. Und die Esse ist kalt, der Blasebalg pfeift aus allen Löchern. |
+| Schlittenzeichnung zeigen ✔ | **Amboss:** *(nickt langsam)* So soll sie aussehen. Mit dem Bogen vorne. Aber ohne meinen Glückshammer schmiede ich keine Kufe. Meine Esse ist kalt. Der Blasebalg pfeift aus allen Löchern. *(Zwei Sätze; es kommt nur, was noch fehlt.)* |
 
 *Der Tee kühlt auf dem Weg von der Backstube in die Schmiede ab, wenn man trödelt oder einen Umweg
 nimmt (etwa zwei Bildschirme Spielraum).*

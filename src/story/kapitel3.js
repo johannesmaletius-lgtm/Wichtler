@@ -5,7 +5,7 @@ import { LAGE3, ORTE3 } from '../art/orte3.js';
 import { pixelTextMitte } from '../art/schrift.js';
 import { klang } from '../engine/klang.js';
 import { OPT } from '../engine/spiel.js';
-import { ZUFALL } from './kapitel1.js';
+import { ZUFALL, tippGeber, passtNicht, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
 import { gegenstaende as gegenstaende2, sprecher as sprecher2 } from './kapitel2.js';
 
 const L = LAGE3;
@@ -15,7 +15,6 @@ const SPIELUHR_SEKUNDEN = 60;
 const KIND_SEKUNDEN = 10;
 const BALKON_SEKUNDEN = 45;
 const RAETSEL_ANZAHL = 13;
-const TIPP_PAUSE = 20;                       // Sekunden Spielzeit zwischen erster und zweiter Hinweisstufe
 const WACHE = () => OPT.uhr / 3;             // so lange passt Knorz nach einem Griff zur Uhr auf
 
 // Gleitet einen Wert von a nach b, für kleine Szenen (Polka trabt, das Kind geht).
@@ -34,13 +33,13 @@ const gegenstaende = {
   ...gegenstaende2,
   wunschbuch: { name: 'Wish Book', symbol: 'wunschbuch', ansehen: (g) => buchLesen(g) },
   gluekshammer: { name: 'Lucky hammer', symbol: 'gluekshammer', ansehen: (g) => hammerAnsehen(g) },
-  gloeckchen: { name: 'Polka\'s little bell', symbol: 'gloeckchen', ansehen: 'Polka\'s little bell. It used to be on her harness, then on Knorz\'s clock. Now it\'s on the move again.' },
+  gloeckchen: { name: 'Polka\'s little bell', symbol: 'gloeckchen', ansehen: 'Polka\'s little bell. It used to be on her harness, then on Stampwell\'s clock. Now it\'s on the move again.' },
   moos: { name: 'North moss', symbol: 'moos', ansehen: 'Moss from the north side. It smells like snow and a little bit like a cellar.' },
   lockglocke: { name: 'Bell with moss', symbol: 'lockglocke', ansehen: 'Polka\'s little bell, wrapped in north moss. It sounds a little duller. And it smells like the north.' },
   geschenk_puppe: { name: 'Present for Nora', symbol: 'geschenk_puppe', ansehen: (g) => puppeAnsehen(g) },
   sternenprojektor: { name: 'Star projector', symbol: 'sternenprojektor', ansehen: 'A star projector. When you switch it on, it puts stars on the ceiling. A box with real stars inside. Almost.' },
-  geschenk_richtig: { name: 'New present for Nora', symbol: 'geschenk_richtig', ansehen: 'The star projector in the old paper. A little crumpled. But it\'s a present, not a delivery.' },
-  t_wunsch: { name: 'Topic: Nora\'s wish list', symbol: 't_wunsch', thema: true, ansehen: '"I don\'t want a doll anymore. I want a box with real stars inside." Nora.' },
+  geschenk_richtig: { name: 'New present for Nora', symbol: 'geschenk_richtig', ansehen: 'A star projector for Nora. In the old paper. A little crumpled. Like me.' },
+  t_wunsch: { name: 'Topic: Nora\'s wish list', symbol: 't_wunsch', thema: true, ansehen: (g) => brief(g) },
 };
 
 async function hammerAnsehen(g) {
@@ -93,7 +92,7 @@ const sprecher = {
       return [160, 30];
     },
   },
-  knorz: { name: 'Knorz', farbe: '#ffd772', pos: (g) => (g.zustand.ort === 'werkstatt' ? [KNORZ[0], 104] : [160, 30]) },
+  knorz: { name: 'Stampwell', farbe: '#ffd772', pos: (g) => (g.zustand.ort === 'werkstatt' ? [KNORZ[0], 104] : [160, 30]) },
   polka: { name: 'Polka', farbe: '#e8c890', pos: (g) => (g.geloest('polka') ? [L.stall.polkaSchlitten[0], 108] : [L.stall.polkaTuer[0], 84]) },
   hund: { name: 'Dog', farbe: '#e8b070', pos: () => [L.wohnzimmer.hund[0] + 10, 134] },
   kind: { name: 'Nora', farbe: '#b8d4ff', pos: () => (kind ? [kind[0], kind[1] - 50] : [188, 22]) },
@@ -108,6 +107,7 @@ const stall = {
   laufen: [8, 140, 312, 174],
   eingaenge: { start: [110, 164, 'rechts'], werkstatt: [26, 160, 'rechts'], felsen: [294, 160, 'links'] },
   ohneFips: () => !!kletter,
+  fipsRuf: () => (kletter ? [kletter.x, kletter.y - 30] : null),
   hinten(x, g, t) {
     ORTE3.schnee(x, t, [0, 0, 320, 120], 16, 3);
     ORTE3.stall.tuer(x, g.geloest('stall_rein'));
@@ -160,10 +160,9 @@ const stall = {
         async lockglocke(g) { await polkaRaus(g); },
         async laterne_an(g) { await g.sag('wichtler', 'Polka blinks into the light. A little less afraid. But that\'s still not enough to bring her out.'); },
         async fips(g) {
-          await g.sag('fips', 'Hello, Polka. I\'m Fips. I\'m scared of the dark too. It\'s brighter outside. A little.');
+          await g.sag('fips', 'Hello, Polka. I\'m Pip. I\'m scared of the dark too. It\'s brighter outside. A little.');
           await g.sag('polka', 'Hmph!');
         },
-        async gluekshammer(g) { await g.sag('wichtler', 'Polka shies away from loud bangs. I\'d better leave the hammer where it is.'); },
       },
       async mitSonst(g) { await g.sag('polka', 'Hmph!'); },
     },
@@ -171,7 +170,7 @@ const stall = {
       id: 'fenster', name: 'Hayloft window', rechteck: [228, 42, 22, 22], geh: [244, 158], blick: 'rechts',
       async ansehen(g) {
         await g.sag('wichtler', g.geloest('stall_rein')
-          ? 'The hayloft window. Fips climbed through there. With the lantern. I\'m proud of him.'
+          ? 'The hayloft window. Pip climbed through there. With the lantern. I\'m proud of him.'
           : 'Up in the gable there\'s a small window to the hayloft. It\'s open. Too high for me, just right for someone small.');
       },
       async benutzen(g) { await g.sag('wichtler', 'Too high for me. And it\'s pitch dark back there in the hay.'); },
@@ -185,7 +184,6 @@ const stall = {
           ]);
         },
         async laterne_an(g) { await stallRein(g, 'fenster'); },
-        async zuckerstange(g) { await g.sag('wichtler', 'I can\'t reach the bolt with that. It\'s on the inside, at the bottom of the door.'); },
       },
     },
     {
@@ -207,7 +205,6 @@ const stall = {
         async waermflasche(g) { await g.sag('wichtler', 'The ice isn\'t the problem. There\'s a bolt on the inside.'); },
         async gluekshammer(g) { await g.sag('wichtler', 'By force? Then Polka would be scared half to death. She shies away from loud bangs.'); },
         async fips(g) { await g.sag('fips', 'Through the gap in the door? Not even I fit through there. And I fit through everything.'); },
-        async zuckerstange(g) { await g.sag('wichtler', 'The gap is too narrow. The bolt is too far away.'); },
         async lockglocke(g) { await g.sag('wichtler', 'First the door has to open. Polka can\'t walk through wood.'); },
         async gloeckchen(g) {
           klang.kling();
@@ -227,12 +224,11 @@ const stall = {
       ansehen: 'Santa. He doesn\'t have a cold anymore. But he\'s very worried. And he\'s buttoned his coat the wrong way.',
       async benutzen(g) { await wmStall(g); },
       mit: {
-        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Polka\'s little bell! How did you get that away from Knorz? No, don\'t tell me. I don\'t want to know.'); },
+        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Polka\'s little bell! How did you get that away from Stampwell? No, don\'t tell me. I don\'t want to know.'); },
         async moos(g) { await g.sag('weihnachtsmann', 'North moss. The best kind. Polka goes crazy for it.'); },
         async lockglocke(g) { await g.sag('weihnachtsmann', 'The bell and the moss together! With that, you can get any reindeer out of any stable.'); },
-        async wunschbuch(g) { await g.sag('weihnachtsmann', 'You keep it. It\'s safer with you than with me. I even forget where I put my glasses.'); },
-        async gluekshammer(g) { await g.sag('weihnachtsmann', 'Anvil\'s lucky hammer. He gave it to you? Then he thinks a lot of you.'); },
-        async waermflasche(g) { await g.sag('weihnachtsmann', 'Keep it. You\'ll need it tonight.'); },
+        async wunschbuch(g) { await g.sag('weihnachtsmann', 'You keep the Wish Book, Elfred. It\'s safer with you than with me.'); },
+        async waermflasche(g) { await g.sag('weihnachtsmann', 'Keep it. You\'ll need it.'); },
         async fips(g) { await g.sagAlle([['fips', 'Santa, do reindeer bite?'], ['weihnachtsmann', 'Only moss. And sometimes my beard.']]); },
       },
       async mitSonst(g) { await g.sag('weihnachtsmann', 'Will that help with a stubborn reindeer? No? Then keep it.'); },
@@ -248,7 +244,7 @@ const stall = {
 };
 
 async function wmStall(g) {
-  await g.sag('weihnachtsmann', ZUFALL(['Polka! Polka! Nothing.', 'Wichtler! Good thing you\'re here.']));
+  await g.sag('weihnachtsmann', ZUFALL(['Polka! Polka! Nothing.', 'Elfred! Good thing you\'re here.']));
   for (;;) {
     const opt = [['mag', 'What does Polka like?']];
     opt.push(['raus', 'Why won\'t she come out?']);
@@ -259,25 +255,28 @@ async function wmStall(g) {
     if (k === 'mag') {
       await g.sagAlle([
         ['weihnachtsmann', 'Moss. But only from the north side. And bells. She follows any bell.'],
-        ['weihnachtsmann', 'She used to have one on her harness, but Knorz confiscated it for the workshop clock. Order.'],
+        ['weihnachtsmann', 'She used to have one on her harness, but Stampwell confiscated it for the workshop clock. Order.'],
       ]);
     } else if (k === 'raus') {
-      await g.sag('weihnachtsmann', 'The stable is dark, the lanterns have gone out, and the door has been stuck since the frost. I don\'t fit through the hayloft window anymore. Not for a few hundred gingerbreads now.');
+      await g.sagAlle([
+        ['weihnachtsmann', 'The stable is dark, the lanterns have gone out, and the door has been stuck since the frost.'],
+        ['weihnachtsmann', 'And I don\'t fit through the hayloft window anymore. Not since a few hundred gingerbread cookies ago.'],
+      ]);
     } else if (k === 'norden') {
       g.setze('kompass_bekannt');
-      await g.sag('weihnachtsmann', 'At the North Pole? Almost everything is south, Wichtler. Almost. Anvil knows about that sort of thing. He even has a compass in his hammer.');
+      await g.sag('weihnachtsmann', 'At the North Pole? Almost everything is south, Elfred. Almost. Anvil knows about that sort of thing. He even has a compass in his hammer.');
     }
   }
 }
 
 async function stallRein(g, ueber) {
   if (g.geloest('stall_rein')) return g.sag('wichtler', 'The door is already open.');
-  if (g.zustand.ort !== 'stall') return g.sag('fips', 'With the lantern, I\'m brave enough to go almost anywhere. Just tell me where.');
+  if (g.zustand.ort !== 'stall') return mutigMitLaterne(g);
   // Erst die Einsicht: Durchs Fenster kommt nur Fips, und Fips hat Angst im Dunkeln.
   if (!g.flag('fips_fenster')) {
     if (ueber === 'tuer') return g.sag('wichtler', 'Light won\'t help against a bolt. It\'s on the inside. Somebody would have to get in who fits through everything.');
     if (ueber === 'fenster') return g.sag('wichtler', 'I can shine the light up there. But I can\'t climb up there. That window would be just right for someone small.');
-    return g.sag('fips', 'With the lantern, I\'m brave enough to go almost anywhere. Just tell me where.');
+    return mutigMitLaterne(g);
   }
   await g.sagAlle([
     ['fips', 'I\'m supposed to go in there? Into the dark stable? Through the hayloft? Alone?'],
@@ -292,7 +291,6 @@ async function stallRein(g, ueber) {
   await g.warte(0.6);
   klang.aufheben();
   g.loese('stall_rein');
-  await g.sag('erzaehler', 'Clack.');
   kletter.weg = false;
   await gleite(([x, y]) => { kletter.x = x; kletter.y = y; }, [240, 128], [g.wichtler.x - 16, g.wichtler.y + 2], 900);
   kletter = null;
@@ -318,12 +316,12 @@ async function polkaRaus(g) {
   g.gib('gloeckchen', true);
   g.loese('polka');
   klang.kling();
-  await g.sag('erzaehler', 'Ding. Polka lifts her head, sniffs, and trots outside. She eats as she walks.');
+  await g.sag('erzaehler', 'Polka lifts her head, sniffs, and trots outside. She eats as she walks.');
   await gleite((p) => { polkaGang = p; }, [ax, ay], [bx, by], 1800);
   polkaGang = null;
   await g.sagAlle([
     ['weihnachtsmann', 'Polka, girl. There you are.'],
-    ['weihnachtsmann', 'Wichtler. Get in. You\'re coming with me.'],
+    ['weihnachtsmann', 'Elfred. Get in. You\'re coming with me.'],
     ['wichtler', 'Me?'],
     ['weihnachtsmann', 'Anyone who can get a reindeer out of a stable can get presents down a chimney.'],
     ['fips', 'Fly? In the dark? With the lantern.'],
@@ -333,7 +331,7 @@ async function polkaRaus(g) {
 
 // Nach dem Neuladen: Polka ist schon draußen, aber der Schlitten noch am Boden.
 async function abflug(g) {
-  await g.sag('weihnachtsmann', 'Wichtler! Get in, we\'re flying.');
+  await g.sag('weihnachtsmann', 'Elfred! Get in, we\'re flying.');
   await g.geheZu('flug', 'start');
 }
 
@@ -408,11 +406,11 @@ const werkstatt = {
       async benutzen(g) { await glockeNehmen(g); },
     },
     {
-      id: 'knorz', name: 'Head Elf Knorz', rechteck: [102, 112, 20, 38], geh: [140, 154], blick: 'links',
+      id: 'knorz', name: 'Head Elf Stampwell', rechteck: [102, 112, 20, 38], geh: [140, 154], blick: 'links',
       async ansehen(g) {
         await g.sag('wichtler', wacheAktiv(g)
-          ? 'Knorz isn\'t counting. Knorz is watching. Me. Very closely.'
-          : 'Knorz. He\'s standing next to the clock, counting the strokes. It\'s closing time tonight, but Knorz never has closing time.');
+          ? 'Stampwell isn\'t counting. Stampwell is watching. Me. Very closely.'
+          : 'Stampwell. He\'s standing next to the clock, counting the strokes. It\'s closing time tonight, but Stampwell never has closing time.');
       },
       async benutzen(g) { await knorzGespraech(g); },
       mit: {
@@ -429,7 +427,7 @@ const werkstatt = {
     {
       id: 'tuerRechts', name: 'Bakery', rechteck: [292, 40, 28, 74], geh: [300, 158],
       ansehen: 'The door to the bakery. It still smells like cinnamon.',
-      async benutzen(g) { await g.sag('wichtler', 'Closed. Marzipa is done for the day. On Christmas Eve she only bakes for herself, she says. And for Knorz. But she doesn\'t say that.'); },
+      async benutzen(g) { await g.sag('wichtler', 'Closed. Sugarplum is done for the day. On Christmas Eve she only bakes for herself, she says. And for Stampwell. But she doesn\'t say that.'); },
     },
     { id: 'tuerLinks', name: 'Stable', rechteck: [0, 40, 26, 74], geh: [14, 158], ausgang: 'stall', eingang: 'werkstatt' },
   ],
@@ -443,7 +441,7 @@ async function glockeNehmen(g) {
   if (wacheAktiv(g)) {
     z.timer.wache = z.spielzeit + WACHE();
     klang.nein();
-    await g.sag('knorz', ZUFALL(['I see you, Wichtler.', 'Hands. Off. The. Clock.', 'I am counting. Your fingers too.']));
+    await g.sag('knorz', ZUFALL(['Hands. Off. The. Clock.', 'I am counting. Your fingers too.']));
     if (!g.flag('wache_erklaert')) {
       g.setze('wache_erklaert');
       await g.sag('wichtler', 'As long as he\'s looking over here, it won\'t work. I\'ll wait until he looks back at the clock.');
@@ -457,7 +455,7 @@ async function glockeNehmen(g) {
     await g.sag('wichtler', 'Whoa! The pendulum nearly knocked my hat off.');
     if (!g.flag('knorz_glocke')) {
       g.setze('knorz_glocke');
-      await g.sag('knorz', 'Hands off the clock! The bell belongs to the clock. The clock belongs to Order. And Order belongs to me.');
+      await g.sag('knorz', 'The bell belongs to the clock. The clock belongs to Order. And Order belongs to me.');
     } else await g.sag('knorz', 'Again! From now on, I\'m keeping an eye on you.');
     return;
   }
@@ -466,11 +464,11 @@ async function glockeNehmen(g) {
   g.gib('gloeckchen');
   g.loese('glocke');
   await g.sag('wichtler', 'Now! Ding.');
-  if (g.fipsDabei()) await g.sag('fips', 'Knorz didn\'t notice a thing. Not yet.');
+  if (g.fipsDabei()) await g.sag('fips', 'Stampwell didn\'t notice a thing. Not yet.');
 }
 
 async function knorzGespraech(g) {
-  await g.sag('knorz', ZUFALL(['Wichtler. At this hour?', 'What is it? I am counting.']));
+  await g.sag('knorz', ZUFALL(['Elfred. At this hour?', 'What is it? I am counting.']));
   for (;;) {
     const opt = [];
     if (!g.geloest('glocke')) opt.push(['glocke', 'Can I have the bell? It\'s for Polka.']);
@@ -548,7 +546,7 @@ const felsen = {
       id: 'nordlicht', name: 'Northern lights', rechteck: [0, 0, 280, 50],
       ansehen: 'The northern lights. Green and waving, like a curtain in the sky. They\'re shining extra bright tonight.',
     },
-    { id: 'felsB', name: 'Big rock', rechteck: [104, 66, 104, 34], ansehen: 'A big rock with a snow hat. It looks like Knorz from behind.', mit: { async gluekshammer(g) { await hammerAufFels(g); } } },
+    { id: 'felsB', name: 'Big rock', rechteck: [104, 66, 104, 34], ansehen: 'A big rock with a snow hat. It looks like Stampwell from behind.', mit: { async gluekshammer(g) { await hammerAufFels(g); } } },
     { id: 'felsA', name: 'Small rock', rechteck: [16, 100, 56, 40], ansehen: 'A small rock. The sun warmed it all day today. Now it\'s as cold as everything else.', mit: { async gluekshammer(g) { await hammerAufFels(g); } } },
     { id: 'felsC', name: 'Rocks', rechteck: [222, 88, 64, 50], ansehen: 'A wide rock. Its shadow at the back is completely blue.', mit: { async gluekshammer(g) { await hammerAufFels(g); } } },
     { id: 'zurueck', name: 'Stable', rechteck: [0, 120, 14, 54], geh: [12, 160], ausgang: 'stall', eingang: 'felsen' },
@@ -565,7 +563,7 @@ async function kompass(g) {
   if (g.zustand.ort !== 'felsen') return hammerAnsehen(g);
   g.setze('kompass_bekannt');
   if (g.geloest('kompass')) return g.sag('wichtler', 'The needle still points to the rock on the far right. Into the shadow. North stays where it is.');
-  await g.sag('wichtler', 'A compass in the handle. Anvil always wanted to know where north was, even while hammering.');
+  await g.sag('wichtler', 'Anvil\'s lucky hammer. There\'s a little compass in the handle. Anvil always wanted to know where north was, even while hammering.');
   await g.sag('wichtler', 'The needle trembles, turns, and points over there. To the rock on the far right. To the shady side.');
   g.loese('kompass');
   if (g.fipsDabei()) await g.sag('fips', 'There\'s moss growing there too! Dark moss. That looks very much like north.');
@@ -661,11 +659,10 @@ const dach = {
       async benutzen(g) { await wmDach(g); },
       mit: {
         async gloeckchen(g) { await klingelnVorAugen(g, true); },
-        async wunschbuch(g) { await g.sag('weihnachtsmann', 'Later, Wichtler. First I have to get down there.'); },
         async fips(g) { await g.sagAlle([['fips', 'Can I go down? I\'m small!'], ['weihnachtsmann', 'An elf alone in a chimney? Not even a small one.']]); },
         async waermflasche(g) { await g.sag('weihnachtsmann', 'I\'m already warm. From getting stuck.'); },
       },
-      async mitSonst(g) { await g.sag('weihnachtsmann', 'Not now, Wichtler. I\'m taking a running start.'); },
+      async mitSonst(g) { await g.sag('weihnachtsmann', 'In a moment, Elfred. I\'m taking a running start.'); },
     },
     {
       id: 'kamin', name: 'Chimney', rechteck: [146, 52, 36, 72], geh: [150, 158], blick: 'rechts',
@@ -676,7 +673,7 @@ const dach = {
       },
       mit: {
         async gloeckchen(g) { await klingelnVorAugen(g); },
-        async fips(g) { await g.sag('weihnachtsmann', 'Not Fips either! Nobody goes down there except me.'); },
+        async fips(g) { await g.sag('weihnachtsmann', 'Not Pip either! Nobody goes down there except me.'); },
         async laterne_an(g) { await g.sag('wichtler', 'It\'s dark down there. And at the very bottom, something big is lying there, breathing.'); },
       },
     },
@@ -702,7 +699,7 @@ const dach = {
 };
 
 async function wmDach(g) {
-  await g.sag('weihnachtsmann', ZUFALL(['In a moment, Wichtler. I\'m taking a running start.', 'I\'ll fit. I always fit.']));
+  await g.sag('weihnachtsmann', ZUFALL(['In a moment, Elfred. I\'m taking a running start.', 'I\'ll fit. I always fit.']));
   for (;;) {
     const opt = [['runter', 'Can I go down?'], ['passen', 'You don\'t fit.'], ['kind', 'Who lives here?'], ['tschuess', 'Good luck with the running start.']];
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
@@ -721,7 +718,7 @@ async function klingelnVorAugen(g, direkt) {
     await g.sag('weihnachtsmann', 'Polka? Oh, it\'s just you. For a moment I thought Polka was calling. For Polka, I drop everything.');
     return;
   }
-  await g.sag('weihnachtsmann', 'Oh, it\'s you, Wichtler. I\'ve got my eye on you.');
+  await g.sag('weihnachtsmann', 'Oh, it\'s you, Elfred. I\'ve got my eye on you.');
 }
 
 async function ablenken(g) {
@@ -735,7 +732,7 @@ async function ablenken(g) {
   wmGang = null;
   g.loese('ablenken');
   await g.sagAlle([
-    ['wichtler', 'Now, Fips! And I\'ll take the sack with me.'],
+    ['wichtler', 'Now, Pip! And I\'ll take the sack with me.'],
     ['fips', 'Sliding! I love slides. Not so much in the dark.'],
   ]);
   await g.geheZu('wohnzimmer', 'kamin');
@@ -806,14 +803,14 @@ const wohnzimmer = {
       ['fips', 'A dog. A big one. A very big one.'],
       ['wichtler', 'Easy now. We\'re just the chimney sweeps.'],
     ]);
-    g.hinweis('The dog won\'t let you away from the fireplace. Stuck? Click on Fips.', 7);
+    g.hinweis('The dog won\'t let you away from the fireplace. Stuck? Click on Pip.', 7);
   },
   flaechen: [
     {
       id: 'hund', name: 'Dog', rechteck: [106, 140, 46, 22], geh: [96, 158], blick: 'rechts',
       async ansehen(g) {
         await g.sag('wichtler', hundSchlaeft(g)
-          ? 'He\'s snoring. Dogs that snore don\'t bite. Fips says so.'
+          ? 'He\'s snoring. Dogs that snore don\'t bite. Pip says so.'
           : 'A big dog. He\'s lying right in front of the fireplace and won\'t take his eyes off me. His collar says "Buster".');
       },
       async benutzen(g) {
@@ -823,11 +820,18 @@ const wohnzimmer = {
       },
       mit: {
         async kurbel(g) { await g.sag('wichtler', 'The crank isn\'t for the dog. It\'s for something that makes music.'); },
-        async gloeckchen(g) { klang.kling(); await g.sag('hund', hundSchlaeft(g) ? 'He\'s snoring. One ear is twitching.' : 'Grrr? Woof!'); },
-        async fips(g) { await g.sag('fips', hundSchlaeft(g) ? 'Shh. He\'s dreaming. About sausages. Definitely not about Fips.' : 'Me? Over to him? I\'m exactly sausage-sized!'); },
+        async gloeckchen(g) {
+          klang.kling();
+          if (hundSchlaeft(g)) return g.sag('wichtler', 'He\'s snoring. One ear is twitching.');
+          await g.sag('hund', 'Grrr? Woof!');
+        },
         async wunschbuch(g) { await g.sag('wichtler', 'Dogs aren\'t in the Wish Book. I think. Although: "Buster: a bone".'); },
+        async fips(g) { await g.sag('fips', hundSchlaeft(g) ? 'Shh. He\'s dreaming. About sausages. Definitely not about Pip.' : 'Me? Over to him? I\'m exactly sausage-sized!'); },
       },
-      async mitSonst(g) { await g.sag(hundSchlaeft(g) ? 'wichtler' : 'hund', hundSchlaeft(g) ? 'Better not. He\'s sleeping so nicely.' : 'Grrr.'); },
+      async mitSonst(g) {
+        if (hundSchlaeft(g)) return g.sag('wichtler', 'Better not. He\'s sleeping so nicely.');
+        await g.sag('hund', 'Grrr.');
+      },
     },
     {
       id: 'spieluhr', name: 'Music box', rechteck: [84, 98, 22, 20], geh: [92, 152], blick: 'rechts',
@@ -877,12 +881,11 @@ const wohnzimmer = {
           if (g.fipsDabei()) await g.sag('fips', 'Now let\'s get out of here. Before the dog dreams about sausages and wakes up.');
         },
         async geschenk_puppe(g) { await g.sag('wichtler', g.hat('t_wunsch') ? 'Back? Nora doesn\'t want a doll anymore.' : 'But I only just picked it up.'); },
-        async laterne_an(g) { await g.sag('wichtler', 'The tree is already glowing on its own.'); },
       },
     },
     {
       id: 'vorhang', name: 'Curtain', rechteck: [246, 26, 22, 112], geh: [257, 156], blick: 'links',
-      ansehen: 'A heavy red curtain next to the balcony door. An elf fits behind it. And a Fips.',
+      ansehen: 'A heavy red curtain next to the balcony door. An elf fits behind it. And a Pip.',
       async benutzen(g) {
         if (g.flag('kind_ruft')) return verstecken(g);
         await g.sag('wichtler', g.geloest('verstecken') ? 'This is where I hid. Now I don\'t have to anymore.' : 'A good place to hide. In case somebody comes.');
@@ -932,14 +935,12 @@ const wohnzimmer = {
       },
       async benutzen(g) {
         if (g.flag('feuer')) {
-          await g.sag('erzaehler', 'Smoke. Warmth.');
           await g.sag('fips', 'Hot! Somebody lit the fire!');
           await g.sag('wichtler', 'We can\'t get back up that way. There has to be another way out.');
           return;
         }
         await g.sag('wichtler', 'Back up already? The present first. That\'s why we\'re here.');
       },
-      mit: { async waermflasche(g) { await g.sag('wichtler', 'It\'s warm enough in here already.'); } },
     },
     {
       id: 'treppe', name: 'Stairs', rechteck: [148, 20, 54, 106],
@@ -1022,7 +1023,7 @@ async function kindErwischt(g) {
   kind = [188, 40];
   await kindLaeuft([[188, 40], [158, 128], [176, 150, 600]]);
   await g.sagAlle([
-    ['kind', 'Buster? Was that you?'],
+    ['kind', 'Mom? Buster, was that you?'],
     ['kind', 'But I heard little bells.'],
   ]);
   await kindLaeuft([[176, 150], [158, 128, 600], [188, 40]]);
@@ -1055,12 +1056,12 @@ async function verstecken(g) {
   if (g.zustand.timer.spieluhr) {
     delete g.zustand.timer.spieluhr;
     g.gib('kurbel', true);
-    await g.sag('wichtler', 'I\'m still taking the crank back, though. It belongs to us. We\'re only lending it.');
+    await g.sag('wichtler', 'I took the crank back. It belongs to us. We\'re only lending it.');
   }
 }
 
 async function buchLesen(g) {
-  if (g.flag('buch_gelesen')) return g.sag('wichtler', 'Nora: "Doll", crossed out, and underneath, in scribbly handwriting, "Star projector". It\'s right there. In black and white.');
+  if (g.flag('buch_gelesen')) return g.sag('wichtler', 'Here, on the pages from the owl\'s nest: "Doll", crossed out, and underneath, in scribbly handwriting, "Star projector".');
   if (!g.flag('geschenk_genommen')) {
     return g.sag('wichtler', 'The Wish Book. Complete, from Aaron to Zoe, a little nibbled. But who lives in this house? It must say somewhere.');
   }
@@ -1083,7 +1084,7 @@ async function sackSuchen(g) {
   if (!g.flag('buch_gelesen')) {
     return g.sag('wichtler', 'A whole sack full of presents. Without knowing what I\'m looking for, I\'ll be digging until Easter.');
   }
-  await g.sag('fips', 'Let me! I fit in there.');
+  await g.sag('fips', 'Let me try. I can fit through there.');
   await g.warte(0.8);
   await g.sag('fips', 'A rocking horse, a spinning top, socks. Of course, socks.');
   await g.sag('fips', 'Here\'s one! It puts stars on the ceiling when you switch it on.');
@@ -1123,13 +1124,10 @@ const kueche = {
     {
       id: 'zettel', name: 'Note on the fridge', rechteck: [252, 48, 22, 24], geh: [262, 158], blick: 'rechts',
       async ansehen(g) {
-        if (g.hat('t_wunsch')) return g.sag('wichtler', 'Nora\'s wish list. No more dolls. A box with real stars.');
-        await g.sag('wichtler', 'A note. Too dark to read.');
-      },
-      async benutzen(g) {
-        if (g.hat('t_wunsch')) return g.sag('wichtler', 'That stays hanging here. It belongs to Nora.');
+        if (g.hat('t_wunsch')) return brief(g);
         await g.sag('wichtler', 'A note held by a magnet. A child\'s handwriting. But too dark to read.');
       },
+      async benutzen(g) { await this.ansehen(g); },
       mit: { async laterne_an(g) { await zettelLesen(g); } },
     },
     {
@@ -1144,27 +1142,32 @@ const kueche = {
       async benutzen(g) {
         await g.sagAlle([
           ['fips', 'Nobody would miss just one.'],
-          ['wichtler', 'Those are for Santa, Fips.'],
+          ['wichtler', 'Those are for Santa, Pip.'],
           ['fips', 'He doesn\'t fit down the chimney anyway.'],
         ]);
       },
     },
-    { id: 'herd', name: 'Stove', rechteck: [40, 68, 46, 58], ansehen: 'A stove. Cold. Somebody baked cookies here today. It still smells like cinnamon. Like at Marzipa\'s.' },
+    { id: 'herd', name: 'Stove', rechteck: [40, 68, 46, 58], ansehen: 'A stove. Cold. Somebody baked cookies here today. It still smells like cinnamon. Like at Sugarplum\'s.' },
     { id: 'fenster', name: 'Window', rechteck: [92, 22, 48, 42], ansehen: 'The moon outside. And on the roof across the street, the snow is sparkling.' },
     { id: 'tuer', name: 'Living room', rechteck: [0, 40, 26, 86], geh: [14, 158], ausgang: 'wohnzimmer', eingang: 'kueche' },
   ],
 };
 
 async function zettelLesen(g) {
-  if (g.hat('t_wunsch')) return g.sag('wichtler', 'I already read it.');
-  await g.sagAlle([
-    ['wichtler', '"Dear Santa, I don\'t want a doll anymore."'],
-    ['wichtler', '"I want a box with real stars inside. Love, Nora."'],
-    ['wichtler', 'A box with stars?'],
-  ]);
+  if (g.hat('t_wunsch')) return brief(g);
+  await brief(g);
+  await g.sag('wichtler', 'A box with stars?');
   g.gib('t_wunsch');
   g.loese('wunschzettel');
   if (g.fipsDabei()) await g.sag('fips', 'No more dolls? But there\'s a doll under the tree!');
+}
+
+// Nora's Wunschzettel, vorgelesen
+function brief(g) {
+  return g.sagAlle([
+    ['wichtler', '"Dear Santa, I don\'t want a doll anymore."'],
+    ['wichtler', '"I want a box with real stars inside. Love, Nora."'],
+  ]);
 }
 
 // ---------- Balkon (Schluss) ----------
@@ -1175,6 +1178,7 @@ const balkon = {
   laufen: [0, 0, 1, 1],
   eingaenge: { start: [96, 140, 'rechts'] },
   ohneFips: () => imSchlitten,
+  fipsRuf: () => (balkonSchlitten ? [balkonSchlitten[0] + 10, balkonSchlitten[1] - 6] : null),
   hinten(x, g, t) {
     ORTE3.flug.nordlicht(x, t, 10, 0.8);
     if (!balkonSchlitten) return;
@@ -1194,17 +1198,17 @@ async function balkonEnde(g) {
   if (g.wichtler.x < 0) { g.wichtler.x = 96; g.wichtler.y = 140; }
   balkonSchlitten = [330, -40];
   klang.kling();
-  await g.sag('erzaehler', 'Wichtler climbs onto the railing. A little bell rings from above.');
+  await g.sag('erzaehler', 'Elfred climbs onto the railing. A little bell rings from above.');
   await gleite((p) => { balkonSchlitten = p; }, [330, -40], [176, 76], 2200);
-  await g.sag('erzaehler', 'Polka lowers the sleigh, and Santa pulls Wichtler and Fips aboard.');
+  await g.sag('erzaehler', 'Polka lowers the sleigh, and Santa pulls Elfred and Pip aboard.');
   imSchlitten = true;
   g.wichtler.x = -60;
   await g.sagAlle([
     ['weihnachtsmann', 'Where were you? And why does it smell like smoke?'],
-    ['wichtler', 'I exchanged a present.'],
+    ['wichtler', 'I swapped a present.'],
     ['weihnachtsmann', 'You were right. A doll.'],
     ['weihnachtsmann', 'I would have mixed that up. I really would have mixed that up.'],
-    ['fips', 'And we didn\'t touch the cookies. Almost not.'],
+    ['fips', 'And we didn\'t touch the cookies. Well, hardly.'],
     ['weihnachtsmann', 'Ho ho! Then onward, you two. Just a few million more chimneys before morning.'],
   ]);
   g.loese('balkon');
@@ -1240,34 +1244,14 @@ const TIPPS = [
   ['polka', (g) => g.geloest('stall_rein') && g.hat('lockglocke'), ['Polka sniffs the moss and listens for the bell.', 'Now take it to Polka!']],
   ['polka0', (g) => g.geloest('stall_rein') && g.hat('gloeckchen') && g.hat('moos'), ['Polka sniffs the moss and listens for the bell.', 'Both together. Wrap the moss around the bell.']],
   ['stall_rein', (g) => !g.geloest('stall_rein'), ['The door is stuck. There\'s a window up top.', (g) => { g.setze('fips_fenster'); return 'I can fit through there. But not without a light. Give me the lantern.'; }]],
-  ['wache', (g) => !g.geloest('glocke') && wacheAktiv(g), ['Knorz is watching very closely right now.', 'First wait until Knorz looks back at the clock. Then wait for the next stroke.']],
+  ['wache', (g) => !g.geloest('glocke') && wacheAktiv(g), ['Stampwell is watching very closely right now.', 'First wait until Stampwell looks back at the clock. Then wait for the next stroke.']],
   ['glocke', (g) => !g.geloest('glocke'), ['Polka\'s bell hangs on the pendulum of the workshop clock. The pendulum swings too fast. Almost all the time.', 'When the clock strikes, the pendulum stops for a moment. Grab it right then, not before!']],
   ['kompass', (g) => !g.geloest('kompass'), ['Polka wants moss from the north side. How do we know where north is?', 'Anvil always wanted to know too, while hammering. Take a look at the lucky hammer by the rocks.']],
   ['moos', (g) => !g.geloest('moos'), ['Polka wants moss, but not just any moss.', 'The north side. The compass showed us: the rock on the far right, in the shadow.']],
   ['polka1', (g) => !g.geloest('polka'), ['Polka sniffs the moss and listens for the bell.', 'Both together. Wrap the moss around the bell.']],
 ];
 
-async function tipp(g, wer) {
-  const fipsDa = g.fipsDabei();
-  if (wer === 'fips' && !fipsDa) return;
-  const sprecherId = fipsDa ? 'fips' : 'wichtler';
-  const t = TIPPS.find(([, offen]) => offen(g));
-  if (!t) return g.sag(sprecherId, 'I\'m stuck too. Let\'s look around everywhere again.');
-  const [id, , texte] = t;
-  const z = g.zustand;
-  const st = z.tippStufe;
-  if (!z.tippZeit) z.tippZeit = {};
-  let stufe = Math.min(st[id] || 0, texte.length - 1);
-  // Die nächste Stufe gibt es erst nach einer kurzen Denkpause, nicht schon beim zweiten schnellen Klick.
-  const pause = stufe > 0 && (st[id] || 0) < texte.length && z.spielzeit - (z.tippZeit[id] || 0) < TIPP_PAUSE;
-  if (pause) stufe -= 1;
-  else { st[id] = (st[id] || 0) + 1; z.tippZeit[id] = z.spielzeit; }
-  let text = texte[stufe];
-  if (typeof text === 'function') text = text(g);
-  if (pause) text += ' Think about it for a moment.';
-  if (sprecherId === 'wichtler') text = 'Hmm. ' + text;
-  await g.sag(sprecherId, text);
-}
+const tipp = tippGeber(TIPPS);
 
 // ---------- Kombinationen und Standardantworten ----------
 
@@ -1281,29 +1265,15 @@ const kombinieren = {
   async 'wunschbuch+geschenk_puppe'(g) { await buchLesen(g); },
   async 'wunschbuch+t_wunsch'(g) { await buchLesen(g); },
   async 'laterne_an+wunschbuch'(g) { await buchLesen(g); },
-  async 'gluekshammer+moos'(g) { await g.sag('wichtler', 'The moss is already from the north side. The compass showed us.'); },
   async 'gluekshammer+gloeckchen'(g) { await g.sag('wichtler', 'The bell and the hammer? Then it wouldn\'t go ding, it would go clonk. Polka shies away from clonks.'); },
-  async 'kurbel+gloeckchen'(g) { await g.sag('wichtler', 'A wind-up bell? Not even Chisel has one of those.'); },
-  async 'waermflasche+moos'(g) { await g.sag('wichtler', 'Warm moss? Polka likes it cold. Like Mister Frost.'); },
   async 'wunschbuch+sternenprojektor'(g) { await g.sag('wichtler', 'That\'s exactly what the book says. Now it just needs to look pretty.'); },
 };
-
-async function passtNicht(g, item, flaeche) {
-  const gg = gegenstaende[item];
-  if (item === 'fips') {
-    if (!g.fipsDabei()) return g.sag('wichtler', 'Fips is somewhere else right now.');
-    return g.sag('fips', ZUFALL(['I can\'t help with that.', 'What would I do there? That\'s not small enough for me.', 'Let me take a look. Nope.']));
-  }
-  if (gg && gg.thema && flaeche) return g.sag('wichtler', `You can't talk to that.`);
-  await g.sag('wichtler', ZUFALL(['Those don\'t go together.', 'Nope.', 'Not even Fips would try that.', 'I don\'t think that would do anything.', 'Hmm. No.']));
-}
 
 async function mitFigur(g, figurId, item) {
   if (item === 'gloeckchen') {
     if (g.zustand.ort === 'dach' && !g.geloest('ablenken')) return klingelnVorAugen(g);
     if (g.zustand.ort === 'stall' && g.geloest('stall_rein') && !g.geloest('polka')) return polkaGlocke(g);
-    klang.kling();
-    return g.sag('wichtler', 'Ding. Polka\'s little bell. It sounds like adventure.');
+    return bimmeln(g);
   }
   if (item === 'lockglocke') {
     klang.kling();
@@ -1311,12 +1281,15 @@ async function mitFigur(g, figurId, item) {
   }
   if (item === 'laterne_an' && figurId === 'fips') {
     if (g.zustand.ort === 'stall' && !g.geloest('stall_rein')) return stallRein(g);
-    return g.sag('fips', 'With the lantern, I\'m brave enough to go almost anywhere. Just tell me where.');
+    return mutigMitLaterne(g);
   }
-  if (item === 'waermflasche' && figurId === 'fips') return g.sag('fips', 'Oh, warm! Can I keep it? No? Oh, all right.');
-  if (item === 'moos' && figurId === 'fips') return g.sag('fips', 'It smells like a cellar. I bet Polka will love it.');
-  if (figurId === 'fips') return g.sag('fips', 'I don\'t need that. You keep it.');
-  return g.sag('wichtler', 'That doesn\'t help me either.');
+  return mitFigurAllgemein(g, figurId, item);
+}
+
+// Das Glöckchen, wenn Polka es gerade nicht hören soll.
+export function bimmeln(g) {
+  klang.kling();
+  return g.sag('wichtler', 'Ding. Polka\'s little bell. It sounds like adventure.');
 }
 
 // ---------- Takt und Uhr ----------
@@ -1348,7 +1321,7 @@ function takt(g, dt) {
   }
   if (z.timer.wache && z.timer.wache <= z.spielzeit) {
     delete z.timer.wache;
-    if (ort === 'werkstatt' && !g.geloest('glocke')) g.hinweis('Knorz turns back to the clock and keeps counting.', 4);
+    if (ort === 'werkstatt' && !g.geloest('glocke')) g.hinweis('Stampwell turns back to the clock and keeps counting.', 4);
   }
   // Nach dem Laden mitten in einer Szene geht es von selbst weiter.
   if (ort === 'stall' && g.geloest('polka') && !g.beschaeftigt) g.aktion(() => abflug(g));
@@ -1372,13 +1345,13 @@ function uhrschlag(g) {
     if (ort === 'werkstatt' && !g.beschaeftigt) {
       g.aktion(() => g.sagAlle([
         ['knorz', 'Bong. Bong. Wait. Why does my clock go "bong" and not "bong, ding"?'],
-        ['knorz', 'Wichtler!'],
+        ['knorz', 'Elfred!'],
         ['wichtler', 'I\'m already gone!'],
       ]));
-    } else g.hinweis('From the workshop you can hear: bong, bong, Wichtler!', 4);
+    } else g.hinweis('From the workshop you can hear: bong, bong, Elfred!', 4);
     return;
   }
-  if (ort === 'werkstatt') g.hinweis(ohne ? 'Bong, bong.' : wacheAktiv(g) ? 'Bong, bong, ding. The pendulum stands still. But Knorz is looking this way.' : 'Bong, bong, ding. The pendulum stands still!', 3);
+  if (ort === 'werkstatt') g.hinweis(ohne ? 'Bong, bong.' : wacheAktiv(g) ? 'Bong, bong, ding. The pendulum stands still. But Stampwell is looking this way.' : 'Bong, bong, ding. The pendulum stands still!', 3);
   else g.hinweis(ohne ? 'From the workshop: bong, bong.' : 'From the workshop: bong, bong, ding.', 3);
 }
 
@@ -1391,10 +1364,10 @@ async function intro(g) {
     ['weihnachtsmann', 'The stable is dark, the lanterns have gone out, and the door has been stuck since the frost.'],
     ['wichtler', 'So what does Polka like?'],
     ['weihnachtsmann', 'Moss. But only from the north side. And bells. She follows any bell.'],
-    ['weihnachtsmann', 'She used to have one on her harness, but Knorz confiscated it for the workshop clock. Order.'],
-    ['weihnachtsmann', 'You keep the Wish Book, Wichtler. It\'s safer with you than with me.'],
+    ['weihnachtsmann', 'She used to have one on her harness, but Stampwell confiscated it for the workshop clock. Order.'],
+    ['weihnachtsmann', 'You keep the Wish Book, Elfred. It\'s safer with you than with me.'],
   ]);
-  g.hinweis('Chapter three: Polka and the Night. On the left is the workshop, on the right are the rocks. Stuck? Click on Fips.', 8);
+  g.hinweis('Chapter three: Polka and the Night. On the left is the workshop, on the right are the rocks. Stuck? Click on Pip.', 8);
 }
 
 // Spielstand aus einer halben Szene (Neuladen, ältere Version) wieder ganz machen.

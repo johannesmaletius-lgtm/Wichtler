@@ -1,5 +1,9 @@
 # Dialoge Kapitel 3: Polka und die Nacht
 
+Deutscher Entwurf mit den deutschen Namen (im Spiel: Elfred, Pip, Stampwell, Sugarplum; siehe README). Maßgeblich
+für Spiel und Vertonung sind die englischen Texte in `src/story/` und
+[`sprachskript.csv`](sprachskript.csv); Regeln dazu in [`vertonung.md`](vertonung.md).
+
 ## Umsetzung im Spiel (Stand Kapitel 3 spielbar)
 
 Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die Bilder in
@@ -49,7 +53,7 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die
   unter dem Baum durch die offene Tür, kommt die Schlussszene: Der Schlitten sinkt zum Balkon herunter.
 - **Hinweise:** Fips gibt zum jeweils nächsten offenen Schritt einen Hinweis in zwei Stufen, erst
   vage, dann genau. Die zweite Stufe kommt frühestens 20 Sekunden Spielzeit nach der ersten; wer
-  vorher wieder fragt, hört die erste Stufe noch einmal („Denk kurz drüber nach.“). Die Texte stehen in
+  vorher wieder fragt, hört erst „Lass uns erst kurz überlegen.“ als eigenen Satz und dann die erste Stufe noch einmal. Die Texte stehen in
   `TIPPS` in `src/story/kapitel3.js`.
 - **Neuladen:** Polka, die Kurbel und der Abstieg in den Kamin werden auf einmal gespeichert. Wer
   mitten in einer Szene neu lädt, kommt dort weiter (Abflug vom Stall, Rutsche vom Dach), und
@@ -70,7 +74,7 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 | Versuch | Reaktion |
 | --- | --- |
 | Glöckchen nehmen, Pendel schwingt | **Wichtler:** *(zieht die Hand zurück)* Das Pendel hätte mir fast die Mütze abgeschlagen. **Knorz:** Finger weg von der Uhr! … *(beim zweiten Mal)* Schon wieder! Ab jetzt hab ich dich im Auge. |
-| Nochmal greifen, während Knorz aufpasst | **Knorz:** Ich seh dich, Wichtler. **Wichtler:** Solange er herguckt, wird das nichts. Ich warte, bis er wieder zur Uhr schaut. |
+| Nochmal greifen, während Knorz aufpasst | **Knorz:** Finger. Weg. Von. Der. Uhr. *(oder:)* Ich zähle. Deine Finger auch. **Wichtler:** Solange er herguckt, wird das nichts. Ich warte, bis er wieder zur Uhr schaut. |
 | Knorz ansehen, während er aufpasst | **Wichtler:** Knorz zählt nicht. Knorz guckt. Mich. Ganz genau. |
 | Knorz fragen | **Knorz:** Das Glöckchen gehört zur Uhr. Die Uhr gehört zur Ordnung. Die Ordnung gehört mir. |
 | Beim Uhrschlag nehmen ✔ | *Für einen Moment steht das Pendel still.* **Wichtler:** Jetzt! *(Kling.)* |
@@ -84,7 +88,7 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 | Versuch | Reaktion |
 | --- | --- |
 | Hammer an einen Felsen, ohne vom Kompass zu wissen | **Wichtler:** Klong. Der Felsen hat nicht mal einen Kratzer. Amboss hat mir den Hammer bestimmt nicht zum Felsenklopfen mitgegeben. |
-| Hammergriff ansehen ✔ | **Wichtler:** Ein Kompass im Griff. Amboss wollte immer wissen, wo Norden ist, auch beim Hämmern. |
+| Hammergriff ansehen ✔ | **Wichtler:** Ambosses Glückshammer. Im Griff steckt ein kleiner Kompass. Amboss wollte immer wissen, wo Norden ist, auch beim Hämmern. |
 | Moos an der Südseite der Felsen | **Wichtler:** Moos. Aber Polka will nur Nordmoos. Sie merkt das. |
 | Mit Kompass an die Felsen ✔ | **Wichtler:** Norden ist … da. Und da ist auch das dickste Moos. Natürlich. |
 
@@ -148,7 +152,7 @@ zum Kamin. Danach kann man sie wieder aufziehen.*
 
 **Fips:** *(flüsternd)* Er schnarcht. Hunde, die schnarchen, beißen nicht. Glaub ich.
 
-*Wenn die Musik endet, zieht Wichtler die Kurbel wieder ab. **Wichtler:** Die gehört uns. Wir leihen sie nur aus.*
+*Wenn die Musik endet, zieht Wichtler die Kurbel wieder ab.* **Wichtler:** Ich hab die Kurbel wieder mitgenommen. Die gehört uns. Wir leihen sie nur aus.*
 
 ## Wohnzimmer und Küche
 
@@ -162,7 +166,8 @@ zum Kamin. Danach kann man sie wieder aufziehen.*
 | Versuch (Küche) | Reaktion |
 | --- | --- |
 | Kühlschrank ansehen | **Wichtler:** Ein Zettel. Zu dunkel zum Lesen. |
-| Laterne auf Zettel ✔ | **Wichtler:** „Liebes Christkind, lieber Weihnachtsmann, ich wünsche mir keine Puppe mehr. Ich wünsche mir einen Kasten mit echten Sternen drin.“ Ein Kasten mit Sternen? |
+| Laterne auf Zettel ✔ | **Wichtler:** „Lieber Weihnachtsmann, ich will keine Puppe mehr.“ **Wichtler:** „Ich will einen Kasten mit echten Sternen drin. Deine Nora.“ **Wichtler:** Ein Kasten mit Sternen? **Fips:** Keine Puppe mehr? Aber unterm Baum liegt eine Puppe! |
+| Zettel oder Thema „Noras Wunschzettel“ später ansehen | **Wichtler:** liest die beiden Briefzeilen noch einmal vor (dieselben Aufnahmen). |
 
 | Versuch (Wohnzimmer) | Reaktion |
 | --- | --- |
