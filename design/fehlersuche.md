@@ -46,12 +46,14 @@ daran. Der Titel zeigt danach „Chapter 1: The Workshop“ mit „Start game“
 nichts fortsetzt. Nebenbei zählen auch kaputte Spielstände nicht mehr als Spielstand (vorher
 „Continue“, das dann ein neues Spiel begann).
 
+Die Zeiten pro Rätsel (`zustand.geloest`) und die Kapitelzeit gingen beim Wechsel ins nächste Kapitel
+verloren, weil `neu()` den Zustand ersetzt. Jetzt legt `ende()` sie zusätzlich in einem eigenen
+Eintrag ab (`wichtler-zeiten-1`), den weder „Next“ noch „New game“ löscht. Auslesen:
+`console.table(wichtler.zeiten())`, siehe `spielzeit.md`, „Messen“. `durchlauf-komplett.js` prüft nach
+jedem Kapitel, dass die Zeiten aller bisherigen Kapitel noch da sind.
+
 ### Bewusst offen
 
-- Die Zeiten pro Rätsel (`zustand.geloest`, Zeitpunkt in Spielzeit) und die Kapitelzeit gehen beim
-  Wechsel ins nächste Kapitel verloren, weil `neu()` den Zustand ersetzt. Für Tester heißt das: Wer
-  Rätselzeiten auswerten will (siehe `spielzeit.md`, „Messen“), muss sie vor dem Klick auf „Next“
-  auslesen.
 - Endbildschirm: Kapitel 1–3 schreiben „Time played“, Kapitel 4 „Chapter four played“. Bei unter
   90 Sekunden stünde „1 minutes“ oder „0 minutes“ (kommt bei echten Spielern nicht vor).
 - Das Zeitfenster der Spieluhr in Kapitel 3 (60 s, steht still, solange geredet wird) wurde in diesem
@@ -60,6 +62,7 @@ nichts fortsetzt. Nebenbei zählen auch kaputte Spielstände nicht mehr als Spie
 ### Gegenprobe
 
 - Übergangsprüfung nach der Reparatur: alle neun Prüfungen ok
+- `node tools/durchlauf-komplett.js`: 4 × 13 Rätsel, Rätselzeiten aller Kapitel nach jedem Kapitelwechsel vorhanden, keine Konsolenfehler
 - `node tools/angriffe-kapitel-1.js`: alle Prüfungen ok, keine Konsolenfehler
 
 ## 15. Dezember 2026: Kapitel 3 „Polka und die Nacht“
