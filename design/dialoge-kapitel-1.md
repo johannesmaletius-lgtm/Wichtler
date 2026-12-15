@@ -97,8 +97,8 @@ ist, dann vergisst er alles andere. Alles.
 
 | Versuch | Reaktion |
 | --- | --- |
-| Stempel nehmen, Knorz sieht hin | **Knorz:** Finger weg. Der Stempel ist Eigentum der Ordnung. |
-| Teig auf Stempel, Knorz sieht hin | **Knorz:** Wichtler. Was. Machst. Du. Mit. Teig. |
+| Stempel nehmen, Knorz sieht hin | **Knorz:** Finger weg. Der Stempel ist Eigentum der Ordnung. Dich behalte ich im Auge. Auch nachher beim Stempeln. |
+| Teig auf Stempel, Knorz sieht hin | **Knorz:** Wichtler. Was. Machst. Du. Mit. Teig. Dich behalte ich im Auge. Auch nachher beim Stempeln. |
 | Teig auf Stempel beim Uhrschlag ✔ | *Knorz stempelt seine Karte.* **Wichtler:** Ein perfekter Abdruck. Spiegelverkehrt, aber Stempel sind ja auch spiegelverkehrt. |
 | Weichen Teigstempel benutzen | **Wichtler:** Zu weich. Der Abdruck verläuft gleich. Er muss hart werden. |
 | Teigstempel zu spät in den Ofen | **Marzipa:** Der ist ja ganz zerlaufen! Neuer Teig liegt da, aber beeil dich diesmal. |
@@ -123,7 +123,12 @@ Aber … das riecht nach Lebkuchen.
 
 | Versuch | Reaktion |
 | --- | --- |
-| Schublade, Knorz sitzt | **Knorz:** Finger weg von meiner Schublade! |
+| Schublade, Knorz sitzt | **Knorz:** Finger weg von meiner Schublade! Dich behalte ich im Auge. Auch nachher beim Stempeln. |
+| Erwischt im letzten Drittel vor dem Uhrschlag | *Beim nächsten Schlag stempelt Knorz mit dem Blick über die Schulter, Schublade und Stempel bleiben zu.* *(Hinweistext:)* Bong … Bong … kling. Knorz stempelt, aber er schielt dabei über die Schulter zu dir. |
+| Zugreifen, während Knorz geht, zurückkommt oder über die Schulter schielt | **Knorz:** Ich seh dich, Wichtler! Finger weg! Heute hab ich Augen im Hinterkopf. |
+
+*Dauerklicken hilft so nicht: Wer kurz vor dem Schlag noch an Knorz' Sachen war, verpasst dieses
+Fenster. Wer das Muster erkannt hat und ruhig vor dem Tisch wartet, verliert nichts.*
 | Schublade beim Uhrschlag ✔ | **Wichtler:** Schnell … keine Formulare. Nur ein Schlüssel. „KELLER“ steht auf dem Anhänger. **Fips:** Die Formulare sind bestimmt im Keller. Knorz hebt alles im Keller auf. |
 | Kellerschlüssel an der Falltür (Werkstatt) ✔ | **Wichtler:** Klack. Offen. Da unten ist es aber dunkel. |
 
@@ -144,16 +149,19 @@ Amboss hört mich nicht. Und drittens …
 
 ## Hinweise von Fips
 
+Stufe 2 gibt es frühestens 20 Sekunden Spielzeit nach Stufe 1. Wer vorher nochmal klickt, hört
+„Lass uns erst selbst überlegen.“ und noch einmal Stufe 1.
+
 | Rätsel | Stufe 1 | Stufe 2 |
 | --- | --- | --- |
 | `fips` (vor Fips: Wichtlers Selbstgespräch) | Die Papierrolle hat gekichert. Wer kichert, ist kitzlig. | Womit kitzelt man jemanden in einer Rolle? Mit etwas Weichem, Langem. |
 | `kurbel` | In der Spieluhr klappert was. Ich pass da durch. | Wende mich auf die Spieluhr an. |
 | `socken_weg` | Knorz hat vor irgendwas Angst. Hast du gesehen, wie er beim Rascheln zusammenzuckt? | Eine Maus, die sich bewegt. Die Blechmaus braucht nur Schwung. |
-| `formular` | Knorz’ Schublade. Wenn die große Uhr schlägt, dreht er sich weg. | Warte vor seinem Tisch, bis die Uhr schlägt. Dann schnell die Schublade. |
+| `formular` | Knorz’ Schublade. Wenn die große Uhr schlägt, dreht er sich weg. | Warte vor seinem Tisch, bis die Uhr schlägt. Dann schnell die Schublade. Vorher nichts anfassen, sonst behält er dich im Auge. |
 | `rezept` | Marzipa will eine ehrliche Antwort. Schnupper mal im Gewürzregal. | Ein Glas ist leer. Das, was drin war, fehlt im Keks. |
 | `zimt` | Das Regal ist zu hoch für uns beide. | Etwas Langes mit einem Haken dran. Etwas Gestreiftes. |
 | `bart` | Marzipa liebt Neuigkeiten. Und wir haben eine ziemlich gute. | Erzähl ihr, was mit Knorz und der Maus passiert ist. |
-| `abdruck` | Wir bräuchten Knorz' Stempel. Oder einen genau wie seinen. | Etwas Weiches, in das man etwas hineindrücken kann. Beim Uhrschlag. |
+| `abdruck` | Wir bräuchten Knorz' Stempel. Oder einen genau wie seinen. | Drück den weichen Teig auf seinen Stempel. Wenn die Uhr schlägt und er sich wegdreht. Vorher nichts anfassen, sonst behält er dich im Auge. |
 | `backen` | Weicher Teig hält keine Form. | Was macht Teig hart? Marzipa hat so ein Ding. Ein heißes. |
 | `passierschein` | Knorz schnuppert an allem. Er riecht den Lebkuchen. | Er mag nur eins mehr als Ordnung: seinen Bart. |
 | `falltuer` | Der Schlüssel ist für den Keller. | Die Falltür ist in der Werkstatt. Benutz den Schlüssel mit ihr. |

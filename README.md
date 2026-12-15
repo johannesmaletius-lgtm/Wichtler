@@ -28,13 +28,17 @@ Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeite
 
 Der Spielstand wird automatisch im Browser gespeichert.
 
-Zum Testen gibt es URL-Schalter, kombinierbar: `?debug` zeigt Klickflächen und die Zeit bis zum
+Zum Testen gibt es URL-Schalter, kombinierbar. Sie wirken nur lokal (`localhost`, `127.0.0.1` oder als
+Datei geöffnet), auf der veröffentlichten Seite werden sie ignoriert: `?debug` zeigt Klickflächen und die Zeit bis zum
 nächsten Uhrschlag, `?schnell` verkürzt die Sprechblasen, `?uhr=20` lässt die große Uhr alle
 20 Sekunden schlagen statt alle 90, `?kapitel=2`, `?kapitel=3` oder `?kapitel=4` startet ein neues Spiel direkt in diesem Kapitel.
 Beispiel: `http://localhost:8150/?debug&schnell&uhr=20&kapitel=2`.
 `node tools/durchlauf-kapitel-1.js` bis `-4.js` spielen die Kapitel automatisch durch (Server auf Port 8150).
 `node tools/durchlauf-komplett.js` spielt das ganze Spiel am Stück von Kapitel 1 bis 4 durch und klickt
 dazwischen auf „Weiter: Kapitel N“. Er nimmt die Schritte aus den vier Kapitel-Durchläufen.
+`node tools/angriffe-kapitel-1.js` greift Kapitel 1 mit den Tricks aus der Fehlersuche an (Doppelklick,
+Neuladen mitten im Gespräch, Dauerklicken auf Knorz' Schublade) und muss überall „ok“ melden
+(Bericht: [`design/fehlersuche.md`](design/fehlersuche.md)).
 `python3 tools/sternenkarte.py` prüft, dass das Kopfrätsel in Kapitel 4 genau eine Lösung hat.
 
 ## Ordner
