@@ -4,12 +4,13 @@ import { LAGE, ORTE, zeichneFigur } from '../art/orte.js';
 import { LAGE3, ORTE3 } from '../art/orte3.js';
 import { pixelTextMitte } from '../art/schrift.js';
 import { klang } from '../engine/klang.js';
+import { OPT } from '../engine/spiel.js';
 import { ZUFALL } from './kapitel1.js';
 import { gegenstaende as gegenstaende2, sprecher as sprecher2 } from './kapitel2.js';
 
 const L = LAGE3;
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
-const SCHNELL = () => new URLSearchParams(location.search).has('schnell');
+const SCHNELL = () => OPT.schnell;
 const SPIELUHR_SEKUNDEN = 60;
 const KIND_SEKUNDEN = 10;
 const BALKON_SEKUNDEN = 45;

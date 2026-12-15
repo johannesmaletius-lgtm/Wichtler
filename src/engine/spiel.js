@@ -359,6 +359,7 @@ export class Spiel {
       const [gx, gy] = typeof f.geh === 'function' ? f.geh(this) : f.geh;
       if (!(await this.hinUndFrei(gx, gy))) return;
     } else if (this.beschaeftigt) return;
+    if (mit && !this.hat(mit)) return; // Gegenstand unterwegs verwandelt (heißer Tee kalt)
     if (f.blick) this.schau(f.blick);
     else this.schauZu(f);
     this.aktion(async () => {
