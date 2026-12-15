@@ -4,6 +4,64 @@ Berichte des Fehlersuchers: Das Spiel wird gezielt angegriffen (Bugs, Lags, Abk�
 Durchklicken), jede gefundene Lücke wird zugemacht und mit einer Gegenprobe geprüft. Neue Läufe kommen
 oben dazu.
 
+## 15. Dezember 2026: Kapitelübergänge und Zeitfenster
+
+### Umfang
+
+`durchlauf-komplett.js` einmal am Stück (Kapitel 1 bis 4 mit Klick auf „Next: Chapter N“), dabei
+jeden Spielstand mitgeschnitten. Mit diesen Ständen dann pro Kapitel: Neuladen mitten in der
+Schlussszene, Neuladen auf dem Endbildschirm, Doppelklick auf „Next“. Außerdem die Zeitfenster
+mit normaler Sprechdauer (ohne `?schnell`) und normalem Laufen (Einzelklick auf Ausgänge, kein
+Doppelklick), einmal „geduldig“ (jede Sprechblase läuft aus) und einmal „zügig“ (Blasen nach 40 %
+weggeklickt).
+
+### Funde
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Durchlauf Kapitel 1–4 am Stück | 13 von 13 Rätseln je Kapitel, keine Konsolenfehler |
+| Neuladen in der Schlussszene (Kapitel 1–4) | Szene läuft weiter, Kapitelende erreicht |
+| Neuladen auf dem Endbildschirm (Kapitel 1–3) | Titel zeigt das nächste Kapitel, „Continue“ startet es mit Intro, Spielzeit 0 |
+| **Neuladen nach dem Ende von Kapitel 4** | **Titel zeigt „Chapter 4: The Star Path“ und „Continue“; der Knopf startet still ein neues Spiel in Kapitel 1** |
+| Doppelklick auf „Next: Chapter 2“ | Kapitel 2 startet einmal, kein Fehler |
+| Inventar am Kapitelende gegen Startinventar des nächsten Kapitels | passt (Wunschbuch geht in Kapitel 2 an Santa und kommt in Kapitel 3 zurück, Wärmflasche ist in Kapitel 4 gefroren, beides erzählt) |
+
+Zeitfenster, übrige Sekunden bei jedem Schritt:
+
+| Zeitfenster | geduldig | zügig |
+| --- | --- | --- |
+| Teigstempel (80 s): Abdruck → Durchgang → Backstube → Ofen | 77 → 70 → geschafft | 77 → 70 → geschafft |
+| Tee (30 s): Kessel → Hof → Schmiede → Amboss | 24 → 18 → 13 → geschafft | 27 → 21 → 16 → geschafft |
+| Kakao (30 s): Topf → Eisinsel → Santa | 24 → 20 → geschafft | 27 → 23 → geschafft |
+| Eislinse (75 s): einsetzen → Fernrohr → Fips mit Laterne → Fernrohr | 67 → 57 → 50 → 39, Himmel offen | 72 → 67 → 64 → 60, Himmel offen |
+
+Alle Fenster sind ohne Geschicklichkeit schaffbar. Am knappsten ist der Tee: Wer geduldig liest und
+nicht doppelklickt, kommt mit gut 10 Sekunden Rest an, die Warnung „barely steaming“ kommt genau beim
+Betreten der Schmiede.
+
+### Reparatur
+
+`gespeichertesKapitel()` gibt für ein durchgespieltes Spiel `null` zurück, und `hatSpielstand()` hängt
+daran. Der Titel zeigt danach „Chapter 1: The Workshop“ mit „Start game“ statt eines „Continue“, das
+nichts fortsetzt. Nebenbei zählen auch kaputte Spielstände nicht mehr als Spielstand (vorher
+„Continue“, das dann ein neues Spiel begann).
+
+### Bewusst offen
+
+- Die Zeiten pro Rätsel (`zustand.geloest`, Zeitpunkt in Spielzeit) und die Kapitelzeit gehen beim
+  Wechsel ins nächste Kapitel verloren, weil `neu()` den Zustand ersetzt. Für Tester heißt das: Wer
+  Rätselzeiten auswerten will (siehe `spielzeit.md`, „Messen“), muss sie vor dem Klick auf „Next“
+  auslesen.
+- Endbildschirm: Kapitel 1–3 schreiben „Time played“, Kapitel 4 „Chapter four played“. Bei unter
+  90 Sekunden stünde „1 minutes“ oder „0 minutes“ (kommt bei echten Spielern nicht vor).
+- Das Zeitfenster der Spieluhr in Kapitel 3 (60 s, steht still, solange geredet wird) wurde in diesem
+  Lauf nicht mit normaler Sprechdauer gemessen.
+
+### Gegenprobe
+
+- Übergangsprüfung nach der Reparatur: alle neun Prüfungen ok
+- `node tools/angriffe-kapitel-1.js`: alle Prüfungen ok, keine Konsolenfehler
+
 ## 15. Dezember 2026: Kapitel 3 „Polka und die Nacht“
 
 ### Umfang

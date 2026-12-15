@@ -62,9 +62,9 @@ export class Spiel {
 
   naechstes() { return this.alle[this.g.nummer] || null; }
 
-  hatSpielstand() {
-    try { return !!localStorage.getItem(SPEICHER); } catch { return false; }
-  }
+  // Ein durchgespieltes Spiel (letztes Kapitel fertig) zählt nicht als Spielstand: „Continue“
+  // hätte dort nichts mehr fortzusetzen und finge still ein neues Spiel an.
+  hatSpielstand() { return this.gespeichertesKapitel() !== null; }
 
   // Liest den Spielstand und prüft, ob er zu einem Kapitel passt. Unsinn (von Hand verändert,
   // halb geschrieben, aus einer alten Version) gibt null, dann beginnt ein neues Spiel.
@@ -92,7 +92,8 @@ export class Spiel {
   gespeichertesKapitel() {
     const z = this.gelesenerStand();
     if (!z) return null;
-    return z.flags.kapitel_fertig && this.alle[z.kapitel] ? z.kapitel + 1 : z.kapitel;
+    if (!z.flags.kapitel_fertig) return z.kapitel;
+    return this.alle[z.kapitel] ? z.kapitel + 1 : null;
   }
 
   laden() {
