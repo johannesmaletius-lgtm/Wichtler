@@ -1043,7 +1043,7 @@ const kuppel = {
       },
     },
     {
-      id: 'spalt', name: 'Kuppelspalt', rechteck: [146, 0, 28, 42],
+      id: 'spalt', name: 'Kuppelspalt', rechteck: [204, 0, 38, 42],
       async ansehen(g) { await g.sag('wichtler', g.geloest('kuppel') ? 'Der Spalt ist offen. Kalte Luft und Sterne. Der Nebel liegt unter uns.' : 'Der Spalt in der Kuppel. Mit Brettern zu. Damit man Sterne sieht, muss die Kuppel aufgehen.'); },
       async benutzen(g) { await g.sag('wichtler', g.geloest('kuppel') ? 'Viel zu hoch. Aber offen.' : 'Viel zu hoch. Und die Bretter bewegen sich keinen Millimeter.'); },
     },

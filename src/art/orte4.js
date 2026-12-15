@@ -18,7 +18,7 @@ export const LAGE4 = {
     treppe: [262, 16, 54, 140], boden: 140,
   },
   kuppel: {
-    welle: [28, 94], spalt: [146, 0, 28, 58], okular: [136, 124], objektiv: [222, 48], treppe: [284, 70, 36, 90], boden: 140,
+    welle: [28, 98], spalt: [208, 0, 30, 58], okular: [136, 124], objektiv: [222, 48], treppe: [284, 70, 36, 90], boden: 140,
   },
   nordpol: {
     schlitten: [138, 96], polka: [278, 116], knorz: [62, 168], marzipa: [94, 168], amboss: [128, 170], frost: [26, 150],
@@ -445,77 +445,216 @@ function ofenFeuer(x, t) {
 
 // ---------- Kuppel ----------
 
+// Kuppel von innen: Blechfelder zwischen Holzrippen, die oben zusammenlaufen.
+// Unten ein Zahnkranz, in den das Rad an der Welle greift. Der Spalt liegt genau dort,
+// wohin das Fernrohr zeigt.
+const KUPPEL_FUSS = 98;   // Unterkante der Kuppel, darunter Mauer
+function kuppelU(i, j) {  // Rippen-Koordinate: ganze Zahlen sind Rippen
+  const f = Math.pow((j + 80) / (KUPPEL_FUSS + 80), 0.7);
+  return (i - W / 2) / f / 30;
+}
+function kuppelV(i, j) {  // Ring-Koordinate: Ringe biegen sich zu den Seiten nach oben
+  const q = (i - W / 2) / (W / 2);
+  return j + (18 - j * 0.12) * q * q;
+}
 function kuppel() {
   const { c, x } = leinwand(W, H);
   const r = zufall(431);
   const L = LAGE4.kuppel;
-  // Kuppel von innen: Holzrippen im Bogen
-  R(x, '#2a2026', 0, 0, W, L.boden);
-  for (let i = 0; i < W; i += 2) {
-    const h = Math.round(L.boden - Math.sqrt(Math.max(0, 1 - ((i - W / 2) / (W / 2 + 20)) ** 2)) * (L.boden - 4));
-    R(x, '#3a2a22', i, 0, 2, h + 40);
-  }
-  for (let k = -5; k <= 5; k++) {
-    const bx = W / 2 + k * 30;
-    for (let j = 0; j < L.boden; j++) {
-      const krumm = Math.round(k * 30 * (1 - j / L.boden) * 0.4);
-      P(x, '#5a3a24', bx - krumm, j); P(x, '#4a2e1c', bx - krumm + 1, j);
+  const ringe = [18, 44, 72];
+  const [sx, sy, sw, sh] = L.spalt;
+  // Blechfelder, Rippen, Ringe
+  for (let j = 0; j < KUPPEL_FUSS; j++) {
+    for (let i = 0; i < W; i++) {
+      const u = kuppelU(i, j), v = kuppelV(i, j);
+      const du = Math.abs(u - Math.round(u)) * 30 * Math.pow((j + 80) / (KUPPEL_FUSS + 80), 0.7);
+      const ring = ringe.find((y) => Math.abs(v - y) < 1.6);
+      let farbe;
+      if (du < 1.6) farbe = du < 0.6 ? '#6a4630' : (u - Math.round(u) < 0 ? '#2e1e16' : '#4e3222');
+      else if (ring !== undefined) farbe = v < ring ? '#5a3c28' : '#2e1e16';
+      else {
+        const feld = Math.floor(u) + ringe.filter((y) => v > y).length;
+        const hell = 1 - j / KUPPEL_FUSS;               // oben dunkler
+        const stufe = Math.min(3, Math.max(0, Math.round((1 - hell) * 2.4 + (feld & 1) * 0.7)));
+        farbe = ['#1e1c24', '#26232d', '#2e2b36', '#36323f'][stufe];
+        // Blechstöße: senkrechte Falz in der Feldmitte
+        if (Math.abs(u - Math.floor(u) - 0.5) * 30 < 0.5 && j > 8) farbe = '#1a1820';
+      }
+      P(x, farbe, i, j);
     }
   }
-  for (let j = 30; j < L.boden; j += 28) R(x, '#4a2e1c', 0, j, W, 2);
-  // Mauer unten
-  R(x, '#4a4450', 0, L.boden - 30, W, 30);
-  for (let j = L.boden - 30; j < L.boden; j += 6) for (let i = ((j / 6) % 2) * 7; i < W; i += 14) R(x, '#58525e', i, j, 13, 5);
+  // Raureif als Saum über dem Kuppelfuß
+  for (let i = 0; i < W; i++) {
+    const h = 2 + ((i * 7) % 5 === 0 ? 2 : 0) + ((i * 13) % 7 === 0 ? 1 : 0);
+    if (Math.abs(kuppelU(i, KUPPEL_FUSS - 6) - Math.round(kuppelU(i, KUPPEL_FUSS - 6))) * 30 < 1.6) continue;
+    for (let j = 0; j < h; j++) P(x, j === h - 1 ? '#4a4e66' : '#5e6680', i, KUPPEL_FUSS - 5 - j);
+  }
+  // Spalt: Rahmen aus Eisen, Laden aus Brettern mit Bändern
+  R(x, '#14121a', sx - 4, sy, 4, sh + 2); R(x, '#14121a', sx + sw, sy, 4, sh + 2);
+  R(x, '#55566a', sx - 3, sy, 2, sh + 1); R(x, '#55566a', sx + sw + 1, sy, 2, sh + 1);
+  for (let j = sy + 4; j < sy + sh; j += 9) { P(x, '#8a8ca0', sx - 2, j); P(x, '#8a8ca0', sx + sw + 2, j); }
+  for (let j = sy; j < sy + sh; j++) {
+    const brett = Math.floor((j - sy) / 5);
+    R(x, (j - sy) % 5 === 4 ? '#2a1a12' : (brett & 1 ? '#5a3a26' : '#64422c'), sx, j, sw, 1);
+  }
+  for (const bx of [sx + 5, sx + sw - 7]) {
+    R(x, '#3a3a46', bx, sy, 2, sh);
+    for (let j = sy + 2; j < sy + sh; j += 5) P(x, '#7a7a8a', bx, j);
+  }
+  // Licht aus den Ritzen und Schnee auf der Kante
+  for (let j = sy; j < sy + sh; j += 3) { P(x, '#5a6a9a', sx, j); P(x, '#5a6a9a', sx + sw - 1, j + 1); }
+  R(x, '#3a3a46', sx - 4, sy + sh, sw + 8, 3);
+  R(x, '#dfe8f2', sx - 3, sy + sh - 1, sw + 6, 1);
+  for (let i = sx - 2; i < sx + sw + 2; i += 3) R(x, '#b8c8dc', i, sy + sh + 2, 1, 1 + ((i * 7) % 3));
+  // Zahnkranz am Kuppelfuß (dreht die Kuppel), Rollen darunter
+  R(x, '#24222c', 0, KUPPEL_FUSS - 4, W, 8);
+  R(x, '#4a4858', 0, KUPPEL_FUSS - 3, W, 2);
+  for (let i = 0; i < W; i += 4) R(x, '#5e5c6e', i, KUPPEL_FUSS + 1, 2, 2);
+  for (let i = 60; i < W; i += 64) { kreis(x, '#2e2c38', i, KUPPEL_FUSS + 6, 3); P(x, '#6e6c7e', i - 1, KUPPEL_FUSS + 4); }
+  // Mauer
+  const m0 = KUPPEL_FUSS + 4;
+  R(x, '#2e2a36', 0, m0, W, L.boden - m0);
+  for (let j = m0, z = 0; j < L.boden; j += 7, z++) {
+    for (let i = (z % 2) * -9; i < W; i += 18) {
+      const t = r();
+      R(x, t < 0.3 ? '#3a3644' : t < 0.8 ? '#433e4e' : '#4c4758', i + 1, j + 1, 16, 5);
+      R(x, '#55505f', i + 1, j + 1, 16, 1);
+    }
+  }
+  R(x, '#1e1a24', 0, L.boden - 2, W, 2);
+  // Sternkarte an der Mauer (alt, eingerissen)
+  R(x, '#c8b890', 96, 108, 26, 20); R(x, '#a89870', 96, 127, 26, 1); R(x, '#a89870', 121, 108, 1, 20);
+  for (const [px, py] of [[101, 113], [106, 111], [111, 116], [116, 113], [104, 121], [113, 123]]) P(x, '#3a3a5a', px, py);
+  linie(x, '#7a7a90', 101, 113, 106, 111); linie(x, '#7a7a90', 106, 111, 111, 116); linie(x, '#7a7a90', 111, 116, 116, 113);
+  P(x, '#8a7a5a', 120, 109); P(x, '#8a7a5a', 119, 110); R(x, '#5a4a34', 108, 107, 2, 2);
+  // Boden
   dielen(x, L.boden, r, ['#3a2416', '#4e3220', '#5e3c24', '#6a4428']);
-  // Spalt (zu): Bretter
-  const [sx, sy, sw, sh] = L.spalt;
-  R(x, '#4a3020', sx, sy, sw, sh);
-  for (let i = sx + 4; i < sx + sw; i += 6) R(x, '#3a2416', i, sy, 1, sh);
-  R(x, '#2a1a10', sx - 2, sy, 2, sh); R(x, '#2a1a10', sx + sw, sy, 2, sh);
-  // Zahnkranz und Welle links
+  // Welle: Halter an der Mauer, Rad greift in den Zahnkranz
   const [wx, wy] = L.welle;
-  R(x, '#3a3a42', wx - 2, 0, 4, wy - 10);
-  for (let i = 0; i < 9; i++) R(x, '#5a5a62', wx - 4, 8 + i * 9, 8, 2);
-  kreis(x, '#5a5a62', wx, wy, 11);
-  kreis(x, '#3a3a42', wx, wy, 8);
-  for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; P(x, '#7a7a82', wx + Math.round(Math.cos(a) * 12), wy + Math.round(Math.sin(a) * 12)); }
-  R(x, '#1a1a22', wx - 2, wy - 2, 4, 4);
-  // Stativ des Fernrohrs
-  R(x, '#3a3a42', 168, 112, 8, 28);
-  linie(x, '#3a3a42', 172, 136, 154, 156); linie(x, '#3a3a42', 172, 136, 190, 156); linie(x, '#3a3a42', 172, 136, 172, 158);
-  // Treppe nach unten (Geländer)
+  R(x, '#24222c', wx - 3, wy, 6, m0 + 16 - wy);
+  R(x, '#3a3846', wx - 8, m0 + 12, 16, 4); P(x, '#6e6c7e', wx - 6, m0 + 13); P(x, '#6e6c7e', wx + 5, m0 + 13);
+  kreis(x, '#1e1c24', wx, wy, 13);
+  for (let k = 0; k < 14; k++) {
+    const a = k * Math.PI / 7;
+    R(x, '#5e5c6e', wx + Math.round(Math.cos(a) * 12) - 1, wy + Math.round(Math.sin(a) * 12) - 1, 3, 3);
+  }
+  kreis(x, '#5e5c6e', wx, wy, 10);
+  kreis(x, '#46445a', wx, wy, 8);
+  for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.4; linie(x, '#5e5c6e', wx, wy, wx + Math.round(Math.cos(a) * 7), wy + Math.round(Math.sin(a) * 7)); }
+  kreis(x, '#6e6c7e', wx, wy, 3);
+  R(x, '#0e0c12', wx - 1, wy - 1, 3, 3);
+  P(x, '#9a98aa', wx - 7, wy - 6); P(x, '#9a98aa', wx - 6, wy - 7);
+  // Säule des Fernrohrs: Gusseisen auf breitem Fuß
+  const [ox, oy] = L.okular, [ex, ey] = L.objektiv;
+  const [px, py] = [Math.round(ox + (ex - ox) * 0.38), Math.round(oy + (ey - oy) * 0.38)];
+  for (let j = py + 4; j < 150; j++) {
+    const b = j > 142 ? 5 + Math.min(6, j - 142) : 4;
+    R(x, '#24222c', px - b - 1, j, b * 2 + 2, 1);
+    R(x, '#3e3c4c', px - b, j, b * 2, 1);
+    R(x, '#55536a', px - b, j, 2, 1);
+  }
+  R(x, '#1a1820', px - 13, 150, 26, 2);
+  for (let j = py + 14; j < 140; j += 12) R(x, '#55536a', px - 5, j, 10, 1);
+  // Treppe nach unten mit Geländer
   const [tx, ty, tw, th] = L.treppe;
-  R(x, '#120c10', tx + 6, L.boden - 6, tw - 6, 12);
-  R(x, '#5e3c24', tx + 2, ty + 20, 3, th - 20);
-  R(x, '#5e3c24', tx + 2, ty + 20, tw - 2, 3);
-  for (let i = tx + 8; i < tx + tw; i += 8) R(x, '#4a2e1c', i, ty + 23, 2, th - 30);
+  R(x, '#0c080a', tx + 4, L.boden, tw - 4, 10);
+  for (let k = 0; k < 3; k++) R(x, '#3a2416', tx + 6 + k * 6, L.boden + 3 + k * 3, tw - 10 - k * 6, 2);
+  R(x, '#2a1a10', tx + 2, ty + 24, 4, th - 24);
+  R(x, '#6a4428', tx + 2, ty + 24, 1, th - 24);
+  R(x, '#2a1a10', tx + 2, ty + 22, tw - 2, 4); R(x, '#7a5232', tx + 2, ty + 22, tw - 2, 1);
+  for (let i = tx + 10; i < tx + tw; i += 7) { R(x, '#4a2e1c', i, ty + 26, 2, th - 30); P(x, '#6a4428', i, ty + 26); }
   // Scherben der alten Linse
-  for (let k = 0; k < 6; k++) P(x, k % 2 ? '#cfe6f4' : '#8ab0c8', 148 + Math.floor(r() * 18), 152 + Math.floor(r() * 6));
+  for (const [gx, gy, f] of [[149, 154, 0], [155, 156, 1], [160, 153, 0], [164, 157, 1], [152, 158, 1]]) {
+    R(x, f ? '#8ab0c8' : '#a8d0ea', gx, gy, 2, 1); P(x, '#5a7a98', gx + 1, gy + 1); if (!f) P(x, '#ffffff', gx, gy - 1);
+  }
   return c;
 }
 
+// Ein Rohr von (ax,ay) nach (bx,by), Pixel für Pixel, Farbe nach Lage im Rohr.
+// farbe(s, h, len): s = Abstand vom Anfang, h = -1 oben … 1 unten.
+function rohr(x, ax, ay, bx, by, radius, farbe) {
+  const lx = bx - ax, ly = by - ay, len = Math.hypot(lx, ly);
+  const dx = lx / len, dy = ly / len, nx = -dy, ny = dx;
+  const x0 = Math.floor(Math.min(ax, bx)) - 10, x1 = Math.ceil(Math.max(ax, bx)) + 10;
+  const y0 = Math.floor(Math.min(ay, by)) - 10, y1 = Math.ceil(Math.max(ay, by)) + 10;
+  for (let j = y0; j <= y1; j++) {
+    for (let i = x0; i <= x1; i++) {
+      const vx = i + 0.5 - ax, vy = j + 0.5 - ay;
+      const s = vx * dx + vy * dy, q = vx * nx + vy * ny;
+      if (s < -0.5 || s > len + 0.5) continue;
+      const rr = radius(s, len);
+      if (Math.abs(q) > rr + 1) continue;
+      P(x, Math.abs(q) > rr || s < 0.5 || s > len - 0.5 ? '#3a2812' : farbe(s, q / rr, len), i, j);
+    }
+  }
+}
+
+const messing = (h) => (h < -0.55 ? '#f4d878' : h < -0.15 ? '#e0b04a' : h < 0.45 ? '#c08c2a' : '#8a6220');
+
+// Fernrohr aus Messing: Rohr, das zum Objektiv hin dicker wird, Ringe, Sucher, Okular unten.
 function fernrohrBild(x, linse, t) {
-  const [ox, oy] = LAGE4.kuppel.okular;
-  const [ex, ey] = LAGE4.kuppel.objektiv;
-  // Rohr: dick, Messing
-  for (let k = -5; k <= 5; k++) linie(x, k === -5 ? '#e7c35a' : (k > 3 ? '#8a6a2a' : (k < -2 ? '#e0b04a' : '#c9962a')), ox + 4, oy - 4 + k, ex, ey + k);
-  for (let k = 0; k < 4; k++) { const p = 0.2 + k * 0.22; const mx = ox + (ex - ox) * p, my = oy + (ey - oy) * p; linie(x, '#6a4a1a', mx - 4, my - 5, mx + 4, my + 5); }
-  kreis(x, '#8a6a2a', ex, ey, 7); kreis(x, '#2a2a3a', ex, ey, 5);
-  // Okular unten
-  R(x, '#6a4a1a', ox - 6, oy - 4, 10, 8);
-  kreis(x, linse ? '#a8d0ea' : '#1a1a22', ox - 6, oy, 3);
-  if (linse) { P(x, '#ffffff', ox - 7, oy - 1); if (Math.floor(t * 2) % 5 === 0) P(x, '#cfe6f4', ox - 6, oy + 4); }
-  else { P(x, '#8ab0c8', ox - 7, oy - 2); P(x, '#8ab0c8', ox - 5, oy + 1); }
+  const L = LAGE4.kuppel;
+  const [ox, oy] = L.okular;
+  const [ex, ey] = L.objektiv;
+  const ax = ox + 4, ay = oy - 4;                      // Rohranfang hinter dem Okular
+  const lx = ex - ax, ly = ey - ay, len = Math.hypot(lx, ly);
+  const nx = -ly / len, ny = lx / len;                 // quer zum Rohr, zeigt nach unten
+  const sp = (p, o) => [ax + lx * p + nx * o, ay + ly * p + ny * o];
+  // Sucher oben auf dem Rohr, mit zwei Haltern
+  for (const p of [0.5, 0.62]) { const [a0, b0] = sp(p, -4), [a1, b1] = sp(p, -7); linie(x, '#3a2812', a0, b0, a1, b1); }
+  const [f0x, f0y] = sp(0.44, -8), [f1x, f1y] = sp(0.68, -8);
+  rohr(x, f0x, f0y, f1x, f1y, () => 1.6, (s, h, n) => (s > n - 4 ? '#4e4e5c' : messing(h)));
+  // Hauptrohr
+  rohr(x, ax, ay, ex, ey, (s, n) => 3.6 + (s / n) * 2.6 + (s > n - 12 ? 1 : 0), (s, h, n) => {
+    if (s > n - 12) return h < -0.4 ? '#7a7a88' : h < 0.4 ? '#4e4e5c' : '#33333e';   // Taukappe
+    if ([0.16, 0.42, 0.66].some((p) => Math.abs(s - n * p) < 1.2)) return h < -0.3 ? '#a87a2a' : '#5a3e14';
+    if (h < -0.55 && Math.floor(s) % 9 === 3) return '#fff4c0';
+    return messing(h);
+  });
+  // Objektiv vorne: dunkles Glas mit Glanz
+  kreis(x, '#3a2812', ex, ey, 6); kreis(x, '#6a6a78', ex, ey, 5); kreis(x, '#141a30', ex, ey, 4);
+  P(x, '#8ab0e0', ex - 2, ey - 2); P(x, '#c8dcf4', ex - 1, ey - 2);
+  // Gabel der Säule hält das Rohr
+  const [px, py] = [Math.round(ax + lx * 0.36), Math.round(ay + ly * 0.36)];
+  R(x, '#24222c', px - 5, py + 2, 10, 6); R(x, '#4e4c5e', px - 4, py + 3, 8, 3);
+  kreis(x, '#24222c', px, py, 3); kreis(x, '#8a8aa0', px, py, 2); P(x, '#d8d8e8', px - 1, py - 1);
+  // Okular unten: Auszug, Halter für die Linse
+  R(x, '#3a2812', ox - 7, oy - 5, 13, 10);
+  R(x, '#6a4a1a', ox - 6, oy - 4, 11, 8);
+  R(x, '#a87a2a', ox - 6, oy - 4, 11, 2);
+  R(x, '#3a2812', ox - 1, oy - 4, 1, 8);
+  kreis(x, '#3a2812', ox - 7, oy, 4);
+  kreis(x, linse ? '#a8d0ea' : '#0e0c12', ox - 7, oy, 3);
+  if (linse) {
+    P(x, '#ffffff', ox - 8, oy - 2); P(x, '#ffffff', ox - 9, oy - 1);
+    if (Math.floor(t * 2) % 5 === 0) P(x, '#cfe6f4', ox - 7, oy + 5);
+  } else { P(x, '#3a3a4a', ox - 8, oy - 1); P(x, '#3a3a4a', ox - 6, oy + 1); }
+  // Einstellrad am Auszug
+  R(x, '#24222c', ox + 1, oy + 3, 4, 4); P(x, '#8a8aa0', ox + 2, oy + 4);
 }
 
 function spaltOffen(x, k, t) {
   const [sx, sy, sw, sh] = LAGE4.kuppel.spalt;
   const offen = Math.round(sh * k);
-  R(x, '#0c1024', sx, sy, sw, offen);
-  for (let i = 0; i < 9; i++) {
-    const px = sx + 2 + ((i * 7) % (sw - 3)), py = sy + 3 + ((i * 13) % 50);
-    if (py < offen) P(x, (i + Math.floor(t * 1.5)) % 4 ? '#fff8d0' : '#8a92b0', px, py);
+  const himmel = ['#0a0e22', '#0e1430', '#141c3c', '#1a2446'];
+  for (let j = 0; j < offen; j++) R(x, himmel[Math.min(3, Math.floor((j / sh) * 4))], sx, sy + j, sw, 1);
+  for (let i = 0; i < 11; i++) {
+    const px = sx + 2 + ((i * 11) % (sw - 4)), py = sy + 2 + ((i * 17) % (sh - 8));
+    if (py >= sy + offen) continue;
+    const hell = (i + Math.floor(t * 1.5)) % 4;
+    P(x, hell ? '#fff8d0' : '#8a92b0', px, py);
+    if (i % 4 === 0 && hell) { P(x, '#c8c4a0', px - 1, py); P(x, '#c8c4a0', px + 1, py); }
   }
+  // Unterkante des hochgeschobenen Ladens
+  if (k < 1) { R(x, '#2a1a12', sx, sy + offen, sw, 1); R(x, '#7a5232', sx, sy + offen + 1, sw, 1); }
+  // kaltes Licht fällt durch den Spalt auf den Boden
+  x.save();
+  x.globalAlpha = 0.07 * k;
+  x.fillStyle = '#b8c8f0';
+  x.beginPath();
+  x.moveTo(sx, sy + sh); x.lineTo(sx + sw, sy + sh); x.lineTo(sx + sw + 40, 172); x.lineTo(sx - 26, 172);
+  x.closePath(); x.fill();
+  x.restore();
 }
 
 // ---------- Sternbilder und Karte ----------
