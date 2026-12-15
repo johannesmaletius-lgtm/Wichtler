@@ -140,7 +140,7 @@ export class Spiel {
   geloest(id) { return !!this.zustand.geloest[id]; }
   loese(id) {
     if (!this.zustand.geloest[id]) {
-      this.zustand.geloest[id] = Math.round(this.zustand.spielzeit);
+      this.zustand.geloest[id] = Math.max(1, Math.round(this.zustand.spielzeit));
       this.speichern();
     }
   }
@@ -355,6 +355,7 @@ export class Spiel {
   }
 
   async handle(f, mit, doppelt) {
+    this.klickZeit = this.zustand.spielzeit; // für Zeitfenster: zählt der Moment des Klicks, nicht die Ankunft
     if (f.ausgang && !mit) {
       if (!doppelt) {
         const [gx, gy] = (typeof f.geh === 'function' ? f.geh(this) : f.geh) || this.mitte(f);

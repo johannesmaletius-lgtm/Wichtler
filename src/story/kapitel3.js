@@ -15,6 +15,8 @@ const SPIELUHR_SEKUNDEN = 60;
 const KIND_SEKUNDEN = 10;
 const BALKON_SEKUNDEN = 45;
 const RAETSEL_ANZAHL = 13;
+const TIPP_PAUSE = 20;                       // Sekunden Spielzeit zwischen erster und zweiter Hinweisstufe
+const WACHE = () => OPT.uhr / 3;             // so lange passt Knorz nach einem Griff zur Uhr auf
 
 // Gleitet einen Wert von a nach b, für kleine Szenen (Polka trabt, das Kind geht).
 async function gleite(setze, von, nach, ms) {
@@ -42,6 +44,7 @@ const gegenstaende = {
 };
 
 async function hammerAnsehen(g) {
+  g.setze('kompass_bekannt');
   if (g.zustand.ort === 'felsen') return kompass(g);
   await g.sag('wichtler', 'Ambosses Glückshammer. Im Griff steckt ein kleiner Kompass. Amboss wollte immer wissen, wo Norden ist, auch beim Hämmern.');
   if (!g.geloest('kompass') && g.fipsDabei()) await g.sag('fips', 'Norden! Polka will doch Moos von der Nordseite. Bei den Felsen gibt es Moos.');
@@ -175,12 +178,13 @@ const stall = {
       mit: {
         async fips(g) {
           if (g.geloest('stall_rein')) return g.sag('fips', 'Da war ich schon. Einmal reicht.');
+          g.setze('fips_fenster');
           await g.sagAlle([
             ['fips', 'Ich soll da rein? In den dunklen Stall? Über den Heuboden? Allein?'],
             ['fips', 'Ohne Licht ist das kein Stall. Ohne Licht ist das ein Maul.'],
           ]);
         },
-        async laterne_an(g) { await stallRein(g); },
+        async laterne_an(g) { await stallRein(g, 'fenster'); },
         async zuckerstange(g) { await g.sag('wichtler', 'Damit komm ich an den Riegel nicht ran. Der ist innen, unten an der Tür.'); },
       },
     },
@@ -210,7 +214,7 @@ const stall = {
           await g.sag('erzaehler', 'Drinnen raschelt es. Dann ist es still.');
           await g.sag('wichtler', 'Sie hört es. Aber durch eine verriegelte Tür kommt sie nicht.');
         },
-        async laterne_an(g) { await stallRein(g); },
+        async laterne_an(g) { await stallRein(g, 'tuer'); },
       },
     },
     {
@@ -260,14 +264,21 @@ async function wmStall(g) {
     } else if (k === 'raus') {
       await g.sag('weihnachtsmann', 'Der Stall ist dunkel, die Laternen sind ausgegangen, und die Tür klemmt seit dem Frost. Durchs Heubodenfenster pass ich nicht mehr. Seit ein paar hundert Lebkuchen.');
     } else if (k === 'norden') {
+      g.setze('kompass_bekannt');
       await g.sag('weihnachtsmann', 'Am Nordpol? Fast überall ist Süden, Wichtler. Fast. Amboss weiß so was. Der hat sogar im Hammer einen Kompass.');
     }
   }
 }
 
-async function stallRein(g) {
+async function stallRein(g, ueber) {
   if (g.geloest('stall_rein')) return g.sag('wichtler', 'Die Tür ist schon offen.');
   if (g.zustand.ort !== 'stall') return g.sag('fips', 'Mit der Laterne trau ich mich fast überall hin. Sag mir nur, wohin.');
+  // Erst die Einsicht: Durchs Fenster kommt nur Fips, und Fips hat Angst im Dunkeln.
+  if (!g.flag('fips_fenster')) {
+    if (ueber === 'tuer') return g.sag('wichtler', 'Licht hilft nicht gegen einen Riegel. Der ist innen. Da müsste jemand rein, der überall durchpasst.');
+    if (ueber === 'fenster') return g.sag('wichtler', 'Hinleuchten kann ich da oben. Hinklettern nicht. Für jemand Kleinen wär das Fenster gerade richtig.');
+    return g.sag('fips', 'Mit der Laterne trau ich mich fast überall hin. Sag mir nur, wohin.');
+  }
   await g.sagAlle([
     ['fips', 'Ich soll da rein? In den dunklen Stall? Über den Heuboden? Allein?'],
     ['wichtler', 'Mit Laterne.'],
@@ -299,16 +310,17 @@ async function polkaGlocke(g) {
 }
 
 async function polkaRaus(g) {
-  g.nimm('lockglocke');
-  klang.kling();
-  await g.sag('erzaehler', 'Kling … Polka hebt den Kopf, schnuppert, und trabt hinaus. Sie frisst im Gehen.');
   const [ax, ay] = L.stall.polkaTuer;
   const [bx, by] = L.stall.polkaSchlitten;
+  // Alles auf einmal, bevor gespeichert wird: Wer jetzt neu lädt, steht nicht ohne Glöckchen da.
   polkaGang = [ax, ay];
+  g.nimm('lockglocke');
+  g.gib('gloeckchen', true);
+  g.loese('polka');
+  klang.kling();
+  await g.sag('erzaehler', 'Kling … Polka hebt den Kopf, schnuppert, und trabt hinaus. Sie frisst im Gehen.');
   await gleite((p) => { polkaGang = p; }, [ax, ay], [bx, by], 1800);
   polkaGang = null;
-  g.loese('polka');
-  g.gib('gloeckchen', true);
   await g.sagAlle([
     ['weihnachtsmann', '*nimmt die Zügel* Polka, Mädchen. Da bist du ja.'],
     ['weihnachtsmann', 'Wichtler. Steig ein. Du kommst mit.'],
@@ -316,6 +328,12 @@ async function polkaRaus(g) {
     ['weihnachtsmann', 'Wer ein Rentier aus dem Stall bekommt, bekommt auch Geschenke in einen Kamin.'],
     ['fips', 'Fliegen? Im Dunkeln? … Mit Laterne.'],
   ]);
+  await g.geheZu('flug', 'start');
+}
+
+// Nach dem Neuladen: Polka ist schon draußen, aber der Schlitten noch am Boden.
+async function abflug(g) {
+  await g.sag('weihnachtsmann', 'Wichtler! Steig ein, wir fliegen.');
   await g.geheZu('flug', 'start');
 }
 
@@ -332,6 +350,15 @@ function pendel(g, t) {
 }
 
 function pendelSteht(g) { return g.zustand.letzterSchlag > 0 && g.seitSchlag() < 3.3; }
+
+// Zählt der Moment des Klicks: Wer beim Schlag klickt und erst danach ankommt, ist nicht zu spät.
+function pendelStandBeimKlick(g) {
+  if (pendelSteht(g)) return true;
+  const z = g.zustand, k = g.klickZeit;
+  return z.letzterSchlag > 0 && typeof k === 'number' && k >= z.letzterSchlag && k - z.letzterSchlag < 3.3;
+}
+
+function wacheAktiv(g) { return (g.zustand.timer.wache || 0) > g.zustand.spielzeit; }
 
 const werkstatt = {
   name: 'Werkstatt',
@@ -353,7 +380,8 @@ const werkstatt = {
     x.drawImage(ORTE.werkstatt.werkbankVorn(), 0, 0);
   },
   figuren(g) {
-    return [{ y: KNORZ[1], mal: () => zeichneFigur(g.welt.x, 'knorz', 'rechts', 0, KNORZ[0], KNORZ[1]) }];
+    // Passt Knorz auf, schaut er nicht zur Uhr, sondern zu uns.
+    return [{ y: KNORZ[1], mal: () => zeichneFigur(g.welt.x, 'knorz', wacheAktiv(g) ? 'vorn' : 'rechts', 0, KNORZ[0], KNORZ[1]) }];
   },
   flaechen: [
     {
@@ -381,7 +409,11 @@ const werkstatt = {
     },
     {
       id: 'knorz', name: 'Oberwichtel Knorz', rechteck: [102, 112, 20, 38], geh: [140, 154], blick: 'links',
-      ansehen: 'Knorz. Er steht neben der Uhr und zählt die Schläge. Heute Abend ist Feierabend, aber Knorz hat nie Feierabend.',
+      async ansehen(g) {
+        await g.sag('wichtler', wacheAktiv(g)
+          ? 'Knorz zählt nicht. Knorz guckt. Mich. Ganz genau.'
+          : 'Knorz. Er steht neben der Uhr und zählt die Schläge. Heute Abend ist Feierabend, aber Knorz hat nie Feierabend.');
+      },
       async benutzen(g) { await knorzGespraech(g); },
       mit: {
         async gloeckchen(g) { await g.sag('wichtler', 'Das zeig ich ihm lieber nicht.'); },
@@ -405,14 +437,28 @@ const werkstatt = {
 
 async function glockeNehmen(g) {
   if (g.geloest('glocke')) return g.sag('wichtler', 'Das Glöckchen hab ich schon.');
-  if (!pendelSteht(g)) {
+  const z = g.zustand;
+  // Nach einem Fehlgriff passt Knorz auf. Wer trotzdem wieder hingreift, wird wieder gesehen.
+  // So hilft Dauerklicken nicht: Man muss warten, bis er wegschaut, und dann den Schlag abpassen.
+  if (wacheAktiv(g)) {
+    z.timer.wache = z.spielzeit + WACHE();
+    klang.nein();
+    await g.sag('knorz', ZUFALL(['Ich seh dich, Wichtler.', 'Finger. Weg. Von. Der. Uhr.', 'Ich zähle. Auch deine Finger.']));
+    if (!g.flag('wache_erklaert')) {
+      g.setze('wache_erklaert');
+      await g.sag('wichtler', 'Solange er herguckt, wird das nichts. Ich warte, bis er wieder zur Uhr schaut.');
+    }
+    return;
+  }
+  if (!pendelStandBeimKlick(g)) {
     klang.nein();
     g.setze('pendel_versucht');
+    z.timer.wache = z.spielzeit + WACHE();
     await g.sag('wichtler', '*zieht die Hand zurück* Das Pendel hätte mir fast die Mütze abgeschlagen.');
     if (!g.flag('knorz_glocke')) {
       g.setze('knorz_glocke');
       await g.sag('knorz', 'Finger weg von der Uhr! Das Glöckchen gehört zur Uhr. Die Uhr gehört zur Ordnung. Die Ordnung gehört mir.');
-    }
+    } else await g.sag('knorz', 'Schon wieder! Ab jetzt hab ich dich im Auge.');
     return;
   }
   await g.sag('erzaehler', 'Für einen Moment steht das Pendel still.');
@@ -474,7 +520,7 @@ const felsen = {
         g.loese('moos');
         await g.sag('wichtler', 'Norden ist … da. Und da ist auch das dickste Moos. Natürlich.');
       },
-      mit: { async gluekshammer(g) { await kompass(g); } },
+      mit: { async gluekshammer(g) { await hammerAufFels(g); } },
     },
     {
       id: 'moosOst', name: 'Moos', rechteck: [100, 100, 22, 22], geh: [108, 158], blick: 'rechts',
@@ -483,7 +529,7 @@ const felsen = {
         if (g.geloest('kompass')) return g.sag('wichtler', 'Ostseite. Fast Norden. Aber fast ist nicht Norden, und Polka merkt das.');
         await g.sag('wichtler', 'Moos. Aber welche Seite ist Norden? Hier sieht jede Seite gleich aus. Weiß, grau, kalt.');
       },
-      mit: { async gluekshammer(g) { await kompass(g); } },
+      mit: { async gluekshammer(g) { await hammerAufFels(g); } },
     },
     {
       id: 'moosSued', name: 'Moos', rechteck: [72, 112, 22, 22], geh: [80, 158], blick: 'rechts',
@@ -492,7 +538,7 @@ const felsen = {
         if (g.geloest('kompass')) return g.sag('wichtler', 'Südseite. Polka will nur Nordmoos. Sie merkt das.');
         await g.sag('wichtler', 'Schönes Moos. Aber ist das die Nordseite? Ohne Kompass kann ich das nicht sagen.');
       },
-      mit: { async gluekshammer(g) { await kompass(g); } },
+      mit: { async gluekshammer(g) { await hammerAufFels(g); } },
     },
     {
       id: 'stern', name: 'Heller Stern', rechteck: [290, 12, 18, 16],
@@ -502,15 +548,22 @@ const felsen = {
       id: 'nordlicht', name: 'Nordlicht', rechteck: [0, 0, 280, 50],
       ansehen: 'Das Nordlicht. Grün und wehend, wie ein Vorhang am Himmel. Heute Nacht leuchtet es extra hell.',
     },
-    { id: 'felsB', name: 'Großer Felsen', rechteck: [104, 66, 104, 34], ansehen: 'Ein großer Felsen mit Schneemütze. Er sieht aus wie Knorz von hinten.', mit: { async gluekshammer(g) { await kompass(g); } } },
-    { id: 'felsA', name: 'Kleiner Felsen', rechteck: [16, 100, 56, 40], ansehen: 'Ein kleiner Felsen. Die Sonne hat ihn heute den ganzen Tag gewärmt. Jetzt ist er kalt wie alle.', mit: { async gluekshammer(g) { await kompass(g); } } },
-    { id: 'felsC', name: 'Felsen', rechteck: [222, 88, 64, 50], ansehen: 'Ein breiter Felsen. Hinten ist sein Schatten ganz blau.', mit: { async gluekshammer(g) { await kompass(g); } } },
+    { id: 'felsB', name: 'Großer Felsen', rechteck: [104, 66, 104, 34], ansehen: 'Ein großer Felsen mit Schneemütze. Er sieht aus wie Knorz von hinten.', mit: { async gluekshammer(g) { await hammerAufFels(g); } } },
+    { id: 'felsA', name: 'Kleiner Felsen', rechteck: [16, 100, 56, 40], ansehen: 'Ein kleiner Felsen. Die Sonne hat ihn heute den ganzen Tag gewärmt. Jetzt ist er kalt wie alle.', mit: { async gluekshammer(g) { await hammerAufFels(g); } } },
+    { id: 'felsC', name: 'Felsen', rechteck: [222, 88, 64, 50], ansehen: 'Ein breiter Felsen. Hinten ist sein Schatten ganz blau.', mit: { async gluekshammer(g) { await hammerAufFels(g); } } },
     { id: 'zurueck', name: 'Stall', rechteck: [0, 120, 14, 54], geh: [12, 160], ausgang: 'stall', eingang: 'felsen' },
   ],
 };
 
+// Hammer auf Felsen oder Moos: Den Kompass liest nur, wer weiß, dass einer im Griff steckt.
+async function hammerAufFels(g) {
+  if (g.flag('kompass_bekannt') || g.geloest('kompass')) return kompass(g);
+  await g.sag('wichtler', 'Klong. Der Felsen hat nicht mal einen Kratzer. Amboss hat mir den Hammer bestimmt nicht zum Felsenklopfen mitgegeben.');
+}
+
 async function kompass(g) {
   if (g.zustand.ort !== 'felsen') return hammerAnsehen(g);
+  g.setze('kompass_bekannt');
   if (g.geloest('kompass')) return g.sag('wichtler', 'Die Nadel zeigt immer noch zum Felsen ganz rechts. In den Schatten. Norden bleibt, wo er ist.');
   await g.sag('wichtler', 'Ein Kompass im Griff. Amboss wollte immer wissen, wo Norden ist, auch beim Hämmern.');
   await g.sag('wichtler', 'Die Nadel zittert … dreht sich … und zeigt … da. Zum Felsen ganz rechts. Auf die Schattenseite.');
@@ -607,7 +660,7 @@ const dach = {
       ansehen: 'Der Weihnachtsmann. Er misst den Kamin mit den Augen. Und dann seinen Bauch. Und dann wieder den Kamin.',
       async benutzen(g) { await wmDach(g); },
       mit: {
-        async gloeckchen(g) { await ablenken(g); },
+        async gloeckchen(g) { await klingelnVorAugen(g, true); },
         async wunschbuch(g) { await g.sag('weihnachtsmann', 'Später, Wichtler. Erst muss ich da runter.'); },
         async fips(g) { await g.sagAlle([['fips', 'Darf ich runter? Ich bin klein!'], ['weihnachtsmann', 'Ein Wichtel allein im Kamin? Nicht mal ein kleiner.']]); },
         async waermflasche(g) { await g.sag('weihnachtsmann', 'Warm ist mir schon. Vom Steckenbleiben.'); },
@@ -618,10 +671,11 @@ const dach = {
       id: 'kamin', name: 'Kamin', rechteck: [146, 52, 36, 72], geh: [150, 158], blick: 'rechts',
       ansehen: 'Der Kamin. Für den Weihnachtsmann ist er eng. Für mich ist er eine Rutsche.',
       async benutzen(g) {
+        if (g.geloest('ablenken')) return g.geheZu('wohnzimmer', 'kamin');
         await g.sag('weihnachtsmann', 'Halt, halt! Ein Wichtel allein im Kamin? Niemals. Das ist meine Aufgabe.');
       },
       mit: {
-        async gloeckchen(g) { await ablenken(g); },
+        async gloeckchen(g) { await klingelnVorAugen(g); },
         async fips(g) { await g.sag('weihnachtsmann', 'Fips auch nicht! Keiner geht da runter außer mir.'); },
         async laterne_an(g) { await g.sag('wichtler', 'Unten ist es dunkel. Und ganz unten liegt was Großes und atmet.'); },
       },
@@ -653,10 +707,21 @@ async function wmDach(g) {
     const opt = [['runter', 'Darf ich runter?'], ['passen', 'Sie passen nicht.'], ['kind', 'Wer wohnt hier?'], ['tschuess', 'Viel Glück mit dem Anlauf.']];
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
-    if (k === 'runter') await g.sag('weihnachtsmann', 'Ein Wichtel allein im Kamin? Niemals. Das ist meine Aufgabe.');
+    if (k === 'runter') await g.sag('weihnachtsmann', 'Ein Wichtel allein im Kamin? Niemals. Ich lass dich keine Sekunde aus den Augen. Höchstens, wenn Polka ruft.');
     else if (k === 'passen') await g.sag('weihnachtsmann', 'Ich passe immer. Seit vierhundert Jahren.');
     else if (k === 'kind') await g.sag('weihnachtsmann', 'Steht auf dem Anhänger. Namen kann ich mir nicht merken. Nur Wünsche. Meistens.');
   }
+}
+
+// Wer neben dem Weihnachtsmann klingelt, wird gesehen. Das Glöckchen muss von Polka her klingen.
+async function klingelnVorAugen(g, direkt) {
+  if (g.zustand.ort !== 'dach' || g.geloest('ablenken') || !g.flag('dach_intro')) return g.sag('wichtler', 'Kling.');
+  klang.kling();
+  if (direkt) {
+    await g.sag('weihnachtsmann', 'Polka? … Ach, das bist ja du. Für einen Moment dachte ich, Polka ruft. Für Polka lass ich alles stehen.');
+    return;
+  }
+  await g.sag('weihnachtsmann', '*dreht sich kurz um* Ach, du bist das, Wichtler. Ich hab dich im Auge.');
 }
 
 async function ablenken(g) {
@@ -908,9 +973,9 @@ async function aufziehen(g) {
   g.nimm('kurbel');
   g.zustand.timer.spieluhr = g.zustand.spielzeit + SPIELUHR_SEKUNDEN;
   g.zustand.timer.melodie = 0;
+  g.loese('hund');
   klang.spieluhr();
   await g.sag('erzaehler', 'Leise Musik. Der Hund legt den Kopf auf die Pfoten … und schläft ein.');
-  g.loese('hund');
   if (g.fipsDabei()) await g.sag('fips', '*flüstert* Er schnarcht. Hunde, die schnarchen, beißen nicht. Glaub ich.');
   if (!g.flag('spieluhr_erklaert')) {
     g.setze('spieluhr_erklaert');
@@ -922,6 +987,7 @@ async function hundWacht(g) {
   delete g.zustand.timer.spieluhr;
   g.setze('kind_ruft', false);
   delete g.zustand.timer.kind;
+  g.gib('kurbel', true); // sofort zurück ins Inventar, damit sie beim Neuladen nicht verloren ist
   if (g.zustand.ort === 'kueche') await g.geheZu('wohnzimmer', 'kamin');
   klang.wuff();
   if (g.zustand.ort === 'wohnzimmer') {
@@ -929,7 +995,6 @@ async function hundWacht(g) {
     zurueckInKamin(g);
     await g.sag('wichtler', 'Die Musik ist aus! Schnell zurück in den Kamin!');
   }
-  g.gib('kurbel', true);
   await g.sag('wichtler', 'Die Kurbel hab ich mir wieder geholt. Die gehört uns. Wir leihen sie nur aus.');
 }
 
@@ -1171,11 +1236,12 @@ const TIPPS = [
   ['verstecken', (g) => g.flag('kind_ruft'), ['Da kommt wer!', 'Hinter den Vorhang, und still sein. Warten.']],
   ['leise', (g) => g.zustand.ort === 'wohnzimmer' && hundSchlaeft(g) && !g.geloest('verstecken'), ['Er schnarcht. Jetzt leise vorbei.', 'Schnell, solange die Spieluhr spielt. Ins Zimmer!']],
   ['hund', (g) => g.geloest('ablenken') && !g.geloest('verstecken'), ['Der Hund schläft nicht. Noch nicht.', 'Die Spieluhr da neben dem Kamin ist heil. Ihr fehlt nur was, was wir haben.']],
-  ['ablenken', (g) => g.geloest('polka') && !g.geloest('ablenken'), ['Der Weihnachtsmann lässt uns nicht runter.', 'Er dreht sich nur für eine um: für Polka. Lass ihr Glöckchen klingen.']],
+  ['ablenken', (g) => g.geloest('polka') && !g.geloest('ablenken'), ['Der Weihnachtsmann lässt uns nicht runter.', 'Er dreht sich nur für eine um: für Polka. Lass ihr Glöckchen bei ihr klingen, als ob sie ruft.']],
   ['polka', (g) => g.geloest('stall_rein') && g.hat('lockglocke'), ['Polka schnuppert am Moos und hört aufs Glöckchen.', 'Jetzt zu Polka damit!']],
   ['polka0', (g) => g.geloest('stall_rein') && g.hat('gloeckchen') && g.hat('moos'), ['Polka schnuppert am Moos und hört aufs Glöckchen.', 'Beides zusammen. Wickel das Moos ums Glöckchen.']],
-  ['stall_rein', (g) => !g.geloest('stall_rein'), ['Die Tür klemmt. Oben ist ein Fenster.', 'Ich pass da durch. Aber nicht ohne Licht. Gib mir die Laterne.']],
-  ['glocke', (g) => !g.geloest('glocke'), ['Polkas Glöckchen hängt am Pendel der Werkstattuhr. Das Pendel schwingt zu schnell. Fast immer.', 'Wenn die Uhr schlägt, bleibt das Pendel kurz stehen. Dann schnell zugreifen!']],
+  ['stall_rein', (g) => !g.geloest('stall_rein'), ['Die Tür klemmt. Oben ist ein Fenster.', (g) => { g.setze('fips_fenster'); return 'Ich pass da durch. Aber nicht ohne Licht. Gib mir die Laterne.'; }]],
+  ['wache', (g) => !g.geloest('glocke') && wacheAktiv(g), ['Knorz guckt gerade ganz genau hin.', 'Erst warten, bis Knorz wieder zur Uhr schaut. Dann auf den nächsten Schlag.']],
+  ['glocke', (g) => !g.geloest('glocke'), ['Polkas Glöckchen hängt am Pendel der Werkstattuhr. Das Pendel schwingt zu schnell. Fast immer.', 'Wenn die Uhr schlägt, bleibt das Pendel kurz stehen. Genau dann zugreifen, nicht vorher!']],
   ['kompass', (g) => !g.geloest('kompass'), ['Polka will Moos von der Nordseite. Woher wissen wir, wo Norden ist?', 'Amboss wollte es auch immer wissen, beim Hämmern. Schau dir den Glückshammer bei den Felsen an.']],
   ['moos', (g) => !g.geloest('moos'), ['Polka will Moos, aber nicht irgendeins.', 'Nordseite. Der Kompass hat es gezeigt: der Felsen ganz rechts, im Schatten.']],
   ['polka1', (g) => !g.geloest('polka'), ['Polka schnuppert am Moos und hört aufs Glöckchen.', 'Beides zusammen. Wickel das Moos ums Glöckchen.']],
@@ -1188,11 +1254,17 @@ async function tipp(g, wer) {
   const t = TIPPS.find(([, offen]) => offen(g));
   if (!t) return g.sag(sprecherId, 'Ich weiß auch nicht weiter. Schau dich nochmal überall um.');
   const [id, , texte] = t;
-  const st = g.zustand.tippStufe;
-  const stufe = Math.min(st[id] || 0, texte.length - 1);
-  st[id] = (st[id] || 0) + 1;
+  const z = g.zustand;
+  const st = z.tippStufe;
+  if (!z.tippZeit) z.tippZeit = {};
+  let stufe = Math.min(st[id] || 0, texte.length - 1);
+  // Die nächste Stufe gibt es erst nach einer kurzen Denkpause, nicht schon beim zweiten schnellen Klick.
+  const pause = stufe > 0 && (st[id] || 0) < texte.length && z.spielzeit - (z.tippZeit[id] || 0) < TIPP_PAUSE;
+  if (pause) stufe -= 1;
+  else { st[id] = (st[id] || 0) + 1; z.tippZeit[id] = z.spielzeit; }
   let text = texte[stufe];
   if (typeof text === 'function') text = text(g);
+  if (pause) text += ' Denk kurz drüber nach.';
   if (sprecherId === 'wichtler') text = 'Hmm … ' + text;
   await g.sag(sprecherId, text);
 }
@@ -1228,7 +1300,7 @@ async function passtNicht(g, item, flaeche) {
 
 async function mitFigur(g, figurId, item) {
   if (item === 'gloeckchen') {
-    if (g.zustand.ort === 'dach' && !g.geloest('ablenken')) return ablenken(g);
+    if (g.zustand.ort === 'dach' && !g.geloest('ablenken')) return klingelnVorAugen(g);
     if (g.zustand.ort === 'stall' && g.geloest('stall_rein') && !g.geloest('polka')) return polkaGlocke(g);
     klang.kling();
     return g.sag('wichtler', 'Kling. Polkas Glöckchen. Es klingt nach Abenteuer.');
@@ -1274,7 +1346,13 @@ function takt(g, dt) {
     if (!hundSchlaeft(g) && g.wichtler.x > HUND_GRENZE) g.aktion(() => knurren(g));
     else if (hundSchlaeft(g) && !g.geloest('verstecken') && !g.flag('kind_ruft') && g.wichtler.x > KIND_GRENZE) g.aktion(() => kindRuft(g));
   }
+  if (z.timer.wache && z.timer.wache <= z.spielzeit) {
+    delete z.timer.wache;
+    if (ort === 'werkstatt' && !g.geloest('glocke')) g.hinweis('Knorz dreht sich wieder zur Uhr und zählt weiter.', 4);
+  }
   // Nach dem Laden mitten in einer Szene geht es von selbst weiter.
+  if (ort === 'stall' && g.geloest('polka') && !g.beschaeftigt) g.aktion(() => abflug(g));
+  if (ort === 'dach' && g.geloest('ablenken') && !g.beschaeftigt) g.aktion(() => g.geheZu('wohnzimmer', 'kamin'));
   if (ort === 'flug' && !g.beschaeftigt) g.aktion(() => g.geheZu('dach', 'start'));
   if (ort === 'balkon' && !g.beschaeftigt && !g.flag('kapitel_fertig')) g.aktion(() => balkonEnde(g));
 }
@@ -1300,7 +1378,7 @@ function uhrschlag(g) {
     } else g.hinweis('Aus der Werkstatt hört man: Bong … Bong … WICHTLER!', 4);
     return;
   }
-  if (ort === 'werkstatt') g.hinweis(ohne ? 'Bong … Bong.' : 'Bong … Bong … kling. Das Pendel steht still!', 3);
+  if (ort === 'werkstatt') g.hinweis(ohne ? 'Bong … Bong.' : wacheAktiv(g) ? 'Bong … Bong … kling. Das Pendel steht still. Aber Knorz guckt her.' : 'Bong … Bong … kling. Das Pendel steht still!', 3);
   else g.hinweis(ohne ? 'Von der Werkstatt her: Bong … Bong.' : 'Von der Werkstatt her: Bong … Bong … kling.', 3);
 }
 
@@ -1317,6 +1395,25 @@ async function intro(g) {
     ['weihnachtsmann', 'Das Wunschbuch behältst du, Wichtler. Bei dir ist es sicherer als bei mir.'],
   ]);
   g.hinweis('Kapitel 3: Polka und die Nacht. Links geht es in die Werkstatt, rechts zu den Felsen. Nicht weiter? Klick auf Fips.', 8);
+}
+
+// Spielstand aus einer halben Szene (Neuladen, ältere Version) wieder ganz machen.
+async function fortsetzen(g) {
+  const z = g.zustand;
+  // Glöckchen: genommen, aber Polka noch im Stall, und weder Glöckchen noch Lockglocke dabei
+  if (g.geloest('glocke') && !g.geloest('polka') && !g.hat('gloeckchen') && !g.hat('lockglocke')) {
+    g.gib(g.geloest('moos') && !g.hat('moos') ? 'lockglocke' : 'gloeckchen', true);
+  }
+  if (g.geloest('polka') && !g.hat('gloeckchen') && !g.hat('lockglocke')) g.gib('gloeckchen', true);
+  // Kurbel: weg, aber die Spieluhr läuft nicht
+  if (!g.hat('kurbel') && !z.timer.spieluhr) g.gib('kurbel', true);
+  // Verstecken: halb gesehen
+  if (!g.geloest('verstecken')) {
+    g.setze('versteckt', false);
+    if (g.flag('kind_ruft') && !z.timer.kind) z.timer.kind = z.spielzeit + KIND_SEKUNDEN;
+  }
+  if (z.timer.spieluhr && !g.geloest('hund')) g.loese('hund');
+  g.speichern();
 }
 
 export const kapitel3 = {
@@ -1338,4 +1435,5 @@ export const kapitel3 = {
   uhrKlang,
   uhrschlag,
   intro,
+  fortsetzen,
 };

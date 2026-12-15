@@ -39,6 +39,9 @@ dazwischen auf „Weiter: Kapitel N“. Er nimmt die Schritte aus den vier Kapit
 `node tools/angriffe-kapitel-1.js` greift Kapitel 1 mit den Tricks aus der Fehlersuche an (Doppelklick,
 Neuladen mitten im Gespräch, Dauerklicken auf Knorz' Schublade) und muss überall „ok“ melden
 (Bericht: [`design/fehlersuche.md`](design/fehlersuche.md)).
+`node tools/angriffe-kapitel-3.js` greift Kapitel 3 mit bekannten Tricks an (Dauerklicken, Neuladen mitten in
+einer Szene, Klicks während des Laufens) und prüft, dass alle abgewehrt werden; Hintergrund in
+[`design/fehlersuche.md`](design/fehlersuche.md).
 `python3 tools/sternenkarte.py` prüft, dass das Kopfrätsel in Kapitel 4 genau eine Lösung hat.
 
 ## Ordner
