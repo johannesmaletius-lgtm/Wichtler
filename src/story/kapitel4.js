@@ -7,8 +7,9 @@ import {
   LAGE4, ORTE4, nebel, brummbartZeichnen, sternbild, inselSymbol, nordpolSymbol, schlittenSymbol, STERNBILDER,
 } from '../art/orte4.js';
 import { klang } from '../engine/klang.js';
-import { ZUFALL } from './kapitel1.js';
+import { ZUFALL, tippGeber, passtNicht, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
 import { kapitel2 } from './kapitel2.js';
+import { bimmeln } from './kapitel3.js';
 
 const L = LAGE4;
 const warte = (ms) => new Promise((r) => setTimeout(r, OPT.schnell ? Math.min(ms, 20) : ms));
@@ -16,7 +17,6 @@ const warte = (ms) => new Promise((r) => setTimeout(r, OPT.schnell ? Math.min(ms
 const KAKAO_SEKUNDEN = 30;
 const LINSE_SEKUNDEN = 75;
 const RAETSEL_ANZAHL = 13;
-const TIPP_PAUSE = 20; // Sekunden Spielzeit zwischen zwei Hinweisstufen
 
 // ---------- Die Sternenkarte ----------
 // Raster 5 × 5, x nach rechts, y nach unten. Start Eisinsel unten links, Ziel Nordpol oben rechts.
@@ -68,7 +68,7 @@ const gegenstaende = {
   laterne_an: { name: 'Burning lantern', symbol: 'laterne_an', ansehen: 'The lantern with the fire from Anvil\'s forge. It\'s still burning. Forge fire is tough.' },
   gloeckchen: { name: 'Little bell', symbol: 'gloeckchen', ansehen: 'The little bell from the big clock. Polka can hear it through any storm.' },
   waermflasche_kalt: { name: 'Hot water bottle, ice cold', symbol: 'waermflasche_kalt', ansehen: 'Santa\'s hot water bottle. After the flight, it\'s as hard as a rock. There\'s ice rattling inside.' },
-  waermflasche: { name: 'Hot hot water bottle', symbol: 'waermflasche', ansehen: 'Freshly filled with hot water from Grumblebeard\'s kettle. The warmest thing on the whole island.' },
+  waermflasche: { name: 'Refilled hot water bottle', symbol: 'waermflasche', ansehen: 'Freshly filled with hot water from Grumblebeard\'s kettle. The warmest thing on the whole island.' },
   kakao_heiss: { name: 'Hot cocoa', symbol: 'kakao_heiss', ansehen: 'Hot cocoa. It\'s steaming. For now.' },
   kakao_kalt: { name: 'Cold cocoa', symbol: 'kakao_kalt', ansehen: 'Cold cocoa. There\'s an ice floe floating on top.' },
   zuegel: { name: 'Reins', symbol: 'zuegel', ansehen: 'The sleigh\'s reins. For four hundred years, only Santa has held them. Now I do.' },
@@ -78,7 +78,7 @@ const gegenstaende = {
   t_losung: { name: 'Topic: Old greeting', symbol: 't_losung', thema: true, ansehen: '"Those who give grow rich." That\'s written in tiny letters at the front of the Wish Book. Fips thinks it\'s an old greeting.' },
   t_reim: {
     name: 'Topic: Grumblebeard\'s rhyme', symbol: 't_reim', thema: true,
-    ansehen: `Grumblebeard's rhyme: "${REIM.join(' ')}" And: the Sleigh constellation always stands right next to the North Pole.`,
+    ansehen: `Grumblebeard's rhyme: "${REIM.join(' ')}" And: the Sleigh constellation is always right next to the North Pole.`,
   },
   t_sternbilder: {
     name: 'Topic: Constellations', symbol: 't_sternbilder', thema: true,
@@ -178,7 +178,7 @@ const nebelOrt = {
       ansehen: 'Santa. He\'s shivering so hard that the whole sleigh is shaking. His nose is blue.',
       async benutzen(g) { await g.sag('weihnachtsmann', ZUFALL(['Hold on tight, Wichtler. And don\'t ask where we are. I don\'t know.', 'Brr. Polka is flying in circles. I think it\'s circles.'])); },
       mit: {
-        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Wichtler. I\'m not a reindeer.'); },
+        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Wichtler. Ring it for Polka.'); },
         async waermflasche_kalt(g) { await g.sag('weihnachtsmann', 'My hot water bottle? It\'s colder than I am.'); },
         async laterne_an(g) { await g.sag('wichtler', 'The fog swallows the light. All I can see is my own nose.'); },
       },
@@ -276,7 +276,7 @@ const eisinsel = {
         async gloeckchen(g) { await polkaGloeckchen(g); },
         async wunschbuch(g) { await sommerwichtel(g); },
         async t_sternbilder(g) { await g.sag('brummbart', 'The Bell upside down? Of course. It\'s winter.'); },
-        async t_reim(g) { await g.sag('brummbart', 'Every iceberg around here knows that rhyme. Bell on the left, Fir Tree below, never the Hat.'); },
+        async t_reim(g) { await g.sag('brummbart', 'My father taught me that one. And his father taught him.'); },
       },
       async mitSonst(g) { await g.sag('brummbart', 'What would I do with that out here? My beard is freezing.'); },
     },
@@ -293,11 +293,9 @@ const eisinsel = {
       },
       mit: {
         async gloeckchen(g) { await polkaGloeckchen(g); },
-        async hufeisen(g) { await g.sag('wichtler', 'I can\'t nail it on. I don\'t have any nails. And reindeer feet are bigger than my hands.'); },
+        async hufeisen(g) { await g.sag('wichtler', 'I can\'t nail it on. That needs someone who knows how.'); },
         async laterne_an(g) { await g.sag('wichtler', 'Polka flinches back. She doesn\'t like fire near her antlers.'); },
-        async eiszapfen(g) { await g.sag('wichtler', 'Polka licks the icicle. Then she looks offended.'); },
         async gluekshammer(g) { await g.sag('wichtler', 'With the hammer? Without someone who knows how, the only thing I\'d nail is my thumb.'); },
-        async kakao_heiss(g) { await g.sag('wichtler', 'Reindeer don\'t drink cocoa. It\'s for Santa.'); },
         async fips(g) { await g.sag('fips', 'She\'s so big. And so soft. Can I ride her? Later.'); },
       },
     },
@@ -315,9 +313,6 @@ const eisinsel = {
         async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Wichtler. Ring it for Polka.'); },
         async hufeisen(g) { await g.sag('weihnachtsmann', 'Polka\'s horseshoe! It needs someone who knows how to nail it on. I can\'t, not with these hands.'); },
         async t_losung(g) { await g.sag('weihnachtsmann', '"Those who give grow rich." My grandfather always used to say that. Where did you hear it?'); },
-        async t_reim(g) { await g.sag('weihnachtsmann', 'Keep the Bell upon your left. I know that one! They used to sing it in the workshop.'); },
-        async t_sternbilder(g) { await g.sag('weihnachtsmann', 'The Bell upside down? I never look up. I have my compass, after all.'); },
-        async laterne_an(g) { await g.sag('weihnachtsmann', 'Thank you, Wichtler. But a lantern only warms my nose.'); },
         async eislinse(g) { await g.sag('weihnachtsmann', 'Ice? No thank you. Really not.'); },
         async eiszapfen(g) { await g.sag('weihnachtsmann', 'Ice? No thank you. Really not.'); },
       },
@@ -364,9 +359,6 @@ const eisinsel = {
       },
       mit: {
         async gluekshammer(g) { await hufeisenSuchen(g, i); },
-        async zuckerstange(g) { await g.sag('wichtler', 'Poking around won\'t help. I don\'t even know where to look.'); },
-        async laterne_an(g) { await g.sag('wichtler', 'There\'s enough light. All I see is snow.'); },
-        async fips(g) { await g.sag('fips', 'Dig around in the snow? I\'d get soaked. Right up to my hat.'); },
       },
     })),
     {
@@ -379,11 +371,9 @@ const eisinsel = {
           klang.nein();
           g.gib('eiszapfen');
           g.loese('eiszapfen');
-          await g.sag('wichtler', 'Snap. Got one! A candy cane is the best hook in the world.');
+          await g.sag('wichtler', 'Got it! A candy cane is the best hook in the world.');
         },
-        async gluekshammer(g) { await g.sag('wichtler', 'If I hit that, everything will fall down. In a thousand pieces. On me.'); },
         async fips(g) { await g.sag('fips', 'Climb up there? On the ice? I\'m an elf, not a squirrel.'); },
-        async laterne_an(g) { await g.sag('wichtler', 'Melt it off? Then it\'ll just drip on my hat.'); },
       },
     },
     {
@@ -434,7 +424,7 @@ async function wmGespraech(g) {
   if (g.geloest('kakao')) {
     return g.sag('weihnachtsmann', g.geloest('route') ? 'Ho, ho, ho.' : ZUFALL(['Take us home, Wichtler.', 'You steer. I\'ll have another sip.']));
   }
-  await g.sag('weihnachtsmann', ZUFALL(['Brr. Wichtler.', 'Yes?']));
+  await g.sag('weihnachtsmann', ZUFALL(['Brr. Wichtler.', 'Yes, Wichtler?']));
   for (;;) {
     const opt = [['wie', 'How are you feeling?'], ['was', 'What do we do now?'], ['zuegel', 'Can I hold the reins?'], ['tschuess', 'Back soon!']];
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
@@ -777,14 +767,14 @@ const sternwarte = {
       async benutzen(g) { await (g.geloest('brummbart') ? brummbartGespraech(g) : brummbartWecken(g)); },
       mit: {
         async t_losung(g) {
-          if (g.geloest('brummbart')) return g.sag('brummbart', 'Yes, yes. And those who are rich, give.');
+          if (g.geloest('brummbart')) return g.sag('brummbart', 'And those who are rich, give.');
           await losungRichtig(g);
         },
         async gloeckchen(g) {
           klang.bimmel();
           if (!g.geloest('brummbart')) {
             await g.sag('brummbart', 'Who\'s ringing? Nobody rings around here. Nobody has for thirty years. Go away.');
-            return g.sag('brummbart', 'Mmm.');
+            return g.sag('brummbart', 'Hmm. Mmm.');
           }
           await g.sag('brummbart', 'The little bell from the big clock! I tuned that one, back in the day.');
         },
@@ -796,7 +786,7 @@ const sternwarte = {
           g.setze('brummbart_draussen');
           await g.sagAlle([
             ['brummbart', 'Polka\'s shoe. Good. I\'ll come outside with you.'],
-            ['brummbart', 'But hold the animal still. Nobody can shoe a reindeer that wriggles.'],
+            ['brummbart', 'Hold the animal still, little one. Nobody can shoe a reindeer that wriggles.'],
           ]);
           await g.sag('wichtler', 'He\'s already outside. As fast as a young elf.');
         },
@@ -805,8 +795,8 @@ const sternwarte = {
           await sommerwichtel(g);
         },
         async t_sternbilder(g) {
-          if (!g.geloest('brummbart')) return g.sag('brummbart', 'Hmm.');
-          await g.sag('brummbart', 'The Bell upside down? Of course. It\'s winter. In winter, the sky stands differently than in summer.');
+          if (!g.geloest('brummbart')) return g.sag('brummbart', 'Hmm. Mmm.');
+          await g.sag('brummbart', 'The Bell upside down? Of course. It\'s winter.');
         },
         async t_reim(g) { await g.sag('brummbart', 'My father taught me that one. And his father taught him.'); },
         async laterne_an(g) {
@@ -816,12 +806,12 @@ const sternwarte = {
         async kakao_heiss(g) { await g.sag('brummbart', 'For me? No. Take it to Santa. Quick!'); },
         async kakao_kalt(g) { await g.sag('brummbart', 'Cold? Put it back on the stove.'); },
         async gluekshammer(g) {
-          if (!g.geloest('brummbart')) return g.sag('brummbart', 'Hmm.');
+          if (!g.geloest('brummbart')) return g.sag('brummbart', 'Hmm. Mmm.');
           await g.sag('brummbart', 'Anvil\'s hammer? I gave it to him. Two hundred years ago. With a compass, so he could always find his way home.');
         },
-        async eiszapfen(g) { await g.sag('brummbart', g.geloest('brummbart') ? 'An icicle? For the telescope? Too pointy, little one. But it\'s a good idea.' : 'Hmm.'); },
-        async eislinse(g) { await g.sag('brummbart', g.geloest('brummbart') ? 'A lens made of ice! Quick, take it upstairs. Ice doesn\'t last long near elf breath.' : 'Hmm.'); },
-        async fips(g) { await g.sagAlle([['fips', 'Hello? Mister Beard?'], ['brummbart', g.geloest('brummbart') ? 'Grumblebeard. And you are small.' : 'Mmm.']]); },
+        async eiszapfen(g) { await g.sag('brummbart', g.geloest('brummbart') ? 'An icicle? For the telescope? Too pointy, little one. But it\'s a good idea.' : 'Hmm. Mmm.'); },
+        async eislinse(g) { await g.sag('brummbart', g.geloest('brummbart') ? 'A lens made of ice! Quick, take it upstairs. Ice doesn\'t last long near elf breath.' : 'Hmm. Mmm.'); },
+        async fips(g) { await g.sagAlle([['fips', 'Hello? Mister Beard?'], ['brummbart', g.geloest('brummbart') ? 'Grumblebeard. And you are small.' : 'Hmm. Mmm.']]); },
       },
       async mitSonst(g) { await g.sag('brummbart', g.geloest('brummbart') ? 'What would I do with that? I\'m a star keeper, not a junk dealer.' : 'Hmm. Mmm.'); },
     },
@@ -850,7 +840,6 @@ const sternwarte = {
         async kakao_kalt(g) { await kakaoKochen(g); },
         async waermflasche_kalt(g) { await g.sag('wichtler', 'Put it on the stove? Then the rubber would melt. Better to fill it with hot water.'); },
         async eiszapfen(g) { await g.sag('wichtler', 'On the stove, the icicle would turn into a puddle. Much too hot.'); },
-        async eislinse(g) { await g.sag('wichtler', 'Keep the lens away from the stove!'); },
       },
     },
     {
@@ -862,10 +851,9 @@ const sternwarte = {
           if (!g.flag('ofen_warm')) return g.sag('wichtler', 'The water in the kettle is frozen itself.');
           g.tausche('waermflasche_kalt', 'waermflasche');
           g.setze('flasche_heiss');
-          await g.sag('wichtler', 'In goes the hot water, and screw the cap back on. Good as new! Warmer than anything on this island.');
+          await g.sag('wichtler', 'In goes the hot water, and the cap goes back on. Good as new! Warmer than anything on this island.');
         },
         async waermflasche(g) { await g.sag('wichtler', 'It\'s already hot.'); },
-        async kakao_kalt(g) { await g.sag('wichtler', 'Cocoa in the water kettle? No. Back in the pot.'); },
       },
     },
     {
@@ -910,7 +898,7 @@ async function brummbartWecken(g) {
   if (k === 'losung') return losungRichtig(g);
   if (k === 'abend') await g.sag('brummbart', 'The evening is already over.');
   else if (k === 'weihnacht') await g.sag('brummbart', 'Christmas. I haven\'t celebrated that in a long time.');
-  else await g.sag('brummbart', 'Mmm.');
+  else await g.sag('brummbart', 'Hmm. Mmm.');
   if (!g.hat('t_losung') && !g.flag('gruss_tipp') && g.fipsDabei()) {
     g.setze('gruss_tipp');
     await g.sag('fips', 'An old greeting. Everything old is written in the Wish Book. Have a look.');
@@ -948,7 +936,7 @@ async function brummbartGespraech(g) {
         ['brummbart', 'And then there\'s the old rhyme. Listen closely.'],
         ['brummbart', `${REIM[0]} ${REIM[1]}`],
         ['brummbart', `${REIM[2]} ${REIM[3]}`],
-        ['brummbart', 'And remember: the Sleigh constellation always stands right next to the North Pole. That\'s why it\'s called that.'],
+        ['brummbart', 'And remember: the Sleigh constellation is always right next to the North Pole. That\'s where every sleigh is headed.'],
       ]);
       if (!g.hat('t_reim')) g.gib('t_reim');
     } else if (k === 'bart') {
@@ -989,6 +977,7 @@ const kuppel = {
   laufen: [20, 148, 300, 174],
   eingaenge: { sternwarte: [288, 164, 'links'], start: [200, 164] },
   ohneFips: (g) => g.flag('fips_unten'),
+  fipsRuf: () => [296, 60], // Fips wartet unten an der Treppe
   hinten(x, g, t) {
     const k = kuppelK(g);
     if (k > 0) ORTE4.kuppel.spaltOffen(x, k, t);
@@ -1022,7 +1011,7 @@ const kuppel = {
           g.zustand.timer.linse = g.zustand.spielzeit + LINSE_SEKUNDEN;
           klang.aufheben();
           await g.sag('wichtler', 'It fits! A lens made of ice.');
-          await g.sag(g.fipsDabei() ? 'fips' : 'wichtler', 'Quick, look! Ice doesn\'t last long when we breathe on it this close.');
+          await g.sag('wichtler', 'Quick, look! Ice doesn\'t last long when I breathe on it this close.');
         },
         async eiszapfen(g) { await g.sag('wichtler', 'An icicle isn\'t a lens. It\'s too pointy.'); },
         async kurbel(g) { await g.sag('wichtler', 'The crank doesn\'t fit the telescope. But I bet something around here turns.'); },
@@ -1045,7 +1034,6 @@ const kuppel = {
           await g.sag('wichtler', 'Creak. The dome is opening! Stars!');
         },
         async gluekshammer(g) { await g.sag('wichtler', 'Hammering won\'t help. Turning will.'); },
-        async zuckerstange(g) { await g.sag('wichtler', 'The candy cane is too soft. Something made of metal has to go in there.'); },
       },
     },
     {
@@ -1083,7 +1071,7 @@ async function fernrohrGucken(g) {
     ['wichtler', 'Stars! Hundreds of them! And there, a constellation shaped like a bell. But upside down!'],
     ['wichtler', 'A Fir Tree, a Hat, and a Sleigh. At the very top right.'],
   ]);
-  if (neu && g.fipsDabei()) await g.sag('fips', 'Remember how the Bell is standing!');
+  if (neu && g.fipsDabei()) await g.sag('fips', 'Remember which way up the Bell is!');
 }
 
 function himmelZeigen(g) {
@@ -1185,7 +1173,7 @@ const routeBereit = (g) => g.hat('zuegel') && g.geloest('beschlagen') && g.flag(
 const TIPPS = [
   ['route2', (g) => routeBereit(g) && (g.zustand.flags.route_versuche || 0) > 0, [
     'The map and the sky don\'t match.',
-    (g) => (g.flag('karte_gedreht') ? 'The disc is turned. Now just: the Bell on our left, right over the Fir Tree, never over the Hat.' : 'Grumblebeard said something about summer. Turn the star disc until the Bell stands the way it does in the sky.'),
+    (g) => (g.flag('karte_gedreht') ? 'The disc is turned. Now just: the Bell on our left, right over the Fir Tree, never over the Hat.' : 'Grumblebeard said something about summer. Turn the star disc until the Bell looks the way it does in the sky.'),
     'The Bell on our left, right over the Fir Tree, never over the Hat. And the little sun belongs at the bottom.',
   ]],
   ['route', routeBereit, ['Everything is ready. Into the sleigh!', 'Click on the sleigh. Then lay the path on the star map.']],
@@ -1195,7 +1183,7 @@ const TIPPS = [
   ['hufeisen2', (g) => g.hat('hufeisen'), ['Polka needs her horseshoe back.', (g) => (g.flag('ofen_warm') ? 'Grumblebeard used to shoe reindeer. Give him the horseshoe.' : 'Grumblebeard can shoe her. But first his beard has to thaw.')]],
   ['fernrohr', (g) => g.flag('linse_drin') && g.geloest('kuppel') && !g.geloest('fernrohr'), [
     'Quick, look before it drips.',
-    (g) => (g.flag('blendet') && g.hat('laterne_an') ? 'The lantern is too bright. Give it to me, I\'ll wait downstairs with Grumblebeard.' : 'Look through the telescope! And remember how the Bell is standing.'),
+    (g) => (g.flag('blendet') && g.hat('laterne_an') ? 'The lantern is too bright. Give it to me, I\'ll wait downstairs with Grumblebeard.' : 'Look through the telescope! And remember which way up the Bell is.'),
   ]],
   ['linse_rein', (g) => g.hat('eislinse') && !g.geloest('fernrohr'), ['A lens made of ice! Where does it go?', 'Into the telescope, up in the dome. And then be quick.']],
   ['eislinse', (g) => g.hat('eiszapfen') && !g.geloest('fernrohr'), [
@@ -1216,27 +1204,7 @@ const TIPPS = [
   ['landung', (g) => !g.geloest('landung'), ['Polka can\'t see anything. But she hears very well.', 'What does she love to hear most? The little bell!']],
 ];
 
-async function tipp(g, wer) {
-  const fipsDa = g.fipsDabei();
-  if (wer === 'fips' && !fipsDa) return;
-  const sprecherId = fipsDa ? 'fips' : 'wichtler';
-  const t = TIPPS.find(([, offen]) => offen(g));
-  if (!t) return g.sag(sprecherId, 'I\'m stuck too. Let\'s look around everywhere again.');
-  const [id, , texte] = t;
-  const st = g.zustand.tippStufe;
-  const zeit = g.zustand.tippZeit || (g.zustand.tippZeit = {});
-  const n = st[id] || 0;
-  // Die nächste Stufe gibt es erst nach einer kurzen Denkpause, sonst holt man sich mit zwei
-  // schnellen Klicks gleich die Lösung. Davor wird die letzte Stufe wiederholt.
-  const zuFrueh = n > 0 && n < texte.length && g.zustand.spielzeit - (zeit[id] || 0) < TIPP_PAUSE;
-  const stufe = zuFrueh ? n - 1 : Math.min(n, texte.length - 1);
-  if (!zuFrueh) { st[id] = n + 1; zeit[id] = g.zustand.spielzeit; }
-  let text = texte[stufe];
-  if (typeof text === 'function') text = text(g);
-  if (zuFrueh) text = (sprecherId === 'fips' ? 'Let\'s think about it for a moment first. ' : 'Let\'s think first. ') + text;
-  if (sprecherId === 'wichtler') text = 'Hmm. ' + text;
-  await g.sag(sprecherId, text);
-}
+const tipp = tippGeber(TIPPS);
 
 // ---------- Kombinationen und Standardantworten ----------
 
@@ -1245,48 +1213,30 @@ const kombinieren = {
     g.nimm('eiszapfen');
     g.gib('eislinse');
     g.loese('eislinse');
-    await g.sag('wichtler', 'If I melt it a little. Not too much. Round. Perfectly round. A lens made of ice!');
+    await g.sag('wichtler', 'I\'ll melt it a little. Not too much. Round. Perfectly round. A lens made of ice!');
   },
   async 'eiszapfen+waermflasche_kalt'(g) { await g.sag('wichtler', 'The hot water bottle is a block of ice itself. Nothing will melt with that.'); },
   async 'eiszapfen+laterne_an'(g) { await g.sag('wichtler', 'Over the flame? Then it would be a puddle right away. This needs to be gentler.'); },
-  async 'eiszapfen+kakao_heiss'(g) { await g.sag('wichtler', 'An icicle in the cocoa? Then the cocoa would be cold and the icicle gone.'); },
   async 'eiszapfen+gluekshammer'(g) { await g.sag('wichtler', 'Smash it? Then I\'d have lots of little icicles. That won\'t make a lens.'); },
   async 'wunschbuch+t_sternbilder'(g) {
     g.setze('sommer_tipp');
-    await g.sag('wichtler', 'I\'m comparing the map and the sky. On the map, the Bell is standing upright. In the sky, it\'s upside down. And on the map, the Sleigh is at the bottom left.');
+    await g.sag('wichtler', 'I\'m comparing the map and the sky. On the map, the Bell is the right way up. In the sky, it\'s upside down. And on the map, the Sleigh is at the bottom left.');
   },
   async 'wunschbuch+t_reim'(g) { await g.sag('wichtler', 'The rhyme matches the star map. Bell, Fir Tree, Hat, they\'re all on it.'); },
   async 'gluekshammer+hufeisen'(g) { await g.sag('wichtler', 'I can\'t nail it on. That needs someone who knows how.'); },
-  async 'kakao_heiss+waermflasche_kalt'(g) { await g.sag('wichtler', 'The cocoa in the hot water bottle? Then Santa would taste like rubber.'); },
   async 'laterne_an+waermflasche_kalt'(g) { await g.sag('wichtler', 'By the time the lantern thaws the bottle, it\'ll be Easter. It needs hot water inside.'); },
 };
 
-async function passtNicht(g, item, flaeche) {
-  const gg = gegenstaende[item];
-  if (item === 'fips') {
-    if (!g.fipsDabei()) return g.sag('wichtler', 'Fips is somewhere else right now.');
-    return g.sag('fips', ZUFALL(['I can\'t help with that.', 'What would I do there? That\'s not small enough for me.', 'Let me take a look. Nope.']));
-  }
-  if (gg && gg.thema && flaeche) return g.sag('wichtler', `You can't talk to that.`);
-  await g.sag('wichtler', ZUFALL(['Those don\'t go together.', 'Nope.', 'Not even Fips would try that.', 'I don\'t think that would do anything.', 'Hmm. No.']));
-}
-
 async function mitFigur(g, figurId, item) {
   if (item === 'laterne_an' && figurId === 'fips') {
-    if (g.zustand.ort === 'kuppel') {
-      g.nimm('laterne_an');
-      g.setze('fips_unten');
-      await g.sag('fips', 'I\'ll take it downstairs and wait with Grumblebeard. With a light. Call me when you\'re done.');
-      return;
-    }
-    return g.sag('fips', 'With the lantern, I\'m brave enough to go almost anywhere. Just tell me where.');
+    if (g.zustand.ort !== 'kuppel') return mutigMitLaterne(g);
+    g.nimm('laterne_an');
+    g.setze('fips_unten');
+    return g.sag('fips', 'I\'ll take it downstairs and wait with Grumblebeard. With a light. Call me when you\'re done.');
   }
   if (item === 'gloeckchen' && figurId === 'fips') { klang.bimmel(); return g.sag('fips', 'Ding! I\'m awake, I\'m awake!'); }
-  if (item === 'waermflasche' && figurId === 'fips') return g.sag('fips', 'Oh, warm! Can I keep it? No? Oh, all right.');
-  if (item === 'kakao_heiss' && figurId === 'fips') return g.sag('fips', 'It smells good! But it\'s for Santa. Run!');
-  if (figurId === 'fips') return g.sag('fips', 'I don\'t need that. You keep it.');
-  if (item === 'gloeckchen') { klang.bimmel(); return g.sag('wichtler', 'Ding. I can hear myself. Polka should hear this.'); }
-  return g.sag('wichtler', 'That doesn\'t help me either.');
+  if (item === 'gloeckchen') return bimmeln(g);
+  return mitFigurAllgemein(g, figurId, item);
 }
 
 // ---------- Takt ----------

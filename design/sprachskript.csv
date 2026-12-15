@@ -1,7 +1,7 @@
 nr,chapter,speaker,characters,text
 0001,1,Knorz,73,"I see you, Wichtler! Hands off! Today I have eyes in the back of my head."
 0002,1,Knorz,56,"I'm keeping an eye on you. Later, while I clock in, too."
-0003,1,Knorz,75,Knorz dusts the socks with it every morning. One by one. Soft and feathery.
+0003,1,Wichtler,74,A feather duster. Knorz dusts the socks with it every morning. One by one.
 0004,1,Wichtler,66,"A candy cane with a hook. Too good to eat, just right for fishing."
 0005,1,Wichtler,79,A small brass crank. It fits anything that has a little hole and wants to turn.
 0006,1,Wichtler,68,A wind-up mouse made of tin. There's a hole in its side for a crank.
@@ -16,7 +16,7 @@ nr,chapter,speaker,characters,text
 0015,1,Wichtler,74,"The print of Knorz's stamp, in dough. Still very soft. It won't last long."
 0016,1,Wichtler,72,"My very own stamp. Made of gingerbread, baked hard. The star is perfect."
 0017,1,Wichtler,71,Sticky dough scraps. Marzipa says dough is the best thing for patching.
-0018,1,Wichtler,69,Too crooked to sell. I'll save it for someone who likes crooked ones.
+0018,1,Wichtler,92,Too crooked to sell. Marzipa says the crooked ones taste the best. Some people think so too.
 0019,1,Wichtler,82,An old lantern without a flame. A lantern without a flame is still half a lantern.
 0020,1,Wichtler,58,Santa needs help. Today. From anyone who can do something.
 0021,1,Wichtler,85,Knorz jumped onto his desk because of a tin mouse. That's the best story of the year.
@@ -35,1250 +35,1118 @@ nr,chapter,speaker,characters,text
 0034,1,Fips,25,An adventure? A safe one?
 0035,1,Wichtler,21,Totally safe. Almost.
 0036,1,Fips,45,Almost is good. Almost is nearly all the way.
-0037,1,Wichtler,64,Poke around in there with the candy cane? Who knows who I'd hit.
-0038,1,Wichtler,74,A feather duster. Knorz dusts the socks with it every morning. One by one.
-0039,1,Wichtler,42,Achoo! Soft and feathery. Feathers tickle.
-0040,1,Wichtler,84,A broken music box. Something is rattling inside. The hole is too small for my hand.
-0041,1,Wichtler,77,"Empty. It doesn't play anymore. Well, it doesn't have a crank anymore either."
-0042,1,Wichtler,51,I can't get my hand in. This needs smaller fingers.
-0043,1,Fips,77,There's nothing left in there. Just dust. And a button. Do you want a button?
-0044,1,Fips,36,Let me try. I can fit through there.
-0045,1,Fips,69,"I see something! A crank, and a mouse! Don't worry, it's made of tin."
-0046,1,Wichtler,41,The candy cane is too thick for the hole.
-0047,1,Wichtler,73,The duster won't go around the corner. This needs fingers. Small fingers.
-0048,1,Wichtler,89,The reject box. Everything that isn't in order. I think Knorz would like me in there too.
-0049,1,Wichtler,91,"A spinning top without a tip. A teddy bear without a growl. And on top, a broken music box."
-0050,1,Wichtler,48,"Broken toys. Every one of them stamped ""Reject""."
-0051,1,Wichtler,80,Two thousand four hundred pairs of socks. Roughly. I stopped counting at eleven.
-0052,1,Wichtler,55,"Nothing but socks. Red ones, green ones, scratchy ones."
-0053,1,Wichtler,75,A sock with a hole. A sock with two holes. A sock that is nothing but hole.
-0054,1,Wichtler,14,"Dig, dig, dig."
-0055,1,Knorz,65,What's rustling over there? Wichtler! Tell me that's not a mouse!
-0056,1,Wichtler,18,Just socks. And...
-0057,1,Wichtler,60,A candy cane! Who hides a candy cane in a mountain of socks?
-0058,1,Knorz,42,Mice are against the rules. Remember that.
-0059,1,Wichtler,40,He's scared of mice. I'll remember that.
-0060,1,Wichtler,63,Dust the sock mountain? Then the dust just goes somewhere else.
-0061,1,Wichtler,102,"In the sock mountain, the mouse would just get stuck. It needs a clear path. And somebody who screams."
-0062,1,Wichtler,67,"Sock boxes. Sorted by color, size and smell. Knorz's pride and joy."
-0063,1,Wichtler,75,It's snowing outside. Tonight the sleigh has to fly. With or without socks.
-0064,1,Knorz,51,"Socks, Wichtler. They won't walk away on their own."
-0065,1,Knorz,63,"Where are you going, Wichtler? The socks won't sort themselves."
-0066,1,Wichtler,32,"Run, little mouse. Run to Knorz."
-0067,1,Knorz,17,A mouse! A mouse!
-0068,1,Knorz,66,"Wichtler! Do something! No, don't do anything! Stay where you are!"
-0069,1,Wichtler,67,I'll stay where I am. And where I am is about to be somewhere else.
-0070,1,Fips,11,"Now, quick!"
-0071,1,Wichtler,84,"The mouse won't go. It's made of tin, and tin isn't in the mood. It needs a wind-up."
-0072,1,Knorz,61,It's still here. Somewhere. Under the cabinet. I can feel it.
-0073,1,Knorz,50,I'm keeping my eyes on the floor. The whole floor.
-0074,1,Fips,37,Then he's not keeping his eyes on us.
-0075,1,Fips,102,"The Stamp of Order. A star, with tiny letters around it that say ""Approved"". It's chained to the desk."
-0076,1,Wichtler,42,Hands off. The stamp is property of Order.
-0077,1,Wichtler,68,Chained down. Of course. I would need my own. One exactly like this.
-0078,1,Wichtler,45,Wichtler. What. Are. You. Doing. With. Dough.
-0079,1,Wichtler,78,"Press, and lift. A perfect print. Now it has to get hard before it melts away!"
-0080,1,Wichtler,37,Hands off my stamp. And off my forms.
-0081,1,Wichtler,74,"The stamp is chained down, and the form won't fit under it. I need my own."
-0082,1,Wichtler,55,I already have the print. Now it has to go in the oven.
-0083,1,Wichtler,57,Knorz's drawer. Everything he won't hand out is in there.
-0084,1,Wichtler,20,Hands off my drawer!
-0085,1,Wichtler,33,Only paper clips. Sorted by size.
-0086,1,Wichtler,51,"Quick, no forms. Just a key. The tag says ""Cellar""."
-0087,1,Fips,70,The forms must be in the cellar. Knorz keeps everything in the cellar.
-0088,1,Wichtler,70,Head Elf Knorz. He looks like he's already stamped three people today.
-0089,1,Knorz,30,Do not disturb. I am stamping.
-0090,1,Knorz,87,A blank form. That has to be stamped. By me. And I am not stamping anything. Not today.
-0091,1,Knorz,61,Santa needs help from skilled workers. You are a sock worker.
-0092,1,Knorz,25,Do. Not. Say. That. Word.
-0093,1,Knorz,91,My beard is none of your business. A hundred strokes. Every morning. None of your business.
-0094,1,Knorz,48,Cinnamon is a matter for the bakery. I am Order.
-0095,1,Knorz,61,My feather duster! Hang it back where it belongs. Eventually.
-0096,1,Knorz,30,A cookie? I don't eat on duty.
-0097,1,Knorz,51,I don't eat on duty. And certainly nothing crooked.
-0098,1,Knorz,24,Dough on my desk? Never.
-0099,1,Fips,20,"Hello, Mister Knorz!"
-0100,1,Knorz,33,Two sock sorters. Twice the mess.
-0101,1,Knorz,41,"Yes, yes. Stamped is stamped. Off you go."
-0102,1,Knorz,31,That doesn't belong on my desk.
-0103,1,Knorz,108,"The time clock. Every time the big workshop clock strikes, Knorz punches his card here. Every. Single. Time."
-0104,1,Wichtler,44,I don't have a card. I'm just a sock sorter.
-0105,1,Wichtler,60,An ink pad. Red ink. Redder than Knorz when he sees a mouse.
-0106,1,Wichtler,65,"Forms. Filled out, stamped, filed away. All of them already used."
-0107,1,Wichtler,65,"""Order is half of Christmas."" And the other half? It doesn't say."
-0108,1,Wichtler,70,The door to the office. Somebody very important is coughing behind it.
-0109,1,Knorz,65,Stop! Nobody gets into the office without a pass. Nobody. At all.
-0110,1,Knorz,5,What?
-0111,1,Knorz,20,I want to see Santa.
-0112,1,Knorz,15,What is a pass?
-0113,1,Knorz,33,Why do you clock in at the clock?
-0114,1,Wichtler,40,I want to see Santa. He called for help.
-0115,1,Knorz,39,Without a pass: no. With a pass: maybe.
-0116,1,Knorz,31,A form. Stamped. With my stamp.
-0117,1,Wichtler,21,And how do I get one?
-0118,1,Knorz,10,You don't.
-0119,1,Knorz,95,"Every quarter of an hour, when the big clock strikes, I clock in to show that I am here. Order."
-0120,1,Wichtler,60,"And while you do that, you turn your back on the whole room?"
-0121,1,Knorz,48,Order doesn't need eyes in the back of its head.
-0122,1,Knorz,23,Not now. I am stamping.
-0123,1,Wichtler,23,Here. My pass. Stamped.
-0124,1,Knorz,27,Hmm. Stamped. All in order.
-0125,1,Knorz,43,"Sniff, sniff. That smells like gingerbread."
-0126,1,Wichtler,40,Your beard looks especially curly today.
-0127,1,Knorz,72,"Why, thank you. A hundred times. Every morning. You can tell, can't you?"
-0128,1,Knorz,46,"Oh, all right. Stamped is stamped. Off you go."
-0129,1,Knorz,48,There is no new scent. I would have approved it.
-0130,1,Knorz,39,"There's no eating here. Here, we stamp."
-0131,1,Knorz,18,Denied. Dismissed.
-0132,1,Fips,58,We have to distract him. With something he doesn't expect.
-0133,1,Knorz,66,"With a pass. Well, there you go. But keep it quiet. He has a cold."
-0134,1,Knorz,103,"Knorz? He only turns away when the big clock strikes. Then he clocks in. Like clockwork, only grumpier."
-0135,1,Wichtler,114,Marzipa is baking star cookies today. You can smell them all the way over here. But she says something is missing.
-0136,1,Wichtler,36,Santa has a cold. Today of all days.
-0137,1,Wichtler,108,I carve wooden horses. Horse number three hundred twelve. Only nine thousand six hundred eighty-eight to go.
-0138,1,Wichtler,137,There are forms in the cellar to last until the year twenty-six hundred. Knorz plans ahead. And of course he keeps the key in his drawer.
-0139,1,Wichtler,91,"Hey, listen. If you tell Marzipa something new, she'll give you anything. She loves gossip."
-0140,1,Wichtler,90,Chisel. He has been building rocking horses for as long as there have been rocking horses.
-0141,1,Wichtler,68,Rasp. She carves wooden horses and knows everything about everybody.
-0142,1,Wichtler,53,Knorz up on his desk? I would have loved to see that!
-0143,1,Wichtler,57,We heard about it. But we don't have a pass. Nobody does.
-0144,1,Wichtler,44,"Thanks, but I've already had three. Save it."
-0145,1,Wichtler,47,What would I do with that? I have enough tools.
-0146,1,Wichtler,125,"The big workshop clock. It strikes every quarter of an hour, and then the pendulum stops for a moment, as if it had to think."
-0147,1,Wichtler,58,The hand is almost at the top. It's about to strike again.
-0148,1,Wichtler,73,"There's a little bell at the top. That makes the ""ding"" after the ""bong""."
-0149,1,Wichtler,64,"Touching it is forbidden. It doesn't say so anywhere, but it is."
-0150,1,Wichtler,55,"Hammer, files, glue. And a wooden horse without a tail."
-0151,1,Wichtler,55,Finished toys. All checked and stamped. Even the balls.
-0152,1,Wichtler,54,The trapdoor to the storage cellar. Locked. Of course.
-0153,1,Wichtler,50,Locked. Knorz has the key. Knorz has all the keys.
-0154,1,Wichtler,43,Click. It's open. But it's dark down there.
-0155,1,Marzipa,62,"Wichtler! You're just the one I need. Come here, have a taste!"
-0156,1,Marzipa,87,"Marzipa, the baker. She smells like sugar and knows everything that happened yesterday."
-0157,1,Marzipa,62,My cinnamon stick! You're a treasure. What do you want for it?
-0158,1,Wichtler,15,A little dough?
-0159,1,Marzipa,81,"Dough? To snack on? Take some. The rest stays in the bowl, in case you need more."
-0160,1,Marzipa,45,I already know that one. Old news. Old bread.
-0161,1,Wichtler,52,Knorz jumped up on his desk. Because of a tin mouse.
-0162,1,Marzipa,74,"No! The great Knorz! You know what? For that, I'll tell you something too."
-0163,1,Marzipa,69,He combs his beard a hundred times every morning. He counts out loud.
-0164,1,Marzipa,92,"And if someone tells him how lovely and curly it is, he forgets everything else. Everything."
-0165,1,Marzipa,78,Poor Santa. I sent him tea with honey. Knorz wouldn't let it through. The tea!
-0166,1,Marzipa,98,"Yes, cinnamon! The stick is at the very top of the shelf, and I can't reach it. Not since October."
-0167,1,Marzipa,40,A hundred times! Every morning! Hee hee.
-0168,1,Marzipa,72,"A gingerbread stamp? What an idea! Quick, into the oven before it melts!"
-0169,1,Marzipa,68,No dusting in my bakery! There's enough flour flying around already.
-0170,1,Marzipa,71,I gave you the crooked one. Save it for someone who likes crooked ones.
-0171,1,Fips,36,"Hello, Marzipa! Can I have a cookie?"
-0172,1,Marzipa,36,When they have cinnamon. Not before.
-0173,1,Marzipa,56,That turned out beautifully. And crunchy. Don't bite it!
-0174,1,Marzipa,35,"What would I do with that, sweetie?"
-0175,1,Wichtler,38,There's nothing up there now but dust.
-0176,1,Wichtler,104,A cinnamon stick is lying at the very top. So high up that even the cinnamon stick is afraid of heights.
-0177,1,Wichtler,58,Too high. I'm too short. Everything about me is too short.
-0178,1,Wichtler,33,There's nothing up there anymore.
-0179,1,Wichtler,56,Just fish down Marzipa's cinnamon? Without asking? Nope.
-0180,1,Wichtler,51,Got it! A candy cane is the best hook in the world.
-0181,1,Wichtler,71,The duster is too soft. It just pushes the cinnamon stick further back.
-0182,1,Fips,40,"Climb up there? I'm small, not reckless."
-0183,1,Wichtler,103,"Anise, cardamom, cloves, nutmeg, and a jar labeled ""Cinnamon"". Empty. It only smells like cinnamon now."
-0184,1,Wichtler,63,"Flour, sugar, honey, and jars of things Marzipa calls ""secret""."
-0185,1,Wichtler,37,Gingerbread dough. Soft and fragrant.
-0186,1,Marzipa,51,Hands off my dough! I need it for the star cookies.
-0187,1,Wichtler,21,I already have dough.
-0188,1,Wichtler,38,Another lump. Marzipa did say I could.
-0189,1,Wichtler,72,Star cookies. They look a little sad. As if they were missing something.
-0190,1,Marzipa,61,"Tasting, yes. Stealing, no! Ask me, and you can have a taste."
-0191,1,Marzipa,53,The big oven. Everything in it gets hard and crunchy.
-0192,1,Wichtler,83,"Hot! Everything gets hard in here. Almost everything. Not Knorz, he's already hard."
-0193,1,Wichtler,28,In it goes. And now we wait.
-0194,1,Marzipa,80,"A gingerbread stamp! What an idea. Hard as a rock, and it smells like Christmas."
-0195,1,Marzipa,71,"Take the dough scraps with you. And this one, it's too crooked to sell."
-0196,1,Wichtler,72,Just bake some dough? Then I'd have a cookie. But I need something else.
-0197,1,Wichtler,54,Burn the form? Knorz would throw me in right after it.
-0198,1,Wichtler,57,"Flour everywhere. On the table, on the floor, on Marzipa."
-0199,1,Marzipa,14,"Well, sweetie?"
-0200,1,Marzipa,20,"What's up, Wichtler?"
-0201,1,Marzipa,61,"First the cinnamon stick, dear. At the very top of the shelf."
-0202,1,Marzipa,22,You already have some.
-0203,1,Marzipa,28,Help yourself from the bowl.
-0204,1,Marzipa,89,You tell me something instead! What was all that screaming from the front office earlier?
-0205,1,Marzipa,33,Knorz? He even stamps his dreams.
-0206,1,Marzipa,66,Chisel built a rocking horse with three legs. It rocks in circles.
-0207,1,Marzipa,58,Star cookies! Have a taste! My new recipe. What's missing?
-0208,1,Wichtler,9,Cinnamon!
-0209,1,Marzipa,111,"Cinnamon! Of course! The last cinnamon stick is up there on the shelf, and I can't reach it. Not since October."
-0210,1,Marzipa,64,More sugar is impossible. Then the stars would stick to the sky.
-0211,1,Wichtler,47,Salt! In star cookies! You're worse than Knorz.
-0212,1,Wichtler,54,"Everybody says that. I want the truth, not politeness."
-0213,1,Wichtler,71,Then have a sniff around. Something in here smells like what's missing.
-0214,1,Fips,66,It's dark down there. I'll wait up here. I'm very good at waiting.
-0215,1,Wichtler,42,Now the light comes in. And a little snow.
-0216,1,Wichtler,75,"A small window, way up high. Full of snow. That's why it's so dark in here."
-0217,1,Wichtler,16,Nice and bright.
-0218,1,Wichtler,57,Too high. And too much snow. I would need something long.
-0219,1,Wichtler,28,The window is already clear.
-0220,1,Wichtler,15,"Scrape, scrape."
-0221,1,Wichtler,62,"Light! Now I can see something. Boxes, shelves, and a lantern!"
-0222,1,Wichtler,43,The duster is too soft for the packed snow.
-0223,1,Wichtler,58,"Too dark. All I see is darkness, and the darkness sees me."
-0224,1,Wichtler,50,I'm feeling around. Wood. More wood. I need light.
-0225,1,Wichtler,24,An old lantern on a box.
-0226,1,Wichtler,81,A lantern without a flame. But a lantern without a flame is still half a lantern.
-0227,1,Wichtler,61,"It says ""Order"" on it. Inside: blank forms. Hundreds of them."
-0228,1,Wichtler,43,One is enough. Knorz is sure to count them.
-0229,1,Wichtler,96,"Passes, type W. Knorz has planned ahead until the year twenty-six hundred. One is enough for me."
-0230,1,Wichtler,69,"Canning jars, candle stubs, old time cards from nineteen fifty-three."
-0231,1,Wichtler,97,"Boxes labeled ""Christmas, nineteen hundred to nineteen fifty. Do not open."" I'm not opening them."
-0232,1,Santa,41,An elf! Finally! Achoo! What's your name?
-0233,1,Wichtler,9,Wichtler.
-0234,1,Santa,66,"Wichtler. Good. Listen, Wichtler, everything is going wrong today."
-0235,1,Santa,99,"First: the Wish Book is in the archive, and Hoohoo the owl is sitting on it and won't give it back."
-0236,1,Santa,86,"Second: one of the sleigh runners is broken, and Anvil, the blacksmith, can't hear me."
-0237,1,Santa,12,And third...
-0238,1,Wichtler,6,Third?
-0239,1,Santa,55,"Two is plenty for such a small elf. Go on, get started."
-0240,1,Fips,38,Two adventures. Are both of them safe?
-0241,1,Wichtler,26,Wichtler made it to Santa.
-0242,1,Wichtler,51,"Up next, chapter two: The Wish Book and the Runner."
-0243,1,Fips,59,The print is still soft. Soft dough doesn't hold its shape.
-0244,1,Fips,65,What makes dough hard? Marzipa has a thing for that. A hot thing.
-0245,1,Fips,46,Knorz has to approve the form. Show it to him.
-0246,1,Fips,82,If he starts sniffing: there's only one thing he loves more than order. His beard.
-0247,1,Fips,95,He can smell the gingerbread. We have to distract him. I bet Marzipa knows something about him.
-0248,1,Fips,27,We have a stamp and a form.
-0249,1,Fips,75,"Stamp on the form: in your inventory, first click the stamp, then the form."
-0250,1,Fips,53,We would need Knorz's stamp. Or one exactly like his.
-0251,1,Fips,141,"Press the soft dough onto his stamp. When the clock strikes and he turns away. Don't touch anything before that, or he'll keep an eye on you."
-0252,1,Fips,42,Marzipa is waiting for her cinnamon stick.
-0253,1,Fips,32,Give Marzipa the cinnamon stick.
-0254,1,Fips,34,The cinnamon stick is too high up.
-0255,1,Fips,52,Something long with a hook on it. Something striped.
-0256,1,Fips,71,Something is rattling in the broken music box. I can fit through there.
-0257,1,Fips,55,Take me from the inventory and use me on the music box.
-0258,1,Fips,37,The tin mouse has a hole for a crank.
-0259,1,Fips,54,Use the crank and the mouse together in the inventory.
-0260,1,Fips,54,Knorz is afraid of mice. You heard how he was shaking.
-0261,1,Fips,51,Let the wound-up mouse run through the door to him.
-0262,1,Fips,60,The sock mountain is huge. Who knows what's hidden in there.
-0263,1,Fips,50,Dig around in the sock mountain. Just click on it.
-0264,1,Fips,52,The paper roll giggled. Whoever giggles is ticklish.
-0265,1,Fips,117,How do you tickle someone inside a roll? With something soft and feathery. Isn't there something hanging on the wall?
-0266,1,Fips,26,The key is for the cellar.
-0267,1,Fips,51,The trapdoor is in the workshop. Use the key on it.
-0268,1,Fips,52,It's dark in the cellar. The window is full of snow.
-0269,1,Fips,42,Scrape the snow away. With something long.
-0270,1,Fips,51,There's still something in the cellar that we need.
-0271,1,Fips,42,A lantern and the box of forms. Take both.
-0272,1,Fips,63,Marzipa wants an honest answer. Have a sniff at the spice rack.
-0273,1,Fips,70,One spice jar is empty. Whatever was in it is missing from the cookie.
-0274,1,Fips,58,"Knorz's drawer. When the big clock strikes, he turns away."
-0275,1,Fips,137,"Wait in front of his desk until the clock strikes. Then quick, the drawer. Don't touch anything before that, or he'll keep an eye on you."
-0276,1,Fips,54,Marzipa loves news. And we have some pretty good news.
-0277,1,Fips,84,Tell Marzipa what happened with Knorz and the mouse. The topic is in your inventory.
-0278,1,Fips,17,We have the pass!
-0279,1,Fips,52,Off to the office. The big door in the front office.
-0280,1,Wichtler,50,I'm stuck too. Let's look around everywhere again.
-0281,1,Wichtler,39,Let's think it through ourselves first.
-0282,1,Wichtler,4,Hmm.
-0283,1,Wichtler,52,"Click, click, click. It's whirring. It wants to run."
-0284,1,Wichtler,88,"Stamp it, and there's a star! It looks almost real. It smells a little like gingerbread."
-0285,1,Wichtler,67,"Dough on the form? Then it gets sticky. I need a stamp, not a blob."
-0286,1,Wichtler,59,Too soft. The print would smudge. It has to get hard first.
-0287,1,Fips,19,Not again! Hee hee!
-0288,1,Wichtler,21,Fips stayed up there.
-0289,1,Fips,23,I can't help with that.
-0290,1,Fips,54,What would I do there? That's not small enough for me.
-0291,1,Fips,25,Let me take a look. Nope.
-0292,1,Wichtler,23,You can't talk to that.
-0293,1,Wichtler,24,Those don't go together.
-0294,1,Wichtler,5,Nope.
-0295,1,Wichtler,29,Not even Fips would try that.
-0296,1,Wichtler,37,I don't think that would do anything.
-0297,1,Wichtler,8,Hmm. No.
-0298,1,Wichtler,49,I'll save it. For someone who likes crooked ones.
-0299,1,Fips,31,I don't need that. You keep it.
-0300,1,Wichtler,28,That doesn't help me either.
-0301,1,Wichtler,68,"The edges of the dough stamp are getting soft. Quick, into the oven!"
-0302,1,Wichtler,75,Oh no! The print has melted away. I need new dough and have to do it again.
-0303,1,Wichtler,42,These two go together. They're both socks.
-0304,1,Knorz,54,"In pairs, Wichtler. Same color, same size, same smell."
-0305,1,Wichtler,11,Same smell?
-0306,1,Knorz,71,Twenty-four hundred pairs by the noon bell. Order is half of Christmas.
-0307,1,Santa,58,"Ho, ho, achoo! This is Santa speaking. I need help. Today."
-0308,1,Santa,58,"Anyone who can do something, come to my office right away."
-0309,1,Wichtler,39,Anyone who can do something! That's me!
-0310,1,Knorz,82,"You can do socks. And without a stamped pass, nobody gets past me. Nobody. At all."
-0311,1,Wichtler,52,Then I'll just have to be somebody else. Or smarter.
-0312,2,Wichtler,92,Too crooked to sell. Marzipa says the crooked ones taste the best. Some people think so too.
-0313,2,Wichtler,77,Santa's hot water bottle. Still nice and warm. Warmer than anything out here.
-0314,2,Wichtler,86,The most beautiful tinsel at the North Pole. It sparkles so much that I have to blink.
-0315,2,Wichtler,79,The Wish Book. But pages are missing at the back. All the children from M to Z.
-0316,2,Wichtler,94,"The Wish Book. Complete. From Aaron to Zoe. A little ruffled, but Hoohoo took good care of it."
-0317,2,Wichtler,49,A whole lantern. Not just half a lantern anymore.
-0318,2,Wichtler,73,A bag of salt from Marzipa. For pretzels. And for ice that won't go away.
-0319,2,Wichtler,106,Anvil's lucky hammer. Heavy. There's a little compass in the handle. The needle trembles when you move it.
-0320,2,Wichtler,54,Hot tea from Marzipa's kettle. It's steaming. For now.
-0321,2,Wichtler,30,Cold tea. Water in a bad mood.
-0322,2,Wichtler,82,"The new runner. With a curve at the front, just like in the drawing. It's shining."
-0323,2,Wichtler,99,The tinsel on the Christmas tree in the courtyard is frozen solid. And Hoohoo loves sparkly things.
-0324,2,Wichtler,117,"Hoohoo's nest up in the rafters. All sorts of things sparkle up there. Spoons, buttons, and pages from the Wish Book."
-0325,2,Santa,37,Mmm. Huh? What? Did I miss something?
-0326,2,Wichtler,35,No. Nothing at all. Definitely not.
-0327,2,Santa,29,Strange. My tummy is so cold.
-0328,2,Wichtler,60,A hot water bottle on Santa's tummy. It's steaming a little.
-0329,2,Santa,63,"That stays here. Without my hot water bottle, my tummy freezes."
-0330,2,Wichtler,39,I'll bring it back. Definitely. Almost.
-0331,2,Wichtler,81,"Santa. Scarf up to his nose, blanket up to his tummy. He yawns every ten seconds."
-0332,2,Santa,23,Mmm. Five more minutes.
-0333,2,Santa,36,A horse. Three times the same horse.
-0334,2,Wichtler,20,He's already asleep.
-0335,2,Santa,60,Gingerbread! A crooked one. The crooked ones taste the best.
-0336,2,Santa,70,"But I'll eat it after work. So, what is it you want from me, Wichtler?"
-0337,2,Santa,59,"Mmm, tasty. And now, just for a moment, I'll close my eyes."
-0338,2,Fips,34,He's asleep! The hot water bottle!
-0339,2,Wichtler,52,He's asleep. And the book isn't finished yet anyway.
-0340,2,Santa,83,The Wish Book! But pages are missing. All the children from M to Z. Half the world!
-0341,2,Wichtler,33,Put it back? But I still need it.
-0342,2,Santa,68,"Is that my hot water bottle? Oh, keep it for now. I have my blanket."
-0343,2,Santa,53,"Yes, yes, that was me. I've been calling all morning."
-0344,2,Santa,67,"Knorz up on his desk? Ho ho, achoo! I would have loved to see that."
-0345,2,Santa,77,"The tinsel freezes every year. And every year, Hoohoo is happy when it thaws."
-0346,2,Santa,80,Hoohoo's nest! My reading glasses are up there too. Since nineteen eighty-seven.
-0347,2,Santa,36,"What would I do with that, Wichtler?"
-0348,2,Santa,93,The fireplace. Three stockings are hanging on it. One has a hole. I'm sure I sorted that one.
-0349,2,Wichtler,67,The world map with tonight's route. It goes once around everything.
-0350,2,Wichtler,92,"The courtyard outside. Mister Frost is standing by the Christmas tree, looking very serious."
-0351,2,Santa,14,"Yes, Wichtler?"
-0352,2,Santa,4,Hmm?
-0353,2,Santa,48,"After my nap, maybe. But I only nap after I eat."
-0354,2,Santa,62,And Marzipa is only baking to sell today. No crumbs for Santa.
-0355,2,Santa,76,"The Wish Book from the archive. And a new runner from Anvil, the blacksmith."
-0356,2,Santa,55,Bring both here. Then we'll talk about the third thing.
-0357,2,Santa,113,"Hoohoo, the archive owl. She guards it. Much too well. Ask Mister Frost in the courtyard, he knows all about her."
-0358,2,Wichtler,32,He's asleep. I'll be right back.
-0359,2,Santa,80,"The Wish Book! Complete! And the runner? Without a runner, we'll fly in circles."
-0360,2,Santa,91,"A new runner! Magnificent. And the Wish Book? Without the book, I don't know who gets what."
-0361,2,Santa,24,Wichtler. You have both?
-0362,2,Wichtler,42,And I only borrowed your hot water bottle.
-0363,2,Santa,24,Keep it. You'll need it.
-0364,2,Santa,70,"Because, third: Polka, my lead reindeer, won't come out of the stable."
-0365,2,Santa,65,"Without Polka, nobody can find the way. And it will be dark soon."
-0366,2,Fips,22,A reindeer. A big one?
-0367,2,Santa,35,The biggest. And the most stubborn.
-0368,2,Wichtler,44,The Wish Book and the runner are with Santa.
-0369,2,Wichtler,32,Now all that's missing is Polka.
-0370,2,Fips,36,"Brr. Out here, even the air freezes."
-0371,2,Wichtler,123,"Mister Frost, the snowman. He's been standing here for as long as I can remember. He says he was here before the courtyard."
-0372,2,Mister Frost,80,"Santa has been calling all morning. I answered him, but nobody can hear snowmen."
-0373,2,Mister Frost,41,I heard it. The whole courtyard heard it.
-0374,2,Mister Frost,74,"Frozen solid, yes. You'll have to thaw it. But not next to me, little one."
-0375,2,Mister Frost,75,Hoohoo's nest? It's so dark up there that not even the moon dares to go in.
-0376,2,Fips,37,"Good day, Mister Frost! Are you cold?"
-0377,2,Mister Frost,16,Always. Luckily.
-0378,2,Mister Frost,51,"I don't eat. I only have a carrot, and I need that."
-0379,2,Mister Frost,50,"A snowman can't do anything with that, little one."
-0380,2,Wichtler,63,"The Christmas tree. Without its tinsel, it looks a little bare."
-0381,2,Wichtler,85,The Christmas tree in the courtyard. The tinsel sparkles. And it's as stiff as Knorz.
-0382,2,Wichtler,26,I already have the tinsel.
-0383,2,Wichtler,52,Frozen solid. I can't get it off without tearing it.
-0384,2,Wichtler,53,Thaw the tinsel? What for? It looks nice on the tree.
-0385,2,Wichtler,83,Unless someone around here really loves sparkly things. Then it would be different.
-0386,2,Wichtler,26,Thawing it very carefully.
-0387,2,Wichtler,68,Soft and warm. Like Fips after a tickle. And it sparkles like crazy.
-0388,2,Wichtler,77,Fire near the Christmas tree? Then there won't be a Christmas tree this year.
-0389,2,Wichtler,54,That would just tear the tinsel. It has to thaw first.
-0390,2,Wichtler,36,Dusting doesn't help. The ice stays.
-0391,2,Wichtler,31,The well. The ice is slush now.
-0392,2,Wichtler,58,A frozen well. A hammer handle is sticking out of the ice.
-0393,2,Wichtler,15,Just slush now.
-0394,2,Wichtler,68,Frozen in. The well holds on to it like Knorz holds on to his stamp.
-0395,2,Wichtler,55,Salt on top. It's crackling. The ice is getting slushy.
-0396,2,Wichtler,65,Anvil's lucky hammer! Heavy. And there's a compass in the handle?
-0397,2,Fips,63,A hammer with a compass. So you never get lost while hammering.
-0398,2,Wichtler,37,Too much ice for such a small bottle.
-0399,2,Wichtler,52,"By the time the lantern melts that, it'll be Easter."
-0400,2,Wichtler,54,I'm not pouring the tea into the well! It's for Anvil.
-0401,2,Wichtler,36,That will break before the ice does.
-0402,2,Fips,55,"Climb in there? Into the ice? I'm small, not a penguin."
-0403,2,Fips,84,"The main house. Inside are the workshop, the bakery and the front office. And Knorz."
-0404,2,Wichtler,81,The archive tower. Everything that was ever written down is in there. And Hoohoo.
-0405,2,Mister Frost,41,"Hot! Too hot! Take that away, little one!"
-0406,2,Mister Frost,54,Oh. Who are you? Where am I? Why is there a tree here?
-0407,2,Wichtler,87,He melts when I unpack something warm next to him. And he's standing right by the tree.
-0408,2,Fips,77,Maybe he'll move away a little if we ask nicely. Once he remembers who he is.
-0409,2,Mister Frost,28,Oh. Who are you? Where am I?
-0410,2,Mister Frost,50,Why is there a tree here? Has it always been here?
-0411,2,Mister Frost,65,"Hush. Stay in the shade, little one. In the sun, I get forgetful."
-0412,2,Wichtler,35,How can the sun make you forgetful?
-0413,2,Mister Frost,64,"First the nose melts, then the memory. That's how it is with us."
-0414,2,Mister Frost,17,"Well, little one?"
-0415,2,Mister Frost,25,Still cold here. Luckily.
-0416,2,Mister Frost,157,"In the archive. Hoohoo has been sitting on it ever since she discovered sparkly things. Hoohoo loves anything that sparkles. More than mice, more than sleep."
-0417,2,Mister Frost,146,"The archive owl. Every time the big clock strikes, she flies a lap. Then she sits back down on the book. Like a cuckoo, only the other way around."
-0418,2,Mister Frost,143,The most beautiful tinsel at the whole North Pole is hanging on the Christmas tree. But it's frozen solid. It was cold last night. Even for me.
-0419,2,Mister Frost,95,Anvil's lucky hammer. Frozen in since the autumn festival. He cried. A blacksmith rarely cries.
-0420,2,Mister Frost,91,Warmth won't get you to it. Too much ice. You need something that eats ice from the inside.
-0421,2,Mister Frost,76,Thaw it? Next to me? All right. I'll stand in the tower's shadow. But hurry.
-0422,2,Wichtler,93,Hoohoo is playing with the tinsel in the corner. She has completely forgotten about the book.
-0423,2,Wichtler,92,"Hoohoo, the archive owl. She's sitting on the Wish Book and staring at me. Without blinking."
-0424,2,Hoohoo,9,Hoo! Hoo!
-0425,2,Hoohoo,4,Hoo.
-0426,2,Wichtler,71,She turns her head all the way around. And back again. I can't do that.
-0427,2,Wichtler,38,She flies too fast. I can't catch her.
-0428,2,Wichtler,106,Her eyes are getting huge. But she stays sitting on the book. She wants it. Just not while I'm holding it.
-0429,2,Fips,54,She's looking at me like I'm a mouse. I'm not a mouse!
-0430,2,Wichtler,36,Owls don't eat gingerbread. I think.
-0431,2,Hoohoo,56,The Wish Book on the desk. And on the Wish Book: Hoohoo.
-0432,2,Hoohoo,14,Hoo! Hoo! Hoo!
-0433,2,Wichtler,80,"She sees everything from up there! The moment I touch the book, she swoops down."
-0434,2,Wichtler,27,"Ouch! All right, all right!"
-0435,2,Wichtler,29,Hoohoo's new favorite corner.
-0436,2,Wichtler,63,A dusty corner. Far away from the desk. Nobody looks over here.
-0437,2,Hoohoo,4,Hoo?
-0438,2,Wichtler,81,"She's watching me closely. Now she's seen the tinsel, and she knows it's a trick."
-0439,2,Wichtler,79,I'd better leave her alone for a while. And put it down when she isn't looking.
-0440,2,Wichtler,133,"She's flying in a wide curve around the corner. She saw the tinsel earlier, and she doesn't trust me. Better leave her alone for now."
-0441,2,Wichtler,56,"She saw it! She's diving into the corner. Now, the book!"
-0442,2,Wichtler,65,"Hoohoo's nest. No more Wish Book pages, but still full of spoons."
-0443,2,Wichtler,101,There's a nest up in the rafters. Too dark to see anything. But sometimes something flashes up there.
-0444,2,Wichtler,40,Much too high for me. And much too dark.
-0445,2,Fips,55,I've already been up there. Now only spoons live there.
-0446,2,Fips,65,With the lantern? But it's out. A lantern without light is a lie.
-0447,2,Fips,63,"No. No, no. It's dark up there, and the dark lives in the dark."
-0448,2,Fips,99,Into the owl's nest? While Hoohoo is sitting on the book and staring at me? Not in a million years.
-0449,2,Wichtler,66,I can't get up there. But maybe someone small could. With a light.
-0450,2,Wichtler,50,A cold lantern doesn't make the dark any brighter.
-0451,2,Wichtler,78,"Too short. And if I poke around in the nest, everything will fall down. On me."
-0452,2,Wichtler,102,"Books about wishes. ""Ponies, volumes one to forty"". ""Bicycles with a bell"". ""Bicycles without a bell""."
-0453,2,Wichtler,99,"Old Wish Books. Eighteen fifty to nineteen ninety-nine. Back then, everybody wanted a wooden horse."
-0454,2,Wichtler,29,The Wish Book! Wait a moment.
-0455,2,Wichtler,75,Pages are missing. Half the world is missing. All the children from M to Z.
-0456,2,Wichtler,68,And there's a drawing tucked inside. Of the sleigh. With the runner!
-0457,2,Fips,73,Up there. In the nest. Something's sparkling up there too. And it's dark.
-0458,2,Fips,60,"Give me the lantern. With a light, I'm brave enough. Almost."
-0459,2,Fips,82,"I can see everything! Spoons, buttons, a pair of glasses, and pages! Lots of them!"
-0460,2,Fips,55,From M to Z. All of them. A little nibbled. Only the Z.
-0461,2,Wichtler,124,"Anvil, the blacksmith. Arms like tree trunks, ears full of soot. He keeps hammering, even when there's nothing on the anvil."
-0462,2,Anvil,23,What? I can't hear you!
-0463,2,Anvil,23,"Yes, it's loud in here!"
-0464,2,Anvil,28,No time! Not until my break!
-0465,2,Anvil,26,I still have some. Thanks.
-0466,2,Anvil,13,Tea! Hold on.
-0467,2,Anvil,85,"Hot. That's how it should be. Tea break. During my tea break, I listen. With my eyes."
-0468,2,Anvil,19,I already have tea.
-0469,2,Anvil,57,Cold. Cold tea is just water in a bad mood. Back to work.
-0470,2,Anvil,45,What? A picture? I have no time for pictures!
-0471,2,Anvil,66,Yes. That's what it should look like. With the curve at the front.
-0472,2,Anvil,79,"This stays here, on the wall. So I don't forget how beautiful it's going to be."
-0473,2,Anvil,22,Wait. My lucky hammer.
-0474,2,Anvil,64,Since the autumn festival. I thought I would never see it again.
-0475,2,Anvil,67,"Thank you, little one. I'll keep it ready. For something important."
-0476,2,Anvil,22,What? Thank you! What?
-0477,2,Anvil,32,It's finished. Take it to Santa.
-0478,2,Anvil,42,I can't hear Santa. It's too loud in here.
-0479,2,Anvil,5,What?
-0480,2,Anvil,28,Knorz and a mouse? Ha ha ha!
-0481,2,Anvil,21,What? A mouse? Where?
-0482,2,Fips,20,"Hello, Mister Anvil!"
-0483,2,Anvil,29,Not so loud. I'm on my break.
-0484,2,Anvil,64,"What would I do with that? I forge things, I don't collect them."
-0485,2,Wichtler,70,The hearth is glowing. It gets so hot in here that my hat is sweating.
-0486,2,Wichtler,80,"The forge hearth. Just ashes and a few embers. Without air, nothing will happen."
-0487,2,Wichtler,22,Hot! Not with my hand.
-0488,2,Wichtler,34,Cold. Almost. The embers need air.
-0489,2,Wichtler,58,The hearth is too cold. Not even a match would catch fire.
-0490,2,Wichtler,49,A whole lantern! Not just half a lantern anymore.
-0491,2,Wichtler,21,It's already burning.
-0492,2,Wichtler,85,"Hold the tea over the embers? Then it'll be full of ashes. Anvil likes tea, not soup."
-0493,2,Wichtler,58,It's already warm enough. And rubber doesn't like a forge.
-0494,2,Wichtler,84,The bellows. Patched with gingerbread dough. It smells like Christmas when it blows.
-0495,2,Wichtler,63,Leather bellows. Full of little holes. More sieve than bellows.
-0496,2,Wichtler,50,Puff. The embers are glowing. That's all it takes.
-0497,2,Wichtler,102,"It only wheezes. More whistling than blowing. The air goes out through the holes, not into the hearth."
-0498,2,Wichtler,21,It's already patched.
-0499,2,Wichtler,82,"Dough is the best thing for patching. It sticks, it gets hard, and it smells good."
-0500,2,Wichtler,34,"Puff, puff! The hearth is glowing!"
-0501,2,Anvil,18,There we go. Fire.
-0502,2,Wichtler,37,I don't have the fresh dough anymore.
-0503,2,Wichtler,70,Stuff the gingerbread into the holes? Too hard. And too good for that.
-0504,2,Wichtler,64,"Anvil's teacup. Empty. It says ""Break"" on it in crooked letters."
-0505,2,Wichtler,54,Empty. Completely empty. No wonder he's in a bad mood.
-0506,2,Wichtler,103,The broken sleigh runner. Snapped right in the middle. As if the sleigh had eaten too much gingerbread.
-0507,2,Wichtler,48,Much too heavy. And broken. Anvil has to fix it.
-0508,2,Wichtler,99,"Hammers, tongs, files. All neatly hung up. Only the lucky hammer is missing. There's an empty hook."
-0509,2,Wichtler,140,The anvil. The blacksmith has the same name as his anvil. Or the anvil has the same name as the blacksmith. Nobody remembers who came first.
-0510,2,Anvil,25,Tea break. I'm listening.
-0511,2,Anvil,110,Broken. I can see that. But what should the new one look like? I don't forge anything without a plan. Show me.
-0512,2,Anvil,30,I have it back. Thanks to you.
-0513,2,Anvil,124,"It's stuck in the well in the courtyard. Frozen in. Since the autumn festival. Without it, I don't forge anything important."
-0514,2,Anvil,52,"But without my lucky hammer, I won't forge a runner."
-0515,2,Anvil,66,"But the hearth is cold, and the bellows whistle out of every hole."
-0516,2,Anvil,119,"But without my lucky hammer, I won't forge a runner. And the hearth is cold, and the bellows whistle out of every hole."
-0517,2,Anvil,44,Lucky hammer. Fire. Blueprint. Now we forge.
-0518,2,Anvil,59,Done. With a curve at the front. Prettier than the old one.
-0519,2,Anvil,71,And take this with you. A lucky hammer belongs wherever luck is needed.
-0520,2,Wichtler,68,Marzipa. Today she's only baking to sell. She says you can taste it.
-0521,2,Marzipa,72,My glasses! I'll fetch them later. With a ladder. And Knorz can hold it.
-0522,2,Marzipa,37,Hoohoo's nest? What's in it? Tell me!
-0523,2,Wichtler,81,"Sparkly stuff. Spoons, buttons, and Fips says there's a pair of glasses up there."
-0524,2,Wichtler,95,"Sparkly stuff. Hoohoo carries everything shiny up there. Spoons, buttons, probably glasses too."
-0525,2,Marzipa,97,"My glasses! I've been looking for them since Easter! Oh, for that you can have anything you want."
-0526,2,Wichtler,19,Salt? For the well.
-0527,2,Marzipa,53,"Salt. Finally somebody wants salt. Here, a whole bag."
-0528,2,Marzipa,41,"The whole North Pole knows that, sweetie."
-0529,2,Marzipa,73,"The tinsel freezes every year. And every year, Mister Frost is surprised."
-0530,2,Marzipa,74,Did it get cold? The kettle is on the stove. Take some more. And then run!
-0531,2,Marzipa,51,Why are you still standing here? It's getting cold!
-0532,2,Fips,40,"Hello, Marzipa! Are there cookies today?"
-0533,2,Marzipa,55,Only for selling. But I'm sure there's a crumb for you.
-0534,2,Marzipa,55,Is that Santa's? It's still warm. Take good care of it.
-0535,2,Marzipa,92,Marzipa's tea kettle. It always sits on the stove. The tea in it is so hot that it whistles.
-0536,2,Wichtler,32,"It's still hot. Quick, to Anvil!"
-0537,2,Wichtler,77,The big oven. Full of cookies to sell today. The crooked ones go in the back.
-0538,2,Wichtler,82,"Flour, sugar, honey. And at the very bottom, a huge bag of salt. For the pretzels."
-0539,2,Wichtler,51,Trays full of star cookies. With cinnamon. Finally.
-0540,2,Wichtler,70,Anvil already has tea. Not even a blacksmith can drink more than that.
-0541,2,Wichtler,23,I already have hot tea.
-0542,2,Marzipa,84,"Tea? For Anvil? He only drinks it hot. It gets cold fast outside. Run, sweetie, run!"
-0543,2,Wichtler,30,Hot tea. No detours this time.
-0544,2,Marzipa,30,Wichtler! What's new? Tell me!
-0545,2,Marzipa,91,"You tell me something instead! You were in the archive, weren't you? What's new over there?"
-0546,2,Marzipa,68,Chisel fixed his rocking horse. Now it rocks straight ahead. Boring.
-0547,2,Marzipa,79,"Knorz has been standing on his desk since this morning. Because of you, I hear."
-0548,2,Marzipa,41,The kettle is on the stove. Who's it for?
-0549,2,Marzipa,56,Salt? I have some. But salt isn't free. Salt costs news.
-0550,2,Fips,33,We have everything! Off to Santa.
-0551,2,Fips,75,"The office is in the main house, the door on the far left of the courtyard."
-0552,2,Fips,18,Now we have light.
-0553,2,Fips,73,"Send me into the nest in the archive. With the lantern, I'm brave enough."
-0554,2,Fips,26,Our lantern needs a flame.
-0555,2,Fips,63,The hearth in the forge is glowing now. Hold the lantern in it.
-0556,2,Fips,15,Salt melts ice.
-0557,2,Fips,42,The well in the courtyard. Put salt on it!
-0558,2,Fips,37,Marzipa will trade anything for news.
-0559,2,Fips,62,Tell her about the owl's nest. The topic is in your inventory.
-0560,2,Fips,30,Anvil misses his lucky hammer.
-0561,2,Fips,22,Give Anvil his hammer.
-0562,2,Fips,31,"Quick, the tea is getting cold!"
-0563,2,Fips,75,"Take it to Anvil in the forge. Through the courtyard, out on the far right."
-0564,2,Fips,32,Cold tea is water in a bad mood.
-0565,2,Fips,76,Heat it up again at the kettle in the bakery. And then go straight to Anvil.
-0566,2,Fips,41,Anvil only understands what you show him.
-0567,2,Fips,47,Show him the sleigh drawing from the Wish Book.
-0568,2,Fips,83,What should the runner look like? I bet it's in the Wish Book. And Hoohoo has that.
-0569,2,Fips,23,The bellows have holes.
-0570,2,Fips,62,We still have something sticky from Marzipa. The dough scraps!
-0571,2,Fips,46,Hoohoo flies a lap when the big clock strikes.
-0572,2,Fips,75,"Stand in front of the dusty corner. When Hoohoo flies, put the tinsel down."
-0573,2,Fips,52,Mister Frost melts if we thaw something next to him.
-0574,2,Fips,44,Ask him to step into the shade for a moment.
-0575,2,Fips,27,The tinsel is frozen solid.
-0576,2,Fips,55,What's warm and fits in one hand? The hot water bottle!
-0577,2,Fips,93,Santa's hot water bottle is so nice and warm. I'm sure we could use something warm like that.
-0578,2,Fips,43,Why don't you ask him if you can borrow it?
-0579,2,Fips,53,Santa keeps yawning. He said he sleeps after he eats.
-0580,2,Fips,52,We have something to eat with us. Something crooked.
-0581,2,Fips,47,Mister Frost in the courtyard knows everything.
-0582,2,Fips,62,Ask him about the Wish Book. And then about what Hoohoo likes.
-0583,2,Fips,55,"I'm not going into the dark. With a real light, I will."
-0584,2,Fips,119,Where is there always a fire at the North Pole? In the forge. But the hearth stays cold as long as the bellows whistle.
-0585,2,Fips,46,Anvil doesn't listen. But he does take breaks.
-0586,2,Fips,65,"His teacup is empty. Marzipa has tea. Quick, before it gets cold."
-0587,2,Wichtler,26,Let me think for a moment.
-0588,2,Wichtler,61,"The hot water bottle is warm, but not hot enough for a flame."
-0589,2,Wichtler,75,Tea in the hot water bottle? Then Santa's tummy would smell like chamomile.
-0590,2,Wichtler,63,"The hot water bottle is closed, and I don't want tea in rubber."
-0591,2,Wichtler,64,Put the drawing back in the book? Anvil probably still needs it.
-0592,2,Wichtler,59,Salt in the tea? Then Anvil would never take a break again.
-0593,2,Wichtler,33,Fips is somewhere else right now.
-0594,2,Fips,77,"With the lantern, I'm brave enough to go almost anywhere. Just tell me where."
-0595,2,Fips,43,"Oh, warm! Can I keep it? No? Oh, all right."
-0596,2,Wichtler,42,The tea is barely steaming anymore. Quick!
-0597,2,Wichtler,32,Too late. The tea has gone cold.
-0598,2,Santa,70,"The Wish Book, Wichtler. Without the book, I don't know who gets what."
-0599,2,Santa,101,"And without a runner, the sleigh flies in circles. I flew in circles once. In eighteen seventy-three."
-0600,2,Santa,56,Three children got a horse. The same horse. Three times.
-0601,2,Fips,19,How does that work?
-0602,2,Santa,73,"Don't ask. The book is in the archive, and Anvil has to forge the runner."
-0603,2,Santa,52,And I'm cold. Good thing I have my hot water bottle.
-0604,3,Wichtler,101,"Polka's little bell. It used to be on her harness, then on Knorz's clock. Now it's on the move again."
-0605,3,Wichtler,77,Moss from the north side. It smells like snow and a little bit like a cellar.
-0606,3,Wichtler,100,"Polka's little bell, wrapped in north moss. It sounds a little duller. And it smells like the north."
-0607,3,Wichtler,108,"A star projector. When you switch it on, it puts stars on the ceiling. A box with real stars inside. Almost."
-0608,3,Wichtler,91,"The star projector in the old paper. A little crumpled. But it's a present, not a delivery."
-0609,3,Wichtler,73,"""I don't want a doll anymore. I want a box with real stars inside."" Nora."
-0610,3,Wichtler,128,"Anvil's lucky hammer. There's a little compass in the handle. Anvil always wanted to know where north was, even while hammering."
-0611,3,Fips,71,North! Polka wants moss from the north side. There's moss by the rocks.
-0612,3,Wichtler,98,"""For Nora. A doll."" But Nora doesn't want a doll anymore! This was packed using the old Wish Book."
-0613,3,Wichtler,61,"""For Nora. A doll."" Nicely wrapped. Red paper, golden ribbon."
-0614,3,Wichtler,132,"Polka, the lead reindeer. She's standing at the very back of the dark stable, staring at the wall as if the wall had said something."
-0615,3,Narrator,28,Polka turns toward the wall.
-0616,3,Wichtler,52,She doesn't want to talk. She wants to be lured out.
-0617,3,Narrator,47,"Polka sniffs, takes one step closer, and stops."
-0618,3,Wichtler,86,She wants the moss. But she doesn't dare come out. She needs something she can follow.
-0619,3,Wichtler,96,Polka blinks into the light. A little less afraid. But that's still not enough to bring her out.
-0620,3,Fips,84,"Hello, Polka. I'm Fips. I'm scared of the dark too. It's brighter outside. A little."
-0621,3,Polka,5,Hmph!
-0622,3,Wichtler,74,Polka shies away from loud bangs. I'd better leave the hammer where it is.
-0623,3,Wichtler,83,The hayloft window. Fips climbed through there. With the lantern. I'm proud of him.
-0624,3,Wichtler,112,"Up in the gable there's a small window to the hayloft. It's open. Too high for me, just right for someone small."
-0625,3,Wichtler,59,Too high for me. And it's pitch dark back there in the hay.
-0626,3,Fips,43,I've already been in there. Once is enough.
-0627,3,Fips,78,I'm supposed to go in there? Into the dark stable? Through the hayloft? Alone?
-0628,3,Fips,74,"Without a light, that's not a stable. Without a light, that's a big mouth."
-0629,3,Wichtler,80,"I can't reach the bolt with that. It's on the inside, at the bottom of the door."
-0630,3,Wichtler,66,"The stable door is open. It's dark inside, and Polka isn't moving."
-0631,3,Wichtler,95,"The stable door. It's been stuck since the frost, Santa says. And there's a bolt on the inside."
-0632,3,Wichtler,37,Open. Now Polka just has to come out.
-0633,3,Wichtler,62,It's shut. There's a bolt on the inside. Who slid that across?
-0634,3,Santa,110,I did. So Polka wouldn't run away. And then I climbed out through the hayloft window. I was thinner back then.
-0635,3,Wichtler,56,The ice isn't the problem. There's a bolt on the inside.
-0636,3,Wichtler,83,By force? Then Polka would be scared half to death. She shies away from loud bangs.
-0637,3,Fips,88,Through the gap in the door? Not even I fit through there. And I fit through everything.
-0638,3,Wichtler,48,The gap is too narrow. The bolt is too far away.
-0639,3,Wichtler,58,First the door has to open. Polka can't walk through wood.
-0640,3,Narrator,42,Something rustles inside. Then it's quiet.
-0641,3,Wichtler,57,She can hear it. But she can't get through a bolted door.
-0642,3,Wichtler,103,The stable lantern. It's gone out. That's why it's so dark inside. And that's why Polka won't come out.
-0643,3,Wichtler,64,That one hangs outside. Polka is inside. The light has to go in.
-0644,3,Wichtler,103,Santa. He doesn't have a cold anymore. But he's very worried. And he's buttoned his coat the wrong way.
-0645,3,Santa,99,"Polka's little bell! How did you get that away from Knorz? No, don't tell me. I don't want to know."
-0646,3,Santa,51,North moss. The best kind. Polka goes crazy for it.
-0647,3,Santa,86,"The bell and the moss together! With that, you can get any reindeer out of any stable."
-0648,3,Santa,84,You keep it. It's safer with you than with me. I even forget where I put my glasses.
-0649,3,Santa,69,Anvil's lucky hammer. He gave it to you? Then he thinks a lot of you.
-0650,3,Santa,32,Keep it. You'll need it tonight.
-0651,3,Fips,24,"Santa, do reindeer bite?"
-0652,3,Santa,34,Only moss. And sometimes my beard.
-0653,3,Santa,58,Will that help with a stubborn reindeer? No? Then keep it.
-0654,3,Santa,95,The sleigh. With Anvil's new runner. It shines so brightly that the snow next to it looks gray.
-0655,3,Wichtler,58,"Without Polka, it won't fly anywhere. Not even in circles."
-0656,3,Santa,22,Polka! Polka! Nothing.
-0657,3,Santa,33,Wichtler! Good thing you're here.
-0658,3,Santa,68,Moss. But only from the north side. And bells. She follows any bell.
-0659,3,Santa,92,"She used to have one on her harness, but Knorz confiscated it for the workshop clock. Order."
-0660,3,Santa,180,"The stable is dark, the lanterns have gone out, and the door has been stuck since the frost. I don't fit through the hayloft window anymore. Not for a few hundred gingerbreads now."
-0661,3,Santa,139,"At the North Pole? Almost everything is south, Wichtler. Almost. Anvil knows about that sort of thing. He even has a compass in his hammer."
-0662,3,Wichtler,25,The door is already open.
-0663,3,Wichtler,111,Light won't help against a bolt. It's on the inside. Somebody would have to get in who fits through everything.
-0664,3,Wichtler,110,I can shine the light up there. But I can't climb up there. That window would be just right for someone small.
-0665,3,Wichtler,17,With the lantern.
-0666,3,Fips,67,"With the lantern, it's just a stable. Without it, it's a big mouth."
-0667,3,Narrator,6,Clack.
-0668,3,Fips,84,The bolt is open! And she's standing in there. Huge. With antlers. She looked at me.
-0669,3,Santa,66,"Polka! The door is open, girl! Nothing. She wants to be lured out."
-0670,3,Narrator,60,"Polka lifts her head, looks around, and stays in the stable."
-0671,3,Wichtler,68,"She can hear it. But on an empty stomach, she won't follow any bell."
-0672,3,Narrator,77,"Ding. Polka lifts her head, sniffs, and trots outside. She eats as she walks."
-0673,3,Santa,27,"Polka, girl. There you are."
-0674,3,Santa,40,Wichtler. Get in. You're coming with me.
-0675,3,Wichtler,3,Me?
-0676,3,Santa,78,Anyone who can get a reindeer out of a stable can get presents down a chimney.
-0677,3,Fips,35,Fly? In the dark? With the lantern.
-0678,3,Santa,31,"Wichtler! Get in, we're flying."
-0679,3,Wichtler,105,"Polka's little bell. It hangs at the bottom of the pendulum and goes ""ding"" very softly with every swing."
-0680,3,Fips,70,Over there? To the pendulum? It swings like a giant arm. No thank you.
-0681,3,Wichtler,65,"The big workshop clock. No bell anymore. Now it only goes ""bong""."
-0682,3,Wichtler,110,"The big workshop clock. The pendulum swings back and forth, and Polka's little bell hangs at the bottom of it."
-0683,3,Wichtler,79,"When the clock strikes, the pendulum stops for a moment, as if it had to think."
-0684,3,Wichtler,58,Knorz isn't counting. Knorz is watching. Me. Very closely.
-0685,3,Wichtler,122,"Knorz. He's standing next to the clock, counting the strokes. It's closing time tonight, but Knorz never has closing time."
-0686,3,Wichtler,29,I'd better not show him that.
-0687,3,Knorz,38,We do not talk about that. Ever again.
-0688,3,Fips,30,"Good evening, Mister Head Elf!"
-0689,3,Knorz,43,Good evening. Wipe your feet. Both of them.
-0690,3,Knorz,73,The Wish Book! Returned properly? I see owl feathers. That is not proper.
-0691,3,Knorz,69,"I accept nothing without a form. And with a form, not until tomorrow."
-0692,3,Knorz,85,The workbench. Tidied up. Chisel and Rasp have already gone home. It's Christmas Eve.
-0693,3,Wichtler,101,The shelf is empty. All the toys are in the sack. Almost all. There's still a ball with no air in it.
-0694,3,Wichtler,91,The trapdoor to the storage cellar. I was down there this morning. It feels like last year.
-0695,3,Wichtler,54,The door to the bakery. It still smells like cinnamon.
-0696,3,Wichtler,132,"Closed. Marzipa is done for the day. On Christmas Eve she only bakes for herself, she says. And for Knorz. But she doesn't say that."
-0697,3,Wichtler,24,I already have the bell.
-0698,3,Knorz,20,"I see you, Wichtler."
-0699,3,Knorz,23,Hands. Off. The. Clock.
-0700,3,Knorz,32,I am counting. Your fingers too.
-0701,3,Wichtler,93,"As long as he's looking over here, it won't work. I'll wait until he looks back at the clock."
-0702,3,Wichtler,45,Whoa! The pendulum nearly knocked my hat off.
-0703,3,Knorz,104,Hands off the clock! The bell belongs to the clock. The clock belongs to Order. And Order belongs to me.
-0704,3,Knorz,46,"Again! From now on, I'm keeping an eye on you."
-0705,3,Narrator,40,"For a moment, the pendulum stands still."
-0706,3,Wichtler,10,Now! Ding.
-0707,3,Fips,37,Knorz didn't notice a thing. Not yet.
-0708,3,Knorz,23,Wichtler. At this hour?
-0709,3,Knorz,26,What is it? I am counting.
-0710,3,Knorz,83,The bell belongs to the clock. The clock belongs to Order. And Order belongs to me.
-0711,3,Knorz,106,"The strokes. Every quarter of an hour: bong, bong, ding. If one is missing, I notice. I notice everything."
-0712,3,Knorz,67,Reindeer. No order in their antlers. Tell Santa to fill out a form.
-0713,3,Wichtler,73,"Thick, dark moss in the shadow. On the north side. The compass showed me."
-0714,3,Wichtler,55,"Thick, dark moss, way at the back in the rock's shadow."
-0715,3,Wichtler,41,Enough moss for a reindeer. Even for two.
-0716,3,Wichtler,101,"Moss. But is it north moss? Without knowing where north is, I can only guess. And Polka would notice."
-0717,3,Wichtler,75,"North is over there. And that's where the thickest moss is, too. Of course."
-0718,3,Wichtler,33,Moss on the side of the big rock.
-0719,3,Wichtler,72,"East side. Almost north. But almost isn't north, and Polka would notice."
-0720,3,Wichtler,81,"Moss. But which side is north? Every side looks the same here. White, gray, cold."
-0721,3,Wichtler,53,Light green moss on the sunny side of the small rock.
-0722,3,Wichtler,58,South side. Polka only wants north moss. She would notice.
-0723,3,Wichtler,71,"Nice moss. But is this the north side? Without a compass, I can't tell."
-0724,3,Wichtler,107,A bright star that stands perfectly still. All the others slowly turn around it. I wonder if it has a name.
-0725,3,Wichtler,103,"The northern lights. Green and waving, like a curtain in the sky. They're shining extra bright tonight."
-0726,3,Wichtler,60,A big rock with a snow hat. It looks like Knorz from behind.
-0727,3,Wichtler,83,A small rock. The sun warmed it all day today. Now it's as cold as everything else.
-0728,3,Wichtler,55,A wide rock. Its shadow at the back is completely blue.
-0729,3,Wichtler,108,Clonk. The rock doesn't even have a scratch. I'm sure Anvil didn't give me the hammer for knocking on rocks.
-0730,3,Wichtler,95,The needle still points to the rock on the far right. Into the shadow. North stays where it is.
-0731,3,Wichtler,91,"A compass in the handle. Anvil always wanted to know where north was, even while hammering."
-0732,3,Wichtler,99,"The needle trembles, turns, and points over there. To the rock on the far right. To the shady side."
-0733,3,Fips,75,There's moss growing there too! Dark moss. That looks very much like north.
-0734,3,Narrator,127,"Takeoff! Below them, the lights of the workshop. Above them, the northern lights. And up ahead, Polka's little bell is ringing."
-0735,3,Fips,70,That's high. Very high. I'm closing my eyes. Tell me when we're there.
-0736,3,Santa,43,"First house, right up ahead. Hold on tight!"
-0737,3,Santa,28,Oof. It was wider last year.
-0738,3,Wichtler,20,Or you were thinner.
-0739,3,Santa,13,It was wider.
-0740,3,Santa,101,I already lowered the present down on a string. Right under the tree. Four hundred years of practice.
-0741,3,Santa,67,Now I just have to follow it. I'll try again. With a running start.
-0742,3,Fips,52,A running start into a chimney? That won't end well.
-0743,3,Wichtler,96,Santa. He's measuring the chimney with his eyes. And then his tummy. And then the chimney again.
-0744,3,Santa,48,"Later, Wichtler. First I have to get down there."
-0745,3,Fips,25,Can I go down? I'm small!
-0746,3,Santa,48,An elf alone in a chimney? Not even a small one.
-0747,3,Santa,37,I'm already warm. From getting stuck.
-0748,3,Santa,46,"Not now, Wichtler. I'm taking a running start."
-0749,3,Santa,57,"The chimney. For Santa, it's tight. For me, it's a slide."
-0750,3,Santa,60,"Stop, stop! An elf alone in a chimney? Never. That's my job."
-0751,3,Santa,50,Not Fips either! Nobody goes down there except me.
-0752,3,Wichtler,86,"It's dark down there. And at the very bottom, something big is lying there, breathing."
-0753,3,Wichtler,102,Polka is standing very calmly on the ridge of the roof. She isn't afraid of heights. Only of the dark.
-0754,3,Wichtler,31,She has already eaten the moss.
-0755,3,Wichtler,77,The sleigh is standing on the ridge of the roof. Pretty crooked. Pretty high.
-0756,3,Wichtler,83,Santa's sack. Almost as big as I am. It's bigger on the inside than on the outside.
-0757,3,Santa,80,The sack stays with me. It goes down with me. In a moment. With a running start.
-0758,3,Santa,71,The moon. It's watching. It watches every year and never says anything.
-0759,3,Wichtler,98,"So many rooftops. So many chimneys. And in every house, someone is sleeping who is waiting for us."
-0760,3,Santa,50,"In a moment, Wichtler. I'm taking a running start."
-0761,3,Santa,23,I'll fit. I always fit.
-0762,3,Santa,110,"An elf alone in a chimney? Never. I won't let you out of my sight for a second. Unless Polka calls, of course."
-0763,3,Santa,41,I always fit. For four hundred years now.
-0764,3,Santa,65,It's on the tag. I can never remember names. Only wishes. Mostly.
-0765,3,Wichtler,5,Ding.
-0766,3,Santa,97,"Polka? Oh, it's just you. For a moment I thought Polka was calling. For Polka, I drop everything."
-0767,3,Santa,47,"Oh, it's you, Wichtler. I've got my eye on you."
-0768,3,Santa,47,"Polka? What is it, girl? Did you see something?"
-0769,3,Wichtler,42,"Now, Fips! And I'll take the sack with me."
-0770,3,Fips,48,Sliding! I love slides. Not so much in the dark.
-0771,3,Narrator,75,A big dog is lying in front of the fireplace. He lifts his head and growls.
-0772,3,Dog,5,Grrr.
-0773,3,Fips,33,A dog. A big one. A very big one.
-0774,3,Wichtler,40,Easy now. We're just the chimney sweeps.
-0775,3,Wichtler,55,He's snoring. Dogs that snore don't bite. Fips says so.
-0776,3,Wichtler,111,"A big dog. He's lying right in front of the fireplace and won't take his eyes off me. His collar says ""Buster""."
-0777,3,Wichtler,33,I'm definitely not waking him up.
-0778,3,Dog,11,Grrr. Woof!
-0779,3,Wichtler,65,The crank isn't for the dog. It's for something that makes music.
-0780,3,Dog,35,He's snoring. One ear is twitching.
-0781,3,Dog,11,Grrr? Woof!
-0782,3,Fips,62,Shh. He's dreaming. About sausages. Definitely not about Fips.
-0783,3,Fips,43,Me? Over to him? I'm exactly sausage-sized!
-0784,3,Wichtler,66,"Dogs aren't in the Wish Book. I think. Although: ""Buster: a bone""."
-0785,3,Wichtler,36,Better not. He's sleeping so nicely.
-0786,3,Wichtler,5,Grrr.
-0787,3,Wichtler,64,It's playing. Softly. The dog is snoring in time with the music.
-0788,3,Wichtler,67,"A music box. Just like ours, only not broken. The crank is missing."
-0789,3,Wichtler,19,It's still playing.
-0790,3,Wichtler,66,"Without a crank, it won't play. There's a little hole in the side."
-0791,3,Wichtler,87,Santa's sack. I brought it down with me. It's bigger on the inside than on the outside.
-0792,3,Wichtler,80,The doll only goes in the sack once I have its paper. And something new to wrap.
-0793,3,Wichtler,95,"I see presents. Hundreds of them. Without knowing which one, I'll never find anything in there."
-0794,3,Wichtler,72,A star projector for Nora. In the old paper. A little crumpled. Like me.
-0795,3,Wichtler,77,"The tag says ""For Nora"". ""A doll."" Santa lowered that one down on the string."
-0796,3,Wichtler,45,That stays there now. Until tomorrow morning.
-0797,3,Fips,57,The Wish Book says what's right. The pages from the nest!
-0798,3,Fips,93,"The Christmas tree. The lights are blinking. Red, yellow, blue, green. And back to the start."
-0799,3,Wichtler,51,"Unwrapped? That's not a present, that's a delivery."
-0800,3,Wichtler,75,There. Under the tree. Tomorrow morning there will be stars on the ceiling.
-0801,3,Fips,77,Now let's get out of here. Before the dog dreams about sausages and wakes up.
-0802,3,Wichtler,39,Back? Nora doesn't want a doll anymore.
-0803,3,Wichtler,29,But I only just picked it up.
-0804,3,Wichtler,39,The tree is already glowing on its own.
-0805,3,Wichtler,80,A heavy red curtain next to the balcony door. An elf fits behind it. And a Fips.
-0806,3,Wichtler,49,This is where I hid. Now I don't have to anymore.
-0807,3,Wichtler,45,A good place to hide. In case somebody comes.
-0808,3,Wichtler,80,The balcony door is open. Outside is the night. And somewhere up there is Polka.
-0809,3,Wichtler,76,The balcony door. Covered in frost flowers. Outside there's a small balcony.
-0810,3,Wichtler,46,It's frozen shut. No amount of rattling helps.
-0811,3,Wichtler,52,The present first. Otherwise it was all for nothing.
-0812,3,Wichtler,18,It's already open.
-0813,3,Narrator,60,The hot water bottle against the glass. The ice is cracking.
-0814,3,Wichtler,93,Open! But it won't stay that way for long. It's colder outside than in Mister Frost's shadow.
-0815,3,Wichtler,43,The lantern is too small for that much ice.
-0816,3,Wichtler,47,The candy cane would break before the ice does.
-0817,3,Wichtler,87,The hammer against the glass? Then the whole house would wake up. And the dog for sure.
-0818,3,Wichtler,80,There's a real fire burning in the fireplace now. We can't get back up that way.
-0819,3,Wichtler,76,The fireplace. That's where we slid down. There are still some embers in it.
-0820,3,Narrator,14,Smoke. Warmth.
-0821,3,Fips,27,Hot! Somebody lit the fire!
-0822,3,Wichtler,63,We can't get back up that way. There has to be another way out.
-0823,3,Wichtler,58,Back up already? The present first. That's why we're here.
-0824,3,Wichtler,33,It's warm enough in here already.
-0825,3,Wichtler,93,"The stairs going up. At the top, a door is open a crack. That must be where Nora is sleeping."
-0826,3,Wichtler,63,Upstairs? Whoever is upstairs should be asleep. And not see us.
-0827,3,Wichtler,13,"Nope. No, no."
-0828,3,Fips,43,He won't let us past. Not while he's awake.
-0829,3,Narrator,63,Soft music. The dog lays his head on his paws and falls asleep.
-0830,3,Fips,50,He's snoring. Dogs that snore don't bite. I think.
-0831,3,Dog,10,Hmm? Grrr?
-0832,3,Wichtler,48,"The music stopped! Quick, back to the fireplace!"
-0833,3,Wichtler,63,I took the crank back. It belongs to us. We're only lending it.
-0834,3,Fips,12,Hide! Quick!
-0835,3,Narrator,23,A door creaks upstairs.
-0836,3,Nora,23,Mom? Is somebody there?
-0837,3,Fips,11,Hide! Hide!
-0838,3,Narrator,24,Footsteps on the stairs!
-0839,3,Fips,29,"Back to the fireplace, quick!"
-0840,3,Nora,21,Buster? Was that you?
-0841,3,Nora,25,But I heard little bells.
-0842,3,Wichtler,51,Phew. That was close. Next time I'll hide properly.
-0843,3,Wichtler,19,Shh. Be very quiet.
-0844,3,Nora,26,"Mom? Buster, was that you?"
-0845,3,Dog,4,Mmm.
-0846,3,Nora,33,The fire is almost out. I'm cold.
-0847,3,Narrator,64,"She puts a log on the embers. It crackles, then it catches fire."
-0848,3,Wichtler,5,Phew.
-0849,3,Fips,91,"The dog is sleeping by the fire now. As warm as it is there, he won't wake up anytime soon."
-0850,3,Wichtler,81,"I'm still taking the crank back, though. It belongs to us. We're only lending it."
-0851,3,Wichtler,123,"Nora: ""Doll"", crossed out, and underneath, in scribbly handwriting, ""Star projector"". It's right there. In black and white."
-0852,3,Wichtler,113,"The Wish Book. Complete, from Aaron to Zoe, a little nibbled. But who lives in this house? It must say somewhere."
-0853,3,Wichtler,105,"N. Nora. Here, on the pages from the owl's nest. ""Doll"", crossed out. And underneath, something scribbly."
-0854,3,Wichtler,81,A box with star something? Much too scribbly. If only I knew what she wished for.
-0855,3,Wichtler,119,"Here, on the pages from the owl's nest: ""Doll"", crossed out, and underneath, in scribbly handwriting, ""Star projector""."
-0856,3,Wichtler,86,A box with real stars inside! These pages weren't there when the presents were packed!
-0857,3,Fips,64,I bet there's one in the sack. Everything is always in the sack.
-0858,3,Fips,74,That's all we need. Otherwise Santa will notice that something is missing.
-0859,3,Wichtler,98,"A whole sack full of presents. Without knowing what I'm looking for, I'll be digging until Easter."
-0860,3,Fips,23,Let me! I fit in there.
-0861,3,Fips,57,"A rocking horse, a spinning top, socks. Of course, socks."
-0862,3,Fips,63,Here's one! It puts stars on the ceiling when you switch it on.
-0863,3,Wichtler,60,Very carefully peel off the old paper. Don't tear it. There.
-0864,3,Wichtler,71,And wrap it up again. Almost like new. Just a little crumpled. Like me.
-0865,3,Fips,73,And the doll goes in the sack. Maybe somebody will wish for it next year.
-0866,3,Fips,33,Dark. Good thing we have a light.
-0867,3,Wichtler,55,Nora's wish list. No more dolls. A box with real stars.
-0868,3,Wichtler,25,A note. Too dark to read.
-0869,3,Wichtler,44,That stays hanging here. It belongs to Nora.
-0870,3,Wichtler,69,A note held by a magnet. A child's handwriting. But too dark to read.
-0871,3,Wichtler,63,A fridge. It hums like Anvil when he's hammering. Only quieter.
-0872,3,Wichtler,57,I'm not opening that. Other people's fridges are private.
-0873,3,Wichtler,67,A plate of cookies and a glass of milk. For Santa. Like every year.
-0874,3,Fips,27,Nobody would miss just one.
-0875,3,Wichtler,26,"Those are for Santa, Fips."
-0876,3,Fips,39,He doesn't fit down the chimney anyway.
-0877,3,Fips,99,A stove. Cold. Somebody baked cookies here today. It still smells like cinnamon. Like at Marzipa's.
-0878,3,Wichtler,75,"The moon outside. And on the roof across the street, the snow is sparkling."
-0879,3,Wichtler,18,I already read it.
-0880,3,Wichtler,17,A box with stars?
-0881,3,Fips,49,No more dolls? But there's a doll under the tree!
-0882,3,Wichtler,40,Let's get out of here. Over the balcony.
-0883,3,Narrator,65,Wichtler climbs onto the railing. A little bell rings from above.
-0884,3,Narrator,66,"Polka lowers the sleigh, and Santa pulls Wichtler and Fips aboard."
-0885,3,Santa,49,Where were you? And why does it smell like smoke?
-0886,3,Wichtler,22,I exchanged a present.
-0887,3,Santa,23,You were right. A doll.
-0888,3,Santa,62,I would have mixed that up. I really would have mixed that up.
-0889,3,Fips,44,And we didn't touch the cookies. Almost not.
-0890,3,Santa,77,"Ho ho! Then onward, you two. Just a few million more chimneys before morning."
-0891,3,Wichtler,29,Nora gets her star projector.
-0892,3,Wichtler,35,But fog is rolling in over the sea.
-0893,3,Fips,40,Let's get out of here! Over the balcony.
-0894,3,Fips,42,The balcony door is open. Just go through.
-0895,3,Fips,25,The fireplace is too hot.
-0896,3,Fips,61,The balcony door is frozen shut. What do we have that's warm?
-0897,3,Fips,35,Now it just has to go in its place.
-0898,3,Fips,23,Under the tree with it!
-0899,3,Fips,47,"Unwrapped, it's not a present. It's a delivery."
-0900,3,Fips,81,The paper from the doll! Peel it off carefully and wrap the star projector in it.
-0901,3,Fips,47,A star projector. Where do we get one of those?
-0902,3,Fips,64,From Santa's sack! It's next to the fireplace. I'll look inside.
-0903,3,Fips,45,Children hang their wish lists on the fridge.
-0904,3,Fips,71,"In the kitchen, through the door by the dog. Too dark? We have a light."
-0905,3,Fips,33,There's something under the tree.
-0906,3,Fips,57,Take a look at the present. Who is it for? What's inside?
-0907,3,Fips,50,The present under the tree doesn't match the note.
-0908,3,Fips,70,The Wish Book says what's right. The pages from the nest. Have a look.
-0909,3,Fips,18,Somebody's coming!
-0910,3,Fips,41,"Behind the curtain, and stay quiet. Wait."
-0911,3,Fips,37,He's snoring. Now sneak past quietly.
-0912,3,Fips,53,"Quick, while the music box is playing. Into the room!"
-0913,3,Fips,30,The dog isn't asleep. Not yet.
-0914,3,Fips,91,The music box next to the fireplace isn't broken. It's only missing something that we have.
-0915,3,Fips,27,Santa won't let us go down.
-0916,3,Fips,93,"He only turns around for one thing: Polka. Ring her bell next to her, as if she were calling."
-0917,3,Fips,47,Polka sniffs the moss and listens for the bell.
-0918,3,Fips,21,Now take it to Polka!
-0919,3,Fips,45,Both together. Wrap the moss around the bell.
-0920,3,Fips,43,The door is stuck. There's a window up top.
-0921,3,Fips,70,I can fit through there. But not without a light. Give me the lantern.
-0922,3,Fips,41,Knorz is watching very closely right now.
-0923,3,Fips,78,First wait until Knorz looks back at the clock. Then wait for the next stroke.
-0924,3,Fips,108,Polka's bell hangs on the pendulum of the workshop clock. The pendulum swings too fast. Almost all the time.
-0925,3,Fips,88,"When the clock strikes, the pendulum stops for a moment. Grab it right then, not before!"
-0926,3,Fips,68,Polka wants moss from the north side. How do we know where north is?
-0927,3,Fips,95,"Anvil always wanted to know too, while hammering. Take a look at the lucky hammer by the rocks."
-0928,3,Fips,40,"Polka wants moss, but not just any moss."
-0929,3,Fips,80,"The north side. The compass showed us: the rock on the far right, in the shadow."
-0930,3,Wichtler,28,Think about it for a moment.
-0931,3,Wichtler,90,Wrap the moss around the bell. There. Now it sounds like a bell and smells like the north.
-0932,3,Wichtler,63,The moss is already from the north side. The compass showed us.
-0933,3,Wichtler,99,"The bell and the hammer? Then it wouldn't go ding, it would go clonk. Polka shies away from clonks."
-0934,3,Wichtler,49,A wind-up bell? Not even Chisel has one of those.
-0935,3,Wichtler,50,Warm moss? Polka likes it cold. Like Mister Frost.
-0936,3,Wichtler,68,That's exactly what the book says. Now it just needs to look pretty.
-0937,3,Wichtler,52,Ding. Polka's little bell. It sounds like adventure.
-0938,3,Wichtler,43,Ding. And it smells nice. That's for Polka.
-0939,3,Fips,50,It smells like a cellar. I bet Polka will love it.
-0940,3,Knorz,67,"Bong. Bong. Wait. Why does my clock go ""bong"" and not ""bong, ding""?"
-0941,3,Knorz,9,Wichtler!
-0942,3,Wichtler,17,I'm already gone!
-0943,3,Santa,13,Polka! Polka!
-0944,3,Santa,54,Since this morning. She won't come out. She won't eat.
-0945,3,Santa,92,"The stable is dark, the lanterns have gone out, and the door has been stuck since the frost."
-0946,3,Wichtler,24,So what does Polka like?
-0947,3,Santa,67,"You keep the Wish Book, Wichtler. It's safer with you than with me."
-0948,4,Wichtler,156,"Anvil's lucky hammer. The compass needle in the handle spins in circles. Only near iron does it stubbornly point one way. Earlier, it pointed at the sleigh."
-0949,4,Wichtler,86,The lantern with the fire from Anvil's forge. It's still burning. Forge fire is tough.
-0950,4,Wichtler,72,The little bell from the big clock. Polka can hear it through any storm.
-0951,4,Wichtler,96,"Santa's hot water bottle. After the flight, it's as hard as a rock. There's ice rattling inside."
-0952,4,Wichtler,96,Freshly filled with hot water from Grumblebeard's kettle. The warmest thing on the whole island.
-0953,4,Wichtler,34,Hot cocoa. It's steaming. For now.
-0954,4,Wichtler,48,Cold cocoa. There's an ice floe floating on top.
-0955,4,Wichtler,79,"The sleigh's reins. For four hundred years, only Santa has held them. Now I do."
-0956,4,Wichtler,46,"Polka's horseshoe. Four nail holes, all empty."
-0957,4,Wichtler,57,An icicle from the gutter. As clear as glass. But pointy.
-0958,4,Wichtler,89,"A lens made of ice. Round and clear. When I look through it, everything is big. Fips too."
-0959,4,Wichtler,123,"""Those who give grow rich."" That's written in tiny letters at the front of the Wish Book. Fips thinks it's an old greeting."
-0960,4,Wichtler,227,"Grumblebeard's rhyme: ""Keep the Bell upon your left, fly right above the Fir Tree's crest, never pass above the Hat, and the Sleigh will bring you back."" And: the Sleigh constellation always stands right next to the North Pole."
-0961,4,Wichtler,136,"Bell, Fir Tree, Hat, Sleigh. In the sky, the Bell is upside down. And the Sleigh is at the very top right, right next to the North Pole."
-0962,4,Wichtler,112,"There's something written on the inside cover, very small: ""Those who give grow rich."" That's not a wish at all."
-0963,4,Fips,40,That sounds like a greeting. An old one.
-0964,4,Wichtler,78,And there's a star map stuck in the back. With a disc on it that you can turn.
-0965,4,Wichtler,56,"The old greeting at the front, the star map at the back."
-0966,4,Wichtler,110,"Polka, the lead reindeer. She's flying, but she can't see anything. She keeps turning her head back and forth."
-0967,4,Wichtler,66,Polka! Over here! She can't hear me. I'm too quiet. And too small.
-0968,4,Wichtler,57,The fog swallows the light. All I can see is my own nose.
-0969,4,Fips,48,Climb out? Up here? Over to Polka? No thank you.
-0970,4,Fips,81,Santa. He's shivering so hard that the whole sleigh is shaking. His nose is blue.
-0971,4,Santa,66,"Hold on tight, Wichtler. And don't ask where we are. I don't know."
-0972,4,Santa,54,Brr. Polka is flying in circles. I think it's circles.
-0973,4,Santa,51,"Don't ring it for me, Wichtler. I'm not a reindeer."
-0974,4,Santa,43,My hot water bottle? It's colder than I am.
-0975,4,Santa,18,"Not now, Wichtler."
-0976,4,Santa,83,The reins. Santa is holding them with both hands. His fingers are completely stiff.
-0977,4,Santa,53,"The reins stay with me. Four hundred years, Wichtler."
-0978,4,Santa,114,The sack of presents. Empty. All the presents have been delivered. There's just one gingerbread crumb left inside.
-0979,4,Wichtler,23,Empty. Until next year.
-0980,4,Wichtler,58,"Fog. Fog above, fog below, and up ahead, Polka in the fog."
-0981,4,Wichtler,68,Ringing it into thin air won't help. Polka has to hear it. Up close.
-0982,4,Wichtler,37,"Ding, ding. Polka pricks up her ears!"
-0983,4,Santa,49,She's turning her head! She's following the bell!
-0984,4,Wichtler,55,I'll just keep ringing. Downward. Somewhere down there.
-0985,4,Santa,20,"Land! Ice, but land."
-0986,4,Fips,47,There's a tower over there. With a dome on top.
-0987,4,Wichtler,54,And Polka is limping. She's missing a front horseshoe.
-0988,4,Wichtler,69,"Grumblebeard, outside in the snow. His beard is flapping like a flag."
-0989,4,Grumblebeard,76,"Hold the animal still, little one. Nobody can shoe a reindeer that wriggles."
-0990,4,Grumblebeard,39,"Go on, fly! I want to see you take off."
-0991,4,Grumblebeard,68,"Bell on the left, Fir Tree below, never the Hat. That's how it went."
-0992,4,Grumblebeard,45,The Bell upside down? Of course. It's winter.
-0993,4,Grumblebeard,92,"Every iceberg around here knows that rhyme. Bell on the left, Fir Tree below, never the Hat."
-0994,4,Grumblebeard,57,What would I do with that out here? My beard is freezing.
-0995,4,Wichtler,68,"Polka, freshly shod. She's scraping the snow with her new horseshoe."
-0996,4,Wichtler,124,Polka. She's holding one leg up. A horseshoe is missing on the front left. It must be somewhere in the snow where we landed.
-0997,4,Wichtler,68,Polka is wriggling. She's afraid of the strange elf with the hammer.
-0998,4,Wichtler,33,Good girl. We're going home soon.
-0999,4,Wichtler,39,Good girl. Does it hurt? She's limping.
-1000,4,Wichtler,87,I can't nail it on. I don't have any nails. And reindeer feet are bigger than my hands.
-1001,4,Wichtler,60,Polka flinches back. She doesn't like fire near her antlers.
-1002,4,Wichtler,48,Polka licks the icicle. Then she looks offended.
-1003,4,Wichtler,84,"With the hammer? Without someone who knows how, the only thing I'd nail is my thumb."
-1004,4,Wichtler,43,Reindeer don't drink cocoa. It's for Santa.
-1005,4,Fips,49,She's so big. And so soft. Can I ride her? Later.
-1006,4,Wichtler,32,Santa. Rosy again. He's humming.
-1007,4,Wichtler,73,"Santa. Blue with cold. He's holding the reins, but his hands are shaking."
-1008,4,Santa,57,"Thank you, Wichtler. But this is ice with a cocoa flavor."
-1009,4,Santa,90,That's sweet of you. But the cold is on the inside. Only something hot to drink will help.
-1010,4,Santa,50,"Don't ring it for me, Wichtler. Ring it for Polka."
-1011,4,Santa,95,"Polka's horseshoe! It needs someone who knows how to nail it on. I can't, not with these hands."
-1012,4,Santa,90,"""Those who give grow rich."" My grandfather always used to say that. Where did you hear it?"
-1013,4,Santa,84,Keep the Bell upon your left. I know that one! They used to sing it in the workshop.
-1014,4,Santa,68,"The Bell upside down? I never look up. I have my compass, after all."
-1015,4,Santa,54,"Thank you, Wichtler. But a lantern only warms my nose."
-1016,4,Santa,30,Ice? No thank you. Really not.
-1017,4,Wichtler,77,The lantern is burning at the front of the sleigh. Polka keeps looking at it.
-1018,4,Wichtler,68,"The front of the sleigh. There's a hook on it. For a light, I think."
-1019,4,Santa,73,"Hands off my sleigh, Wichtler. Only the driver hangs things on the front."
-1020,4,Wichtler,67,A beacon at the front of the sleigh. Now Polka can see where to go.
-1021,4,Santa,18,"Well done, driver."
-1022,4,Santa,82,"The sleigh. Red, golden, a little dented. In the back, the empty sack of presents."
-1023,4,Wichtler,48,Not in the sleigh. A light belongs at the front.
-1024,4,Wichtler,32,This is where the horseshoe was.
-1025,4,Wichtler,61,A pile of snow. The sleigh pushed it together when we landed.
-1026,4,Wichtler,37,Snow. More snow. Snow under the snow.
-1027,4,Wichtler,58,Poking around won't help. I don't even know where to look.
-1028,4,Wichtler,40,There's enough light. All I see is snow.
-1029,4,Fips,59,Dig around in the snow? I'd get soaked. Right up to my hat.
-1030,4,Fips,75,There are icicles hanging from the observatory's gutter. As clear as glass.
-1031,4,Wichtler,38,Too high. Everything here is too high.
-1032,4,Wichtler,37,One is enough. I only have two hands.
-1033,4,Wichtler,58,Snap. Got one! A candy cane is the best hook in the world.
-1034,4,Wichtler,70,"If I hit that, everything will fall down. In a thousand pieces. On me."
-1035,4,Fips,55,"Climb up there? On the ice? I'm an elf, not a squirrel."
-1036,4,Wichtler,44,Melt it off? Then it'll just drip on my hat.
-1037,4,Wichtler,56,The dome is open. The telescope is sticking out the top.
-1038,4,Wichtler,63,"A dome made of tin. There's a slit at the top, but it's closed."
-1039,4,Wichtler,66,"The icy sea. Black, with white ice floes. No idea which sea it is."
-1040,4,Wichtler,77,The fog is getting thinner above the island. A few stars are peeking through.
-1041,4,Wichtler,40,"Polka is standing very still, listening."
-1042,4,Fips,57,"When she stands that still, it would be easy to shoe her."
-1043,4,Wichtler,67,The needle is spinning in circles again. There's no more iron here.
-1044,4,Wichtler,79,"The compass needle trembles, and points to the right. Further toward the tower."
-1045,4,Wichtler,45,"The compass needle trembles, and points down!"
-1046,4,Wichtler,116,"It can't find north today, but it can find iron! That's why it pointed at the sleigh earlier. The horseshoe is here!"
-1047,4,Wichtler,43,Polka is standing still and listening. Now!
-1048,4,Grumblebeard,49,Hold her just like that. And hand me that hammer.
-1049,4,Grumblebeard,49,"Clonk, clonk. Done. Good hammer. I know this one."
-1050,4,Grumblebeard,83,I gave this to Anvil. Two hundred years ago. Give it back to him when you get home.
-1051,4,Grumblebeard,51,There. My beard is freezing. I'm going back inside.
-1052,4,Santa,11,"Ho, ho, ho."
-1053,4,Santa,23,"Take us home, Wichtler."
-1054,4,Santa,33,You steer. I'll have another sip.
-1055,4,Santa,14,Brr. Wichtler.
-1056,4,Santa,4,Yes?
-1057,4,Santa,124,Cold. I haven't been this cold since nineteen oh seven. I can't feel my hands anymore. Something hot to drink would be nice.
-1058,4,Santa,92,Without a compass? There's an observatory over there. Whoever knows the stars knows the way.
-1059,4,Santa,69,The reins? I've held them for four hundred years. I can still manage.
-1060,4,Santa,19,Ahh. That's better.
-1061,4,Santa,72,Wichtler. I can't hold the reins anymore tonight. My hands are too cold.
-1062,4,Santa,19,Here. Take us home.
-1063,4,Fips,32,You're steering the sleigh! You!
-1064,4,Wichtler,24,I'm steering the sleigh.
-1065,4,Grumblebeard,76,"The map? A summer elf drew that. In summer, the sky is the other way around."
-1066,4,Santa,118,"Where to, Wichtler? Without a compass, we'll fly in circles. And with these hands, I can't hold the reins much longer."
-1067,4,Wichtler,74,"Polka is limping. With only three horseshoes, she won't fly a single mile."
-1068,4,Wichtler,87,It's pitch dark out there. Polka won't fly into the dark. We need a light at the front.
-1069,4,Wichtler,117,"And where to? Without a compass, all we have left are the stars. I have to look at them first. Through the telescope."
-1070,4,Wichtler,68,How do you fly by the stars? I bet Grumblebeard knows. I'll ask him.
-1071,4,Grumblebeard,47,I'm coming outside. I want to see you take off.
-1072,4,Wichtler,89,The star map from the Wish Book. From the ice island to the North Pole. Square by square.
-1073,4,Wichtler,9,Take off!
-1074,4,Wichtler,100,The disc is turning! Now the Bell is upside down. And the little sun in the corner is at the bottom.
-1075,4,Wichtler,79,The path has to go all the way to the North Pole. All the way to the top right.
-1076,4,Wichtler,22,Polka stops in midair!
-1077,4,Fips,63,She shied away. She didn't want to fly over that. Over the Hat!
-1078,4,Fips,88,"Right through the Bell? Bong. We're supposed to keep it on our left, not fly through it."
-1079,4,Fips,47,The Bell was on our right. The rhyme says left.
-1080,4,Fips,86,"Where was the Bell? We never flew past it. It has to be right next to us, on the left."
-1081,4,Wichtler,59,The Fir Tree wasn't below us. We have to fly right over it.
-1082,4,Wichtler,41,"Fog, fog, and below us, the island again?"
-1083,4,Grumblebeard,42,"This sky isn't the summer sky, little one."
-1084,4,Wichtler,49,Back to the island. I have to lay the path again.
-1085,4,Grumblebeard,61,Fly! And say hello to Anvil for me. Those who give grow rich!
-1086,4,Wichtler,29,"And those who are rich, give!"
-1087,4,Wichtler,72,The Bell on our left. The Fir Tree below us. And we leave the Hat alone.
-1088,4,Fips,23,The fog is breaking up!
-1089,4,Santa,28,There! Lights! The workshop!
-1090,4,Fips,81,"There you are! Here, the lantern. I took good care of it. And it took care of me."
-1091,4,Fips,54,Somebody's sitting there! A very old elf. He's asleep.
-1092,4,Wichtler,118,An ancient elf in a rocking chair. He's asleep. His beard reaches all the way to the floor and is frozen to the chair.
-1093,4,Wichtler,78,"Grumblebeard, the star keeper. He's rocking and warming his feet by the stove."
-1094,4,Wichtler,62,"Grumblebeard, the star keeper. Awake, but frozen to his chair."
-1095,4,Grumblebeard,39,"Yes, yes. And those who are rich, give."
-1096,4,Grumblebeard,78,Who's ringing? Nobody rings around here. Nobody has for thirty years. Go away.
-1097,4,Grumblebeard,4,Mmm.
-1098,4,Grumblebeard,70,"The little bell from the big clock! I tuned that one, back in the day."
-1099,4,Grumblebeard,9,Hmm. Mmm.
-1100,4,Grumblebeard,92,A horseshoe? I would. But my beard is frozen to the chair. First it has to get warm in here.
-1101,4,Grumblebeard,47,Polka's shoe. Good. I'll come outside with you.
-1102,4,Grumblebeard,68,But hold the animal still. Nobody can shoe a reindeer that wriggles.
-1103,4,Wichtler,45,He's already outside. As fast as a young elf.
-1104,4,Grumblebeard,4,Hmm.
-1105,4,Grumblebeard,99,"The Bell upside down? Of course. It's winter. In winter, the sky stands differently than in summer."
-1106,4,Grumblebeard,56,My father taught me that one. And his father taught him.
-1107,4,Wichtler,68,Hold it under his nose? Then his beard would catch fire. Better not.
-1108,4,Grumblebeard,51,Nice and warm in here. Leave the flame where it is.
-1109,4,Grumblebeard,45,Fire! Not near my beard! Put it in the stove.
-1110,4,Grumblebeard,36,For me? No. Take it to Santa. Quick!
-1111,4,Grumblebeard,31,Cold? Put it back on the stove.
-1112,4,Grumblebeard,110,"Anvil's hammer? I gave it to him. Two hundred years ago. With a compass, so he could always find his way home."
-1113,4,Grumblebeard,75,"An icicle? For the telescope? Too pointy, little one. But it's a good idea."
-1114,4,Grumblebeard,83,"A lens made of ice! Quick, take it upstairs. Ice doesn't last long near elf breath."
-1115,4,Fips,20,Hello? Mister Beard?
-1116,4,Grumblebeard,32,Grumblebeard. And you are small.
-1117,4,Grumblebeard,64,"What would I do with that? I'm a star keeper, not a junk dealer."
-1118,4,Grumblebeard,65,Grumblebeard's rocking chair. Empty. It's still rocking a little.
-1119,4,Wichtler,48,The stove is rumbling. It smells like the forge.
-1120,4,Wichtler,63,"A small iron stove. Ice cold. There's wood inside, but no fire."
-1121,4,Wichtler,59,"Warm! Finally, warm. I could sleep here. Like Grumblebeard."
-1122,4,Wichtler,49,"Cold. There's wood in it, but nothing is burning."
-1123,4,Wichtler,72,Light someone else's stove while the owner is asleep? You don't do that.
-1124,4,Wichtler,52,A little forge fire from the lantern. It's catching!
-1125,4,Grumblebeard,38,"Fire! Real forge fire, I can smell it."
-1126,4,Grumblebeard,34,And my beard is thawing! I'm free!
-1127,4,Grumblebeard,86,"Make some cocoa, little one. The pot is hanging over there. Santa needs something hot."
-1128,4,Wichtler,82,Put it on the stove? Then the rubber would melt. Better to fill it with hot water.
-1129,4,Wichtler,64,"On the stove, the icicle would turn into a puddle. Much too hot."
-1130,4,Wichtler,34,Keep the lens away from the stove!
-1131,4,Wichtler,50,A water kettle on the stove. The water is boiling.
-1132,4,Wichtler,49,A water kettle. The water inside is frozen solid.
-1133,4,Wichtler,51,Hot water. If only I had something to pour it into.
-1134,4,Wichtler,53,Ice in the kettle. First the stove has to be burning.
-1135,4,Wichtler,41,The water in the kettle is frozen itself.
-1136,4,Wichtler,99,"In goes the hot water, and screw the cap back on. Good as new! Warmer than anything on this island."
-1137,4,Wichtler,17,It's already hot.
-1138,4,Wichtler,47,Cocoa in the water kettle? No. Back in the pot.
-1139,4,Wichtler,70,"A pot of milk. Next to it, a tin of cocoa powder. It smells wonderful."
-1140,4,Wichtler,65,A pot of milk and a tin of cocoa powder. The milk is half frozen.
-1141,4,Wichtler,39,"It's still hot. Quick, take it outside!"
-1142,4,Wichtler,87,"Heat milk with the lantern? By the time it's warm, it'll be Easter. That needs a stove."
-1143,4,Wichtler,89,"A picture of the sky. A few stars, connected with lines. Underneath it says: ""The Spoon""."
-1144,4,Wichtler,89,Fog outside. And the sleigh. Santa is shivering so hard that the whole sleigh is shaking.
-1145,4,Wichtler,97,The dome is up there. But I can't just climb into other people's domes while the owner is asleep.
-1146,4,Wichtler,26,He isn't really waking up.
-1147,4,Grumblebeard,48,Whoever wakes an elf must know how to greet him.
-1148,4,Grumblebeard,28,The evening is already over.
-1149,4,Grumblebeard,52,Christmas. I haven't celebrated that in a long time.
-1150,4,Fips,73,An old greeting. Everything old is written in the Wish Book. Have a look.
-1151,4,Wichtler,25,Those who give grow rich.
-1152,4,Grumblebeard,29,"And those who are rich, give."
-1153,4,Grumblebeard,68,That's how we used to greet each other in the workshop. Who are you?
-1154,4,Wichtler,71,Wichtler. And this is Fips. And Santa is sitting outside in the sleigh.
-1155,4,Grumblebeard,47,Santa? Here? The poor fellow is blue with cold.
-1156,4,Grumblebeard,75,And my stove is out. I haven't lit it in years. I don't have any fire left.
-1157,4,Grumblebeard,60,"And I can't get up, either. My beard is frozen to the chair."
-1158,4,Grumblebeard,17,"Well, little one?"
-1159,4,Grumblebeard,38,Hmm? I wasn't sleeping. Just thinking.
-1160,4,Grumblebeard,76,"Without a compass? Only by the stars. Through the telescope, up in the dome."
-1161,4,Grumblebeard,84,"But the lens is cracked, and the dome is stuck. I haven't looked up in thirty years."
-1162,4,Grumblebeard,47,And then there's the old rhyme. Listen closely.
-1163,4,Grumblebeard,67,"Keep the Bell upon your left, fly right above the Fir Tree's crest,"
-1164,4,Grumblebeard,61,"never pass above the Hat, and the Sleigh will bring you back."
-1165,4,Grumblebeard,111,And remember: the Sleigh constellation always stands right next to the North Pole. That's why it's called that.
-1166,4,Grumblebeard,99,"My beard is frozen to the chair. If it gets warm in here, I'm free. But I don't have any fire left."
-1167,4,Grumblebeard,112,Cocoa. The pot is hanging next to the stove. It has to be hot when it gets there. It's forty below zero outside.
-1168,4,Grumblebeard,133,"A horseshoe is missing? It's lying in the snow where you landed. Bring it here, and I'll nail it on. I used to shoe all the reindeer."
-1169,4,Wichtler,53,"The milk is half frozen. Without fire, it won't work."
-1170,4,Wichtler,55,Santa already had cocoa. His tummy can't hold any more.
-1171,4,Wichtler,49,"I already have hot cocoa. Quick, take it outside!"
-1172,4,Wichtler,86,"Milk, cocoa, stir. It has to be hot when it gets there. It's forty below zero outside."
-1173,4,Wichtler,38,Heated up again. No detours this time.
-1174,4,Fips,68,A giant telescope! And everything is closed. Like inside a nutshell.
-1175,4,Wichtler,92,A huge brass telescope. At the bottom is the eyepiece to look through. My ice lens is in it.
-1176,4,Wichtler,126,A huge brass telescope. At the bottom is the eyepiece to look through. The lens is missing. Its pieces are lying on the floor.
-1177,4,Wichtler,29,There's already one in there.
-1178,4,Wichtler,28,It fits! A lens made of ice.
-1179,4,Wichtler,68,"Quick, look! Ice doesn't last long when we breathe on it this close."
-1180,4,Wichtler,40,An icicle isn't a lens. It's too pointy.
-1181,4,Wichtler,75,The crank doesn't fit the telescope. But I bet something around here turns.
-1182,4,Wichtler,82,Shine the light into the telescope? Then I'd see the lantern instead of the stars.
-1183,4,Wichtler,43,The shaft with the crank. The dome is open.
-1184,4,Wichtler,102,A shaft with a gear. This is where you crank the dome open. There's a small square hole in the middle.
-1185,4,Wichtler,33,It stays like this. Open is good.
-1186,4,Wichtler,43,The shaft won't turn. The crank is missing.
-1187,4,Wichtler,82,It fits! Apparently music boxes and observatories are made by the same blacksmith.
-1188,4,Wichtler,34,Creak. The dome is opening! Stars!
-1189,4,Wichtler,35,Hammering won't help. Turning will.
-1190,4,Wichtler,71,The candy cane is too soft. Something made of metal has to go in there.
-1191,4,Wichtler,58,The slit is open. Cold air and stars. The fog is below us.
-1192,4,Wichtler,75,"The slit in the dome. Boarded shut. To see the stars, the dome has to open."
-1193,4,Wichtler,24,Much too high. But open.
-1194,4,Wichtler,54,Much too high. And the boards won't move even an inch.
-1195,4,Wichtler,92,The pieces of the old lens. Nobody can put those back together. Not even Marzipa with dough.
-1196,4,Wichtler,90,Look through it? There's no lens in there. Just a hole. The pieces are lying on the floor.
-1197,4,Wichtler,41,All I see are boards. The dome is closed.
-1198,4,Wichtler,86,"The lantern is reflected in the ice lens. All I see is the lantern, not a single star."
-1199,4,Fips,50,"And without the lantern, it's pretty dark up here."
-1200,4,Wichtler,88,"Stars! Hundreds of them! And there, a constellation shaped like a bell. But upside down!"
-1201,4,Wichtler,55,"A Fir Tree, a Hat, and a Sleigh. At the very top right."
-1202,4,Fips,34,Remember how the Bell is standing!
-1203,4,Knorz,53,Wichtler. You steered the sleigh. Without permission.
-1204,4,Wichtler,4,I...
-1205,4,Knorz,25,Approved. After the fact.
-1206,4,Knorz,27,And you can keep the mouse.
-1207,4,Marzipa,36,I baked star cookies! With cinnamon!
-1208,4,Anvil,37,My lucky hammer! And the runner held!
-1209,4,Wichtler,94,We're supposed to give this back to you. From Grumblebeard. He says: those who give grow rich.
-1210,4,Anvil,38,Grumblebeard is still alive? Ha ha ha!
-1211,4,Mister Frost,67,"I saw everything. And I won't forget it. It's nighttime, after all."
-1212,4,Santa,55,"Next year, Wichtler, I'll need someone to sit up front."
-1213,4,Fips,38,And in the back? Who sits in the back?
-1214,4,Santa,39,Someone who giggles when it gets bumpy.
-1215,4,Wichtler,33,Wichtler steered the sleigh home.
-1216,4,Wichtler,31,The End. Thank you for playing!
-1217,4,Fips,32,The map and the sky don't match.
-1218,4,Fips,96,"The disc is turned. Now just: the Bell on our left, right over the Fir Tree, never over the Hat."
-1219,4,Fips,110,Grumblebeard said something about summer. Turn the star disc until the Bell stands the way it does in the sky.
-1220,4,Fips,108,"The Bell on our left, right over the Fir Tree, never over the Hat. And the little sun belongs at the bottom."
-1221,4,Fips,37,Everything is ready. Into the sleigh!
-1222,4,Fips,55,Click on the sleigh. Then lay the path on the star map.
-1223,4,Fips,30,Cold cocoa is ice with flavor.
-1224,4,Fips,72,Heat it up again in the pot on the stove. And then go straight to Santa.
-1225,4,Fips,27,"Quick, before it gets cold!"
-1226,4,Fips,63,Out to Santa at the sleigh. Double-clicking the door is faster.
-1227,4,Fips,19,Polka is wriggling.
-1228,4,Fips,58,When does she always stand still? When she hears the bell!
-1229,4,Fips,31,Polka needs her horseshoe back.
-1230,4,Fips,59,Grumblebeard used to shoe reindeer. Give him the horseshoe.
-1231,4,Fips,59,Grumblebeard can shoe her. But first his beard has to thaw.
-1232,4,Fips,28,"Quick, look before it drips."
-1233,4,Fips,81,"The lantern is too bright. Give it to me, I'll wait downstairs with Grumblebeard."
-1234,4,Fips,66,Look through the telescope! And remember how the Bell is standing.
-1235,4,Fips,37,A lens made of ice! Where does it go?
-1236,4,Fips,54,"Into the telescope, up in the dome. And then be quick."
-1237,4,Fips,35,An icicle is too pointy for a lens.
-1238,4,Fips,60,Melt it a little. With something warm. The hot water bottle!
-1239,4,Fips,97,"Melt it a little. The hot water bottle is cold, but there's hot water at the kettle on the stove."
-1240,4,Fips,94,"Melt it a little. With something warm. But everything here is cold, even Grumblebeard's stove."
-1241,4,Fips,30,Polka won't fly into the dark.
-1242,4,Fips,86,"Hang the lantern on the front of the sleigh. You're the driver now, you're allowed to."
-1243,4,Fips,40,Grumblebeard doesn't have any fire left.
-1244,4,Fips,52,We brought some with us. All the way from the forge.
-1245,4,Fips,18,Santa is freezing.
-1246,4,Fips,74,It has to be hot when it gets there. The pot is hanging next to the stove.
-1247,4,Fips,53,Polka is limping. The horseshoe is lying in the snow.
-1248,4,Fips,63,Iron. What trembles near iron? The compass in the lucky hammer!
-1249,4,Fips,46,How do we find our way home without a compass?
-1250,4,Fips,36,Ask Grumblebeard about the way home.
-1251,4,Fips,43,The dome is stuck. The shaft needs a crank.
-1252,4,Fips,51,We had a crank once before. Right at the beginning.
-1253,4,Fips,85,The telescope doesn't have a lens. But there's something see-through hanging outside.
-1254,4,Fips,63,The icicles on the gutter. Too high? The candy cane has a hook.
-1255,4,Fips,38,He wants to be greeted. In an old way.
-1256,4,Fips,45,Tell him the old greeting from the Wish Book.
-1257,4,Fips,79,"At the very front of the Wish Book, there's something old written. Take a look."
-1258,4,Fips,50,Polka can't see anything. But she hears very well.
-1259,4,Fips,49,What does she love to hear most? The little bell!
-1260,4,Wichtler,40,Let's think about it for a moment first.
-1261,4,Wichtler,18,Let's think first.
-1262,4,Wichtler,80,If I melt it a little. Not too much. Round. Perfectly round. A lens made of ice!
-1263,4,Wichtler,75,The hot water bottle is a block of ice itself. Nothing will melt with that.
-1264,4,Wichtler,79,Over the flame? Then it would be a puddle right away. This needs to be gentler.
-1265,4,Wichtler,73,An icicle in the cocoa? Then the cocoa would be cold and the icicle gone.
-1266,4,Wichtler,71,Smash it? Then I'd have lots of little icicles. That won't make a lens.
-1267,4,Wichtler,156,"I'm comparing the map and the sky. On the map, the Bell is standing upright. In the sky, it's upside down. And on the map, the Sleigh is at the bottom left."
-1268,4,Wichtler,71,"The rhyme matches the star map. Bell, Fir Tree, Hat, they're all on it."
-1269,4,Wichtler,53,I can't nail it on. That needs someone who knows how.
-1270,4,Wichtler,70,The cocoa in the hot water bottle? Then Santa would taste like rubber.
-1271,4,Wichtler,85,"By the time the lantern thaws the bottle, it'll be Easter. It needs hot water inside."
-1272,4,Fips,91,I'll take it downstairs and wait with Grumblebeard. With a light. Call me when you're done.
-1273,4,Fips,27,"Ding! I'm awake, I'm awake!"
-1274,4,Fips,40,It smells good! But it's for Santa. Run!
-1275,4,Wichtler,48,Ding. I can hear myself. Polka should hear this.
-1276,4,Wichtler,44,The cocoa is barely steaming anymore. Quick!
-1277,4,Wichtler,63,Too late. The cocoa has gone cold. There's ice floating on top.
-1278,4,Wichtler,36,"Drip, drip. The ice lens has melted."
-1279,4,Santa,87,Brr. The compass is spinning like a top. The northern lights drive every compass crazy.
-1280,4,Wichtler,68,Anvil's too. The one in the hammer handle just points at the sleigh.
-1281,4,Fips,43,And the hot water bottle is a block of ice.
-1282,4,Wichtler,30,We have to go down. Somewhere.
-1283,4,Santa,44,Polka can't see anything. And neither can I.
+0037,1,Wichtler,42,Achoo! Soft and feathery. Feathers tickle.
+0038,1,Wichtler,84,A broken music box. Something is rattling inside. The hole is too small for my hand.
+0039,1,Wichtler,77,"Empty. It doesn't play anymore. Well, it doesn't have a crank anymore either."
+0040,1,Wichtler,51,I can't get my hand in. This needs smaller fingers.
+0041,1,Fips,77,There's nothing left in there. Just dust. And a button. Do you want a button?
+0042,1,Fips,36,Let me try. I can fit through there.
+0043,1,Fips,69,"I see something! A crank, and a mouse! Don't worry, it's made of tin."
+0044,1,Wichtler,41,The candy cane is too thick for the hole.
+0045,1,Wichtler,73,The duster won't go around the corner. This needs fingers. Small fingers.
+0046,1,Wichtler,89,The reject box. Everything that isn't in order. I think Knorz would like me in there too.
+0047,1,Wichtler,91,"A spinning top without a tip. A teddy bear without a growl. And on top, a broken music box."
+0048,1,Wichtler,80,Two thousand four hundred pairs of socks. Roughly. I stopped counting at eleven.
+0049,1,Wichtler,75,A sock with a hole. A sock with two holes. A sock that is nothing but hole.
+0050,1,Wichtler,14,"Dig, dig, dig."
+0051,1,Knorz,65,What's rustling over there? Wichtler! Tell me that's not a mouse!
+0052,1,Wichtler,18,Just socks. And...
+0053,1,Wichtler,60,A candy cane! Who hides a candy cane in a mountain of socks?
+0054,1,Knorz,42,Mice are against the rules. Remember that.
+0055,1,Wichtler,40,He's scared of mice. I'll remember that.
+0056,1,Wichtler,102,"In the sock mountain, the mouse would just get stuck. It needs a clear path. And somebody who screams."
+0057,1,Wichtler,67,"Sock boxes. Sorted by color, size and smell. Knorz's pride and joy."
+0058,1,Wichtler,75,It's snowing outside. Tonight the sleigh has to fly. With or without socks.
+0059,1,Knorz,51,"Socks, Wichtler. They won't walk away on their own."
+0060,1,Knorz,63,"Where are you going, Wichtler? The socks won't sort themselves."
+0061,1,Wichtler,32,"Run, little mouse. Run to Knorz."
+0062,1,Knorz,17,A mouse! A mouse!
+0063,1,Knorz,66,"Wichtler! Do something! No, don't do anything! Stay where you are!"
+0064,1,Wichtler,67,I'll stay where I am. And where I am is about to be somewhere else.
+0065,1,Fips,11,"Now, quick!"
+0066,1,Wichtler,84,"The mouse won't go. It's made of tin, and tin isn't in the mood. It needs a wind-up."
+0067,1,Knorz,61,It's still here. Somewhere. Under the cabinet. I can feel it.
+0068,1,Knorz,50,I'm keeping my eyes on the floor. The whole floor.
+0069,1,Fips,37,Then he's not keeping his eyes on us.
+0070,1,Wichtler,102,"The Stamp of Order. A star, with tiny letters around it that say ""Approved"". It's chained to the desk."
+0071,1,Knorz,42,Hands off. The stamp is property of Order.
+0072,1,Wichtler,68,Chained down. Of course. I would need my own. One exactly like this.
+0073,1,Knorz,45,Wichtler. What. Are. You. Doing. With. Dough.
+0074,1,Wichtler,78,"Press, and lift. A perfect print. Now it has to get hard before it melts away!"
+0075,1,Knorz,37,Hands off my stamp. And off my forms.
+0076,1,Wichtler,74,"The stamp is chained down, and the form won't fit under it. I need my own."
+0077,1,Wichtler,55,I already have the print. Now it has to go in the oven.
+0078,1,Wichtler,57,Knorz's drawer. Everything he won't hand out is in there.
+0079,1,Knorz,20,Hands off my drawer!
+0080,1,Wichtler,33,Only paper clips. Sorted by size.
+0081,1,Wichtler,52,"No forms in here. Just a key. The tag says ""Cellar""."
+0082,1,Fips,70,The forms must be in the cellar. Knorz keeps everything in the cellar.
+0083,1,Wichtler,70,Head Elf Knorz. He looks like he's already stamped three people today.
+0084,1,Knorz,30,Do not disturb. I am stamping.
+0085,1,Knorz,87,A blank form. That has to be stamped. By me. And I am not stamping anything. Not today.
+0086,1,Knorz,61,Santa needs help from skilled workers. You are a sock worker.
+0087,1,Knorz,25,Do. Not. Say. That. Word.
+0088,1,Knorz,91,My beard is none of your business. A hundred strokes. Every morning. None of your business.
+0089,1,Fips,20,"Hello, Mister Knorz!"
+0090,1,Knorz,33,Two sock sorters. Twice the mess.
+0091,1,Knorz,31,That doesn't belong on my desk.
+0092,1,Wichtler,108,"The time clock. Every time the big workshop clock strikes, Knorz punches his card here. Every. Single. Time."
+0093,1,Wichtler,44,I don't have a card. I'm just a sock sorter.
+0094,1,Wichtler,60,An ink pad. Red ink. Redder than Knorz when he sees a mouse.
+0095,1,Wichtler,65,"Forms. Filled out, stamped, filed away. All of them already used."
+0096,1,Wichtler,65,"""Order is half of Christmas."" And the other half? It doesn't say."
+0097,1,Wichtler,70,The door to the office. Somebody very important is coughing behind it.
+0098,1,Knorz,65,Stop! Nobody gets into the office without a pass. Nobody. At all.
+0099,1,Knorz,5,What?
+0100,1,Wichtler,40,I want to see Santa. He called for help.
+0101,1,Knorz,39,Without a pass: no. With a pass: maybe.
+0102,1,Knorz,31,A form. Stamped. With my stamp.
+0103,1,Wichtler,21,And how do I get one?
+0104,1,Knorz,10,You don't.
+0105,1,Knorz,95,"Every quarter of an hour, when the big clock strikes, I clock in to show that I am here. Order."
+0106,1,Wichtler,60,"And while you do that, you turn your back on the whole room?"
+0107,1,Knorz,48,Order doesn't need eyes in the back of its head.
+0108,1,Wichtler,23,Here. My pass. Stamped.
+0109,1,Knorz,27,Hmm. Stamped. All in order.
+0110,1,Knorz,43,"Sniff, sniff. That smells like gingerbread."
+0111,1,Wichtler,40,Your beard looks especially curly today.
+0112,1,Knorz,72,"Why, thank you. A hundred times. Every morning. You can tell, can't you?"
+0113,1,Knorz,46,"Oh, all right. Stamped is stamped. Off you go."
+0114,1,Wichtler,41,That's the new Christmas scent for forms.
+0115,1,Knorz,48,There is no new scent. I would have approved it.
+0116,1,Wichtler,11,I'm hungry.
+0117,1,Knorz,39,"There's no eating here. Here, we stamp."
+0118,1,Knorz,18,Denied. Dismissed.
+0119,1,Fips,58,We have to distract him. With something he doesn't expect.
+0120,1,Knorz,66,"With a pass. Well, there you go. But keep it quiet. He has a cold."
+0121,1,Chisel,103,"Knorz? He only turns away when the big clock strikes. Then he clocks in. Like clockwork, only grumpier."
+0122,1,Chisel,114,Marzipa is baking star cookies today. You can smell them all the way over here. But she says something is missing.
+0123,1,Chisel,36,Santa has a cold. Today of all days.
+0124,1,Rasp,108,I carve wooden horses. Horse number three hundred twelve. Only nine thousand six hundred eighty-eight to go.
+0125,1,Rasp,137,There are forms in the cellar to last until the year twenty-six hundred. Knorz plans ahead. And of course he keeps the key in his drawer.
+0126,1,Rasp,91,"Hey, listen. If you tell Marzipa something new, she'll give you anything. She loves gossip."
+0127,1,Wichtler,90,Chisel. He has been building rocking horses for as long as there have been rocking horses.
+0128,1,Wichtler,68,Rasp. She carves wooden horses and knows everything about everybody.
+0129,1,Rasp,53,Knorz up on his desk? I would have loved to see that!
+0130,1,Chisel,53,Knorz up on his desk? I would have loved to see that!
+0131,1,Rasp,57,We heard about it. But we don't have a pass. Nobody does.
+0132,1,Chisel,57,We heard about it. But we don't have a pass. Nobody does.
+0133,1,Rasp,47,What would I do with that? I have enough tools.
+0134,1,Chisel,47,What would I do with that? I have enough tools.
+0135,1,Wichtler,125,"The big workshop clock. It strikes every quarter of an hour, and then the pendulum stops for a moment, as if it had to think."
+0136,1,Wichtler,58,The hand is almost at the top. It's about to strike again.
+0137,1,Wichtler,73,"There's a little bell at the top. That makes the ""ding"" after the ""bong""."
+0138,1,Wichtler,64,"Touching it is forbidden. It doesn't say so anywhere, but it is."
+0139,1,Wichtler,55,"Hammer, files, glue. And a wooden horse without a tail."
+0140,1,Wichtler,55,Finished toys. All checked and stamped. Even the balls.
+0141,1,Wichtler,54,The trapdoor to the storage cellar. Locked. Of course.
+0142,1,Wichtler,50,Locked. Knorz has the key. Knorz has all the keys.
+0143,1,Wichtler,43,Click. It's open. But it's dark down there.
+0144,1,Marzipa,62,"Wichtler! You're just the one I need. Come here, have a taste!"
+0145,1,Wichtler,87,"Marzipa, the baker. She smells like sugar and knows everything that happened yesterday."
+0146,1,Marzipa,62,My cinnamon stick! You're a treasure. What do you want for it?
+0147,1,Wichtler,15,A little dough?
+0148,1,Marzipa,81,"Dough? To snack on? Take some. The rest stays in the bowl, in case you need more."
+0149,1,Marzipa,45,I already know that one. Old news. Old bread.
+0150,1,Marzipa,74,"No! The great Knorz! You know what? For that, I'll tell you something too."
+0151,1,Marzipa,69,He combs his beard a hundred times every morning. He counts out loud.
+0152,1,Marzipa,92,"And if someone tells him how lovely and curly it is, he forgets everything else. Everything."
+0153,1,Marzipa,78,Poor Santa. I sent him tea with honey. Knorz wouldn't let it through. The tea!
+0154,1,Marzipa,111,"Cinnamon! Of course! The last cinnamon stick is up there on the shelf, and I can't reach it. Not since October."
+0155,1,Marzipa,40,A hundred times! Every morning! Hee hee.
+0156,1,Marzipa,72,"A gingerbread stamp? What an idea! Quick, into the oven before it melts!"
+0157,1,Fips,36,"Hello, Marzipa! Can I have a cookie?"
+0158,1,Marzipa,36,When they have cinnamon. Not before.
+0159,1,Marzipa,35,"What would I do with that, sweetie?"
+0160,1,Wichtler,38,There's nothing up there now but dust.
+0161,1,Wichtler,104,A cinnamon stick is lying at the very top. So high up that even the cinnamon stick is afraid of heights.
+0162,1,Wichtler,58,Too high. I'm too short. Everything about me is too short.
+0163,1,Wichtler,56,Just fish down Marzipa's cinnamon? Without asking? Nope.
+0164,1,Wichtler,51,Got it! A candy cane is the best hook in the world.
+0165,1,Fips,40,"Climb up there? I'm small, not reckless."
+0166,1,Wichtler,103,"Anise, cardamom, cloves, nutmeg, and a jar labeled ""Cinnamon"". Empty. It only smells like cinnamon now."
+0167,1,Wichtler,63,"Flour, sugar, honey, and jars of things Marzipa calls ""secret""."
+0168,1,Wichtler,37,Gingerbread dough. Soft and fragrant.
+0169,1,Marzipa,51,Hands off my dough! I need it for the star cookies.
+0170,1,Wichtler,21,I already have dough.
+0171,1,Wichtler,38,Another lump. Marzipa did say I could.
+0172,1,Wichtler,72,Star cookies. They look a little sad. As if they were missing something.
+0173,1,Marzipa,61,"Tasting, yes. Stealing, no! Ask me, and you can have a taste."
+0174,1,Wichtler,53,The big oven. Everything in it gets hard and crunchy.
+0175,1,Wichtler,83,"Hot! Everything gets hard in here. Almost everything. Not Knorz, he's already hard."
+0176,1,Wichtler,28,In it goes. And now we wait.
+0177,1,Marzipa,80,"A gingerbread stamp! What an idea. Hard as a rock, and it smells like Christmas."
+0178,1,Marzipa,71,"Take the dough scraps with you. And this one, it's too crooked to sell."
+0179,1,Wichtler,72,Just bake some dough? Then I'd have a cookie. But I need something else.
+0180,1,Wichtler,57,"Flour everywhere. On the table, on the floor, on Marzipa."
+0181,1,Marzipa,14,"Well, sweetie?"
+0182,1,Marzipa,20,"What's up, Wichtler?"
+0183,1,Marzipa,61,"First the cinnamon stick, dear. At the very top of the shelf."
+0184,1,Marzipa,22,You already have some.
+0185,1,Marzipa,28,Help yourself from the bowl.
+0186,1,Marzipa,89,You tell me something instead! What was all that screaming from the front office earlier?
+0187,1,Marzipa,33,Knorz? He even stamps his dreams.
+0188,1,Marzipa,66,Chisel built a rocking horse with three legs. It rocks in circles.
+0189,1,Marzipa,58,Star cookies! Have a taste! My new recipe. What's missing?
+0190,1,Wichtler,9,Cinnamon!
+0191,1,Marzipa,64,More sugar is impossible. Then the stars would stick to the sky.
+0192,1,Marzipa,47,Salt! In star cookies! You're worse than Knorz.
+0193,1,Marzipa,54,"Everybody says that. I want the truth, not politeness."
+0194,1,Marzipa,71,Then have a sniff around. Something in here smells like what's missing.
+0195,1,Fips,66,It's dark down there. I'll wait up here. I'm very good at waiting.
+0196,1,Wichtler,42,Now the light comes in. And a little snow.
+0197,1,Wichtler,75,"A small window, way up high. Full of snow. That's why it's so dark in here."
+0198,1,Wichtler,16,Nice and bright.
+0199,1,Wichtler,57,Too high. And too much snow. I would need something long.
+0200,1,Wichtler,28,The window is already clear.
+0201,1,Wichtler,15,"Scrape, scrape."
+0202,1,Wichtler,62,"Light! Now I can see something. Boxes, shelves, and a lantern!"
+0203,1,Wichtler,58,"Too dark. All I see is darkness, and the darkness sees me."
+0204,1,Wichtler,50,I'm feeling around. Wood. More wood. I need light.
+0205,1,Wichtler,24,An old lantern on a box.
+0206,1,Wichtler,61,"It says ""Order"" on it. Inside: blank forms. Hundreds of them."
+0207,1,Wichtler,43,One is enough. Knorz is sure to count them.
+0208,1,Wichtler,96,"Passes, type W. Knorz has planned ahead until the year twenty-six hundred. One is enough for me."
+0209,1,Wichtler,69,"Canning jars, candle stubs, old time cards from nineteen fifty-three."
+0210,1,Wichtler,97,"Boxes labeled ""Christmas, nineteen hundred to nineteen fifty. Do not open."" I'm not opening them."
+0211,1,Santa,41,An elf! Finally! Achoo! What's your name?
+0212,1,Wichtler,9,Wichtler.
+0213,1,Santa,66,"Wichtler. Good. Listen, Wichtler, everything is going wrong today."
+0214,1,Santa,99,"First: the Wish Book is in the archive, and Hoohoo the owl is sitting on it and won't give it back."
+0215,1,Santa,86,"Second: one of the sleigh runners is broken, and Anvil, the blacksmith, can't hear me."
+0216,1,Santa,12,And third...
+0217,1,Wichtler,6,Third?
+0218,1,Santa,55,"Two is plenty for such a small elf. Go on, get started."
+0219,1,Fips,38,Two adventures. Are both of them safe?
+0220,1,Fips,59,The print is still soft. Soft dough doesn't hold its shape.
+0221,1,Fips,65,What makes dough hard? Marzipa has a thing for that. A hot thing.
+0222,1,Fips,46,Knorz has to approve the form. Show it to him.
+0223,1,Fips,82,If he starts sniffing: there's only one thing he loves more than order. His beard.
+0224,1,Fips,95,He can smell the gingerbread. We have to distract him. I bet Marzipa knows something about him.
+0225,1,Fips,27,We have a stamp and a form.
+0226,1,Fips,75,"Stamp on the form: in your inventory, first click the stamp, then the form."
+0227,1,Fips,53,We would need Knorz's stamp. Or one exactly like his.
+0228,1,Fips,141,"Press the soft dough onto his stamp. When the clock strikes and he turns away. Don't touch anything before that, or he'll keep an eye on you."
+0229,1,Fips,42,Marzipa is waiting for her cinnamon stick.
+0230,1,Fips,32,Give Marzipa the cinnamon stick.
+0231,1,Fips,34,The cinnamon stick is too high up.
+0232,1,Fips,52,Something long with a hook on it. Something striped.
+0233,1,Fips,71,Something is rattling in the broken music box. I can fit through there.
+0234,1,Fips,55,Take me from the inventory and use me on the music box.
+0235,1,Fips,37,The tin mouse has a hole for a crank.
+0236,1,Fips,54,Use the crank and the mouse together in the inventory.
+0237,1,Fips,54,Knorz is afraid of mice. You heard how he was shaking.
+0238,1,Fips,51,Let the wound-up mouse run through the door to him.
+0239,1,Fips,60,The sock mountain is huge. Who knows what's hidden in there.
+0240,1,Fips,50,Dig around in the sock mountain. Just click on it.
+0241,1,Fips,26,The key is for the cellar.
+0242,1,Fips,51,The trapdoor is in the workshop. Use the key on it.
+0243,1,Fips,52,It's dark in the cellar. The window is full of snow.
+0244,1,Fips,42,Scrape the snow away. With something long.
+0245,1,Fips,51,There's still something in the cellar that we need.
+0246,1,Fips,42,A lantern and the box of forms. Take both.
+0247,1,Fips,63,Marzipa wants an honest answer. Have a sniff at the spice rack.
+0248,1,Fips,70,One spice jar is empty. Whatever was in it is missing from the cookie.
+0249,1,Fips,58,"Knorz's drawer. When the big clock strikes, he turns away."
+0250,1,Fips,137,"Wait in front of his desk until the clock strikes. Then quick, the drawer. Don't touch anything before that, or he'll keep an eye on you."
+0251,1,Fips,54,Marzipa loves news. And we have some pretty good news.
+0252,1,Fips,84,Tell Marzipa what happened with Knorz and the mouse. The topic is in your inventory.
+0253,1,Fips,17,We have the pass!
+0254,1,Fips,52,Off to the office. The big door in the front office.
+0255,1,Wichtler,60,The sock mountain is huge. Who knows what's hidden in there.
+0256,1,Wichtler,50,Dig around in the sock mountain. Just click on it.
+0257,1,Wichtler,52,The paper roll giggled. Whoever giggles is ticklish.
+0258,1,Wichtler,117,How do you tickle someone inside a roll? With something soft and feathery. Isn't there something hanging on the wall?
+0259,1,Wichtler,52,"Click, click, click. It's whirring. It wants to run."
+0260,1,Wichtler,67,"Dough on the form? Then it gets sticky. I need a stamp, not a blob."
+0261,1,Wichtler,59,Too soft. The print would smudge. It has to get hard first.
+0262,1,Fips,19,Not again! Hee hee!
+0263,1,Wichtler,68,"The edges of the dough stamp are getting soft. Quick, into the oven!"
+0264,1,Wichtler,75,Oh no! The print has melted away. I need new dough and have to do it again.
+0265,1,Wichtler,42,These two go together. They're both socks.
+0266,1,Knorz,54,"In pairs, Wichtler. Same color, same size, same smell."
+0267,1,Wichtler,11,Same smell?
+0268,1,Knorz,71,Twenty-four hundred pairs by the noon bell. Order is half of Christmas.
+0269,1,Santa,58,"Ho, ho, achoo! This is Santa speaking. I need help. Today."
+0270,1,Santa,58,"Anyone who can do something, come to my office right away."
+0271,1,Wichtler,39,Anyone who can do something! That's me!
+0272,1,Knorz,82,"You can do socks. And without a stamped pass, nobody gets past me. Nobody. At all."
+0273,1,Wichtler,52,Then I'll just have to be somebody else. Or smarter.
+0274,2,Wichtler,77,Santa's hot water bottle. Still nice and warm. Warmer than anything out here.
+0275,2,Wichtler,86,The most beautiful tinsel at the North Pole. It sparkles so much that I have to blink.
+0276,2,Wichtler,79,The Wish Book. But pages are missing at the back. All the children from M to Z.
+0277,2,Wichtler,94,"The Wish Book. Complete. From Aaron to Zoe. A little ruffled, but Hoohoo took good care of it."
+0278,2,Wichtler,114,"A drawing of the sleigh. The runner has a lovely curve at the front. Underneath it says: ""Blueprint, do not lose!"""
+0279,2,Wichtler,49,A whole lantern! Not just half a lantern anymore.
+0280,2,Wichtler,73,A bag of salt from Marzipa. For pretzels. And for ice that won't go away.
+0281,2,Wichtler,106,Anvil's lucky hammer. Heavy. There's a little compass in the handle. The needle trembles when you move it.
+0282,2,Wichtler,54,Hot tea from Marzipa's kettle. It's steaming. For now.
+0283,2,Wichtler,30,Cold tea. Water in a bad mood.
+0284,2,Wichtler,82,"The new runner. With a curve at the front, just like in the drawing. It's shining."
+0285,2,Wichtler,99,The tinsel on the Christmas tree in the courtyard is frozen solid. And Hoohoo loves sparkly things.
+0286,2,Wichtler,117,"Hoohoo's nest up in the rafters. All sorts of things sparkle up there. Spoons, buttons, and pages from the Wish Book."
+0287,2,Santa,37,Mmm. Huh? What? Did I miss something?
+0288,2,Wichtler,35,No. Nothing at all. Definitely not.
+0289,2,Santa,29,Strange. My tummy is so cold.
+0290,2,Wichtler,60,A hot water bottle on Santa's tummy. It's steaming a little.
+0291,2,Santa,63,"That stays here. Without my hot water bottle, my tummy freezes."
+0292,2,Wichtler,39,I'll bring it back. Definitely. Almost.
+0293,2,Wichtler,81,"Santa. Scarf up to his nose, blanket up to his tummy. He yawns every ten seconds."
+0294,2,Santa,23,Mmm. Five more minutes.
+0295,2,Santa,36,A horse. Three times the same horse.
+0296,2,Wichtler,32,He's asleep. I'll be right back.
+0297,2,Santa,60,Gingerbread! A crooked one. The crooked ones taste the best.
+0298,2,Santa,70,"But I'll eat it after work. So, what is it you want from me, Wichtler?"
+0299,2,Santa,59,"Mmm, tasty. And now, just for a moment, I'll close my eyes."
+0300,2,Fips,34,He's asleep! The hot water bottle!
+0301,2,Santa,83,The Wish Book! But pages are missing. All the children from M to Z. Half the world!
+0302,2,Wichtler,33,Put it back? But I still need it.
+0303,2,Santa,68,"Is that my hot water bottle? Oh, keep it for now. I have my blanket."
+0304,2,Santa,77,"The tinsel freezes every year. And every year, Hoohoo is happy when it thaws."
+0305,2,Santa,80,Hoohoo's nest! My reading glasses are up there too. Since nineteen eighty-seven.
+0306,2,Santa,36,"What would I do with that, Wichtler?"
+0307,2,Wichtler,93,The fireplace. Three stockings are hanging on it. One has a hole. I'm sure I sorted that one.
+0308,2,Wichtler,67,The world map with tonight's route. It goes once around everything.
+0309,2,Wichtler,92,"The courtyard outside. Mister Frost is standing by the Christmas tree, looking very serious."
+0310,2,Santa,14,"Yes, Wichtler?"
+0311,2,Santa,48,"After my nap, maybe. But I only nap after I eat."
+0312,2,Santa,62,And Marzipa is only baking to sell today. No crumbs for Santa.
+0313,2,Santa,76,"The Wish Book from the archive. And a new runner from Anvil, the blacksmith."
+0314,2,Santa,55,Bring both here. Then we'll talk about the third thing.
+0315,2,Santa,113,"Hoohoo, the archive owl. She guards it. Much too well. Ask Mister Frost in the courtyard, he knows all about her."
+0316,2,Santa,80,"The Wish Book! Complete! And the runner? Without a runner, we'll fly in circles."
+0317,2,Santa,91,"A new runner! Magnificent. And the Wish Book? Without the book, I don't know who gets what."
+0318,2,Santa,24,Wichtler. You have both?
+0319,2,Wichtler,42,And I only borrowed your hot water bottle.
+0320,2,Santa,24,Keep it. You'll need it.
+0321,2,Santa,70,"Because, third: Polka, my lead reindeer, won't come out of the stable."
+0322,2,Santa,65,"Without Polka, nobody can find the way. And it will be dark soon."
+0323,2,Fips,22,A reindeer. A big one?
+0324,2,Santa,35,The biggest. And the most stubborn.
+0325,2,Fips,36,"Brr. Out here, even the air freezes."
+0326,2,Wichtler,123,"Mister Frost, the snowman. He's been standing here for as long as I can remember. He says he was here before the courtyard."
+0327,2,Mister Frost,74,"Frozen solid, yes. You'll have to thaw it. But not next to me, little one."
+0328,2,Mister Frost,75,Hoohoo's nest? It's so dark up there that not even the moon dares to go in.
+0329,2,Fips,34,"Hello, Mister Frost! Are you cold?"
+0330,2,Mister Frost,16,Always. Luckily.
+0331,2,Mister Frost,51,"I don't eat. I only have a carrot, and I need that."
+0332,2,Mister Frost,50,"A snowman can't do anything with that, little one."
+0333,2,Wichtler,63,"The Christmas tree. Without its tinsel, it looks a little bare."
+0334,2,Wichtler,85,The Christmas tree in the courtyard. The tinsel sparkles. And it's as stiff as Knorz.
+0335,2,Wichtler,26,I already have the tinsel.
+0336,2,Wichtler,52,Frozen solid. I can't get it off without tearing it.
+0337,2,Wichtler,53,Thaw the tinsel? What for? It looks nice on the tree.
+0338,2,Wichtler,83,Unless someone around here really loves sparkly things. Then it would be different.
+0339,2,Wichtler,26,Thawing it very carefully.
+0340,2,Wichtler,68,Soft and warm. Like Fips after a tickle. And it sparkles like crazy.
+0341,2,Wichtler,77,Fire near the Christmas tree? Then there won't be a Christmas tree this year.
+0342,2,Wichtler,54,That would just tear the tinsel. It has to thaw first.
+0343,2,Wichtler,31,The well. The ice is slush now.
+0344,2,Wichtler,58,A frozen well. A hammer handle is sticking out of the ice.
+0345,2,Wichtler,15,Just slush now.
+0346,2,Wichtler,68,Frozen in. The well holds on to it like Knorz holds on to his stamp.
+0347,2,Wichtler,55,Salt on top. It's crackling. The ice is getting slushy.
+0348,2,Wichtler,65,Anvil's lucky hammer! Heavy. And there's a compass in the handle?
+0349,2,Fips,63,A hammer with a compass. So you never get lost while hammering.
+0350,2,Wichtler,37,Too much ice for such a small bottle.
+0351,2,Wichtler,52,"By the time the lantern melts that, it'll be Easter."
+0352,2,Wichtler,47,The candy cane would break before the ice does.
+0353,2,Fips,55,"Climb in there? Into the ice? I'm small, not a penguin."
+0354,2,Wichtler,84,"The main house. Inside are the workshop, the bakery and the front office. And Knorz."
+0355,2,Wichtler,81,The archive tower. Everything that was ever written down is in there. And Hoohoo.
+0356,2,Mister Frost,41,"Hot! Too hot! Take that away, little one!"
+0357,2,Mister Frost,54,Oh. Who are you? Where am I? Why is there a tree here?
+0358,2,Wichtler,87,He melts when I unpack something warm next to him. And he's standing right by the tree.
+0359,2,Fips,77,Maybe he'll move away a little if we ask nicely. Once he remembers who he is.
+0360,2,Mister Frost,65,"Hush. Stay in the shade, little one. In the sun, I get forgetful."
+0361,2,Wichtler,35,How can the sun make you forgetful?
+0362,2,Mister Frost,64,"First the nose melts, then the memory. That's how it is with us."
+0363,2,Mister Frost,17,"Well, little one?"
+0364,2,Mister Frost,25,Still cold here. Luckily.
+0365,2,Mister Frost,157,"In the archive. Hoohoo has been sitting on it ever since she discovered sparkly things. Hoohoo loves anything that sparkles. More than mice, more than sleep."
+0366,2,Mister Frost,146,"The archive owl. Every time the big clock strikes, she flies a lap. Then she sits back down on the book. Like a cuckoo, only the other way around."
+0367,2,Mister Frost,143,The most beautiful tinsel at the whole North Pole is hanging on the Christmas tree. But it's frozen solid. It was cold last night. Even for me.
+0368,2,Mister Frost,95,Anvil's lucky hammer. Frozen in since the autumn festival. He cried. A blacksmith rarely cries.
+0369,2,Mister Frost,91,Warmth won't get you to it. Too much ice. You need something that eats ice from the inside.
+0370,2,Mister Frost,76,Thaw it? Next to me? All right. I'll stand in the tower's shadow. But hurry.
+0371,2,Wichtler,93,Hoohoo is playing with the tinsel in the corner. She has completely forgotten about the book.
+0372,2,Wichtler,92,"Hoohoo, the archive owl. She's sitting on the Wish Book and staring at me. Without blinking."
+0373,2,Wichtler,71,She turns her head all the way around. And back again. I can't do that.
+0374,2,Wichtler,38,She flies too fast. I can't catch her.
+0375,2,Wichtler,106,Her eyes are getting huge. But she stays sitting on the book. She wants it. Just not while I'm holding it.
+0376,2,Fips,54,She's looking at me like I'm a mouse. I'm not a mouse!
+0377,2,Wichtler,56,The Wish Book on the desk. And on the Wish Book: Hoohoo.
+0378,2,Wichtler,80,"She sees everything from up there! The moment I touch the book, she swoops down."
+0379,2,Wichtler,27,"Ouch! All right, all right!"
+0380,2,Wichtler,29,Hoohoo's new favorite corner.
+0381,2,Wichtler,63,A dusty corner. Far away from the desk. Nobody looks over here.
+0382,2,Wichtler,81,"She's watching me closely. Now she's seen the tinsel, and she knows it's a trick."
+0383,2,Wichtler,79,I'd better leave her alone for a while. And put it down when she isn't looking.
+0384,2,Wichtler,133,"She's flying in a wide curve around the corner. She saw the tinsel earlier, and she doesn't trust me. Better leave her alone for now."
+0385,2,Wichtler,56,"She saw it! She's diving into the corner. Now, the book!"
+0386,2,Wichtler,65,"Hoohoo's nest. No more Wish Book pages, but still full of spoons."
+0387,2,Wichtler,101,There's a nest up in the rafters. Too dark to see anything. But sometimes something flashes up there.
+0388,2,Wichtler,40,Much too high for me. And much too dark.
+0389,2,Fips,55,I've already been up there. Now only spoons live there.
+0390,2,Fips,65,With the lantern? But it's out. A lantern without light is a lie.
+0391,2,Fips,63,"No. No, no. It's dark up there, and the dark lives in the dark."
+0392,2,Fips,99,Into the owl's nest? While Hoohoo is sitting on the book and staring at me? Not in a million years.
+0393,2,Wichtler,66,I can't get up there. But maybe someone small could. With a light.
+0394,2,Wichtler,50,A cold lantern doesn't make the dark any brighter.
+0395,2,Wichtler,102,"Books about wishes. ""Ponies, volumes one to forty"". ""Bicycles with a bell"". ""Bicycles without a bell""."
+0396,2,Wichtler,99,"Old Wish Books. Eighteen fifty to nineteen ninety-nine. Back then, everybody wanted a wooden horse."
+0397,2,Wichtler,29,The Wish Book! Wait a moment.
+0398,2,Wichtler,75,Pages are missing. Half the world is missing. All the children from M to Z.
+0399,2,Wichtler,68,And there's a drawing tucked inside. Of the sleigh. With the runner!
+0400,2,Fips,73,Up there. In the nest. Something's sparkling up there too. And it's dark.
+0401,2,Fips,60,"Give me the lantern. With a light, I'm brave enough. Almost."
+0402,2,Fips,82,"I can see everything! Spoons, buttons, a pair of glasses, and pages! Lots of them!"
+0403,2,Fips,55,From M to Z. All of them. A little nibbled. Only the Z.
+0404,2,Wichtler,124,"Anvil, the blacksmith. Arms like tree trunks, ears full of soot. He keeps hammering, even when there's nothing on the anvil."
+0405,2,Anvil,23,What? I can't hear you!
+0406,2,Anvil,23,"Yes, it's loud in here!"
+0407,2,Anvil,28,No time! Not until my break!
+0408,2,Anvil,19,I already have tea.
+0409,2,Anvil,13,Tea! Hold on.
+0410,2,Anvil,85,"Hot. That's how it should be. Tea break. During my tea break, I listen. With my eyes."
+0411,2,Anvil,57,Cold. Cold tea is just water in a bad mood. Back to work.
+0412,2,Anvil,45,What? A picture? I have no time for pictures!
+0413,2,Anvil,66,Yes. That's what it should look like. With the curve at the front.
+0414,2,Anvil,79,"This stays here, on the wall. So I don't forget how beautiful it's going to be."
+0415,2,Anvil,22,Wait. My lucky hammer.
+0416,2,Anvil,64,Since the autumn festival. I thought I would never see it again.
+0417,2,Anvil,67,"Thank you, little one. I'll keep it ready. For something important."
+0418,2,Anvil,22,What? Thank you! What?
+0419,2,Anvil,32,It's finished. Take it to Santa.
+0420,2,Fips,20,"Hello, Mister Anvil!"
+0421,2,Anvil,29,Not so loud. I'm on my break.
+0422,2,Anvil,5,What?
+0423,2,Anvil,64,"What would I do with that? I forge things, I don't collect them."
+0424,2,Wichtler,70,The hearth is glowing. It gets so hot in here that my hat is sweating.
+0425,2,Wichtler,80,"The forge hearth. Just ashes and a few embers. Without air, nothing will happen."
+0426,2,Wichtler,22,Hot! Not with my hand.
+0427,2,Wichtler,34,Cold. Almost. The embers need air.
+0428,2,Wichtler,58,The hearth is too cold. Not even a match would catch fire.
+0429,2,Wichtler,21,It's already burning.
+0430,2,Wichtler,84,The bellows. Patched with gingerbread dough. It smells like Christmas when it blows.
+0431,2,Wichtler,63,Leather bellows. Full of little holes. More sieve than bellows.
+0432,2,Wichtler,50,Puff. The embers are glowing. That's all it takes.
+0433,2,Wichtler,102,"It only wheezes. More whistling than blowing. The air goes out through the holes, not into the hearth."
+0434,2,Wichtler,21,It's already patched.
+0435,2,Wichtler,82,"Dough is the best thing for patching. It sticks, it gets hard, and it smells good."
+0436,2,Wichtler,34,"Puff, puff! The hearth is glowing!"
+0437,2,Anvil,18,There we go. Fire.
+0438,2,Wichtler,64,"Anvil's teacup. Empty. It says ""Break"" on it in crooked letters."
+0439,2,Wichtler,54,Empty. Completely empty. No wonder he's in a bad mood.
+0440,2,Wichtler,103,The broken sleigh runner. Snapped right in the middle. As if the sleigh had eaten too much gingerbread.
+0441,2,Wichtler,48,Much too heavy. And broken. Anvil has to fix it.
+0442,2,Wichtler,99,"Hammers, tongs, files. All neatly hung up. Only the lucky hammer is missing. There's an empty hook."
+0443,2,Wichtler,140,The anvil. The blacksmith has the same name as his anvil. Or the anvil has the same name as the blacksmith. Nobody remembers who came first.
+0444,2,Anvil,25,Tea break. I'm listening.
+0445,2,Anvil,110,Broken. I can see that. But what should the new one look like? I don't forge anything without a plan. Show me.
+0446,2,Anvil,30,I have it back. Thanks to you.
+0447,2,Anvil,124,"It's stuck in the well in the courtyard. Frozen in. Since the autumn festival. Without it, I don't forge anything important."
+0448,2,Anvil,52,"But without my lucky hammer, I won't forge a runner."
+0449,2,Anvil,57,My hearth is cold. The bellows whistle out of every hole.
+0450,2,Anvil,44,Lucky hammer. Fire. Blueprint. Now we forge.
+0451,2,Anvil,59,Done. With a curve at the front. Prettier than the old one.
+0452,2,Anvil,71,And take this with you. A lucky hammer belongs wherever luck is needed.
+0453,2,Wichtler,68,Marzipa. Today she's only baking to sell. She says you can taste it.
+0454,2,Marzipa,72,My glasses! I'll fetch them later. With a ladder. And Knorz can hold it.
+0455,2,Marzipa,37,Hoohoo's nest? What's in it? Tell me!
+0456,2,Wichtler,81,"Sparkly stuff. Spoons, buttons, and Fips says there's a pair of glasses up there."
+0457,2,Wichtler,95,"Sparkly stuff. Hoohoo carries everything shiny up there. Spoons, buttons, probably glasses too."
+0458,2,Marzipa,97,"My glasses! I've been looking for them since Easter! Oh, for that you can have anything you want."
+0459,2,Wichtler,19,Salt? For the well.
+0460,2,Marzipa,53,"Salt. Finally somebody wants salt. Here, a whole bag."
+0461,2,Marzipa,74,Did it get cold? The kettle is on the stove. Take some more. And then run!
+0462,2,Marzipa,51,Why are you still standing here? It's getting cold!
+0463,2,Marzipa,55,Only for selling. But I'm sure there's a crumb for you.
+0464,2,Wichtler,92,Marzipa's tea kettle. It always sits on the stove. The tea in it is so hot that it whistles.
+0465,2,Wichtler,32,"It's still hot. Quick, to Anvil!"
+0466,2,Wichtler,77,The big oven. Full of cookies to sell today. The crooked ones go in the back.
+0467,2,Wichtler,82,"Flour, sugar, honey. And at the very bottom, a huge bag of salt. For the pretzels."
+0468,2,Wichtler,51,Trays full of star cookies. With cinnamon. Finally.
+0469,2,Wichtler,70,Anvil already has tea. Not even a blacksmith can drink more than that.
+0470,2,Wichtler,23,I already have hot tea.
+0471,2,Marzipa,84,"Tea? For Anvil? He only drinks it hot. It gets cold fast outside. Run, sweetie, run!"
+0472,2,Wichtler,30,Hot tea. No detours this time.
+0473,2,Marzipa,91,"You tell me something instead! You were in the archive, weren't you? What's new over there?"
+0474,2,Marzipa,68,Chisel fixed his rocking horse. Now it rocks straight ahead. Boring.
+0475,2,Marzipa,79,"Knorz has been standing on his desk since this morning. Because of you, I hear."
+0476,2,Marzipa,41,The kettle is on the stove. Who's it for?
+0477,2,Marzipa,56,Salt? I have some. But salt isn't free. Salt costs news.
+0478,2,Fips,33,We have everything! Off to Santa.
+0479,2,Fips,75,"The office is in the main house, the door on the far left of the courtyard."
+0480,2,Fips,18,Now we have light.
+0481,2,Fips,73,"Send me into the nest in the archive. With the lantern, I'm brave enough."
+0482,2,Fips,26,Our lantern needs a flame.
+0483,2,Fips,63,The hearth in the forge is glowing now. Hold the lantern in it.
+0484,2,Fips,15,Salt melts ice.
+0485,2,Fips,42,The well in the courtyard. Put salt on it!
+0486,2,Fips,37,Marzipa will trade anything for news.
+0487,2,Fips,62,Tell her about the owl's nest. The topic is in your inventory.
+0488,2,Fips,30,Anvil misses his lucky hammer.
+0489,2,Fips,22,Give Anvil his hammer.
+0490,2,Fips,31,"Quick, the tea is getting cold!"
+0491,2,Fips,75,"Take it to Anvil in the forge. Through the courtyard, out on the far right."
+0492,2,Fips,32,Cold tea is water in a bad mood.
+0493,2,Fips,76,Heat it up again at the kettle in the bakery. And then go straight to Anvil.
+0494,2,Fips,41,Anvil only understands what you show him.
+0495,2,Fips,47,Show him the sleigh drawing from the Wish Book.
+0496,2,Fips,83,What should the runner look like? I bet it's in the Wish Book. And Hoohoo has that.
+0497,2,Fips,23,The bellows have holes.
+0498,2,Fips,62,We still have something sticky from Marzipa. The dough scraps!
+0499,2,Fips,46,Hoohoo flies a lap when the big clock strikes.
+0500,2,Fips,75,"Stand in front of the dusty corner. When Hoohoo flies, put the tinsel down."
+0501,2,Fips,52,Mister Frost melts if we thaw something next to him.
+0502,2,Fips,44,Ask him to step into the shade for a moment.
+0503,2,Fips,27,The tinsel is frozen solid.
+0504,2,Fips,55,What's warm and fits in one hand? The hot water bottle!
+0505,2,Fips,93,Santa's hot water bottle is so nice and warm. I'm sure we could use something warm like that.
+0506,2,Fips,43,Why don't you ask him if you can borrow it?
+0507,2,Fips,53,Santa keeps yawning. He said he sleeps after he eats.
+0508,2,Fips,52,We have something to eat with us. Something crooked.
+0509,2,Fips,47,Mister Frost in the courtyard knows everything.
+0510,2,Fips,62,Ask him about the Wish Book. And then about what Hoohoo likes.
+0511,2,Fips,55,"I'm not going into the dark. With a real light, I will."
+0512,2,Fips,119,Where is there always a fire at the North Pole? In the forge. But the hearth stays cold as long as the bellows whistle.
+0513,2,Fips,46,Anvil doesn't listen. But he does take breaks.
+0514,2,Fips,65,"His teacup is empty. Marzipa has tea. Quick, before it gets cold."
+0515,2,Wichtler,61,"The hot water bottle is warm, but not hot enough for a flame."
+0516,2,Wichtler,75,Tea in the hot water bottle? Then Santa's tummy would smell like chamomile.
+0517,2,Wichtler,59,Salt in the tea? Then Anvil would never take a break again.
+0518,2,Wichtler,42,The tea is barely steaming anymore. Quick!
+0519,2,Wichtler,32,Too late. The tea has gone cold.
+0520,2,Santa,70,"The Wish Book, Wichtler. Without the book, I don't know who gets what."
+0521,2,Santa,101,"And without a runner, the sleigh flies in circles. I flew in circles once. In eighteen seventy-three."
+0522,2,Santa,56,Three children got a horse. The same horse. Three times.
+0523,2,Fips,19,How does that work?
+0524,2,Santa,73,"Don't ask. The book is in the archive, and Anvil has to forge the runner."
+0525,2,Santa,52,And I'm cold. Good thing I have my hot water bottle.
+0526,3,Wichtler,101,"Polka's little bell. It used to be on her harness, then on Knorz's clock. Now it's on the move again."
+0527,3,Wichtler,77,Moss from the north side. It smells like snow and a little bit like a cellar.
+0528,3,Wichtler,100,"Polka's little bell, wrapped in north moss. It sounds a little duller. And it smells like the north."
+0529,3,Wichtler,108,"A star projector. When you switch it on, it puts stars on the ceiling. A box with real stars inside. Almost."
+0530,3,Wichtler,72,A star projector for Nora. In the old paper. A little crumpled. Like me.
+0531,3,Wichtler,128,"Anvil's lucky hammer. There's a little compass in the handle. Anvil always wanted to know where north was, even while hammering."
+0532,3,Fips,71,North! Polka wants moss from the north side. There's moss by the rocks.
+0533,3,Wichtler,98,"""For Nora. A doll."" But Nora doesn't want a doll anymore! This was packed using the old Wish Book."
+0534,3,Wichtler,61,"""For Nora. A doll."" Nicely wrapped. Red paper, golden ribbon."
+0535,3,Wichtler,132,"Polka, the lead reindeer. She's standing at the very back of the dark stable, staring at the wall as if the wall had said something."
+0536,3,Narrator,28,Polka turns toward the wall.
+0537,3,Wichtler,52,She doesn't want to talk. She wants to be lured out.
+0538,3,Narrator,47,"Polka sniffs, takes one step closer, and stops."
+0539,3,Wichtler,86,She wants the moss. But she doesn't dare come out. She needs something she can follow.
+0540,3,Wichtler,96,Polka blinks into the light. A little less afraid. But that's still not enough to bring her out.
+0541,3,Fips,84,"Hello, Polka. I'm Fips. I'm scared of the dark too. It's brighter outside. A little."
+0542,3,Wichtler,83,The hayloft window. Fips climbed through there. With the lantern. I'm proud of him.
+0543,3,Wichtler,112,"Up in the gable there's a small window to the hayloft. It's open. Too high for me, just right for someone small."
+0544,3,Wichtler,59,Too high for me. And it's pitch dark back there in the hay.
+0545,3,Fips,43,I've already been in there. Once is enough.
+0546,3,Fips,78,I'm supposed to go in there? Into the dark stable? Through the hayloft? Alone?
+0547,3,Fips,74,"Without a light, that's not a stable. Without a light, that's a big mouth."
+0548,3,Wichtler,66,"The stable door is open. It's dark inside, and Polka isn't moving."
+0549,3,Wichtler,95,"The stable door. It's been stuck since the frost, Santa says. And there's a bolt on the inside."
+0550,3,Wichtler,37,Open. Now Polka just has to come out.
+0551,3,Wichtler,62,It's shut. There's a bolt on the inside. Who slid that across?
+0552,3,Santa,110,I did. So Polka wouldn't run away. And then I climbed out through the hayloft window. I was thinner back then.
+0553,3,Wichtler,56,The ice isn't the problem. There's a bolt on the inside.
+0554,3,Wichtler,83,By force? Then Polka would be scared half to death. She shies away from loud bangs.
+0555,3,Fips,88,Through the gap in the door? Not even I fit through there. And I fit through everything.
+0556,3,Wichtler,58,First the door has to open. Polka can't walk through wood.
+0557,3,Narrator,42,Something rustles inside. Then it's quiet.
+0558,3,Wichtler,57,She can hear it. But she can't get through a bolted door.
+0559,3,Wichtler,103,The stable lantern. It's gone out. That's why it's so dark inside. And that's why Polka won't come out.
+0560,3,Wichtler,64,That one hangs outside. Polka is inside. The light has to go in.
+0561,3,Wichtler,103,Santa. He doesn't have a cold anymore. But he's very worried. And he's buttoned his coat the wrong way.
+0562,3,Santa,99,"Polka's little bell! How did you get that away from Knorz? No, don't tell me. I don't want to know."
+0563,3,Santa,51,North moss. The best kind. Polka goes crazy for it.
+0564,3,Santa,86,"The bell and the moss together! With that, you can get any reindeer out of any stable."
+0565,3,Santa,67,"You keep the Wish Book, Wichtler. It's safer with you than with me."
+0566,3,Fips,24,"Santa, do reindeer bite?"
+0567,3,Santa,34,Only moss. And sometimes my beard.
+0568,3,Santa,58,Will that help with a stubborn reindeer? No? Then keep it.
+0569,3,Wichtler,95,The sleigh. With Anvil's new runner. It shines so brightly that the snow next to it looks gray.
+0570,3,Wichtler,58,"Without Polka, it won't fly anywhere. Not even in circles."
+0571,3,Santa,22,Polka! Polka! Nothing.
+0572,3,Santa,33,Wichtler! Good thing you're here.
+0573,3,Santa,68,Moss. But only from the north side. And bells. She follows any bell.
+0574,3,Santa,92,"She used to have one on her harness, but Knorz confiscated it for the workshop clock. Order."
+0575,3,Santa,92,"The stable is dark, the lanterns have gone out, and the door has been stuck since the frost."
+0576,3,Santa,100,And I don't fit through the hayloft window anymore. Not since a few hundred gingerbread cookies ago.
+0577,3,Santa,139,"At the North Pole? Almost everything is south, Wichtler. Almost. Anvil knows about that sort of thing. He even has a compass in his hammer."
+0578,3,Wichtler,25,The door is already open.
+0579,3,Wichtler,111,Light won't help against a bolt. It's on the inside. Somebody would have to get in who fits through everything.
+0580,3,Wichtler,110,I can shine the light up there. But I can't climb up there. That window would be just right for someone small.
+0581,3,Wichtler,17,With the lantern.
+0582,3,Fips,67,"With the lantern, it's just a stable. Without it, it's a big mouth."
+0583,3,Fips,84,The bolt is open! And she's standing in there. Huge. With antlers. She looked at me.
+0584,3,Santa,66,"Polka! The door is open, girl! Nothing. She wants to be lured out."
+0585,3,Narrator,60,"Polka lifts her head, looks around, and stays in the stable."
+0586,3,Wichtler,68,"She can hear it. But on an empty stomach, she won't follow any bell."
+0587,3,Narrator,71,"Polka lifts her head, sniffs, and trots outside. She eats as she walks."
+0588,3,Santa,27,"Polka, girl. There you are."
+0589,3,Santa,40,Wichtler. Get in. You're coming with me.
+0590,3,Wichtler,3,Me?
+0591,3,Santa,78,Anyone who can get a reindeer out of a stable can get presents down a chimney.
+0592,3,Fips,35,Fly? In the dark? With the lantern.
+0593,3,Santa,31,"Wichtler! Get in, we're flying."
+0594,3,Wichtler,105,"Polka's little bell. It hangs at the bottom of the pendulum and goes ""ding"" very softly with every swing."
+0595,3,Fips,70,Over there? To the pendulum? It swings like a giant arm. No thank you.
+0596,3,Wichtler,65,"The big workshop clock. No bell anymore. Now it only goes ""bong""."
+0597,3,Wichtler,110,"The big workshop clock. The pendulum swings back and forth, and Polka's little bell hangs at the bottom of it."
+0598,3,Wichtler,79,"When the clock strikes, the pendulum stops for a moment, as if it had to think."
+0599,3,Wichtler,58,Knorz isn't counting. Knorz is watching. Me. Very closely.
+0600,3,Wichtler,122,"Knorz. He's standing next to the clock, counting the strokes. It's closing time tonight, but Knorz never has closing time."
+0601,3,Wichtler,29,I'd better not show him that.
+0602,3,Knorz,38,We do not talk about that. Ever again.
+0603,3,Fips,30,"Good evening, Mister Head Elf!"
+0604,3,Knorz,43,Good evening. Wipe your feet. Both of them.
+0605,3,Knorz,73,The Wish Book! Returned properly? I see owl feathers. That is not proper.
+0606,3,Knorz,69,"I accept nothing without a form. And with a form, not until tomorrow."
+0607,3,Wichtler,85,The workbench. Tidied up. Chisel and Rasp have already gone home. It's Christmas Eve.
+0608,3,Wichtler,101,The shelf is empty. All the toys are in the sack. Almost all. There's still a ball with no air in it.
+0609,3,Wichtler,91,The trapdoor to the storage cellar. I was down there this morning. It feels like last year.
+0610,3,Wichtler,54,The door to the bakery. It still smells like cinnamon.
+0611,3,Wichtler,132,"Closed. Marzipa is done for the day. On Christmas Eve she only bakes for herself, she says. And for Knorz. But she doesn't say that."
+0612,3,Wichtler,24,I already have the bell.
+0613,3,Knorz,23,Hands. Off. The. Clock.
+0614,3,Knorz,32,I am counting. Your fingers too.
+0615,3,Wichtler,93,"As long as he's looking over here, it won't work. I'll wait until he looks back at the clock."
+0616,3,Wichtler,45,Whoa! The pendulum nearly knocked my hat off.
+0617,3,Knorz,83,The bell belongs to the clock. The clock belongs to Order. And Order belongs to me.
+0618,3,Knorz,46,"Again! From now on, I'm keeping an eye on you."
+0619,3,Narrator,40,"For a moment, the pendulum stands still."
+0620,3,Wichtler,10,Now! Ding.
+0621,3,Fips,37,Knorz didn't notice a thing. Not yet.
+0622,3,Knorz,23,Wichtler. At this hour?
+0623,3,Knorz,26,What is it? I am counting.
+0624,3,Knorz,106,"The strokes. Every quarter of an hour: bong, bong, ding. If one is missing, I notice. I notice everything."
+0625,3,Knorz,67,Reindeer. No order in their antlers. Tell Santa to fill out a form.
+0626,3,Wichtler,73,"Thick, dark moss in the shadow. On the north side. The compass showed me."
+0627,3,Wichtler,55,"Thick, dark moss, way at the back in the rock's shadow."
+0628,3,Wichtler,41,Enough moss for a reindeer. Even for two.
+0629,3,Wichtler,101,"Moss. But is it north moss? Without knowing where north is, I can only guess. And Polka would notice."
+0630,3,Wichtler,75,"North is over there. And that's where the thickest moss is, too. Of course."
+0631,3,Wichtler,33,Moss on the side of the big rock.
+0632,3,Wichtler,72,"East side. Almost north. But almost isn't north, and Polka would notice."
+0633,3,Wichtler,81,"Moss. But which side is north? Every side looks the same here. White, gray, cold."
+0634,3,Wichtler,53,Light green moss on the sunny side of the small rock.
+0635,3,Wichtler,58,South side. Polka only wants north moss. She would notice.
+0636,3,Wichtler,71,"Nice moss. But is this the north side? Without a compass, I can't tell."
+0637,3,Wichtler,107,A bright star that stands perfectly still. All the others slowly turn around it. I wonder if it has a name.
+0638,3,Wichtler,103,"The northern lights. Green and waving, like a curtain in the sky. They're shining extra bright tonight."
+0639,3,Wichtler,60,A big rock with a snow hat. It looks like Knorz from behind.
+0640,3,Wichtler,83,A small rock. The sun warmed it all day today. Now it's as cold as everything else.
+0641,3,Wichtler,55,A wide rock. Its shadow at the back is completely blue.
+0642,3,Wichtler,108,Clonk. The rock doesn't even have a scratch. I'm sure Anvil didn't give me the hammer for knocking on rocks.
+0643,3,Wichtler,95,The needle still points to the rock on the far right. Into the shadow. North stays where it is.
+0644,3,Wichtler,99,"The needle trembles, turns, and points over there. To the rock on the far right. To the shady side."
+0645,3,Fips,75,There's moss growing there too! Dark moss. That looks very much like north.
+0646,3,Narrator,127,"Takeoff! Below them, the lights of the workshop. Above them, the northern lights. And up ahead, Polka's little bell is ringing."
+0647,3,Fips,70,That's high. Very high. I'm closing my eyes. Tell me when we're there.
+0648,3,Santa,43,"First house, right up ahead. Hold on tight!"
+0649,3,Santa,28,Oof. It was wider last year.
+0650,3,Wichtler,20,Or you were thinner.
+0651,3,Santa,13,It was wider.
+0652,3,Santa,101,I already lowered the present down on a string. Right under the tree. Four hundred years of practice.
+0653,3,Santa,67,Now I just have to follow it. I'll try again. With a running start.
+0654,3,Fips,52,A running start into a chimney? That won't end well.
+0655,3,Wichtler,96,Santa. He's measuring the chimney with his eyes. And then his tummy. And then the chimney again.
+0656,3,Fips,25,Can I go down? I'm small!
+0657,3,Santa,60,"Stop, stop! An elf alone in a chimney? Never. That's my job."
+0658,3,Santa,37,I'm already warm. From getting stuck.
+0659,3,Santa,50,"In a moment, Wichtler. I'm taking a running start."
+0660,3,Wichtler,57,"The chimney. For Santa, it's tight. For me, it's a slide."
+0661,3,Santa,50,Not Fips either! Nobody goes down there except me.
+0662,3,Wichtler,86,"It's dark down there. And at the very bottom, something big is lying there, breathing."
+0663,3,Wichtler,102,Polka is standing very calmly on the ridge of the roof. She isn't afraid of heights. Only of the dark.
+0664,3,Wichtler,31,She has already eaten the moss.
+0665,3,Wichtler,77,The sleigh is standing on the ridge of the roof. Pretty crooked. Pretty high.
+0666,3,Wichtler,83,Santa's sack. Almost as big as I am. It's bigger on the inside than on the outside.
+0667,3,Santa,80,The sack stays with me. It goes down with me. In a moment. With a running start.
+0668,3,Wichtler,71,The moon. It's watching. It watches every year and never says anything.
+0669,3,Wichtler,98,"So many rooftops. So many chimneys. And in every house, someone is sleeping who is waiting for us."
+0670,3,Santa,23,I'll fit. I always fit.
+0671,3,Santa,110,"An elf alone in a chimney? Never. I won't let you out of my sight for a second. Unless Polka calls, of course."
+0672,3,Santa,41,I always fit. For four hundred years now.
+0673,3,Santa,65,It's on the tag. I can never remember names. Only wishes. Mostly.
+0674,3,Wichtler,5,Ding.
+0675,3,Santa,97,"Polka? Oh, it's just you. For a moment I thought Polka was calling. For Polka, I drop everything."
+0676,3,Santa,47,"Oh, it's you, Wichtler. I've got my eye on you."
+0677,3,Santa,47,"Polka? What is it, girl? Did you see something?"
+0678,3,Wichtler,42,"Now, Fips! And I'll take the sack with me."
+0679,3,Fips,48,Sliding! I love slides. Not so much in the dark.
+0680,3,Narrator,75,A big dog is lying in front of the fireplace. He lifts his head and growls.
+0681,3,Fips,33,A dog. A big one. A very big one.
+0682,3,Wichtler,40,Easy now. We're just the chimney sweeps.
+0683,3,Wichtler,55,He's snoring. Dogs that snore don't bite. Fips says so.
+0684,3,Wichtler,111,"A big dog. He's lying right in front of the fireplace and won't take his eyes off me. His collar says ""Buster""."
+0685,3,Wichtler,33,I'm definitely not waking him up.
+0686,3,Wichtler,65,The crank isn't for the dog. It's for something that makes music.
+0687,3,Wichtler,35,He's snoring. One ear is twitching.
+0688,3,Fips,62,Shh. He's dreaming. About sausages. Definitely not about Fips.
+0689,3,Fips,43,Me? Over to him? I'm exactly sausage-sized!
+0690,3,Wichtler,36,Better not. He's sleeping so nicely.
+0691,3,Wichtler,64,It's playing. Softly. The dog is snoring in time with the music.
+0692,3,Wichtler,67,"A music box. Just like ours, only not broken. The crank is missing."
+0693,3,Wichtler,19,It's still playing.
+0694,3,Wichtler,66,"Without a crank, it won't play. There's a little hole in the side."
+0695,3,Wichtler,87,Santa's sack. I brought it down with me. It's bigger on the inside than on the outside.
+0696,3,Wichtler,80,The doll only goes in the sack once I have its paper. And something new to wrap.
+0697,3,Wichtler,95,"I see presents. Hundreds of them. Without knowing which one, I'll never find anything in there."
+0698,3,Wichtler,77,"The tag says ""For Nora"". ""A doll."" Santa lowered that one down on the string."
+0699,3,Wichtler,45,That stays there now. Until tomorrow morning.
+0700,3,Fips,57,The Wish Book says what's right. The pages from the nest!
+0701,3,Wichtler,93,"The Christmas tree. The lights are blinking. Red, yellow, blue, green. And back to the start."
+0702,3,Wichtler,51,"Unwrapped? That's not a present, that's a delivery."
+0703,3,Wichtler,75,There. Under the tree. Tomorrow morning there will be stars on the ceiling.
+0704,3,Fips,77,Now let's get out of here. Before the dog dreams about sausages and wakes up.
+0705,3,Wichtler,39,Back? Nora doesn't want a doll anymore.
+0706,3,Wichtler,29,But I only just picked it up.
+0707,3,Wichtler,80,A heavy red curtain next to the balcony door. An elf fits behind it. And a Fips.
+0708,3,Wichtler,49,This is where I hid. Now I don't have to anymore.
+0709,3,Wichtler,45,A good place to hide. In case somebody comes.
+0710,3,Wichtler,80,The balcony door is open. Outside is the night. And somewhere up there is Polka.
+0711,3,Wichtler,76,The balcony door. Covered in frost flowers. Outside there's a small balcony.
+0712,3,Wichtler,46,It's frozen shut. No amount of rattling helps.
+0713,3,Wichtler,52,The present first. Otherwise it was all for nothing.
+0714,3,Wichtler,18,It's already open.
+0715,3,Narrator,60,The hot water bottle against the glass. The ice is cracking.
+0716,3,Wichtler,93,Open! But it won't stay that way for long. It's colder outside than in Mister Frost's shadow.
+0717,3,Wichtler,43,The lantern is too small for that much ice.
+0718,3,Wichtler,87,The hammer against the glass? Then the whole house would wake up. And the dog for sure.
+0719,3,Wichtler,80,There's a real fire burning in the fireplace now. We can't get back up that way.
+0720,3,Wichtler,76,The fireplace. That's where we slid down. There are still some embers in it.
+0721,3,Fips,27,Hot! Somebody lit the fire!
+0722,3,Wichtler,63,We can't get back up that way. There has to be another way out.
+0723,3,Wichtler,58,Back up already? The present first. That's why we're here.
+0724,3,Wichtler,93,"The stairs going up. At the top, a door is open a crack. That must be where Nora is sleeping."
+0725,3,Wichtler,63,Upstairs? Whoever is upstairs should be asleep. And not see us.
+0726,3,Wichtler,13,"Nope. No, no."
+0727,3,Fips,43,He won't let us past. Not while he's awake.
+0728,3,Narrator,63,Soft music. The dog lays his head on his paws and falls asleep.
+0729,3,Fips,50,He's snoring. Dogs that snore don't bite. I think.
+0730,3,Wichtler,48,"The music stopped! Quick, back to the fireplace!"
+0731,3,Wichtler,63,I took the crank back. It belongs to us. We're only lending it.
+0732,3,Fips,12,Hide! Quick!
+0733,3,Narrator,23,A door creaks upstairs.
+0734,3,Nora,23,Mom? Is somebody there?
+0735,3,Fips,11,Hide! Hide!
+0736,3,Narrator,24,Footsteps on the stairs!
+0737,3,Fips,29,"Back to the fireplace, quick!"
+0738,3,Nora,26,"Mom? Buster, was that you?"
+0739,3,Nora,25,But I heard little bells.
+0740,3,Wichtler,51,Phew. That was close. Next time I'll hide properly.
+0741,3,Wichtler,19,Shh. Be very quiet.
+0742,3,Nora,33,The fire is almost out. I'm cold.
+0743,3,Narrator,64,"She puts a log on the embers. It crackles, then it catches fire."
+0744,3,Wichtler,5,Phew.
+0745,3,Fips,91,"The dog is sleeping by the fire now. As warm as it is there, he won't wake up anytime soon."
+0746,3,Wichtler,119,"Here, on the pages from the owl's nest: ""Doll"", crossed out, and underneath, in scribbly handwriting, ""Star projector""."
+0747,3,Wichtler,113,"The Wish Book. Complete, from Aaron to Zoe, a little nibbled. But who lives in this house? It must say somewhere."
+0748,3,Wichtler,105,"N. Nora. Here, on the pages from the owl's nest. ""Doll"", crossed out. And underneath, something scribbly."
+0749,3,Wichtler,81,A box with star something? Much too scribbly. If only I knew what she wished for.
+0750,3,Wichtler,86,A box with real stars inside! These pages weren't there when the presents were packed!
+0751,3,Fips,64,I bet there's one in the sack. Everything is always in the sack.
+0752,3,Fips,74,That's all we need. Otherwise Santa will notice that something is missing.
+0753,3,Wichtler,98,"A whole sack full of presents. Without knowing what I'm looking for, I'll be digging until Easter."
+0754,3,Fips,57,"A rocking horse, a spinning top, socks. Of course, socks."
+0755,3,Fips,63,Here's one! It puts stars on the ceiling when you switch it on.
+0756,3,Wichtler,60,Very carefully peel off the old paper. Don't tear it. There.
+0757,3,Wichtler,71,And wrap it up again. Almost like new. Just a little crumpled. Like me.
+0758,3,Fips,73,And the doll goes in the sack. Maybe somebody will wish for it next year.
+0759,3,Fips,33,Dark. Good thing we have a light.
+0760,3,Wichtler,69,A note held by a magnet. A child's handwriting. But too dark to read.
+0761,3,Wichtler,63,A fridge. It hums like Anvil when he's hammering. Only quieter.
+0762,3,Wichtler,57,I'm not opening that. Other people's fridges are private.
+0763,3,Wichtler,67,A plate of cookies and a glass of milk. For Santa. Like every year.
+0764,3,Fips,27,Nobody would miss just one.
+0765,3,Wichtler,26,"Those are for Santa, Fips."
+0766,3,Fips,39,He doesn't fit down the chimney anyway.
+0767,3,Wichtler,99,A stove. Cold. Somebody baked cookies here today. It still smells like cinnamon. Like at Marzipa's.
+0768,3,Wichtler,75,"The moon outside. And on the roof across the street, the snow is sparkling."
+0769,3,Wichtler,17,A box with stars?
+0770,3,Fips,49,No more dolls? But there's a doll under the tree!
+0771,3,Wichtler,42,"""Dear Santa, I don't want a doll anymore."""
+0772,3,Wichtler,50,"""I want a box with real stars inside. Love, Nora."""
+0773,3,Wichtler,40,Let's get out of here. Over the balcony.
+0774,3,Narrator,65,Wichtler climbs onto the railing. A little bell rings from above.
+0775,3,Narrator,66,"Polka lowers the sleigh, and Santa pulls Wichtler and Fips aboard."
+0776,3,Santa,49,Where were you? And why does it smell like smoke?
+0777,3,Wichtler,20,I swapped a present.
+0778,3,Santa,23,You were right. A doll.
+0779,3,Santa,62,I would have mixed that up. I really would have mixed that up.
+0780,3,Fips,46,"And we didn't touch the cookies. Well, hardly."
+0781,3,Santa,77,"Ho ho! Then onward, you two. Just a few million more chimneys before morning."
+0782,3,Fips,40,Let's get out of here! Over the balcony.
+0783,3,Fips,42,The balcony door is open. Just go through.
+0784,3,Fips,25,The fireplace is too hot.
+0785,3,Fips,61,The balcony door is frozen shut. What do we have that's warm?
+0786,3,Fips,35,Now it just has to go in its place.
+0787,3,Fips,23,Under the tree with it!
+0788,3,Fips,47,"Unwrapped, it's not a present. It's a delivery."
+0789,3,Fips,81,The paper from the doll! Peel it off carefully and wrap the star projector in it.
+0790,3,Fips,47,A star projector. Where do we get one of those?
+0791,3,Fips,64,From Santa's sack! It's next to the fireplace. I'll look inside.
+0792,3,Fips,45,Children hang their wish lists on the fridge.
+0793,3,Fips,71,"In the kitchen, through the door by the dog. Too dark? We have a light."
+0794,3,Fips,33,There's something under the tree.
+0795,3,Fips,57,Take a look at the present. Who is it for? What's inside?
+0796,3,Fips,50,The present under the tree doesn't match the note.
+0797,3,Fips,70,The Wish Book says what's right. The pages from the nest. Have a look.
+0798,3,Fips,18,Somebody's coming!
+0799,3,Fips,41,"Behind the curtain, and stay quiet. Wait."
+0800,3,Fips,37,He's snoring. Now sneak past quietly.
+0801,3,Fips,53,"Quick, while the music box is playing. Into the room!"
+0802,3,Fips,30,The dog isn't asleep. Not yet.
+0803,3,Fips,91,The music box next to the fireplace isn't broken. It's only missing something that we have.
+0804,3,Fips,27,Santa won't let us go down.
+0805,3,Fips,93,"He only turns around for one thing: Polka. Ring her bell next to her, as if she were calling."
+0806,3,Fips,47,Polka sniffs the moss and listens for the bell.
+0807,3,Fips,21,Now take it to Polka!
+0808,3,Fips,45,Both together. Wrap the moss around the bell.
+0809,3,Fips,43,The door is stuck. There's a window up top.
+0810,3,Fips,70,I can fit through there. But not without a light. Give me the lantern.
+0811,3,Fips,41,Knorz is watching very closely right now.
+0812,3,Fips,78,First wait until Knorz looks back at the clock. Then wait for the next stroke.
+0813,3,Fips,108,Polka's bell hangs on the pendulum of the workshop clock. The pendulum swings too fast. Almost all the time.
+0814,3,Fips,88,"When the clock strikes, the pendulum stops for a moment. Grab it right then, not before!"
+0815,3,Fips,68,Polka wants moss from the north side. How do we know where north is?
+0816,3,Fips,95,"Anvil always wanted to know too, while hammering. Take a look at the lucky hammer by the rocks."
+0817,3,Fips,40,"Polka wants moss, but not just any moss."
+0818,3,Fips,80,"The north side. The compass showed us: the rock on the far right, in the shadow."
+0819,3,Wichtler,90,Wrap the moss around the bell. There. Now it sounds like a bell and smells like the north.
+0820,3,Wichtler,99,"The bell and the hammer? Then it wouldn't go ding, it would go clonk. Polka shies away from clonks."
+0821,3,Wichtler,68,That's exactly what the book says. Now it just needs to look pretty.
+0822,3,Wichtler,43,Ding. And it smells nice. That's for Polka.
+0823,3,Wichtler,52,Ding. Polka's little bell. It sounds like adventure.
+0824,3,Knorz,67,"Bong. Bong. Wait. Why does my clock go ""bong"" and not ""bong, ding""?"
+0825,3,Knorz,9,Wichtler!
+0826,3,Wichtler,17,I'm already gone!
+0827,3,Santa,13,Polka! Polka!
+0828,3,Santa,54,Since this morning. She won't come out. She won't eat.
+0829,3,Wichtler,24,So what does Polka like?
+0830,4,Wichtler,156,"Anvil's lucky hammer. The compass needle in the handle spins in circles. Only near iron does it stubbornly point one way. Earlier, it pointed at the sleigh."
+0831,4,Wichtler,86,The lantern with the fire from Anvil's forge. It's still burning. Forge fire is tough.
+0832,4,Wichtler,72,The little bell from the big clock. Polka can hear it through any storm.
+0833,4,Wichtler,96,"Santa's hot water bottle. After the flight, it's as hard as a rock. There's ice rattling inside."
+0834,4,Wichtler,96,Freshly filled with hot water from Grumblebeard's kettle. The warmest thing on the whole island.
+0835,4,Wichtler,34,Hot cocoa. It's steaming. For now.
+0836,4,Wichtler,48,Cold cocoa. There's an ice floe floating on top.
+0837,4,Wichtler,79,"The sleigh's reins. For four hundred years, only Santa has held them. Now I do."
+0838,4,Wichtler,46,"Polka's horseshoe. Four nail holes, all empty."
+0839,4,Wichtler,57,An icicle from the gutter. As clear as glass. But pointy.
+0840,4,Wichtler,89,"A lens made of ice. Round and clear. When I look through it, everything is big. Fips too."
+0841,4,Wichtler,123,"""Those who give grow rich."" That's written in tiny letters at the front of the Wish Book. Fips thinks it's an old greeting."
+0842,4,Wichtler,223,"Grumblebeard's rhyme: ""Keep the Bell upon your left, fly right above the Fir Tree's crest, never pass above the Hat, and the Sleigh will bring you back."" And: the Sleigh constellation is always right next to the North Pole."
+0843,4,Wichtler,136,"Bell, Fir Tree, Hat, Sleigh. In the sky, the Bell is upside down. And the Sleigh is at the very top right, right next to the North Pole."
+0844,4,Wichtler,112,"There's something written on the inside cover, very small: ""Those who give grow rich."" That's not a wish at all."
+0845,4,Fips,40,That sounds like a greeting. An old one.
+0846,4,Wichtler,78,And there's a star map stuck in the back. With a disc on it that you can turn.
+0847,4,Wichtler,56,"The old greeting at the front, the star map at the back."
+0848,4,Wichtler,110,"Polka, the lead reindeer. She's flying, but she can't see anything. She keeps turning her head back and forth."
+0849,4,Wichtler,66,Polka! Over here! She can't hear me. I'm too quiet. And too small.
+0850,4,Wichtler,57,The fog swallows the light. All I can see is my own nose.
+0851,4,Fips,48,Climb out? Up here? Over to Polka? No thank you.
+0852,4,Wichtler,81,Santa. He's shivering so hard that the whole sleigh is shaking. His nose is blue.
+0853,4,Santa,66,"Hold on tight, Wichtler. And don't ask where we are. I don't know."
+0854,4,Santa,54,Brr. Polka is flying in circles. I think it's circles.
+0855,4,Santa,50,"Don't ring it for me, Wichtler. Ring it for Polka."
+0856,4,Santa,43,My hot water bottle? It's colder than I am.
+0857,4,Santa,18,"Not now, Wichtler."
+0858,4,Wichtler,83,The reins. Santa is holding them with both hands. His fingers are completely stiff.
+0859,4,Santa,53,"The reins stay with me. Four hundred years, Wichtler."
+0860,4,Wichtler,114,The sack of presents. Empty. All the presents have been delivered. There's just one gingerbread crumb left inside.
+0861,4,Wichtler,23,Empty. Until next year.
+0862,4,Wichtler,58,"Fog. Fog above, fog below, and up ahead, Polka in the fog."
+0863,4,Wichtler,68,Ringing it into thin air won't help. Polka has to hear it. Up close.
+0864,4,Wichtler,37,"Ding, ding. Polka pricks up her ears!"
+0865,4,Santa,49,She's turning her head! She's following the bell!
+0866,4,Wichtler,55,I'll just keep ringing. Downward. Somewhere down there.
+0867,4,Santa,20,"Land! Ice, but land."
+0868,4,Fips,47,There's a tower over there. With a dome on top.
+0869,4,Wichtler,54,And Polka is limping. She's missing a front horseshoe.
+0870,4,Wichtler,69,"Grumblebeard, outside in the snow. His beard is flapping like a flag."
+0871,4,Grumblebeard,76,"Hold the animal still, little one. Nobody can shoe a reindeer that wriggles."
+0872,4,Grumblebeard,39,"Go on, fly! I want to see you take off."
+0873,4,Grumblebeard,68,"Bell on the left, Fir Tree below, never the Hat. That's how it went."
+0874,4,Grumblebeard,45,The Bell upside down? Of course. It's winter.
+0875,4,Grumblebeard,56,My father taught me that one. And his father taught him.
+0876,4,Grumblebeard,57,What would I do with that out here? My beard is freezing.
+0877,4,Wichtler,68,"Polka, freshly shod. She's scraping the snow with her new horseshoe."
+0878,4,Wichtler,124,Polka. She's holding one leg up. A horseshoe is missing on the front left. It must be somewhere in the snow where we landed.
+0879,4,Wichtler,68,Polka is wriggling. She's afraid of the strange elf with the hammer.
+0880,4,Wichtler,33,Good girl. We're going home soon.
+0881,4,Wichtler,39,Good girl. Does it hurt? She's limping.
+0882,4,Wichtler,53,I can't nail it on. That needs someone who knows how.
+0883,4,Wichtler,60,Polka flinches back. She doesn't like fire near her antlers.
+0884,4,Wichtler,84,"With the hammer? Without someone who knows how, the only thing I'd nail is my thumb."
+0885,4,Fips,49,She's so big. And so soft. Can I ride her? Later.
+0886,4,Wichtler,32,Santa. Rosy again. He's humming.
+0887,4,Wichtler,73,"Santa. Blue with cold. He's holding the reins, but his hands are shaking."
+0888,4,Santa,57,"Thank you, Wichtler. But this is ice with a cocoa flavor."
+0889,4,Santa,90,That's sweet of you. But the cold is on the inside. Only something hot to drink will help.
+0890,4,Santa,95,"Polka's horseshoe! It needs someone who knows how to nail it on. I can't, not with these hands."
+0891,4,Santa,90,"""Those who give grow rich."" My grandfather always used to say that. Where did you hear it?"
+0892,4,Santa,30,Ice? No thank you. Really not.
+0893,4,Wichtler,77,The lantern is burning at the front of the sleigh. Polka keeps looking at it.
+0894,4,Wichtler,68,"The front of the sleigh. There's a hook on it. For a light, I think."
+0895,4,Santa,73,"Hands off my sleigh, Wichtler. Only the driver hangs things on the front."
+0896,4,Wichtler,67,A beacon at the front of the sleigh. Now Polka can see where to go.
+0897,4,Santa,18,"Well done, driver."
+0898,4,Wichtler,82,"The sleigh. Red, golden, a little dented. In the back, the empty sack of presents."
+0899,4,Wichtler,48,Not in the sleigh. A light belongs at the front.
+0900,4,Wichtler,32,This is where the horseshoe was.
+0901,4,Wichtler,61,A pile of snow. The sleigh pushed it together when we landed.
+0902,4,Wichtler,37,Snow. More snow. Snow under the snow.
+0903,4,Wichtler,75,There are icicles hanging from the observatory's gutter. As clear as glass.
+0904,4,Wichtler,38,Too high. Everything here is too high.
+0905,4,Wichtler,37,One is enough. I only have two hands.
+0906,4,Fips,55,"Climb up there? On the ice? I'm an elf, not a squirrel."
+0907,4,Wichtler,56,The dome is open. The telescope is sticking out the top.
+0908,4,Wichtler,63,"A dome made of tin. There's a slit at the top, but it's closed."
+0909,4,Wichtler,66,"The icy sea. Black, with white ice floes. No idea which sea it is."
+0910,4,Wichtler,77,The fog is getting thinner above the island. A few stars are peeking through.
+0911,4,Wichtler,40,"Polka is standing very still, listening."
+0912,4,Fips,57,"When she stands that still, it would be easy to shoe her."
+0913,4,Wichtler,67,The needle is spinning in circles again. There's no more iron here.
+0914,4,Wichtler,79,"The compass needle trembles, and points to the right. Further toward the tower."
+0915,4,Wichtler,45,"The compass needle trembles, and points down!"
+0916,4,Wichtler,116,"It can't find north today, but it can find iron! That's why it pointed at the sleigh earlier. The horseshoe is here!"
+0917,4,Wichtler,43,Polka is standing still and listening. Now!
+0918,4,Grumblebeard,49,Hold her just like that. And hand me that hammer.
+0919,4,Grumblebeard,49,"Clonk, clonk. Done. Good hammer. I know this one."
+0920,4,Grumblebeard,83,I gave this to Anvil. Two hundred years ago. Give it back to him when you get home.
+0921,4,Grumblebeard,51,There. My beard is freezing. I'm going back inside.
+0922,4,Santa,11,"Ho, ho, ho."
+0923,4,Santa,23,"Take us home, Wichtler."
+0924,4,Santa,33,You steer. I'll have another sip.
+0925,4,Santa,14,Brr. Wichtler.
+0926,4,Santa,124,Cold. I haven't been this cold since nineteen oh seven. I can't feel my hands anymore. Something hot to drink would be nice.
+0927,4,Santa,92,Without a compass? There's an observatory over there. Whoever knows the stars knows the way.
+0928,4,Santa,69,The reins? I've held them for four hundred years. I can still manage.
+0929,4,Santa,19,Ahh. That's better.
+0930,4,Santa,72,Wichtler. I can't hold the reins anymore tonight. My hands are too cold.
+0931,4,Santa,19,Here. Take us home.
+0932,4,Fips,32,You're steering the sleigh! You!
+0933,4,Wichtler,24,I'm steering the sleigh.
+0934,4,Grumblebeard,76,"The map? A summer elf drew that. In summer, the sky is the other way around."
+0935,4,Santa,118,"Where to, Wichtler? Without a compass, we'll fly in circles. And with these hands, I can't hold the reins much longer."
+0936,4,Wichtler,74,"Polka is limping. With only three horseshoes, she won't fly a single mile."
+0937,4,Wichtler,87,It's pitch dark out there. Polka won't fly into the dark. We need a light at the front.
+0938,4,Wichtler,117,"And where to? Without a compass, all we have left are the stars. I have to look at them first. Through the telescope."
+0939,4,Wichtler,68,How do you fly by the stars? I bet Grumblebeard knows. I'll ask him.
+0940,4,Grumblebeard,47,I'm coming outside. I want to see you take off.
+0941,4,Wichtler,89,The star map from the Wish Book. From the ice island to the North Pole. Square by square.
+0942,4,Wichtler,100,The disc is turning! Now the Bell is upside down. And the little sun in the corner is at the bottom.
+0943,4,Wichtler,79,The path has to go all the way to the North Pole. All the way to the top right.
+0944,4,Wichtler,22,Polka stops in midair!
+0945,4,Fips,63,She shied away. She didn't want to fly over that. Over the Hat!
+0946,4,Fips,88,"Right through the Bell? Bong. We're supposed to keep it on our left, not fly through it."
+0947,4,Fips,47,The Bell was on our right. The rhyme says left.
+0948,4,Fips,86,"Where was the Bell? We never flew past it. It has to be right next to us, on the left."
+0949,4,Wichtler,59,The Fir Tree wasn't below us. We have to fly right over it.
+0950,4,Wichtler,41,"Fog, fog, and below us, the island again?"
+0951,4,Grumblebeard,42,"This sky isn't the summer sky, little one."
+0952,4,Wichtler,49,Back to the island. I have to lay the path again.
+0953,4,Grumblebeard,61,Fly! And say hello to Anvil for me. Those who give grow rich!
+0954,4,Wichtler,29,"And those who are rich, give!"
+0955,4,Wichtler,72,The Bell on our left. The Fir Tree below us. And we leave the Hat alone.
+0956,4,Fips,23,The fog is breaking up!
+0957,4,Santa,28,There! Lights! The workshop!
+0958,4,Fips,81,"There you are! Here, the lantern. I took good care of it. And it took care of me."
+0959,4,Fips,54,Somebody's sitting there! A very old elf. He's asleep.
+0960,4,Wichtler,118,An ancient elf in a rocking chair. He's asleep. His beard reaches all the way to the floor and is frozen to the chair.
+0961,4,Wichtler,78,"Grumblebeard, the star keeper. He's rocking and warming his feet by the stove."
+0962,4,Wichtler,62,"Grumblebeard, the star keeper. Awake, but frozen to his chair."
+0963,4,Grumblebeard,29,"And those who are rich, give."
+0964,4,Grumblebeard,78,Who's ringing? Nobody rings around here. Nobody has for thirty years. Go away.
+0965,4,Grumblebeard,9,Hmm. Mmm.
+0966,4,Grumblebeard,70,"The little bell from the big clock! I tuned that one, back in the day."
+0967,4,Grumblebeard,92,A horseshoe? I would. But my beard is frozen to the chair. First it has to get warm in here.
+0968,4,Grumblebeard,47,Polka's shoe. Good. I'll come outside with you.
+0969,4,Wichtler,45,He's already outside. As fast as a young elf.
+0970,4,Wichtler,68,Hold it under his nose? Then his beard would catch fire. Better not.
+0971,4,Grumblebeard,51,Nice and warm in here. Leave the flame where it is.
+0972,4,Grumblebeard,45,Fire! Not near my beard! Put it in the stove.
+0973,4,Grumblebeard,36,For me? No. Take it to Santa. Quick!
+0974,4,Grumblebeard,31,Cold? Put it back on the stove.
+0975,4,Grumblebeard,110,"Anvil's hammer? I gave it to him. Two hundred years ago. With a compass, so he could always find his way home."
+0976,4,Grumblebeard,75,"An icicle? For the telescope? Too pointy, little one. But it's a good idea."
+0977,4,Grumblebeard,83,"A lens made of ice! Quick, take it upstairs. Ice doesn't last long near elf breath."
+0978,4,Fips,20,Hello? Mister Beard?
+0979,4,Grumblebeard,32,Grumblebeard. And you are small.
+0980,4,Grumblebeard,64,"What would I do with that? I'm a star keeper, not a junk dealer."
+0981,4,Wichtler,65,Grumblebeard's rocking chair. Empty. It's still rocking a little.
+0982,4,Wichtler,48,The stove is rumbling. It smells like the forge.
+0983,4,Wichtler,63,"A small iron stove. Ice cold. There's wood inside, but no fire."
+0984,4,Wichtler,59,"Warm! Finally, warm. I could sleep here. Like Grumblebeard."
+0985,4,Wichtler,49,"Cold. There's wood in it, but nothing is burning."
+0986,4,Wichtler,72,Light someone else's stove while the owner is asleep? You don't do that.
+0987,4,Wichtler,52,A little forge fire from the lantern. It's catching!
+0988,4,Grumblebeard,38,"Fire! Real forge fire, I can smell it."
+0989,4,Grumblebeard,34,And my beard is thawing! I'm free!
+0990,4,Grumblebeard,86,"Make some cocoa, little one. The pot is hanging over there. Santa needs something hot."
+0991,4,Wichtler,82,Put it on the stove? Then the rubber would melt. Better to fill it with hot water.
+0992,4,Wichtler,64,"On the stove, the icicle would turn into a puddle. Much too hot."
+0993,4,Wichtler,50,A water kettle on the stove. The water is boiling.
+0994,4,Wichtler,49,A water kettle. The water inside is frozen solid.
+0995,4,Wichtler,51,Hot water. If only I had something to pour it into.
+0996,4,Wichtler,53,Ice in the kettle. First the stove has to be burning.
+0997,4,Wichtler,41,The water in the kettle is frozen itself.
+0998,4,Wichtler,98,"In goes the hot water, and the cap goes back on. Good as new! Warmer than anything on this island."
+0999,4,Wichtler,17,It's already hot.
+1000,4,Wichtler,70,"A pot of milk. Next to it, a tin of cocoa powder. It smells wonderful."
+1001,4,Wichtler,65,A pot of milk and a tin of cocoa powder. The milk is half frozen.
+1002,4,Wichtler,39,"It's still hot. Quick, take it outside!"
+1003,4,Wichtler,87,"Heat milk with the lantern? By the time it's warm, it'll be Easter. That needs a stove."
+1004,4,Wichtler,81,"Old star charts, scrolls and a brass instrument. One chart says: ""Drawn in July."""
+1005,4,Wichtler,89,"A picture of the sky. A few stars, connected with lines. Underneath it says: ""The Spoon""."
+1006,4,Wichtler,89,Fog outside. And the sleigh. Santa is shivering so hard that the whole sleigh is shaking.
+1007,4,Wichtler,97,The dome is up there. But I can't just climb into other people's domes while the owner is asleep.
+1008,4,Wichtler,26,He isn't really waking up.
+1009,4,Grumblebeard,48,Whoever wakes an elf must know how to greet him.
+1010,4,Grumblebeard,28,The evening is already over.
+1011,4,Grumblebeard,52,Christmas. I haven't celebrated that in a long time.
+1012,4,Fips,73,An old greeting. Everything old is written in the Wish Book. Have a look.
+1013,4,Wichtler,25,Those who give grow rich.
+1014,4,Grumblebeard,68,That's how we used to greet each other in the workshop. Who are you?
+1015,4,Wichtler,71,Wichtler. And this is Fips. And Santa is sitting outside in the sleigh.
+1016,4,Grumblebeard,47,Santa? Here? The poor fellow is blue with cold.
+1017,4,Grumblebeard,75,And my stove is out. I haven't lit it in years. I don't have any fire left.
+1018,4,Grumblebeard,60,"And I can't get up, either. My beard is frozen to the chair."
+1019,4,Grumblebeard,17,"Well, little one?"
+1020,4,Grumblebeard,38,Hmm? I wasn't sleeping. Just thinking.
+1021,4,Grumblebeard,76,"Without a compass? Only by the stars. Through the telescope, up in the dome."
+1022,4,Grumblebeard,84,"But the lens is cracked, and the dome is stuck. I haven't looked up in thirty years."
+1023,4,Grumblebeard,47,And then there's the old rhyme. Listen closely.
+1024,4,Grumblebeard,67,"Keep the Bell upon your left, fly right above the Fir Tree's crest,"
+1025,4,Grumblebeard,61,"never pass above the Hat, and the Sleigh will bring you back."
+1026,4,Grumblebeard,115,And remember: the Sleigh constellation is always right next to the North Pole. That's where every sleigh is headed.
+1027,4,Grumblebeard,99,"My beard is frozen to the chair. If it gets warm in here, I'm free. But I don't have any fire left."
+1028,4,Grumblebeard,112,Cocoa. The pot is hanging next to the stove. It has to be hot when it gets there. It's forty below zero outside.
+1029,4,Grumblebeard,133,"A horseshoe is missing? It's lying in the snow where you landed. Bring it here, and I'll nail it on. I used to shoe all the reindeer."
+1030,4,Wichtler,53,"The milk is half frozen. Without fire, it won't work."
+1031,4,Wichtler,55,Santa already had cocoa. His tummy can't hold any more.
+1032,4,Wichtler,49,"I already have hot cocoa. Quick, take it outside!"
+1033,4,Wichtler,86,"Milk, cocoa, stir. It has to be hot when it gets there. It's forty below zero outside."
+1034,4,Wichtler,38,Heated up again. No detours this time.
+1035,4,Fips,68,A giant telescope! And everything is closed. Like inside a nutshell.
+1036,4,Wichtler,92,A huge brass telescope. At the bottom is the eyepiece to look through. My ice lens is in it.
+1037,4,Wichtler,126,A huge brass telescope. At the bottom is the eyepiece to look through. The lens is missing. Its pieces are lying on the floor.
+1038,4,Wichtler,29,There's already one in there.
+1039,4,Wichtler,28,It fits! A lens made of ice.
+1040,4,Wichtler,67,"Quick, look! Ice doesn't last long when I breathe on it this close."
+1041,4,Wichtler,40,An icicle isn't a lens. It's too pointy.
+1042,4,Wichtler,75,The crank doesn't fit the telescope. But I bet something around here turns.
+1043,4,Wichtler,82,Shine the light into the telescope? Then I'd see the lantern instead of the stars.
+1044,4,Wichtler,43,The shaft with the crank. The dome is open.
+1045,4,Wichtler,102,A shaft with a gear. This is where you crank the dome open. There's a small square hole in the middle.
+1046,4,Wichtler,33,It stays like this. Open is good.
+1047,4,Wichtler,43,The shaft won't turn. The crank is missing.
+1048,4,Wichtler,82,It fits! Apparently music boxes and observatories are made by the same blacksmith.
+1049,4,Wichtler,34,Creak. The dome is opening! Stars!
+1050,4,Wichtler,35,Hammering won't help. Turning will.
+1051,4,Wichtler,58,The slit is open. Cold air and stars. The fog is below us.
+1052,4,Wichtler,75,"The slit in the dome. Boarded shut. To see the stars, the dome has to open."
+1053,4,Wichtler,24,Much too high. But open.
+1054,4,Wichtler,54,Much too high. And the boards won't move even an inch.
+1055,4,Wichtler,92,The pieces of the old lens. Nobody can put those back together. Not even Marzipa with dough.
+1056,4,Wichtler,90,Look through it? There's no lens in there. Just a hole. The pieces are lying on the floor.
+1057,4,Wichtler,41,All I see are boards. The dome is closed.
+1058,4,Wichtler,86,"The lantern is reflected in the ice lens. All I see is the lantern, not a single star."
+1059,4,Fips,50,"And without the lantern, it's pretty dark up here."
+1060,4,Wichtler,88,"Stars! Hundreds of them! And there, a constellation shaped like a bell. But upside down!"
+1061,4,Wichtler,55,"A Fir Tree, a Hat, and a Sleigh. At the very top right."
+1062,4,Fips,34,Remember which way up the Bell is!
+1063,4,Knorz,53,Wichtler. You steered the sleigh. Without permission.
+1064,4,Wichtler,4,I...
+1065,4,Knorz,25,Approved. After the fact.
+1066,4,Knorz,27,And you can keep the mouse.
+1067,4,Marzipa,36,I baked star cookies! With cinnamon!
+1068,4,Anvil,37,My lucky hammer! And the runner held!
+1069,4,Wichtler,94,We're supposed to give this back to you. From Grumblebeard. He says: those who give grow rich.
+1070,4,Anvil,38,Grumblebeard is still alive? Ha ha ha!
+1071,4,Mister Frost,67,"I saw everything. And I won't forget it. It's nighttime, after all."
+1072,4,Santa,55,"Next year, Wichtler, I'll need someone to sit up front."
+1073,4,Fips,38,And in the back? Who sits in the back?
+1074,4,Santa,39,Someone who giggles when it gets bumpy.
+1075,4,Fips,32,The map and the sky don't match.
+1076,4,Fips,96,"The disc is turned. Now just: the Bell on our left, right over the Fir Tree, never over the Hat."
+1077,4,Fips,109,Grumblebeard said something about summer. Turn the star disc until the Bell looks the way it does in the sky.
+1078,4,Fips,108,"The Bell on our left, right over the Fir Tree, never over the Hat. And the little sun belongs at the bottom."
+1079,4,Fips,37,Everything is ready. Into the sleigh!
+1080,4,Fips,55,Click on the sleigh. Then lay the path on the star map.
+1081,4,Fips,30,Cold cocoa is ice with flavor.
+1082,4,Fips,72,Heat it up again in the pot on the stove. And then go straight to Santa.
+1083,4,Fips,27,"Quick, before it gets cold!"
+1084,4,Fips,63,Out to Santa at the sleigh. Double-clicking the door is faster.
+1085,4,Fips,19,Polka is wriggling.
+1086,4,Fips,58,When does she always stand still? When she hears the bell!
+1087,4,Fips,31,Polka needs her horseshoe back.
+1088,4,Fips,59,Grumblebeard used to shoe reindeer. Give him the horseshoe.
+1089,4,Fips,59,Grumblebeard can shoe her. But first his beard has to thaw.
+1090,4,Fips,28,"Quick, look before it drips."
+1091,4,Fips,81,"The lantern is too bright. Give it to me, I'll wait downstairs with Grumblebeard."
+1092,4,Fips,66,Look through the telescope! And remember which way up the Bell is.
+1093,4,Fips,37,A lens made of ice! Where does it go?
+1094,4,Fips,54,"Into the telescope, up in the dome. And then be quick."
+1095,4,Fips,35,An icicle is too pointy for a lens.
+1096,4,Fips,60,Melt it a little. With something warm. The hot water bottle!
+1097,4,Fips,97,"Melt it a little. The hot water bottle is cold, but there's hot water at the kettle on the stove."
+1098,4,Fips,94,"Melt it a little. With something warm. But everything here is cold, even Grumblebeard's stove."
+1099,4,Fips,30,Polka won't fly into the dark.
+1100,4,Fips,86,"Hang the lantern on the front of the sleigh. You're the driver now, you're allowed to."
+1101,4,Fips,40,Grumblebeard doesn't have any fire left.
+1102,4,Fips,52,We brought some with us. All the way from the forge.
+1103,4,Fips,18,Santa is freezing.
+1104,4,Fips,74,It has to be hot when it gets there. The pot is hanging next to the stove.
+1105,4,Fips,53,Polka is limping. The horseshoe is lying in the snow.
+1106,4,Fips,63,Iron. What trembles near iron? The compass in the lucky hammer!
+1107,4,Fips,46,How do we find our way home without a compass?
+1108,4,Fips,36,Ask Grumblebeard about the way home.
+1109,4,Fips,43,The dome is stuck. The shaft needs a crank.
+1110,4,Fips,51,We had a crank once before. Right at the beginning.
+1111,4,Fips,85,The telescope doesn't have a lens. But there's something see-through hanging outside.
+1112,4,Fips,63,The icicles on the gutter. Too high? The candy cane has a hook.
+1113,4,Fips,38,He wants to be greeted. In an old way.
+1114,4,Fips,45,Tell him the old greeting from the Wish Book.
+1115,4,Fips,79,"At the very front of the Wish Book, there's something old written. Take a look."
+1116,4,Fips,50,Polka can't see anything. But she hears very well.
+1117,4,Fips,49,What does she love to hear most? The little bell!
+1118,4,Wichtler,80,I'll melt it a little. Not too much. Round. Perfectly round. A lens made of ice!
+1119,4,Wichtler,75,The hot water bottle is a block of ice itself. Nothing will melt with that.
+1120,4,Wichtler,79,Over the flame? Then it would be a puddle right away. This needs to be gentler.
+1121,4,Wichtler,71,Smash it? Then I'd have lots of little icicles. That won't make a lens.
+1122,4,Wichtler,156,"I'm comparing the map and the sky. On the map, the Bell is the right way up. In the sky, it's upside down. And on the map, the Sleigh is at the bottom left."
+1123,4,Wichtler,71,"The rhyme matches the star map. Bell, Fir Tree, Hat, they're all on it."
+1124,4,Wichtler,85,"By the time the lantern thaws the bottle, it'll be Easter. It needs hot water inside."
+1125,4,Fips,91,I'll take it downstairs and wait with Grumblebeard. With a light. Call me when you're done.
+1126,4,Fips,27,"Ding! I'm awake, I'm awake!"
+1127,4,Wichtler,44,The cocoa is barely steaming anymore. Quick!
+1128,4,Wichtler,63,Too late. The cocoa has gone cold. There's ice floating on top.
+1129,4,Wichtler,36,"Drip, drip. The ice lens has melted."
+1130,4,Santa,87,Brr. The compass is spinning like a top. The northern lights drive every compass crazy.
+1131,4,Wichtler,68,Anvil's too. The one in the hammer handle just points at the sleigh.
+1132,4,Fips,43,And the hot water bottle is a block of ice.
+1133,4,Wichtler,30,We have to go down. Somewhere.
+1134,4,Santa,44,Polka can't see anything. And neither can I.
+1135,all,Fips,50,I'm stuck too. Let's look around everywhere again.
+1136,all,Wichtler,50,I'm stuck too. Let's look around everywhere again.
+1137,all,Fips,40,Let's think about it for a moment first.
+1138,all,Wichtler,40,Let's think about it for a moment first.
+1139,all,Wichtler,33,Fips is somewhere else right now.
+1140,all,Fips,23,I can't help with that.
+1141,all,Fips,25,Let me take a look. Nope.
+1142,all,Wichtler,23,You can't talk to that.
+1143,all,Wichtler,24,Those don't go together.
+1144,all,Wichtler,5,Nope.
+1145,all,Wichtler,29,Not even Fips would try that.
+1146,all,Wichtler,37,I don't think that would do anything.
+1147,all,Wichtler,49,I'll save it. For someone who likes crooked ones.
+1148,all,Fips,43,"Oh, warm! Can I keep it? No? Oh, all right."
+1149,all,Fips,31,I don't need that. You keep it.
+1150,all,Wichtler,28,That doesn't help me either.
+1151,all,Fips,77,"With the lantern, I'm brave enough to go almost anywhere. Just tell me where."

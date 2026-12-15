@@ -102,6 +102,8 @@ ${kapitelCode}
   console.log('Laufzeit: ' + Math.round((Date.now() - t0) / 1000) + ' s, Sätze: ' + sag.length);
   console.log('--- letzte Sätze ---\\n' + sag.slice(-6).join('\\n'));
   console.log('--- Konsolenfehler ---\\n' + (fehler.join('\\n') || 'keine'));
+  // Mit SAETZE=<Datei> landen alle gesagten Sätze („wer: text“) in der Datei, zum Abgleich mit dem Sprachskript.
+  if (process.env.SAETZE) require('fs').writeFileSync(process.env.SAETZE, sag.join('\\n') + '\\n');
   await browser.close();
   if (!ok || fehler.length) process.exitCode = 1;
 `;

@@ -398,6 +398,8 @@ export class Spiel {
   async ansehen(f) {
     if (f.figur) return this.g.tipp(this, f.figur);
     if (!f.figur && this.rechteck(f)) this.schauZu(f);
+    // Ein Ausgang ohne eigenen Text: nur der Name als Hinweis, keine Sprechblase (wird nicht vertont).
+    if (f.ausgang && !f.ansehen) return this.hinweis(`→ ${f.name}`, 2);
     const a = typeof f.ansehen === 'function' ? f.ansehen : null;
     if (a) await a(this);
     else await this.sag('wichtler', f.ansehen || `${f.name}.`);
@@ -514,6 +516,8 @@ export class Spiel {
   // ---------- Hilfen für die Oberfläche ----------
 
   sprecherPos(wer) {
+    // Fips ist dabei, aber nicht zu sehen (wartet oben, klettert): Er ruft von dort, wo der Ort es sagt.
+    if (wer === 'fips' && !this.fipsDabei()) return (this.ort.fipsRuf && this.ort.fipsRuf(this)) || [W / 2, 30];
     if (wer === 'wichtler' || wer === 'fips') {
       const a = wer === 'wichtler' ? this.wichtler : this.fips;
       const f = figur(wer);

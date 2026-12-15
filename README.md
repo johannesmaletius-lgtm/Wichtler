@@ -47,6 +47,11 @@ einer Szene, Klicks während des Laufens) und prüft, dass alle abgewehrt werden
 [`design/fehlersuche.md`](design/fehlersuche.md).
 `python3 tools/sprachskript.py` schreibt alle gesprochenen Sätze mit Sprecher nach
 [`design/sprachskript.csv`](design/sprachskript.csv) (Vorlage für die Vertonung) und zählt die Zeichen pro Stimme.
+Es liest den Sprecher aus dem Code (`g.sag('fips', …)`, Paare `['knorz', …]`, `ansehen` = Wichtler) und bricht
+mit „Fehler“ ab, wenn ein Satz keinem Sprecher sicher zuzuordnen ist. Gegenprobe gegen das echte Spiel:
+`SAETZE=saetze.txt node tools/durchlauf-komplett.js <Bilderordner>`, dann
+`python3 tools/sprachskript.py --pruefe saetze.txt` – jeder im Durchlauf gesagte Satz muss im Skript stehen.
+Regeln für die Vertonung: [`design/vertonung.md`](design/vertonung.md).
 `python3 tools/sternenkarte.py` prüft, dass das Kopfrätsel in Kapitel 4 genau eine Lösung hat.
 
 ## Ordner
