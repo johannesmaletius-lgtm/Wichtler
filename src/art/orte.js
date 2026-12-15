@@ -304,7 +304,7 @@ function sockenkammer() {
   sockenberg(x, L.sockenberg);
   // Ausschusskiste
   kiste(x, ...L.kiste);
-  R(x, '#e8dcc0', L.kiste[0] + 3, L.kiste[1] + 13, 36, 9);
+  R(x, '#e8dcc0', L.kiste[0] + 2, L.kiste[1] + 12, L.kiste[2] - 4, 10);
   pixelTextMitte(x, 'AUSSCHUSS', L.kiste[0] + 21, L.kiste[1] + 15, '#8a2a2a');
   // Spieluhr oben in der Kiste
   const [ux, uy] = L.spieluhr;
