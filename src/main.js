@@ -12,7 +12,7 @@ const canvas = document.getElementById('spiel');
 const ctx = canvas.getContext('2d');
 const KAPITEL = [kapitel1, kapitel2, kapitel3, kapitel4];
 const spiel = new Spiel(KAPITEL);
-const START_KAPITEL = Math.max(1, Math.min(KAPITEL.length, Number(new URLSearchParams(location.search).get('kapitel')) || 1));
+const START_KAPITEL = Math.max(1, Math.min(KAPITEL.length, Math.round(OPT.kapitel) || 1));
 window.wichtler = spiel; // für Tests und Neugierige
 
 let s = 1, ox = 0, oy = 0, dpr = 1;

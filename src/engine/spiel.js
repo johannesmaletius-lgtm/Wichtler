@@ -7,9 +7,13 @@ import { klang } from './klang.js';
 const SPEICHER = 'wichtler-spielstand-1';
 const SLOT = 18;
 
-const params = new URLSearchParams(location.search);
+// Test-Schalter in der Adresse wirken nur, wenn das Spiel lokal läuft (Entwicklung, Durchlauf-Tests).
+// Auf der veröffentlichten Seite kann so niemand Kapitel überspringen oder die Uhr beschleunigen.
+export const TESTBETRIEB = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
+const params = new URLSearchParams(TESTBETRIEB ? location.search : '');
 export const OPT = {
   uhr: Number(params.get('uhr')) || 90,           // Sekunden zwischen zwei Uhrschlägen
+  kapitel: Number(params.get('kapitel')) || 1,     // neues Spiel direkt in diesem Kapitel
   schnell: params.has('schnell'),                  // Texte laufen schneller (Tests)
   debug: params.has('debug'),                      // Klickflächen anzeigen
 };
@@ -66,6 +70,7 @@ export class Spiel {
       const z = JSON.parse(localStorage.getItem(SPEICHER));
       if (!z) return null;
       const nr = z.kapitel || 1;
+      if (!this.alle[nr - 1]) return null;
       return z.flags && z.flags.kapitel_fertig && this.alle[nr] ? nr + 1 : nr;
     } catch { return null; }
   }
@@ -73,16 +78,31 @@ export class Spiel {
   laden() {
     try {
       const z = JSON.parse(localStorage.getItem(SPEICHER));
-      if (!z || !z.ort) return false;
+      if (!z || typeof z !== 'object' || !z.ort) return false;
       const nr = z.kapitel || 1;
+      const kap = this.alle[nr - 1];
+      if (!kap) return false;
       if (z.flags && z.flags.kapitel_fertig) {
         if (!this.alle[nr]) return false;
         this.neu(nr + 1);
         return true;
       }
-      this.g = this.alle[nr - 1];
-      if (!this.g.orte[z.ort]) return false;
+      if (!kap.orte[z.ort]) return false;
+      // Plausibilität: Unsinn im Spielstand führt zu einem sauberen Neustart statt zu einem Absturz.
+      const objekt = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
+      const zahl = (n, d = 0) => (Number.isFinite(n) ? n : d);
+      if (!Array.isArray(z.inventar)) return false;
+      z.inventar = [...new Set(z.inventar)].filter((id) => kap.gegenstaende[id]);
+      z.flags = objekt(z.flags);
+      z.geloest = objekt(z.geloest);
+      z.timer = objekt(z.timer);
+      z.tippStufe = objekt(z.tippStufe);
+      z.spielzeit = Math.max(0, zahl(z.spielzeit));
+      z.letzterSchlag = Math.min(z.spielzeit, Math.max(0, zahl(z.letzterSchlag)));
+      z.x = zahl(z.x, kap.start.x);
+      z.y = zahl(z.y, kap.start.y);
       z.kapitel = nr;
+      this.g = kap;
       this.zustand = z;
       this.overlay = null;
       this.platziere();
@@ -120,7 +140,7 @@ export class Spiel {
   geloest(id) { return !!this.zustand.geloest[id]; }
   loese(id) {
     if (!this.zustand.geloest[id]) {
-      this.zustand.geloest[id] = Math.round(this.zustand.spielzeit);
+      this.zustand.geloest[id] = Math.max(1, Math.round(this.zustand.spielzeit));
       this.speichern();
     }
   }
@@ -147,6 +167,9 @@ export class Spiel {
 
   async sag(wer, text) {
     const dauer = OPT.schnell ? 120 + text.length * 4 : 1300 + text.length * 55;
+    // Zwei Abläufe dürfen sich nie gegenseitig die Sprechblase wegnehmen: Die alte gilt dann als gelesen,
+    // sonst wartet ihr Ablauf ewig und das Spiel nimmt keine Klicks mehr an.
+    if (this.blase) this.blaseWeiter();
     await new Promise((fertig) => {
       this.blase = { wer, text, bis: performance.now() + dauer, fertig };
     });
@@ -182,6 +205,23 @@ export class Spiel {
   }
 
   schau(richtung) { this.wichtler.richtung = richtung; }
+
+  // Ein neuer Klick ersetzt den Weg, auf dem Wichtler gerade ist (samt der Aktion am Ende des Wegs).
+  stopp() {
+    this.laufMarke++;
+    this.wichtler.ziel = null;
+  }
+
+  // Nach dem Laufen warten, bis kein anderer Ablauf mehr läuft (Uhrschlag, Warnung, Timer).
+  // Hat er Wichtler woanders hingebracht oder zurückgeschickt, entfällt die Aktion.
+  async bisFrei(ort) {
+    const marke = this.laufMarke;
+    while (this.beschaeftigt || this.blase || this.auswahl) {
+      await warte(16);
+      if (this.laufMarke !== marke) return false;
+    }
+    return this.laufMarke === marke && this.zustand.ort === ort && this.modus === 'spiel';
+  }
 
   async warte(sek) { await warte(OPT.schnell ? sek * 150 : sek * 1000); }
 
@@ -268,11 +308,12 @@ export class Spiel {
     if (y >= H) {
       if (slot < 0) { this.gewaehlt = null; return; }
       const id = this.zustand.inventar[slot];
-      if (ansehen) { this.gewaehlt = null; this.aktion(() => this.ansehenGegenstand(id)); return; }
+      if (ansehen) { this.gewaehlt = null; this.stopp(); this.aktion(() => this.ansehenGegenstand(id)); return; }
       if (!this.gewaehlt) { this.gewaehlt = id; return; }
       if (this.gewaehlt === id) { this.gewaehlt = null; return; }
       const a = this.gewaehlt;
       this.gewaehlt = null;
+      this.stopp();
       this.aktion(() => this.kombiniere(a, id));
       return;
     }
@@ -280,12 +321,13 @@ export class Spiel {
     const f = this.treffer(x, y);
     if (ansehen) {
       this.gewaehlt = null;
-      if (f) this.aktion(() => this.ansehen(f));
+      if (f) { this.stopp(); this.aktion(() => this.ansehen(f)); }
       return;
     }
     if (f && f.figur) {
       const mit = this.gewaehlt;
       this.gewaehlt = null;
+      this.stopp();
       this.aktion(() => (mit ? this.g.mitFigur(this, f.figur, mit) : this.g.tipp(this, f.figur)));
       return;
     }
@@ -300,11 +342,14 @@ export class Spiel {
   }
 
   async handle(f, mit, doppelt) {
+    const ort = this.zustand.ort;
+    this.klickZeit = this.zustand.spielzeit; // für Zeitfenster: zählt der Moment des Klicks, nicht die Ankunft
     if (f.ausgang && !mit) {
       if (!doppelt) {
         const [gx, gy] = (typeof f.geh === 'function' ? f.geh(this) : f.geh) || this.mitte(f);
         if (!(await this.geh(gx, gy))) return;
-      }
+      } else this.stopp();
+      if (!(await this.bisFrei(ort))) return;
       this.aktion(async () => {
         if (f.darf && !(await f.darf(this))) return;
         await this.geheZu(f.ausgang, f.eingang || this.zustand.ort);
@@ -314,7 +359,8 @@ export class Spiel {
     if (f.geh) {
       const [gx, gy] = typeof f.geh === 'function' ? f.geh(this) : f.geh;
       if (!(await this.geh(gx, gy))) return;
-    }
+    } else this.stopp();
+    if (!(await this.bisFrei(ort))) return;
     if (f.blick) this.schau(f.blick);
     else this.schauZu(f);
     this.aktion(async () => {
