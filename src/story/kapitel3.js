@@ -454,10 +454,7 @@ const felsen = {
       const [mx, my, mw] = L.felsen.moosNord;
       if (!g.geloest('moos')) pixelTextMitte(x, 'N', mx + mw / 2, my - 10 + Math.round(Math.sin(t * 3)), '#ffe08a');
     }
-    if (g.geloest('moos')) {
-      const [mx, my, mw, mh] = L.felsen.moosNord;
-      R(x, '#545464', mx + 3, my + 4, mw - 6, mh - 8);
-    }
+    if (g.geloest('moos')) ORTE3.felsen.moosWeg(x);
   },
   flaechen: [
     {
@@ -1049,7 +1046,7 @@ const kueche = {
   eingaenge: { wohnzimmer: [24, 158, 'rechts'], start: [60, 158, 'rechts'] },
   hinten(x) { ORTE3.kueche.kekse(x); },
   vorn(x, g) {
-    ORTE3.kueche.dunkel(x, [[g.wichtler.x + 4, g.wichtler.y - 14, 34, 26], [116, 46, 30, 22]], 0.8);
+    ORTE3.kueche.dunkel(x, [[g.wichtler.x + 4, g.wichtler.y - 14, 34, 26], [116, 46, 30, 22], [146, 150, 30, 8]], 0.8);
   },
   async betreten(g) {
     if (g.flag('kueche_gesehen')) return;

@@ -1,6 +1,6 @@
 // Orte und Figuren für Kapitel 2: Hof, Archiv, Schmiede, dazu Huhu, Herr Frost und Amboss.
 // Die Maße stehen in LAGE2, damit Bilder und Klickflächen in kapitel2.js zusammenpassen.
-import { W, H, leinwand, R, P, raster, linie, kreis, ellipse, zufall, umriss, gespiegelt } from '../engine/pixel.js';
+import { W, H, leinwand, R, P, raster, raster4, linie, kreis, ellipse, zufall, umriss, gespiegelt } from '../engine/pixel.js';
 import { pixelTextMitte } from './schrift.js';
 import { weihnachtsmannImSessel } from './figuren.js';
 import {
@@ -304,99 +304,276 @@ function nestBild(x, X, Y, licht) {
 
 // ---------- Schmiede ----------
 
+// Färbt ein Rechteck halbdurchsichtig ein, Zeile für Zeile von a0 nach a1.
+function verlauf(x, farbe, X, Y, w, h, a0, a1) {
+  x.save();
+  for (let j = 0; j < h; j++) {
+    x.globalAlpha = a0 + (a1 - a0) * (h > 1 ? j / (h - 1) : 0);
+    R(x, farbe, X, Y + j, w, 1);
+  }
+  x.restore();
+}
+
 function schmiede() {
   const { c, x } = leinwand(W, H);
   const r = zufall(97);
   const L = LAGE2.schmiede;
-  R(x, '#3a3236', 0, 0, W, L.boden);
-  for (let j = 0; j < L.boden; j += 8) {
-    for (let i = ((j / 8) % 2) * 10; i < W; i += 20) {
-      R(x, '#463e42', i, j, 19, 7);
-      R(x, '#524a4e', i, j, 19, 1);
-      if (r() < 0.3) P(x, '#2e282a', i + Math.floor(r() * 18), j + 3);
+  // Wand aus unregelmäßigen Bruchsteinen
+  R(x, '#2a2226', 0, 12, W, L.boden - 12);
+  const toene = ['#463c40', '#4c4246', '#52484c', '#40373a', '#4a3e3e'];
+  for (let j = 13; j < L.boden; j += 8) {
+    let i = -Math.floor(r() * 16);
+    while (i < W) {
+      const w = 13 + Math.floor(r() * 13);
+      R(x, toene[Math.floor(r() * toene.length)], i, j, w - 1, 7);
+      R(x, '#5a5054', i, j, w - 1, 1);
+      R(x, '#3a3134', i, j + 6, w - 1, 1);
+      if (r() < 0.4) P(x, '#342c30', i + 2 + Math.floor(r() * (w - 5)), j + 2 + Math.floor(r() * 3));
+      i += w;
     }
   }
+  // Ruß: oben dunkler, unten an der Wand Schatten
+  verlauf(x, '#120c0e', 0, 13, W, 18, 0.55, 0);
+  verlauf(x, '#120c0e', 0, 112, W, 14, 0, 0.4);
   decke(x, r, '#241a14');
-  fliesenBoden(x, L.boden, ['#2a2422', '#3e3634', '#48403c']);
-  // Esse: Haube, Kamin, Mauerwerk
-  const [ex, ey, ew, eh] = L.esse;
-  R(x, '#2a2226', ex + 26, 0, 26, ey + 10);
-  for (let j = 0; j < 28; j++) R(x, '#5a4a44', ex + 26 - j, ey + 10 + j, 26 + j * 2, 1);
-  R(x, '#6a5a54', ex - 2, ey + 38, ew + 4, 3);
-  for (let j = ey + 70; j < ey + eh; j += 6) {
-    for (let i = ex + ((j / 6) % 2) * 6; i < ex + ew; i += 12) {
-      R(x, '#7a3a2a', i, j, 11, 5);
-      R(x, '#8a4a34', i, j, 11, 1);
+
+  // Esse: Kamin, Haube, Rückwand, Herd
+  const [ex, ey] = L.esse;
+  const mx = ex + 39; // Mitte der Esse
+  R(x, '#3a2420', mx - 13, 0, 26, 24);
+  for (let j = 0; j < 24; j += 4) {
+    for (let i = mx - 13 + ((j / 4) % 2) * 4; i < mx + 13; i += 8) R(x, '#4a2c24', i, j, Math.min(7, mx + 13 - i), 3);
+  }
+  verlauf(x, '#100a0a', mx - 13, 0, 26, 10, 0.5, 0);
+  // Haube aus genietetem Blech
+  for (let j = 0; j < 30; j++) {
+    const y = 22 + j;
+    const half = Math.round(17 + j * 0.9);
+    const x0 = mx - half, w = half * 2;
+    R(x, '#5e5650', x0, y, w, 1);
+    R(x, '#4c4440', x0 + Math.round(w * 0.68), y, Math.round(w * 0.32), 1);
+    P(x, '#7a706a', x0, y);
+    P(x, '#3a3430', x0 + w - 1, y);
+    if (j % 9 === 4) {
+      R(x, '#4a423e', x0 + 1, y, w - 2, 1);
+      for (let k = x0 + 3; k < x0 + w - 2; k += 6) P(x, '#8a807a', k, y - 1);
     }
   }
-  R(x, '#4a2a22', ex, ey + 70, ew, 2);
-  R(x, '#1a1210', ex + 8, ey + 72, ew - 16, 6);
-  // Werkzeug an der Wand
-  const [wx, wy] = L.werkzeug;
-  R(x, '#5e3c24', wx, wy, 44, 3);
-  for (let k = 0; k < 4; k++) {
-    R(x, '#7a4a2a', wx + 4 + k * 11, wy + 3, 2, 18);
-    R(x, '#8a8a92', wx + 1 + k * 11, wy + 19 + (k % 2) * 2, 8, 4);
+  verlauf(x, '#1a1416', mx - 26, 22, 52, 10, 0.45, 0);
+  R(x, '#6e6660', mx - 46, 51, 92, 3);
+  R(x, '#8a827c', mx - 46, 51, 92, 1);
+  R(x, '#2e2826', mx - 46, 54, 92, 1);
+  // Rückwand der Feuerstelle: rußige Ziegel mit Glutschein
+  R(x, '#2a1c1a', ex + 6, 55, 66, 28);
+  for (let j = 55; j < 83; j += 5) {
+    for (let i = ex + 6 + ((j / 5) % 2) * 5; i < ex + 72; i += 10) R(x, '#4a2620', i, j, Math.min(9, ex + 72 - i), 4);
   }
-  linie(x, '#6a6a72', wx + 40, wy + 3, wx + 36, wy + 26); linie(x, '#6a6a72', wx + 42, wy + 3, wx + 44, wy + 26);
-  // Regal mit Tasse und Hufeisen
+  verlauf(x, '#100a0a', ex + 6, 55, 66, 14, 0.6, 0);
+  verlauf(x, '#c0502a', ex + 6, 66, 66, 17, 0, 0.25);
+  // Herd aus Ziegeln
+  const hx0 = ex + 2, hx1 = ex + 76, hy0 = 86;
+  R(x, '#3a2220', hx0, hy0, hx1 - hx0, L.boden - hy0);
+  for (let j = hy0; j < L.boden; j += 5) {
+    for (let i = hx0 + ((j / 5) % 2) * 5 - 5; i < hx1; i += 10) {
+      const a = Math.max(hx0, i), b = Math.min(hx1, i + 9);
+      if (b <= a) continue;
+      R(x, r() < 0.3 ? '#6e3424' : '#7a3a2a', a, j, b - a, 4);
+      R(x, '#8e4a34', a, j, b - a, 1);
+    }
+  }
+  R(x, '#5a2a1e', hx1 - 3, hy0, 3, L.boden - hy0);
+  // Steinplatte obendrauf
+  R(x, '#5a504a', ex, 82, 78, 4);
+  R(x, '#8a807a', ex, 82, 78, 1);
+  R(x, '#2e2624', ex, 86, 78, 1);
+  // Feuerloch mit Kohlen und Asche
+  R(x, '#140c0a', ex + 10, 87, 58, 15);
+  verlauf(x, '#5a2414', ex + 10, 88, 58, 14, 0, 0.6);
+  for (let i = 0; i < 58; i++) {
+    R(x, r() < 0.5 ? '#2a2422' : '#3a3432', ex + 10 + i, 100, 1, 2);
+    if (r() < 0.25) P(x, '#5a5250', ex + 10 + i, 101);
+  }
+  // Aschenloch unten
+  const ax0 = ex + 28, aw0 = 22;
+  R(x, '#1a1210', ax0, 108, aw0, 18);
+  for (let i = 0; i < aw0; i++) {
+    const t = Math.abs(i - (aw0 - 1) / 2) / ((aw0 - 1) / 2);
+    R(x, '#7a3a2a', ax0 + i, 106, 1, 2 + Math.round(t * t * 4));
+  }
+  for (let i = 0; i < aw0; i += 2) P(x, '#4a4240', ax0 + i + (i % 4 ? 1 : 0), 124);
+  // Düsenrohr rechts in den Herd
+  R(x, '#3a3a42', hx1 - 4, 109, 6, 3);
+  R(x, '#5a5a62', hx1 - 4, 109, 6, 1);
+
+  // Werkzeugbrett: Zange, zwei Hämmer, leerer Haken, Feile
+  const [wx, wy] = L.werkzeug;
+  R(x, '#5e3c24', wx, wy, 44, 4); R(x, '#7a5232', wx, wy, 44, 1); R(x, '#3a2416', wx, wy + 4, 44, 1);
+  linie(x, '#6a6a74', wx + 3, wy + 5, wx + 6, wy + 27);
+  linie(x, '#8a8a94', wx + 7, wy + 5, wx + 4, wy + 27);
+  R(x, '#4a4a54', wx + 2, wy + 26, 7, 2);
+  R(x, '#5a5a66', wx + 10, wy + 5, 9, 4); R(x, '#8a8a96', wx + 10, wy + 5, 9, 1); R(x, '#3a3a44', wx + 10, wy + 8, 9, 1);
+  R(x, '#7a4a2a', wx + 13, wy + 9, 2, 17); P(x, '#5a3420', wx + 14, wy + 12);
+  R(x, '#5a5a66', wx + 21, wy + 5, 6, 3); R(x, '#8a8a96', wx + 21, wy + 5, 6, 1);
+  R(x, '#7a4a2a', wx + 23, wy + 8, 2, 13);
+  // heller Abdruck des fehlenden Glückshammers
+  R(x, '#5e5458', wx + 28, wy + 7, 10, 4);
+  R(x, '#5e5458', wx + 32, wy + 11, 2, 15);
+  R(x, '#9a9aa4', wx + 32, wy + 4, 1, 3); P(x, '#9a9aa4', wx + 33, wy + 7); P(x, '#9a9aa4', wx + 34, wy + 6);
+  R(x, '#7a4a2a', wx + 40, wy + 5, 2, 5); R(x, '#7a7a84', wx + 40, wy + 10, 2, 14); P(x, '#a0a0aa', wx + 40, wy + 12);
+
+  // Hufeisen über der Tür (Öffnung nach oben, das bringt Glück)
+  R(x, '#8a8a94', 8, 29, 2, 6); R(x, '#8a8a94', 15, 29, 2, 6); R(x, '#8a8a94', 9, 34, 7, 2);
+  P(x, '#b0b0ba', 8, 29); P(x, '#b0b0ba', 15, 29); P(x, '#3a3a42', 12, 35);
+  // Kette mit Haken von der Decke
+  for (let j = 13; j < 36; j++) P(x, j % 3 === 0 ? '#7a7a84' : '#4a4a52', 206, j);
+  P(x, '#7a7a84', 206, 36); P(x, '#7a7a84', 207, 37); P(x, '#7a7a84', 208, 36);
+  // kleines Fenster
+  fenster(x, 274, 24, 24, 20);
+  verlauf(x, '#cfe0ec', 270, 49, 32, 40, 0.12, 0);
+  // Regal mit Hufeisen
   const [sx, sy, sw] = L.regal;
-  R(x, '#5e3c24', sx, sy, sw, 4); R(x, '#86583a', sx, sy, sw, 1);
-  R(x, '#4a2e1c', sx + 4, sy + 4, 2, 6); R(x, '#4a2e1c', sx + sw - 6, sy + 4, 2, 6);
-  for (let k = 0; k < 2; k++) { const hx = sx + 28 + k * 12; R(x, '#8a8a92', hx, sy - 8, 2, 8); R(x, '#8a8a92', hx + 6, sy - 8, 2, 8); R(x, '#8a8a92', hx, sy - 2, 8, 2); }
-  // Amboss
+  R(x, '#5e3c24', sx, sy, sw, 4); R(x, '#86583a', sx, sy, sw, 1); R(x, '#3a2416', sx, sy + 4, sw, 1);
+  R(x, '#4a2e1c', sx + 4, sy + 5, 2, 6); R(x, '#4a2e1c', sx + sw - 6, sy + 5, 2, 6);
+  for (let k = 0; k < 2; k++) {
+    const hx = sx + 28 + k * 12;
+    R(x, '#8a8a94', hx, sy - 8, 2, 8); R(x, '#8a8a94', hx + 6, sy - 8, 2, 8); R(x, '#8a8a94', hx, sy - 2, 8, 2);
+    P(x, '#b0b0ba', hx, sy - 8); P(x, '#b0b0ba', hx + 6, sy - 8);
+  }
+  R(x, '#3a3a42', sx + 4, sy - 5, 14, 5); R(x, '#5a5a62', sx + 4, sy - 5, 14, 1); // Eisenkasten
+  // Eisenstangen in der Ecke
+  linie(x, '#4a4a56', 306, 70, 304, 125); linie(x, '#6a6a76', 307, 70, 305, 125);
+  linie(x, '#4a4a56', 311, 66, 311, 125); linie(x, '#7a7a86', 312, 66, 312, 125);
+  linie(x, '#4a4a56', 315, 74, 317, 125);
+
+  // Boden aus Steinplatten, vor dem Herd Ruß und Asche
+  fliesenBoden(x, L.boden, ['#1e1818', '#3a3230', '#443a36']);
+  R(x, '#1a1414', 0, L.boden, W, 1);
+  verlauf(x, '#141010', ex - 4, L.boden + 1, 88, 10, 0.55, 0);
+
+  // Wassertrog mit Zange
+  R(x, '#2a1a10', 138, 137, 25, 14);
+  R(x, '#6a4428', 139, 138, 23, 12);
+  for (let i = 142; i < 162; i += 4) R(x, '#5a3820', i, 139, 1, 11);
+  R(x, '#3a3a42', 139, 140, 23, 1); R(x, '#3a3a42', 139, 147, 23, 1);
+  R(x, '#2a4a6a', 140, 138, 21, 2); R(x, '#8a5a34', 139, 137, 23, 1);
+  P(x, '#7aa0c0', 144, 138); P(x, '#7aa0c0', 152, 139); P(x, '#7aa0c0', 157, 138);
+  linie(x, '#6a6a74', 158, 138, 164, 129); linie(x, '#8a8a94', 159, 138, 165, 130);
+
+  // Amboss auf dem Holzklotz
   const [ax, ay, aw] = L.amboss;
-  R(x, '#5a3a22', ax + 8, ay + 8, 16, 14);
-  R(x, '#3a3a42', ax, ay, aw, 4);
-  R(x, '#3a3a42', ax + 6, ay + 4, 20, 4);
-  R(x, '#5a5a62', ax, ay, aw, 1);
-  for (let i = 0; i < 6; i++) R(x, '#3a3a42', ax - 6 + i, ay + 1, 1, 2);
-  // Wassertrog
-  R(x, '#5e3c24', 140, 140, 22, 10); R(x, '#4a6a8a', 142, 141, 18, 3);
+  verlauf(x, '#000000', ax, ay + 21, 32, 3, 0.35, 0.1);
+  // Baumstumpf: unten mit Wurzelansatz breiter, Rinde mit unregelmäßigen Furchen
+  for (let j = 0; j < 14; j++) {
+    const breit = j < 11 ? 20 : 20 + (j - 10) * 2;
+    const x0 = ax + 16 - breit / 2;
+    R(x, '#2a1a10', x0 - 1, ay + 9 + j, breit + 2, 1);
+    R(x, '#5a3a22', x0, ay + 9 + j, breit, 1);
+    P(x, '#7a5232', x0, ay + 9 + j);
+    P(x, '#3a2416', x0 + breit - 1, ay + 9 + j);
+  }
+  for (const [k, a, l] of [[4, 1, 9], [8, 3, 10], [12, 0, 8], [15, 4, 9], [18, 2, 11]]) R(x, '#4a2e1c', ax + 6 + k, ay + 9 + a, 1, l);
+  R(x, '#8a6a48', ax + 6, ay + 9, 20, 1);
+  R(x, '#2e2e3a', ax + 3, ay + 7, 26, 2);
+  R(x, '#3e3e4a', ax + 5, ay + 7, 22, 1);
+  R(x, '#3e3e4a', ax + 10, ay + 4, 12, 3); R(x, '#2e2e3a', ax + 19, ay + 4, 3, 3);
+  for (let i = 1; i <= 12; i++) {
+    const top = ay + Math.round((i * i) / 70);
+    const h = Math.max(1, Math.round(4 * (1 - i / 13)));
+    R(x, '#4a4a58', ax - i, top, 1, h);
+    P(x, '#7a7a8a', ax - i, top);
+  }
+  R(x, '#4a4a58', ax, ay, aw, 4);
+  R(x, '#9a9aaa', ax, ay, aw, 1);
+  R(x, '#2e2e3a', ax, ay + 3, aw, 1);
+  R(x, '#4a4a58', ax + aw, ay + 1, 3, 2); R(x, '#2e2e3a', ax + aw, ay + 3, 3, 1);
+  P(x, '#1a1a22', ax + aw - 6, ay + 1); P(x, '#1a1a22', ax + aw - 5, ay + 1);
+  P(x, '#c8c8d4', ax + 6, ay); P(x, '#c8c8d4', ax + 18, ay);
+
+  // Tür zum Hof
   bogen(x, ...L.tuer, '#2a1e18');
   R(x, '#cfe0ec', L.tuer[0] + 4, L.tuer[1] + 10, L.tuer[2] - 8, L.tuer[3] - 10);
   R(x, '#eef4f8', L.tuer[0] + 4, L.tuer[1] + L.tuer[3] - 16, L.tuer[2] - 8, 16);
+  verlauf(x, '#cfe0ec', L.tuer[0] + 22, L.boden + 1, 14, 6, 0.18, 0);
   return c;
 }
 
-// Blasebalg: zwei Bretter, dazwischen Leder in Falten, die Düse zeigt in die Esse.
+// Blasebalg von der Seite: zwei Bretter, dazwischen Leder in Falten, die Düse zeigt in die Esse.
 function blasebalgBild(x, X, Y, zusammen, geflickt) {
-  const off = zusammen ? 2 : 5;
+  const off = zusammen ? 3 : 7;
   const mitte = Y + 10;
-  // Leder
-  for (let i = 0; i < 26; i++) {
-    const h = Math.round((i / 26) * off) + 1;
-    R(x, i % 5 === 0 ? '#4a2a18' : '#6a3e24', X + 4 + i, mitte - h, 1, h * 2 + 1);
+  const len = 28;
+  // Gestell
+  linie(x, '#3a2416', X + 15, mitte + 2, X + 9, Y + 25);
+  linie(x, '#4a2e1c', X + 17, mitte + 2, X + 23, Y + 25);
+  R(x, '#3a2416', X + 7, Y + 25, 18, 1);
+  // Leder in Falten, hinten weiter offen
+  const falte = ['#7a4a2c', '#6a3e24', '#5a3220', '#6a3e24'];
+  for (let i = 0; i <= len; i++) {
+    const h = Math.round(off * Math.pow(i / len, 0.8)) + 1;
+    R(x, falte[i % 4], X + 4 + i, mitte - h, 1, h * 2 + 1);
+    if (i % 4 === 0) P(x, '#8a5a38', X + 4 + i, mitte);
   }
   // Bretter
-  linie(x, '#8a5a32', X + 4, mitte - 1, X + 30, mitte - off - 1);
-  linie(x, '#a06e44', X + 4, mitte - 2, X + 30, mitte - off - 2);
-  linie(x, '#8a5a32', X + 4, mitte + 1, X + 30, mitte + off + 1);
-  linie(x, '#5e3c24', X + 4, mitte + 2, X + 30, mitte + off + 2);
+  linie(x, '#b07a4c', X + 3, mitte - 2, X + 5 + len, mitte - off - 2);
+  linie(x, '#7a4e2c', X + 3, mitte - 1, X + 5 + len, mitte - off - 1);
+  linie(x, '#7a4e2c', X + 3, mitte + 1, X + 5 + len, mitte + off + 1);
+  linie(x, '#4a2e1c', X + 3, mitte + 2, X + 5 + len, mitte + off + 2);
   // Griffe
-  R(x, '#5e3c24', X + 30, mitte - off - 3, 4, 2);
-  R(x, '#5e3c24', X + 30, mitte + off + 1, 4, 2);
-  // Düse
-  R(x, '#4a4a52', X - 4, mitte - 1, 9, 3);
-  R(x, '#6a6a72', X - 4, mitte - 1, 9, 1);
-  // Gestell
-  R(x, '#4a2e1c', X + 14, mitte + off + 3, 2, 18 - off);
-  R(x, '#4a2e1c', X + 8, Y + 26, 14, 2);
-  if (!geflickt) { P(x, '#f0d8b0', X + 12, mitte); P(x, '#f0d8b0', X + 20, mitte + 1); P(x, '#f0d8b0', X + 25, mitte - 1); }
-  else { R(x, '#d8b070', X + 11, mitte - 1, 3, 2); R(x, '#d8b070', X + 19, mitte, 3, 2); R(x, '#d8b070', X + 24, mitte - 2, 3, 2); }
+  linie(x, '#5e3c24', X + 5 + len, mitte - off - 2, X + 9 + len, mitte - off - 4);
+  linie(x, '#5e3c24', X + 5 + len, mitte + off + 2, X + 9 + len, mitte + off + 4);
+  // Düse aus Messing
+  R(x, '#6a5a3a', X - 4, mitte - 1, 9, 3);
+  R(x, '#c8a050', X - 4, mitte - 1, 9, 1);
+  R(x, '#8a7040', X + 3, mitte - 2, 2, 5);
+  const h = (i) => Math.round(off * Math.pow(i / len, 0.8));
+  const loecher = [[9, -1], [15, 1], [21, -2], [25, 2]];
+  for (const [i, d] of loecher) {
+    const dy = Math.max(-h(i), Math.min(h(i), d));
+    if (!geflickt) P(x, '#f0d8b0', X + 4 + i, mitte + dy);
+    else { R(x, '#c89a5a', X + 3 + i, mitte + dy - 1, 3, 2); P(x, '#e8c080', X + 3 + i, mitte + dy - 1); }
+  }
 }
 
+// Schlittenkufe: Stahlschiene mit Bogen vorne, Holzstreben und Holm. Kaputt: in der Mitte gebrochen.
 function kufeBild(x, X, Y, heil) {
-  const lang = 76;
-  for (let i = 0; i < lang; i++) {
-    const hoch = i > lang - 12 ? Math.round(((i - (lang - 12)) / 12) ** 2 * 8) : 0;
-    if (!heil && i > 34 && i < 40) continue;
-    const dy = !heil && i >= 40 ? 2 : 0;
-    R(x, '#8a8a92', X + i, Y + 4 - hoch + dy, 1, 3);
-    P(x, '#c8c8d0', X + i, Y + 4 - hoch + dy);
+  const lang = 76, bruch = 36;
+  const sack = (i) => (!heil && i > bruch + 2 ? 2 + Math.round((i - bruch) * 0.03) : 0);
+  const luecke = (i) => !heil && i >= bruch - 1 && i <= bruch + 2;
+  verlauf(x, '#000000', X + 2, Y + 7, lang - 8, 2, 0.3, 0.15);
+  // Holm oben
+  for (let i = 3; i < lang - 12; i++) {
+    if (luecke(i)) continue;
+    const y = Y - 4 + sack(i);
+    P(x, '#a06e44', X + i, y); P(x, '#6a4428', X + i, y + 1);
   }
-  for (let k = 8; k < lang - 10; k += 16) R(x, '#6a4428', X + k, Y - 2 + (!heil && k > 38 ? 2 : 0), 3, 6);
-  if (heil) for (let k = 0; k < 4; k++) P(x, '#ffffff', X + 10 + k * 17, Y + 4);
+  // Streben
+  for (const k of [6, 20, 48, 60]) {
+    const y = Y - 3 + sack(k);
+    R(x, '#6a4428', X + k, y, 2, 7); P(x, '#8a5a34', X + k, y);
+  }
+  // Stahlschiene mit Bogen
+  for (let i = 0; i < lang; i++) {
+    if (luecke(i)) continue;
+    const v = i - (lang - 14);
+    const hoch = v > 0 ? Math.round((v / 14) ** 2 * 10) : 0;
+    const y = Y + 4 - hoch + sack(i);
+    P(x, '#d0d0dc', X + i, y);
+    P(x, '#8a8a96', X + i, y + 1);
+    P(x, '#3a3a46', X + i, y + 2);
+  }
+  // Einrollung an der Spitze
+  const tx = X + lang - 1, ty = Y - 6 + sack(lang - 1);
+  P(x, '#d0d0dc', tx, ty - 1); P(x, '#d0d0dc', tx - 1, ty - 2); P(x, '#d0d0dc', tx - 2, ty - 2);
+  P(x, '#8a8a96', tx - 3, ty - 1); P(x, '#8a8a96', tx - 3, ty);
+  if (!heil) {
+    // gezackte Bruchkanten und Splitter
+    P(x, '#d0d0dc', X + bruch - 2, Y + 3); P(x, '#3a3a46', X + bruch - 2, Y + 7);
+    P(x, '#d0d0dc', X + bruch + 3, Y + 4 + sack(bruch + 3) + 2);
+    P(x, '#a06e44', X + bruch - 2, Y - 5); P(x, '#a06e44', X + bruch + 4, Y - 1);
+    P(x, '#8a8a96', X + bruch, Y + 9); P(x, '#8a8a96', X + bruch + 2, Y + 8);
+  } else {
+    for (let k = 0; k < 4; k++) P(x, '#ffffff', X + 8 + k * 16, Y + 4);
+  }
 }
 
 function zeichnungBild(x, X, Y) {
