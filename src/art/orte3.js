@@ -341,23 +341,114 @@ function stalltuer(x, offen) {
 
 // ---------- Felsen (Abend, Nordlicht) ----------
 
-function fels(x, X, Y, w, h, r) {
+// Felsfarben: hell = vom Nordlicht beschienene Westseite, mittel, dunkel = Schattenseite (Norden).
+const FELS = { hell: '#8e8ea6', mittel: '#6c6c86', dunkel: '#4a4a66', tief: '#363650', riss: '#2c2c44', kante: '#22223a' };
+
+// Ein Felsbrocken als Profil aus Eckpunkten [dx, dy] (dy von oben). Flächen, die nach links
+// steigen, sind hell; fallende sind dunkel. Unter jeder Spitze verläuft ein Grat nach unten.
+function fels(x, X, Y, w, h, profil, r) {
+  const unten = Y + h;
+  const hoehe = (i) => {
+    for (let k = 0; k < profil.length - 1; k++) {
+      const [a, ay] = profil[k], [b, by] = profil[k + 1];
+      if (i >= a && i <= b) return { y: Y + ay + (by - ay) * ((i - a) / Math.max(1, b - a)), steigt: by < ay, k };
+    }
+    return { y: unten, steigt: false, k: 0 };
+  };
+  // blauer Schatten auf dem Schnee, nach rechts gezogen
+  for (let j = 0; j < 4; j++) R(x, j < 2 ? '#aab2cc' : '#bcc4dc', X + 4 + j * 3, unten - 2 + j, w + 6 - j * 5, 1);
   for (let i = 0; i < w; i++) {
-    const rel = (i - w / 2) / (w / 2);
-    const hh = Math.round(h * Math.sqrt(Math.max(0, 1 - rel * rel)) * (0.85 + 0.15 * Math.sin(i * 0.3)));
-    R(x, '#6a6a7a', X + i, Y + h - hh, 1, hh);
-    if (rel > 0.2) R(x, '#545464', X + i, Y + h - hh + 2, 1, hh - 2);
-    if (rel < -0.3) P(x, '#8a8a9a', X + i, Y + h - hh + 3);
-    if (hh > 4) R(x, '#eef2fa', X + i, Y + h - hh, 1, 2 + Math.round(Math.abs(Math.sin(i * 0.4)) * 2));
+    const { y, steigt } = hoehe(i);
+    const top = Math.round(y);
+    R(x, steigt ? FELS.hell : FELS.mittel, X + i, top, 1, unten - top);
+    // rechtes Drittel liegt im Schatten
+    const schatten = i > w * 0.62 ? Math.round((i - w * 0.62) * 1.4) : 0;
+    if (schatten > 0) { const o = top + Math.max(0, 6 - schatten); R(x, FELS.dunkel, X + i, o, 1, unten - o); }
+    // nach unten dunkler (Bodenschatten), gerastert statt Streifen
+    for (let j = 1; j <= 7; j++) if (j <= 3 || (i + j) % 2 === 0) P(x, j <= 3 ? FELS.tief : FELS.dunkel, X + i, unten - j);
+    P(x, FELS.kante, X + i, top - 1);
   }
-  for (let k = 0; k < w / 3; k++) P(x, '#5a5a6a', X + 4 + Math.floor(r() * (w - 8)), Y + Math.floor(h * 0.4) + Math.floor(r() * h * 0.5));
+  // Grate: von jeder Spitze schräg nach unten, links Licht, rechts Schatten
+  for (let k = 1; k < profil.length - 1; k++) {
+    const [px, py] = profil[k];
+    if (!(profil[k - 1][1] > py && profil[k + 1][1] > py)) continue;
+    let gx = px, gy = py + 2;
+    while (gy < h - 4) {
+      P(x, FELS.riss, X + gx, Y + gy);
+      R(x, FELS.mittel, X + gx + 1, Y + gy, 3, 1);
+      gy += 1; if (gy % 3 === 0) gx += 1;
+    }
+  }
+  // Schichtrisse
+  for (let k = 0; k < Math.round(w / 14); k++) {
+    const sx = X + 4 + Math.floor(r() * (w - 14)), sy = Y + Math.floor(h * 0.35 + r() * h * 0.5);
+    if (hoehe(sx - X).y > sy - 3) continue;
+    const l = 4 + Math.floor(r() * 8);
+    for (let i = 0; i < l; i++) if (hoehe(sx - X + i).y < sy - 2) P(x, FELS.riss, sx + i, sy + (i > l / 2 ? 1 : 0));
+    for (let i = 1; i < l - 1; i++) if (hoehe(sx - X + i).y < sy - 2) P(x, FELS.hell, sx + i, sy - 1);
+  }
+  // Körnung
+  for (let k = 0; k < w * h / 30; k++) {
+    const i = Math.floor(r() * w), j = Math.floor(r() * h);
+    if (hoehe(i).y + 4 < Y + j && j < h - 3) P(x, r() < 0.5 ? FELS.tief : FELS.hell, X + i, Y + j);
+  }
+  // Schneemütze auf flachen Stellen und Spitzen, mit Tropfen
+  for (let i = 0; i < w; i++) {
+    const a = hoehe(Math.max(0, i - 1)).y, b = hoehe(Math.min(w - 1, i + 1)).y;
+    const steil = Math.abs(b - a);
+    const dick = steil < 1.2 ? 3 : steil < 2.4 ? 2 : 1;
+    const top = Math.round(hoehe(i).y);
+    R(x, '#eef2fa', X + i, top - 1, 1, dick);
+    if (i > w * 0.6) P(x, '#c8d0ea', X + i, top + dick - 2);
+    else P(x, '#ffffff', X + i, top - 1);
+    if (dick === 3 && (i * 7 + X) % 9 === 0) R(x, '#dfe6f6', X + i, top + 2, 1, 2 + (i % 2));
+  }
+  // Fuß steckt im Schnee: kleine Wehen
+  for (let i = -2; i < w + 2; i++) {
+    const sh = 1 + Math.round(Math.abs(Math.sin(i * 0.19 + X)) * 2 + Math.sin(i * 0.05) * 1.2);
+    R(x, '#d4dcec', X + i, unten - sh, 1, sh + 1);
+    P(x, '#eef2fa', X + i, unten - sh);
+  }
+  // Steinchen am Fuß
+  for (let k = 0; k < 3; k++) {
+    const sx = X + 4 + Math.floor(r() * (w - 8));
+    R(x, FELS.mittel, sx, unten - 1, 4, 2); P(x, FELS.hell, sx, unten - 1); R(x, '#eef2fa', sx + 1, unten - 2, 2, 1);
+  }
 }
 
-function moos(x, X, Y, w, h, farbe, r) {
-  for (let k = 0; k < w * h * 0.6; k++) {
-    const px = X + Math.floor(r() * w), py = Y + Math.floor(r() * h);
-    P(x, k % 3 ? farbe[0] : farbe[1], px, py);
+// Ein Moospolster: rundliche Büschel in drei Grüntönen, mit Lichtpunkten und hängenden Fäden.
+function moos(x, X, Y, w, h, farben, r) {
+  const [dunkel, mittel, hell] = farben;
+  const buesche = Math.max(3, Math.round(w * h / 28));
+  for (let k = 0; k < buesche; k++) {
+    const cx = X + 2 + Math.floor(r() * (w - 4)), cy = Y + 2 + Math.floor(r() * (h - 5));
+    const rr = 2 + Math.floor(r() * 2);
+    ellipse(x, dunkel, cx, cy + 1, rr + 1, rr);
+    ellipse(x, mittel, cx, cy, rr, rr - 1);
+    P(x, hell, cx - 1, cy - rr + 1); P(x, hell, cx, cy - rr + 1);
   }
+  for (let i = X + 2; i < X + w - 2; i += 3) {
+    const l = 1 + ((i * 5) % 4);
+    R(x, dunkel, i, Y + h - 3, 1, l);
+  }
+  for (let k = 0; k < w / 2; k++) P(x, hell, X + 1 + Math.floor(r() * (w - 2)), Y + 1 + Math.floor(r() * (h - 4)));
+}
+
+// Wo das Nordmoos abgezupft wurde: nackter Stein mit ein paar Resten.
+function moosWeg(x) {
+  const [mx, my, mw, mh] = LAGE3.felsen.moosNord;
+  R(x, FELS.dunkel, mx + 2, my + 2, mw - 4, mh - 5);
+  R(x, FELS.tief, mx + 3, my + 3, mw - 6, 1);
+  for (let i = mx + 2; i < mx + mw - 2; i += 4) R(x, '#2e5a2e', i, my + mh - 4, 2, 2);
+}
+
+function wegweiser(x, X, Y, text) {
+  R(x, '#3a2416', X + 3, Y, 2, 26);
+  R(x, '#5a3a22', X - 2, Y + 2, 26, 8);
+  R(x, '#6e4a2e', X - 2, Y + 2, 26, 1);
+  for (let j = 0; j < 4; j++) R(x, '#5a3a22', X - 3 - j, Y + 4 + j - (j > 1 ? (j - 1) * 2 : 0), 1, 8 - j * 2 > 0 ? 8 - j * 2 : 1);
+  R(x, '#eef2fa', X - 2, Y + 1, 26, 1);
+  pixelTextMitte(x, text, X + 11, Y + 4, '#f0e2c0');
 }
 
 function felsen() {
@@ -368,17 +459,41 @@ function felsen() {
   sterne(x, r, 70, 90);
   const [stx, sty] = L.stern;
   R(x, '#fff6d0', stx - 1, sty, 3, 1); R(x, '#fff6d0', stx, sty - 1, 1, 3); P(x, '#ffffff', stx, sty);
-  huegel(x, 106, '#a8b0d0', '#c4cce8', r, 2.1);
-  tannen(x, 100, '#2a3a4a', r, 10);
+  // ferne Bergkette
+  for (let i = 0; i < W; i++) {
+    const z = (i * 0.017 + 0.3) % 1, zahn = 1 - Math.abs(z - 0.5) * 2;           // Dreieckswelle
+    const z2 = (i * 0.043 + 0.7) % 1, zahn2 = 1 - Math.abs(z2 - 0.5) * 2;
+    const h = 10 + Math.round(zahn * 18 + zahn2 * 4);
+    R(x, '#2c3060', i, 100 - h, 1, h);
+    if (z > 0.5) R(x, '#24285a', i, 100 - h + 1, 1, h);
+    if (h > 20) R(x, '#7a80b4', i, 100 - h, 1, Math.min(3, h - 20));
+  }
+  huegel(x, 108, '#a8b0d0', '#c4cce8', r, 2.1);
+  tannen(x, 104, '#2a3a4a', r, 10);
+  tannen(x, 110, '#33465a', r, 17);
   schneeboden(x, L.boden, r, ['#d4dcec', '#c0c8de', '#eef2fa']);
-  fels(x, ...L.a, r);
-  fels(x, ...L.b, r);
-  fels(x, ...L.c, r);
-  moos(x, ...L.moosSued, ['#6a9a3a', '#8ab84a'], r);
-  moos(x, ...L.moosOst, ['#5a8a3a', '#7aa84a'], r);
-  moos(x, ...L.moosNord, ['#2e6a2e', '#3e8a3a'], r);
+  // Schneewehen
+  for (let k = 0; k < 7; k++) {
+    const wx = Math.floor(r() * W), wy = 146 + Math.floor(r() * 26);
+    R(x, '#eef2fa', wx, wy, 14 + Math.floor(r() * 12), 1);
+    R(x, '#b8c0d8', wx + 2, wy + 1, 10 + Math.floor(r() * 8), 1);
+  }
+  // Felsen mit eigenem Profil (Breite, Höhe wie in LAGE3)
+  fels(x, ...L.a, [[0, 40], [6, 22], [16, 12], [24, 6], [32, 10], [40, 4], [52, 14], [62, 20], [74, 40]], r);
+  fels(x, ...L.b, [[0, 70], [8, 40], [20, 26], [30, 14], [40, 2], [50, 12], [58, 8], [70, 22], [80, 16], [92, 36], [104, 70]], r);
+  fels(x, ...L.c, [[0, 50], [8, 28], [20, 16], [34, 6], [48, 12], [62, 4], [76, 16], [86, 30], [90, 50]], r);
+  moos(x, ...L.moosSued, ['#5a8a2a', '#8ab84a', '#c8e07a'], r);
+  moos(x, ...L.moosOst, ['#3e6e2a', '#5e9a3a', '#9ac85a'], r);
+  moos(x, ...L.moosNord, ['#1e4a24', '#2e6a2e', '#4e9a46'], r);
+  // Wegweiser zurück zum Stall
+  wegweiser(x, 2, 116, 'STALL');
+  // trockene Zweige, die aus dem Schnee ragen
+  for (const [zx, zy] of [[200, 150], [116, 168], [256, 160]]) {
+    linie(x, '#4a3a3a', zx, zy, zx - 3, zy - 8); linie(x, '#4a3a3a', zx, zy, zx + 3, zy - 6); linie(x, '#4a3a3a', zx - 2, zy - 5, zx - 5, zy - 7);
+    R(x, '#eef2fa', zx - 3, zy, 7, 1);
+  }
   // Spuren im Schnee
-  for (let i = 10; i < 300; i += 14) { R(x, '#b8c0d6', i, 158 + (i % 3), 3, 2); R(x, '#b8c0d6', i + 6, 162 + (i % 2), 3, 2); }
+  for (let i = 10; i < 300; i += 14) { R(x, '#b0b8d0', i, 158 + (i % 3), 3, 2); R(x, '#b0b8d0', i + 6, 162 + (i % 2), 3, 2); }
   return c;
 }
 
@@ -634,50 +749,158 @@ function kaminFeuer(x, t, stark) {
 
 // ---------- Küche (dunkel) ----------
 
+function schrankTuer(x, X, Y, w, h, farben = ['#4e6a6a', '#5e7c7a', '#3a5252']) {
+  R(x, farben[2], X, Y, w, h);
+  R(x, farben[0], X + 1, Y + 1, w - 2, h - 2);
+  R(x, farben[1], X + 3, Y + 3, w - 6, h - 6);
+  R(x, farben[0], X + 4, Y + 4, w - 8, h - 8);
+  R(x, '#c8b070', X + w - 4, Y + Math.floor(h / 2) - 2, 1, 4);
+}
+
 function kueche() {
   const { c, x } = leinwand(W, H);
   const r = zufall(163);
   const L = LAGE3.kueche;
+  // Decke und Wand: oben Putz, unten Fliesenspiegel
   R(x, '#1a1a24', 0, 0, W, 12);
-  R(x, '#3a4a4a', 0, 12, W, L.boden - 12);
-  for (let j = 70; j < L.boden; j += 7) for (let i = ((j / 7) % 2) * 7; i < W; i += 14) R(x, '#445656', i, j, 13, 6);
-  R(x, '#2a3434', 0, 68, W, 2);
-  fliesenBoden(x, L.boden, ['#1e1e24', '#2e2e3a', '#3a3a48']);
+  R(x, '#2a2226', 0, 12, W, 3);
+  R(x, '#4a5450', 0, 15, W, 50);
+  for (let k = 0; k < 220; k++) P(x, r() < 0.5 ? '#525e58' : '#424c48', Math.floor(r() * W), 15 + Math.floor(r() * 50));
+  R(x, '#3a4442', 0, 64, W, 2);
+  R(x, '#c8d4d0', 0, 66, W, L.boden - 66);
+  for (let j = 66; j < L.boden; j += 6) {
+    R(x, '#a8b6b2', 0, j, W, 1);
+    for (let i = (j / 6) % 2 ? 0 : 3; i < W; i += 6) R(x, '#a8b6b2', i, j, 1, 6);
+  }
+  // Fliesen mit blauem Muster in einer Reihe
+  for (let i = 3; i < W; i += 12) { R(x, '#5a7ab0', i + 1, 79, 3, 3); P(x, '#8aaad8', i + 2, 80); }
+  // Tür zum Wohnzimmer, angelehnt, warmer Spalt
   const [tx, ty, tw, th] = L.tuer;
-  R(x, '#141018', tx, ty, tw, th);
-  R(x, '#2a3446', tx + 3, ty + 3, tw - 6, th - 3);
-  // Fenster mit Mond
-  const [fx, fy, fw, fh] = L.fenster;
-  R(x, '#2a2020', fx - 3, fy - 3, fw + 6, fh + 6);
-  R(x, '#141c3a', fx, fy, fw, fh);
-  kreis(x, '#f4efd8', fx + 28, fy + 10, 5);
-  for (let k = 0; k < 10; k++) P(x, '#c8d0f0', fx + Math.floor(r() * fw), fy + Math.floor(r() * fh));
-  R(x, '#2a2020', fx + fw / 2 - 1, fy, 2, fh); R(x, '#2a2020', fx, fy + fh / 2 - 1, fw, 2);
-  R(x, '#eef2fa', fx - 3, fy + fh + 2, fw + 6, 2);
-  // Herd
+  R(x, '#2a1a12', tx, ty - 3, tw + 3, th + 3);
+  R(x, '#e0a050', tx + tw - 5, ty, 2, th);
+  R(x, '#6a4428', tx, ty, tw - 5, th);
+  R(x, '#7e5432', tx + 3, ty + 4, tw - 11, 30); R(x, '#5a3820', tx + 4, ty + 5, tw - 13, 28);
+  R(x, '#7e5432', tx + 3, ty + 40, tw - 11, 38); R(x, '#5a3820', tx + 4, ty + 41, tw - 13, 36);
+  kreis(x, '#c9962a', tx + tw - 9, ty + 46, 1);
+  // Oberschränke links über dem Herd
+  R(x, '#2a3434', 34, 16, 58, 32);
+  schrankTuer(x, 36, 17, 27, 29); schrankTuer(x, 63, 17, 27, 29);
+  R(x, '#6a7a78', 34, 47, 58, 2);
+  // Dunstabzug
+  R(x, '#7a8286', 46, 49, 34, 5); R(x, '#9aa2a6', 46, 49, 34, 1); R(x, '#3a3e44', 50, 53, 26, 1);
+  // Herd mit Backofen
   const [hx, hy, hw, hh] = L.herd;
-  R(x, '#5a5a62', hx, hy, hw, hh);
-  R(x, '#6a6a72', hx, hy, hw, 3);
-  R(x, '#2a2a32', hx + 6, hy + 14, hw - 12, hh - 22);
-  for (let k = 0; k < 4; k++) kreis(x, '#3a3a42', hx + 8 + k * 10, hy + 7, 1);
-  // Tisch
-  const [ix, iy, iw, ih] = L.tisch;
-  R(x, '#5a3a24', ix, iy, iw, 4);
-  R(x, '#6e4a2e', ix, iy, iw, 1);
-  R(x, '#4a2e1c', ix + 4, iy + 4, 3, ih - 4); R(x, '#4a2e1c', ix + iw - 7, iy + 4, 3, ih - 4);
-  // Kühlschrank
+  R(x, '#1e1e26', hx - 1, hy - 1, hw + 2, hh + 1);
+  R(x, '#e8e8e0', hx, hy, hw, hh);
+  R(x, '#ffffff', hx, hy, hw, 1);
+  R(x, '#2a2a32', hx, hy, hw, 6);
+  for (let k = 0; k < 4; k++) { ellipse(x, '#4a4a54', hx + 7 + k * 11, hy + 3, 3, 1); P(x, '#7a7a84', hx + 6 + k * 11, hy + 2); }
+  for (let k = 0; k < 5; k++) { R(x, '#3a3a42', hx + 6 + k * 8, hy + 9, 3, 3); P(x, '#8a8a92', hx + 7 + k * 8, hy + 9); }
+  R(x, '#9a9a98', hx + 4, hy + 15, hw - 8, 2);
+  R(x, '#3a3a44', hx + 5, hy + 19, hw - 10, hh - 28);
+  R(x, '#14141a', hx + 8, hy + 22, hw - 16, hh - 34);
+  R(x, '#5a3a24', hx + 11, hy + 34, hw - 22, 2); for (let k = 0; k < 4; k++) R(x, '#c8904a', hx + 13 + k * 6, hy + 31, 4, 3);
+  R(x, '#6a6a72', hx + 9, hy + 23, hw - 18, 1);
+  R(x, '#c8c8c0', hx, hy + hh - 6, hw, 6); R(x, '#a8a8a0', hx, hy + hh - 6, hw, 1);
+  // Topf und Kessel auf dem Herd
+  R(x, '#8a4a3a', hx + 5, hy - 7, 14, 7); R(x, '#a85a46', hx + 5, hy - 7, 14, 1); R(x, '#2a1a1a', hx + 3, hy - 6, 2, 1); R(x, '#2a1a1a', hx + 19, hy - 6, 2, 1);
+  ellipse(x, '#b8bcc4', hx + 33, hy - 5, 6, 4); R(x, '#d8dce4', hx + 30, hy - 8, 3, 1); R(x, '#6a6e76', hx + 31, hy - 10, 4, 2); linie(x, '#6a6e76', hx + 39, hy - 6, hx + 42, hy - 9);
+  // Unterschränke mit Arbeitsplatte und Spüle unter dem Fenster
+  const ux = hx + hw, ub = L.kuehlschrank[0];
+  R(x, '#2a3434', ux, 92, ub - ux, L.boden - 92);
+  for (let i = ux + 1; i + 18 <= ub; i += 19) schrankTuer(x, i, 96, 18, L.boden - 100);
+  R(x, '#1e2626', ux, L.boden - 4, ub - ux, 4);
+  R(x, '#8a6a4a', ux - 2, 89, ub - ux + 2, 4); R(x, '#a8845a', ux - 2, 89, ub - ux + 2, 1); R(x, '#5a4430', ux - 2, 92, ub - ux + 2, 1);
+  const [fx, fy, fw, fh] = L.fenster;
+  R(x, '#9aa6ae', fx + 6, 89, fw - 12, 2); R(x, '#4a5258', fx + 8, 89, fw - 16, 1);
+  R(x, '#b8c0c8', fx + fw / 2 - 1, 80, 2, 9); R(x, '#b8c0c8', fx + fw / 2 - 1, 80, 7, 2);
+  // Dinge auf der Arbeitsplatte: Schneidebrett, Nudelholz, Ausstecher, Mehltüte, Gläser
+  R(x, '#b8905a', 140, 85, 20, 4); R(x, '#d0a870', 140, 85, 20, 1);
+  R(x, '#c89a62', 144, 83, 12, 2); R(x, '#8a6a42', 142, 83, 2, 2); R(x, '#8a6a42', 156, 83, 2, 2);
+  R(x, '#e8e0d0', 168, 77, 9, 12); R(x, '#c8bca8', 168, 77, 9, 2); R(x, '#5a7ab0', 170, 82, 5, 3);
+  for (let k = 0; k < 3; k++) {
+    const gx = 190 + k * 14;
+    R(x, '#a8c0c8', gx, 79 - k * 2, 9, 10 + k * 2); R(x, '#d0e0e8', gx + 1, 80 - k * 2, 1, 8 + k * 2);
+    R(x, ['#c84a3a', '#e8c06a', '#7a4a2a'][k], gx + 1, 84 - k, 7, 5 + k);
+    R(x, '#c84a3a', gx - 1, 77 - k * 2, 11, 2);
+  }
+  // Fenster mit Mond, Vorhängen und Fensterbank
+  R(x, '#2a2020', fx - 3, fy - 3, fw + 6, fh + 6);
+  verlauf2(x, fx, fy, fw, fh, ['#0e1430', '#141c3a', '#1c264a']);
+  for (let k = 0; k < 12; k++) P(x, '#c8d0f0', fx + Math.floor(r() * fw), fy + Math.floor(r() * fh * 0.6));
+  kreis(x, '#f4efd8', fx + 28, fy + 10, 5); kreis(x, '#dcd6bc', fx + 30, fy + 9, 1);
+  // Dach gegenüber mit Schnee
+  for (let i = 0; i < fw; i++) { const dy = fh - 10 + Math.abs(i - 14) / 3; R(x, '#2a2234', fx + i, fy + dy, 1, fh - dy); P(x, '#dce4f4', fx + i, fy + dy); }
+  R(x, '#e8c06a', fx + 8, fy + fh - 4, 2, 2);
+  R(x, '#2a2020', fx + fw / 2 - 1, fy, 2, fh); R(x, '#2a2020', fx, fy + fh / 2 - 1, fw, 2);
+  R(x, '#eef2fa', fx + 1, fy + fh - 2, fw - 2, 2);
+  R(x, '#6a5a4a', fx - 5, fy + fh + 3, fw + 10, 3); R(x, '#8a7a62', fx - 5, fy + fh + 3, fw + 10, 1);
+  for (const [vx, d] of [[fx - 7, 1], [fx + fw - 1, -1]]) {
+    R(x, '#a83a3a', vx, fy - 5, 8, fh + 8);
+    for (let j = fy - 5; j < fy + fh + 3; j += 2) for (let i = 0; i < 8; i += 4) R(x, '#e8e0d0', vx + i, j + ((i / 4) % 2), 2, 1);
+    R(x, d > 0 ? '#7a2a2a' : '#7a2a2a', d > 0 ? vx + 7 : vx, fy - 5, 1, fh + 8);
+  }
+  R(x, '#5a4430', fx - 9, fy - 7, fw + 18, 2);
+  // Kräutertopf auf der Fensterbank
+  R(x, '#a85a3a', fx + 4, fy + fh, 6, 4); R(x, '#4a8a3a', fx + 3, fy + fh - 4, 8, 4); P(x, '#6aaa4a', fx + 5, fy + fh - 5);
+  // Regal mit Tassen und Uhr rechts vom Fenster
+  R(x, '#5a4430', 150, 40, 70, 3); R(x, '#7a5c40', 150, 40, 70, 1);
+  for (let k = 0; k < 5; k++) {
+    const tx2 = 154 + k * 13, f = ['#c84a3a', '#5a7ab0', '#e8c06a', '#6aaa5a', '#e8e0d0'][k];
+    R(x, f, tx2, 33, 7, 7); R(x, '#ffffff', tx2 + 1, 34, 1, 4); R(x, f, tx2 + 7, 35, 2, 1); R(x, f, tx2 + 8, 35, 1, 3);
+  }
+  kreis(x, '#3a2a20', 232, 26, 7); kreis(x, '#f0e8d8', 232, 26, 6);
+  R(x, '#2a2020', 232, 21, 1, 5); R(x, '#2a2020', 232, 26, 4, 1); P(x, '#c8323c', 232, 26);
+  // Pfannen am Haken
+  R(x, '#3a3a40', 206, 47, 34, 1);
+  for (const [px, pr] of [[212, 5], [226, 4]]) { R(x, '#3a3a40', px, 47, 1, 4); kreis(x, '#2a2a30', px, 55 + pr - 4, pr); kreis(x, '#3e3e46', px - 1, 54 + pr - 4, pr - 2); }
+  // Kühlschrank, abgerundet, mit Griffen und Magneten
   const [kx, ky, kw, kh] = L.kuehlschrank;
-  R(x, '#b8c0c8', kx, ky, kw, kh);
-  R(x, '#d8e0e8', kx, ky, 2, kh);
-  R(x, '#8a9098', kx, ky + 30, kw, 2);
-  R(x, '#6a7078', kx + kw - 6, ky + 8, 2, 16); R(x, '#6a7078', kx + kw - 6, ky + 40, 2, 24);
-  // Zettel
+  R(x, '#1e1e26', kx - 1, ky + 1, kw + 2, kh);
+  R(x, '#c8d0d6', kx, ky + 1, kw, kh - 1); R(x, '#c8d0d6', kx + 1, ky, kw - 2, 1);
+  R(x, '#e4eaee', kx + 1, ky + 2, 3, kh - 4);
+  R(x, '#a8b0b8', kx + kw - 4, ky + 2, 3, kh - 4);
+  R(x, '#7a8288', kx, ky + 30, kw, 2); R(x, '#e4eaee', kx, ky + 32, kw, 1);
+  R(x, '#5a6068', kx + kw - 7, ky + 8, 2, 16); R(x, '#5a6068', kx + kw - 7, ky + 40, 2, 26);
+  R(x, '#e4eaee', kx + kw - 8, ky + 8, 1, 16); R(x, '#e4eaee', kx + kw - 8, ky + 40, 1, 26);
+  R(x, '#5a6068', kx + 3, ky + kh - 2, 6, 2); R(x, '#5a6068', kx + kw - 9, ky + kh - 2, 6, 2);
+  // Magnete und ein Kinderbild
+  for (const [mx, my, mf] of [[kx + 8, ky + 8, '#e8c06a'], [kx + 30, ky + 14, '#5a7ab0'], [kx + 10, ky + 70, '#6aaa5a'], [kx + 28, ky + 84, '#c84a3a']]) { R(x, mf, mx, my, 3, 3); P(x, '#ffffff', mx, my); }
+  R(x, '#f4efe6', kx + 18, ky + 44, 16, 14); R(x, '#5a7ab0', kx + 18, ky + 54, 16, 4);
+  R(x, '#c84a3a', kx + 22, ky + 48, 6, 6); R(x, '#8a3a2a', kx + 21, ky + 47, 8, 1); R(x, '#e8c06a', kx + 30, ky + 46, 3, 3);
+  R(x, '#e8c06a', kx + 25, ky + 51, 2, 3); R(x, '#c84a3a', kx + 25, ky + 43, 2, 2);
+  // Zettel (Noras Wunschzettel)
   const [zx, zy, zw, zh] = L.zettel;
+  R(x, '#c8c0b0', zx + 1, zy + 1, zw, zh);
   R(x, '#f4efe6', zx, zy, zw, zh);
-  for (let j = zy + 4; j < zy + zh - 2; j += 3) R(x, '#9a9080', zx + 2, j, zw - 4, 1);
+  for (let j = zy + 4; j < zy + zh - 2; j += 3) R(x, '#9a9080', zx + 2, j, zw - 4 - (j % 2) * 3, 1);
   kreis(x, '#c8323c', zx + zw / 2, zy, 1);
   R(x, '#e7b84a', zx + 3, zy + zh - 4, 3, 3);
+  // Boden: Schachbrettfliesen, Fußleiste
+  R(x, '#1a1a22', 0, L.boden, W, H - L.boden);
+  fliesenBoden(x, L.boden, ['#1a1a22', '#3a3a48', '#565668']);
+  R(x, '#2a2a32', 0, L.boden, W, 2);
+  // Tisch mit Tischdecke und zwei Stühlen
+  const [ix, iy, iw, ih] = L.tisch;
+  for (const [sx, d] of [[ix - 10, 1], [ix + iw + 1, -1]]) {
+    const lehne = d > 0 ? sx : sx + 8;
+    R(x, '#4a2e1c', lehne, iy - 14, 2, 36); R(x, '#6e4a2e', lehne, iy - 14, 1, 36);
+    R(x, '#8a6040', lehne - 1, iy - 15, 4, 2);
+    R(x, '#6e4a2e', sx, iy + 8, 10, 3); R(x, '#8a6040', sx, iy + 8, 10, 1);
+    R(x, '#4a2e1c', sx + (d > 0 ? 8 : 0), iy + 11, 2, ih - 11); R(x, '#4a2e1c', sx + (d > 0 ? 0 : 8), iy + 11, 2, ih - 11);
+  }
+  R(x, '#4a2e1c', ix + 4, iy + 4, 3, ih - 4); R(x, '#4a2e1c', ix + iw - 7, iy + 4, 3, ih - 4);
+  R(x, '#3a2214', ix + 6, iy + 4, 1, ih - 4); R(x, '#3a2214', ix + iw - 5, iy + 4, 1, ih - 4);
+  R(x, '#e8e0d0', ix - 2, iy - 1, iw + 4, 3);
+  R(x, '#c84a3a', ix - 2, iy + 2, iw + 4, 7);
+  for (let i = ix - 2; i < ix + iw + 2; i += 4) { R(x, '#e8e0d0', i, iy + 2, 2, 7); }
+  for (let i = ix - 2; i < ix + iw + 2; i += 2) P(x, '#a83a2a', i, iy + 9);
+  ellipse(x, '#16161c', ix + iw / 2, iy + ih - 1, iw / 2 + 4, 2);
   return c;
+}
+
+function verlauf2(x, X, Y, w, h, farben) {
+  for (let j = 0; j < h; j++) R(x, farben[Math.min(farben.length - 1, Math.floor((j / h) * farben.length))], X, Y + j, w, 1);
 }
 
 function keksteller(x) {
@@ -711,37 +934,116 @@ function dunkel(x, lichter, staerke = 0.78) {
 
 // ---------- Balkon (Rückweg) ----------
 
+function giebelhaus(x, X, Y, w, h, wand, dach, r) {
+  const spitze = Math.round(w / 2) + 2;
+  R(x, wand, X, Y, w, H - Y);
+  // Dachreihen von unten (breit) nach oben (schmal), Schnee auf beiden Kanten
+  for (let j = 0; j < spitze; j++) {
+    const l = X - 2 + j, b = w + 4 - j * 2, y = Y - 1 - j;
+    if (b <= 0) break;
+    R(x, dach, l, y, b, 1);
+    P(x, '#eef2fa', l, y); P(x, '#eef2fa', l + b - 1, y);
+    if (b > 3) { P(x, '#c8d0e4', l + 1, y); P(x, '#c8d0e4', l + b - 2, y); }
+  }
+  R(x, '#eef2fa', X - 3, Y - 1, w + 6, 2);
+  for (let fy = Y + 4; fy < H - 4; fy += 10) for (let fx = X + 3; fx < X + w - 4; fx += 8) {
+    if (r() < 0.45) { R(x, '#e8c06a', fx, fy, 3, 4); P(x, '#fff0b0', fx, fy); } else R(x, '#14162a', fx, fy, 3, 4);
+  }
+}
+
 function balkon() {
   const { c, x } = leinwand(W, H);
   const r = zufall(173);
-  verlauf(x, ['#0a0c28', '#0e1232', '#141a3c', '#1a2246'], 0, H);
-  sterne(x, r, 60, 120);
+  verlauf(x, ['#0a0c28', '#0e1232', '#141a3c', '#1a2246', '#222a50', '#2a3058'], 0, H);
+  sterne(x, r, 70, 120);
   nordlichtStatisch(x);
-  // Hauswand
-  R(x, '#3a3a4e', 0, 40, 170, H - 40);
-  for (let j = 44; j < H; j += 8) for (let i = ((j / 8) % 2) * 9; i < 170; i += 18) R(x, '#424258', i, j, 17, 7);
-  R(x, '#2a2a3a', 0, 30, 178, 12);
-  R(x, '#eef2fa', 0, 28, 180, 3);
-  // Balkontür, warm von innen
-  R(x, '#141018', 36, 60, 44, 80);
-  R(x, '#6a4a2a', 39, 63, 38, 77);
-  raster(x, '#8a6a3a', 39, 63, 38, 77);
-  R(x, '#e8e0d0', 57, 63, 2, 77);
-  P(x, '#ffe08a', 46, 80); P(x, '#8ad0ff', 66, 90); P(x, '#ff8a7e', 50, 100);
-  // Boden und Geländer
-  R(x, '#5a5a6e', 0, 140, 160, 6);
-  R(x, '#eef2fa', 0, 139, 160, 2);
-  R(x, '#2a2a3a', 0, 146, 160, 3);
-  R(x, '#1e1e2a', 10, 112, 150, 3);
-  R(x, '#eef2fa', 10, 110, 150, 2);
-  for (let i = 12; i < 160; i += 8) R(x, '#1e1e2a', i, 115, 2, 25);
-  // Häuser unten in der Ferne
-  for (let k = 0; k < 6; k++) {
-    const bx = 170 + k * 26, bh = 30 + (k % 3) * 10;
-    R(x, '#1e2038', bx, H - bh, 22, bh);
-    R(x, '#dce2f0', bx - 2, H - bh - 2, 26, 2);
-    R(x, '#e8c06a', bx + 6, H - bh + 8, 3, 3);
+  // Mond
+  kreis(x, '#f4efd8', 296, 22, 7); kreis(x, '#dcd6bc', 298, 20, 2); kreis(x, '#dcd6bc', 293, 25, 1);
+  // ferne Hügel und die Stadt unten, mit Kirchturm
+  huegel(x, 142, '#1e2446', '#4a5488', r, 0.8);
+  for (let k = 0; k < 7; k++) {
+    const bx = 168 + k * 22 + Math.floor(r() * 4), by = 140 + (k % 3) * 8 - Math.floor(r() * 6);
+    giebelhaus(x, bx, by, 16 + (k % 2) * 4, 0, k % 2 ? '#262a48' : '#2c2a44', k % 2 ? '#3a2a3a' : '#2e2a40', r);
+    if (k % 3 === 1) { R(x, '#2a2234', bx + 12, by - 12, 3, 6); R(x, '#eef2fa', bx + 12, by - 13, 3, 1); }
   }
+  // Kirchturm
+  R(x, '#2a2c4a', 250, 104, 12, 76); R(x, '#323456', 250, 104, 2, 76);
+  for (let j = 0; j < 18; j++) R(x, '#3a2a3a', 256 - Math.floor(j / 2.2), 86 + j, 1 + Math.floor(j / 2.2) * 2, 1);
+  for (let j = 0; j < 18; j += 2) P(x, '#eef2fa', 256 - Math.floor(j / 2.2), 86 + j);
+  R(x, '#e8c06a', 255, 82, 1, 4); R(x, '#e8c06a', 254, 83, 3, 1);
+  kreis(x, '#f0e2a0', 256, 112, 3); P(x, '#3a2a20', 256, 110); P(x, '#3a2a20', 257, 112);
+  R(x, '#e8c06a', 254, 124, 4, 6);
+  // Haus, aus dem wir kommen: Dachrinne mit Eiszapfen
+  const wand = 170;
+  R(x, '#3e3a50', 0, 34, wand, H - 34);
+  for (let j = 36; j < H; j += 6) {
+    R(x, '#34304a', 0, j, wand, 1);
+    for (let i = ((j / 6) % 2) * 7; i < wand; i += 14) { R(x, '#34304a', i, j, 1, 6); P(x, '#4a4660', i + 1, j + 1); }
+  }
+  for (let k = 0; k < 90; k++) P(x, r() < 0.5 ? '#46425a' : '#36324a', Math.floor(r() * wand), 36 + Math.floor(r() * (H - 36)));
+  R(x, '#4a4660', wand - 2, 34, 2, H - 34);
+  R(x, '#2a2234', 0, 24, wand + 8, 10);
+  R(x, '#3a3046', 0, 24, wand + 8, 2);
+  R(x, '#eef2fa', 0, 21, wand + 9, 4); for (let i = 0; i < wand + 8; i += 4) R(x, '#eef2fa', i, 25, 2, 1 + (i % 3));
+  R(x, '#5a5a6a', 0, 34, wand + 6, 2);
+  for (let i = 6; i < wand + 4; i += 7 + ((i * 3) % 5)) { const l = 2 + ((i * 7) % 6); R(x, '#cfe0f4', i, 36, 1, l); P(x, '#ffffff', i, 36); }
+  // Fenster links mit warmem Licht und Vorhang
+  R(x, '#1a1420', 8, 58, 22, 34);
+  R(x, '#e0a050', 10, 60, 18, 30); raster(x, '#c88a40', 10, 60, 18, 30);
+  R(x, '#a83a3a', 10, 60, 5, 30); R(x, '#a83a3a', 23, 60, 5, 30);
+  R(x, '#1a1420', 18, 60, 2, 30); R(x, '#1a1420', 10, 74, 18, 2);
+  R(x, '#6a5a6a', 6, 92, 26, 3); R(x, '#eef2fa', 6, 91, 26, 1);
+  // Balkontür: Glas mit warmem Zimmer, Weihnachtsbaum dahinter
+  const dx = 40, dy = 56, dw = 44, dh = 84;
+  R(x, '#1a1420', dx - 3, dy - 3, dw + 6, dh + 3);
+  R(x, '#d89448', dx, dy, dw, dh);
+  raster(x, '#c07a38', dx, dy, dw, dh);
+  for (let j = 0; j < 40; j++) R(x, '#2a5a3a', dx + 30 - Math.floor(j / 3), dy + 18 + j, 1 + Math.floor(j / 3) * 2, 1);
+  for (let k = 0; k < 10; k++) P(x, ['#ffe08a', '#ff8a7e', '#8ad0ff'][k % 3], dx + 22 + Math.floor(r() * 16), dy + 26 + Math.floor(r() * 28));
+  R(x, '#ffe08a', dx + 29, dy + 16, 3, 3);
+  R(x, '#5a2a2a', dx + 26, dy + 58, 8, 6);
+  R(x, '#e8e0d0', dx + dw / 2 - 1, dy, 3, dh);
+  R(x, '#e8e0d0', dx, dy + 28, dw, 2); R(x, '#e8e0d0', dx, dy + 56, dw, 2);
+  R(x, '#e8e0d0', dx, dy, 2, dh); R(x, '#e8e0d0', dx + dw - 2, dy, 2, dh);
+  R(x, '#c9962a', dx + dw / 2 - 4, dy + 44, 2, 4);
+  // Licht fällt aus der Tür auf den Balkonboden
+  x.save(); x.globalAlpha = 0.25;
+  for (let j = 0; j < 8; j++) R(x, '#ffc070', dx - j * 2, 140 + j, dw + j * 4, 1);
+  x.restore();
+  // Wandlampe
+  R(x, '#2a2a30', 94, 64, 2, 6); R(x, '#2a2a30', 90, 70, 10, 2); R(x, '#ffe8a0', 91, 72, 8, 6); R(x, '#2a2a30', 91, 78, 8, 1);
+  schein(x, 95, 76, 22, 18);
+  // Balkonplatte mit Schnee
+  R(x, '#5a5a6e', 0, 141, 162, 6);
+  R(x, '#6e6e84', 0, 141, 162, 1);
+  R(x, '#eef2fa', 0, 139, 158, 3);
+  R(x, '#2a2a3a', 0, 147, 162, 3);
+  for (let i = 4; i < 162; i += 9 + ((i * 5) % 4)) { const l = 2 + ((i * 3) % 5); R(x, '#cfe0f4', i, 150, 1, l); }
+  // Unter dem Balkon: Schatten an der Wand
+  R(x, '#2a2638', 0, 150, wand, 6);
+  // Pflanzkübel mit kleiner Tanne und Lichterkette
+  R(x, '#7a4a2a', 112, 128, 14, 12); R(x, '#8a5a34', 112, 128, 14, 2); R(x, '#5a3420', 112, 138, 14, 2);
+  for (let j = 0; j < 24; j++) R(x, j % 6 < 4 ? '#2a5a3a' : '#22482e', 119 - Math.floor(j / 3.2), 104 + j, 1 + Math.floor(j / 3.2) * 2, 1);
+  for (let j = 2; j < 24; j += 5) R(x, '#eef2fa', 119 - Math.floor(j / 3.2), 104 + j, Math.floor(j / 3.2) + 1, 1);
+  for (let k = 0; k < 6; k++) P(x, ['#ffe08a', '#ff8a7e', '#8ad0ff'][k % 3], 115 + ((k * 5) % 9), 110 + k * 3);
+  R(x, '#ffe08a', 119, 102, 1, 2);
+  // Schmiedeeisernes Geländer mit Schnee obendrauf
+  const gl = 10, gr = 160, go = 110;
+  R(x, '#1a1a26', gl, go, gr - gl, 3);
+  R(x, '#eef2fa', gl - 1, go - 2, gr - gl + 2, 2);
+  for (let i = gl; i < gr; i += 3) if ((i * 7) % 5 < 2) P(x, '#ffffff', i, go - 3);
+  R(x, '#1a1a26', gl, 136, gr - gl, 2);
+  for (let i = gl + 2; i < gr; i += 8) {
+    R(x, '#1a1a26', i, go + 3, 2, 23);
+    if (((i - gl) / 8) % 2 === 1) {
+      // kleine Schnörkel zwischen den Stäben
+      P(x, '#1a1a26', i - 2, go + 10); P(x, '#1a1a26', i - 3, go + 11); P(x, '#1a1a26', i - 3, go + 12); P(x, '#1a1a26', i - 2, go + 13);
+      P(x, '#1a1a26', i + 3, go + 10); P(x, '#1a1a26', i + 4, go + 11); P(x, '#1a1a26', i + 4, go + 12); P(x, '#1a1a26', i + 3, go + 13);
+    }
+    P(x, '#3a3a50', i, go + 4);
+  }
+  R(x, '#1a1a26', gr - 2, go, 3, 28);
+  R(x, '#eef2fa', gr - 3, go - 3, 5, 2);
   return c;
 }
 
@@ -758,7 +1060,7 @@ function nordlichtStatisch(x) {
 
 export const ORTE3 = {
   stall: { hintergrund: () => bild('stall3', stall), tuer: stalltuer },
-  felsen: { hintergrund: () => bild('felsen3', felsen), nordlicht },
+  felsen: { hintergrund: () => bild('felsen3', felsen), nordlicht, moosWeg },
   flug: { hintergrund: () => bild('flug3', flugHimmel), boden: flugBoden, nordlicht },
   dach: { hintergrund: () => bild('dach3', dach) },
   wohnzimmer: {
