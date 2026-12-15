@@ -97,6 +97,10 @@ const OUT = process.argv[2] || '.';
     await bild('k2_01_buero');
     await klick('wichtler');
     await klick('flasche');
+    await klick('weihnachtsmann', 'lebkuchen');   // noch nicht gefragt: er hebt ihn auf
+    await klick('weihnachtsmann');
+    await waehle('Wärmflasche');
+    await waehle('Bis gleich');
     await klick('weihnachtsmann', 'lebkuchen');
     await bild('k2_02_schlaeft');
     await klick('flasche');
@@ -117,8 +121,13 @@ const OUT = process.argv[2] || '.';
     await klick('buch');
     await klick('ecke', 'lametta');
     await geheNach(276, 156);
-    // warten, bis Huhu fliegt
-    for (let i = 0; i < 600; i++) { const s = await page.evaluate(() => window.wichtler.seitSchlag()); if (s > 1 && s < 3) break; await page.waitForTimeout(50); }
+    // Der Versuch eben hat Huhu misstrauisch gemacht. Warten, bis sie es vergessen hat und
+    // wieder eine Runde fliegt.
+    for (let i = 0; i < 1200; i++) {
+      const s = await page.evaluate(() => { const g = window.wichtler; return { s: g.seitSchlag(), m: (g.zustand.flags.huhu_misstrauisch_bis || 0) > g.zustand.spielzeit }; });
+      if (s.s > 1 && s.s < 3 && !s.m) break;
+      await page.waitForTimeout(50);
+    }
     await bild('k2_05_huhu_fliegt');
     await klick('ecke', 'lametta');
     await klick('buch');

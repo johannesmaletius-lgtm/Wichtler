@@ -11,18 +11,29 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel2.js`.
   paar Sekunden vergesslich, danach gibt es im Gespräch die neue Frage „Könnten Sie kurz in den
   Schatten gehen?“. Dann rutscht er in den Turmschatten, und das Lametta lässt sich auftauen.
   Wärme im Inventar allein schadet ihm nicht (sonst gäbe es eine Sackgasse).
+  Auftauen will Wichtler das Lametta erst, wenn er von Herrn Frost weiß, dass Huhu Glitzer liebt
+  (Thema „Baum vereist“). Vorher: „Das Lametta auftauen? Wozu? … Außer, jemand hier mag Glitzer ganz
+  besonders.“
 - **Huhu:** Beim Uhrschlag fliegt sie etwa 8 Sekunden eine Runde durchs Archiv. Das Buch lässt sich
   auch dann nicht greifen (sie sieht alles von oben). Nur wenn man das Lametta während des Flugs in
   die staubige Ecke legt, stürzt sie sich darauf und bleibt dort.
+  Wer das Lametta hinlegt, während sie zusieht, macht sie misstrauisch: Eine Viertel-Uhrrunde lang
+  (gut 20 Sekunden) traut sie der Ecke nicht, auch nicht im Flug, und jeder weitere Versuch verlängert
+  das. Dauerklicken hilft also nie; man muss sie in Ruhe lassen und den Uhrschlag abpassen.
 - **Tee:** Marzipas Kessel steht auf dem Ofensims. Der Tee bleibt 30 Sekunden heiß (Warnung bei
-  10 Sekunden), kalter Tee wird am Kessel wieder heiß gemacht.
+  10 Sekunden), kalter Tee wird am Kessel wieder heiß gemacht. Er wird pünktlich kalt, auch mitten in
+  einem Gespräch oder auf dem Weg; wer ihn auf dem Weg zu Amboss kalt werden lässt, kommt mit leeren
+  Händen an.
 - **Amboss:** Nach dem Tee hört er dauerhaft zu. Den Glückshammer kann man ihm jederzeit geben.
   Sobald Zeichnung, Hammer und heiße Esse zusammenkommen, schmiedet er die Kufe und gibt den
   Hammer zurück. Fragt man vorher, sagt er, was noch fehlt.
 - **Nest:** Fips klettert mit der brennenden Laterne den Balken hinauf, aber erst, wenn Huhu nicht
   mehr auf dem Buch sitzt.
 - **Schluss:** Sobald Wunschbuch und Kufe beide dabei sind, reicht eins davon (oder ein Klick auf den
-  Weihnachtsmann) für die Schlussszene.
+  Weihnachtsmann) für die Schlussszene. Wird sie durch Neuladen unterbrochen, spielt sie beim
+  Weiterspielen zu Ende.
+- **Hinweise:** Die zweite Stufe gibt es erst nach 20 Sekunden Spielzeit Denkpause. Wer schneller
+  noch einmal klickt, hört „Lass mich noch kurz nachdenken.“ und die erste Stufe.
 
 ## Eröffnung (Büro des Weihnachtsmanns)
 
@@ -38,7 +49,8 @@ ein Pferd bekommen. Dasselbe Pferd. Dreimal.
 | --- | --- |
 | Wärmflasche nehmen | **Weihnachtsmann:** Die bleibt hier. Ohne Wärmflasche friert mir der Bauch ein. |
 | Fragen: „Darf ich die Wärmflasche leihen?“ | **Weihnachtsmann:** Nach meinem Mittagsschlaf vielleicht. Aber ich schlafe erst nach dem Essen, und Marzipa backt heute nur für den Verkauf. |
-| Lebkuchen geben ✔ | **Weihnachtsmann:** Lebkuchen! Ein krummer. Die krummen schmecken am besten. *(isst, schläft schnarchend ein)* |
+| Lebkuchen geben, ohne vorher gefragt zu haben | **Weihnachtsmann:** Lebkuchen! Ein krummer. Die krummen schmecken am besten. Aber den ess ich nach der Arbeit. *(schiebt ihn zurück)* Was willst du eigentlich von mir, Wichtler? *(Wichtler behält den Lebkuchen.)* |
+| Lebkuchen geben, nachdem man nach der Wärmflasche gefragt hat ✔ | **Weihnachtsmann:** Lebkuchen! Ein krummer. Die krummen schmecken am besten. *(isst, schläft schnarchend ein)* |
 | Wärmflasche nehmen, während er schläft ✔ | **Wichtler:** Ich bring sie zurück. Ganz bestimmt. Fast. |
 
 *Der Weihnachtsmann schläft eine Weile und wacht dann von selbst wieder auf. Nach dem Aufwachen
@@ -67,10 +79,13 @@ wieder, wenn man ein paar Schritte weggeht.)*
 | Versuch | Reaktion |
 | --- | --- |
 | Lametta ohne Wärme nehmen | **Wichtler:** Festgefroren. Ich krieg's nicht ab, ohne es zu zerreißen. |
+| Wärmflasche auf Lametta, ohne von Huhus Glitzer zu wissen | **Wichtler:** Das Lametta auftauen? Wozu? Am Baum sieht es doch schön aus. Außer, jemand hier mag Glitzer ganz besonders. Dann wär's was anderes. |
 | Wärmflasche auf Lametta ✔ | *Das Eis taut, das Lametta glitzert.* **Wichtler:** Weich und warm. Wie Fips nach dem Kitzeln. |
 | Huhu ansprechen | **Huhu:** Huu. *(dreht den Kopf ganz herum und wieder zurück)* |
 | Buch nehmen, Huhu wach | **Huhu:** HUUU! *(hackt nach Wichtlers Mütze)* |
 | Lametta hinhalten | **Huhu:** *(Augen werden groß, aber sie bleibt sitzen)* Huu … |
+| Lametta in die Ecke legen, Huhu sieht zu | **Huhu:** Huu? **Wichtler:** Sie sieht mir genau zu. Jetzt hat sie das Lametta gesehen und weiß, dass es ein Trick ist. Ich lass sie lieber eine Weile in Ruhe. Und leg es hin, wenn sie gerade nicht hinschaut. |
+| Lametta im Flug hinlegen, Huhu noch misstrauisch | **Huhu:** Huu! Huu! **Wichtler:** Sie fliegt einen Bogen um die Ecke. Sie hat das Lametta vorhin gesehen und traut mir nicht. Erst mal in Ruhe lassen. |
 | Lametta beim Uhrschlag in die Ecke legen ✔ | *Huhu fliegt ihre Runde, sieht das Glitzern und stürzt sich in die Ecke.* **Wichtler:** Jetzt! |
 
 *Im Buch fehlen Seiten. Darin steckt eine Schlittenzeichnung.*
@@ -97,7 +112,7 @@ wieder, wenn man ein paar Schritte weggeht.)*
 | --- | --- |
 | „Knorz und die Maus“ | Die kenn ich schon. Alte Neuigkeit. Altes Brot. |
 | „Hilferuf“ | Das weiß der ganze Nordpol. |
-| „Eulennest“ ✔ | Huhus Nest? Was ist drin? *(Wichtler erzählt.)* Meine Brille! Die such ich seit Ostern! Oh, dafür bekommst du, was du willst. |
+| „Eulennest“ ✔ | Huhus Nest? Was ist drin? **Wichtler:** Glitzerkram. Huhu schleppt alles hoch, was glänzt. Löffel, Knöpfe, bestimmt auch Brillen. *(Nach dem Nest: „… und Fips sagt, da blitzt eine Brille.“)* **Marzipa:** Meine Brille! Die such ich seit Ostern! Oh, dafür bekommst du, was du willst. |
 
 **Wichtler:** Salz? Für den Brunnen.
 **Marzipa:** Salz. Endlich will mal einer Salz. Hier, ein ganzer Sack.
@@ -144,7 +159,8 @@ Leitrentier, will nicht aus dem Stall. Ohne Polka findet keiner den Weg.
 
 | Rätsel | Stufe 1 | Stufe 2 |
 | --- | --- | --- |
-| `mittagsschlaf` | Der Weihnachtsmann gähnt die ganze Zeit. Er wartet nur auf einen Grund. | Nach dem Essen schläft er. Wir haben doch was zu essen dabei. |
+| `mittagsschlaf0` (noch nicht gefragt) | Die Wärmflasche vom Weihnachtsmann ist so schön warm. Sowas Warmes könnten wir bestimmt brauchen. | Frag ihn doch, ob er sie dir leiht. |
+| `mittagsschlaf` | Der Weihnachtsmann gähnt die ganze Zeit. Nach dem Essen schläft er, hat er gesagt. | Wir haben doch was zu essen dabei. Was Krummes. |
 | `frost` | Herr Frost weiß alles über den Hof. | Frag ihn, was Huhu mag. |
 | `lametta` | Das Lametta ist festgefroren. | Was ist warm und passt in eine Hand? Aber nicht neben Herrn Frost auspacken. |
 | `eule` | Huhu fliegt eine Runde, wenn die Uhr schlägt. | Wenn sie dann woanders was Glitzerndes sieht … |
