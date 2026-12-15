@@ -74,8 +74,8 @@ const gegenstaende = {
   zuegel: { name: 'Reins', symbol: 'zuegel', ansehen: 'The sleigh\'s reins. For four hundred years, only Santa has held them. Now I do.' },
   hufeisen: { name: 'Horseshoe', symbol: 'hufeisen', ansehen: 'Polka\'s horseshoe. Four nail holes, all empty.' },
   eiszapfen: { name: 'Icicle', symbol: 'eiszapfen', ansehen: 'An icicle from the gutter. As clear as glass. But pointy.' },
-  eislinse: { name: 'Ice lens', symbol: 'eislinse', ansehen: 'A lens made of ice. Round and clear. When I look through it, everything is big. Fips too.' },
-  t_losung: { name: 'Topic: Old greeting', symbol: 't_losung', thema: true, ansehen: '"Those who give grow rich." That\'s written in tiny letters at the front of the Wish Book. Fips thinks it\'s an old greeting.' },
+  eislinse: { name: 'Ice lens', symbol: 'eislinse', ansehen: 'A lens made of ice. Round and clear. When I look through it, everything is big. Pip too.' },
+  t_losung: { name: 'Topic: Old greeting', symbol: 't_losung', thema: true, ansehen: '"Those who give grow rich." That\'s written in tiny letters at the front of the Wish Book. Pip thinks it\'s an old greeting.' },
   t_reim: {
     name: 'Topic: Grumblebeard\'s rhyme', symbol: 't_reim', thema: true,
     ansehen: `Grumblebeard's rhyme: "${REIM.join(' ')}" And: the Sleigh constellation is always right next to the North Pole.`,
@@ -176,18 +176,18 @@ const nebelOrt = {
     {
       id: 'weihnachtsmann', name: 'Santa', rechteck: [114, 96, 32, 36],
       ansehen: 'Santa. He\'s shivering so hard that the whole sleigh is shaking. His nose is blue.',
-      async benutzen(g) { await g.sag('weihnachtsmann', ZUFALL(['Hold on tight, Wichtler. And don\'t ask where we are. I don\'t know.', 'Brr. Polka is flying in circles. I think it\'s circles.'])); },
+      async benutzen(g) { await g.sag('weihnachtsmann', ZUFALL(['Hold on tight, Elfred. And don\'t ask where we are. I don\'t know.', 'Brr. Polka is flying in circles. I think it\'s circles.'])); },
       mit: {
-        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Wichtler. I\'m not a reindeer.'); },
+        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Elfred. I\'m not a reindeer.'); },
         async waermflasche_kalt(g) { await g.sag('weihnachtsmann', 'My hot water bottle? It\'s colder than I am.'); },
         async laterne_an(g) { await g.sag('wichtler', 'The fog swallows the light. All I can see is my own nose.'); },
       },
-      async mitSonst(g) { await g.sag('weihnachtsmann', 'Not now, Wichtler.'); },
+      async mitSonst(g) { await g.sag('weihnachtsmann', 'Not now, Elfred.'); },
     },
     {
       id: 'zuegel', name: 'Reins', rechteck: [56, 112, 50, 16],
       ansehen: 'The reins. Santa is holding them with both hands. His fingers are completely stiff.',
-      async benutzen(g) { await g.sag('weihnachtsmann', 'The reins stay with me. Four hundred years, Wichtler.'); },
+      async benutzen(g) { await g.sag('weihnachtsmann', 'The reins stay with me. Four hundred years, Elfred.'); },
     },
     {
       id: 'sack', name: 'Sack of presents', rechteck: [192, 112, 28, 22],
@@ -220,7 +220,7 @@ async function landung(g) {
     ['fips', 'There\'s a tower over there. With a dome on top.'],
     ['wichtler', 'And Polka is limping. She\'s missing a front horseshoe.'],
   ]);
-  g.hinweis('The ice island. On the right, there\'s an old observatory. Stuck? Click on Fips.', 7);
+  g.hinweis('The ice island. On the right, there\'s an old observatory. Stuck? Click on Pip.', 7);
 }
 
 // ---------- Ort: Eisinsel ----------
@@ -308,17 +308,17 @@ const eisinsel = {
       async benutzen(g) { await wmGespraech(g); },
       mit: {
         async kakao_heiss(g) { await kakaoBringen(g); },
-        async kakao_kalt(g) { await g.sag('weihnachtsmann', 'Thank you, Wichtler. But this is ice with a cocoa flavor.'); },
+        async kakao_kalt(g) { await g.sag('weihnachtsmann', 'Thank you, Elfred. But this is ice with a cocoa flavor.'); },
         async waermflasche(g) { await g.sag('weihnachtsmann', 'That\'s sweet of you. But the cold is on the inside. Only something hot to drink will help.'); },
         async waermflasche_kalt(g) { await g.sag('weihnachtsmann', 'My hot water bottle? It\'s colder than I am.'); },
-        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Wichtler. I\'m not a reindeer.'); },
+        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Elfred. I\'m not a reindeer.'); },
         async hufeisen(g) { await g.sag('weihnachtsmann', 'Polka\'s horseshoe! It needs someone who knows how to nail it on. I can\'t, not with these hands.'); },
         async t_losung(g) { await g.sag('weihnachtsmann', '"Those who give grow rich." My grandfather always used to say that. Where did you hear it?'); },
         async t_sternbilder(g) { await g.sag('weihnachtsmann', 'The Bell upside down? I never look up. I have my compass, after all.'); },
         async eislinse(g) { await g.sag('weihnachtsmann', 'Ice? No thank you. Really not.'); },
         async eiszapfen(g) { await g.sag('weihnachtsmann', 'Ice? No thank you. Really not.'); },
       },
-      async mitSonst(g) { await g.sag('weihnachtsmann', 'What would I do with that, Wichtler?'); },
+      async mitSonst(g) { await g.sag('weihnachtsmann', 'What would I do with that, Elfred?'); },
     },
     {
       id: 'spitze', name: 'Front of the sleigh', rechteck: [44, 100, 18, 34], geh: [60, 168], blick: 'links',
@@ -327,7 +327,7 @@ const eisinsel = {
       },
       mit: {
         async laterne_an(g) {
-          if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Hands off my sleigh, Wichtler. Only the driver hangs things on the front.');
+          if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Hands off my sleigh, Elfred. Only the driver hangs things on the front.');
           g.nimm('laterne_an');
           g.setze('leuchtfeuer');
           g.loese('leuchtfeuer');
@@ -424,9 +424,9 @@ async function beschlagen(g) {
 
 async function wmGespraech(g) {
   if (g.geloest('kakao')) {
-    return g.sag('weihnachtsmann', g.geloest('route') ? 'Ho, ho, ho.' : ZUFALL(['Take us home, Wichtler.', 'You steer. I\'ll have another sip.']));
+    return g.sag('weihnachtsmann', g.geloest('route') ? 'Ho, ho, ho.' : ZUFALL(['Take us home, Elfred.', 'You steer. I\'ll have another sip.']));
   }
-  await g.sag('weihnachtsmann', ZUFALL(['Brr. Wichtler.', 'Yes, Wichtler?']));
+  await g.sag('weihnachtsmann', ZUFALL(['Brr. Elfred.', 'Yes, Elfred?']));
   for (;;) {
     const opt = [['wie', 'How are you feeling?'], ['was', 'What do we do now?'], ['zuegel', 'Can I hold the reins?'], ['tschuess', 'Back soon!']];
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
@@ -445,7 +445,7 @@ async function kakaoBringen(g) {
   g.loese('kakao');
   await g.sagAlle([
     ['weihnachtsmann', 'Ahh. That\'s better.'],
-    ['weihnachtsmann', 'Wichtler. I can\'t hold the reins anymore tonight. My hands are too cold.'],
+    ['weihnachtsmann', 'Elfred. I can\'t hold the reins anymore tonight. My hands are too cold.'],
     ['weihnachtsmann', 'Here. Take us home.'],
   ]);
   klang.aufheben();
@@ -462,7 +462,7 @@ async function sommerwichtel(g) {
 
 async function schlittenBenutzen(g) {
   if (g.geloest('route')) return g.geheZu('flug', 'start');
-  if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Where to, Wichtler? Without a compass, we\'ll fly in circles. And with these hands, I can\'t hold the reins much longer.');
+  if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Where to, Elfred? Without a compass, we\'ll fly in circles. And with these hands, I can\'t hold the reins much longer.');
   if (!g.geloest('beschlagen')) return g.sag('wichtler', 'Polka is limping. With only three horseshoes, she won\'t fly a single mile.');
   if (!g.flag('leuchtfeuer')) return g.sag('wichtler', 'It\'s pitch dark out there. Polka won\'t fly into the dark. We need a light at the front.');
   if (!g.hat('t_sternbilder')) return g.sag('wichtler', 'And where to? Without a compass, all we have left are the stars. I have to look at them first. Through the telescope.');
@@ -914,7 +914,7 @@ async function losungRichtig(g) {
     ['wichtler', 'Those who give grow rich.'],
     ['brummbart', 'And those who are rich, give.'],
     ['brummbart', 'That\'s how we used to greet each other in the workshop. Who are you?'],
-    ['wichtler', 'Wichtler. And this is Fips. And Santa is sitting outside in the sleigh.'],
+    ['wichtler', 'Elfred. And this is Pip. And Santa is sitting outside in the sleigh.'],
     ['brummbart', 'Santa? Here? The poor fellow is blue with cold.'],
     ['brummbart', 'And my stove is out. I haven\'t lit it in years. I don\'t have any fire left.'],
     ['brummbart', 'And I can\'t get up, either. My beard is frozen to the chair.'],
@@ -1043,7 +1043,7 @@ const kuppel = {
       async ansehen(g) { await g.sag('wichtler', g.geloest('kuppel') ? 'The slit is open. Cold air and stars. The fog is below us.' : 'The slit in the dome. Boarded shut. To see the stars, the dome has to open.'); },
       async benutzen(g) { await g.sag('wichtler', g.geloest('kuppel') ? 'Much too high. But open.' : 'Much too high. And the boards won\'t move even an inch.'); },
     },
-    { id: 'scherben', name: 'Broken pieces', rechteck: [144, 148, 28, 12], ansehen: 'The pieces of the old lens. Nobody can put those back together. Not even Marzipa with dough.' },
+    { id: 'scherben', name: 'Broken pieces', rechteck: [144, 148, 28, 12], ansehen: 'The pieces of the old lens. Nobody can put those back together. Not even Sugarplum with dough.' },
     { id: 'treppe', name: 'Stairs', rechteck: [284, 70, 36, 90], geh: [296, 164], ausgang: 'sternwarte', eingang: 'kuppel' },
   ],
 };
@@ -1138,7 +1138,7 @@ const nordpol = {
   },
   async betreten(g) {
     await g.sagAlle([
-      ['knorz', 'Wichtler. You steered the sleigh. Without permission.'],
+      ['knorz', 'Elfred. You steered the sleigh. Without permission.'],
       ['wichtler', 'I...'],
       ['knorz', 'Approved. After the fact.'],
       ['knorz', 'And you can keep the mouse.'],
@@ -1147,7 +1147,7 @@ const nordpol = {
       ['wichtler', 'We\'re supposed to give this back to you. From Grumblebeard. He says: those who give grow rich.'],
       ['amboss', 'Grumblebeard is still alive? Ha ha ha!'],
       ['frost', 'I saw everything. And I won\'t forget it. It\'s nighttime, after all.'],
-      ['weihnachtsmann', 'Next year, Wichtler, I\'ll need someone to sit up front.'],
+      ['weihnachtsmann', 'Next year, Elfred, I\'ll need someone to sit up front.'],
       ['fips', 'And in the back? Who sits in the back?'],
       ['weihnachtsmann', 'Someone who giggles when it gets bumpy.'],
     ]);
@@ -1160,7 +1160,7 @@ const nordpol = {
         `Chapter four played: ${min} minutes`,
         `Puzzles solved: ${anzahl} of ${RAETSEL_ANZAHL}`,
         '',
-        'Wichtler steered the sleigh home.',
+        'Elfred steered the sleigh home.',
         'The End. Thank you for playing!',
       ],
     });
@@ -1281,7 +1281,7 @@ async function intro(g) {
     ['wichtler', 'We have to go down. Somewhere.'],
     ['weihnachtsmann', 'Polka can\'t see anything. And neither can I.'],
   ]);
-  g.hinweis('Chapter four: The Star Path. Stuck? Click on Fips.', 8);
+  g.hinweis('Chapter four: The Star Path. Stuck? Click on Pip.', 8);
 }
 
 // Nach dem Laden mitten in einer Zwischenszene: Szene neu abspielen.

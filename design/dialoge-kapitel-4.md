@@ -1,6 +1,7 @@
 # Dialoge Kapitel 4: Der Sternenweg
 
-Deutscher Entwurf. Maßgeblich für Spiel und Vertonung sind die englischen Texte in `src/story/` und
+Deutscher Entwurf mit den deutschen Namen (im Spiel: Elfred, Pip, Stampwell, Sugarplum; siehe README). Maßgeblich
+für Spiel und Vertonung sind die englischen Texte in `src/story/` und
 [`sprachskript.csv`](sprachskript.csv); Regeln dazu in [`vertonung.md`](vertonung.md).
 
 ## Eröffnung (Schlitten im Nebel)

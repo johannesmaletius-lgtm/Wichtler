@@ -36,11 +36,11 @@ export function tippGeber(TIPPS, TIPPS_ALLEIN = []) {
 export async function passtNicht(g, item, flaeche) {
   const gg = g.g.gegenstaende[item];
   if (item === 'fips') {
-    if (!g.fipsDabei()) return g.sag('wichtler', 'Fips is somewhere else right now.');
+    if (!g.fipsDabei()) return g.sag('wichtler', 'Pip is somewhere else right now.');
     return g.sag('fips', ZUFALL(['I can\'t help with that.', 'Let me take a look. Nope.']));
   }
   if (gg && gg.thema && flaeche) return g.sag('wichtler', 'You can\'t talk to that.');
-  await g.sag('wichtler', ZUFALL(['Those don\'t go together.', 'Nope.', 'Not even Fips would try that.', 'I don\'t think that would do anything.']));
+  await g.sag('wichtler', ZUFALL(['Those don\'t go together.', 'Nope.', 'Not even Pip would try that.', 'I don\'t think that would do anything.']));
 }
 
 // Ein Gegenstand auf Wichtler oder Fips, wenn das Kapitel nichts Eigenes dafür hat.

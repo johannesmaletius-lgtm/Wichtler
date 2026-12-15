@@ -8,6 +8,19 @@ in Sternchen, keine Ziffern, keine Großbuchstaben-Rufe, Lautmalerei nur, wo ein
 Wichtler, der kleinste Wichtel am Nordpol, muss am 24. Dezember dem Weihnachtsmann helfen, damit der
 Schlitten in der Nacht abheben kann.
 
+Im englischen Spiel heißen die Figuren anders, damit die Namen englisch klingen:
+
+| Entwurf (deutsch) | Im Spiel |
+| --- | --- |
+| Wichtler | Elfred (Spieltitel) |
+| Fips | Pip |
+| Oberwichtel Knorz | Head Elf Stampwell |
+| Bäckerin Marzipa | Sugarplum |
+
+Die übrigen Figuren hatten schon englische Namen: Santa, Anvil (Amboss), Hoohoo (Huhu), Mister Frost,
+Polka, Grumblebeard (Brummbart), Chisel und Rasp (Hobel und Feile), Nora.
+Im Code und in den Entwürfen unter `design/` stehen weiter die deutschen Namen (`'wichtler'`, `'fips'` …).
+
 Spielbar unter: https://johannesmaletius-lgtm.github.io/Wichtler/
 
 ## Spielen
@@ -25,7 +38,7 @@ Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeite
 | Klick | gehen, benutzen, reden |
 | Rechtsklick, am Tablet lange drücken | ansehen |
 | Gegenstand unten anklicken, dann auf etwas anderes | zusammen benutzen |
-| Klick auf Wichtler oder Fips | Hinweis (zweistufig) |
+| Klick auf Elfred (Wichtler) oder Pip (Fips) | Hinweis (zweistufig) |
 | Doppelklick auf einen Ausgang | sofort wechseln |
 | Leertaste / Escape / M | Text weiter / Auswahl aufheben / Ton aus |
 
