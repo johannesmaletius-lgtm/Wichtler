@@ -9,8 +9,9 @@ oben dazu.
 ### Umfang
 
 - **Kapitel:** nur Kapitel 1 (Sockenkammer, Vorzimmer, Werkstatt, Backstube, Lagerkeller, Büro). Die
-  Änderungen an der Engine (`src/engine/spiel.js`) gelten für alle Kapitel. Deshalb liefen auch die
-  Durchläufe 2 bis 4 und der Komplettdurchlauf.
+  Änderungen an der Engine (`src/engine/spiel.js`) gelten für alle Kapitel. Geprüft wurde
+  zusätzlich nur der Durchlauf von Kapitel 2 (grün). Kapitel 3 und 4 und der Komplettdurchlauf liefen
+  nicht, weil die Sitzung auf Kapitel 1 beschränkt war.
 - **Kategorien:** A Durchklicken, B Timing/Lag/Uhr, C Eingabe-Wettläufe, D Speichern/Laden/Neuladen,
   E Abkürzungen und Reihenfolge, F Schummelwege, G klassische Bugs.
 - **Blinder Bot:** benutzt nie den Hinweis, probiert an jedem Ort jede Fläche, jeden Gegenstand auf
@@ -89,8 +90,54 @@ oben dazu.
 Versuche seit dem letzten Fortschritt / Zahl der Möglichkeiten am Ort in diesem Moment. Der Bot nimmt
 Aktionen in fester Reihenfolge, die Zahlen sind deshalb Richtwerte.
 
-BOT_TABELLE
+| Rätsel | Aufwand | vorher | nachher |
+| --- | --- | --- | --- |
+| `fips` | mittel | 6 / 36 | 6 / 36 (V1) |
+| `kurbel` | mittel | 4 / 61 | 4 / 61 (V1) |
+| `zuckerstange` | leicht | 13 / 75 | 13 / 75 |
+| `socken_weg` | schwer | 120 / 75 | 120 / 75 |
+| `formular` (Schublade) | mittel | **83 / 121** | **nicht gelöst** (nach rund 45 min abgebrochen) |
+| `laterne` | mittel | 363 / 67 | nicht erreicht |
+| `bart` | mittel | 465 / 143 | nicht erreicht |
+| `rezept` | mittel | 2685 / 163 | nicht erreicht |
+| `zimt` | mittel | 20 / 184 (V1) | nicht erreicht |
+| `teig` | leicht | 15 / 184 | nicht erreicht |
+| `abdruck`, `backen`, `passierschein` | schwer/mittel | in rund 75 min nicht gelöst | nicht erreicht |
+
+Vorher kam der blinde Bot nach 83 Versuchen an den Kellerschlüssel, ohne das Uhrmuster zu kennen
+(in einem gezielten Dauerklick-Test nach 184 Klicks, 51 s Echtzeit). Nachher scheitert er dort
+dauerhaft, weil er Knorz bei jedem Durchgang kurz vor dem Schlag reizt. Die Rätsel dahinter erreicht
+er deshalb nicht mehr. Die Zahlen nach `formular` lassen sich nicht vergleichen. Die Antwortauswahl
+bei Marzipa hielt schon vorher am längsten stand.
 
 ### Gegenprobe
 
-GEGENPROBE
+Jeder Beleg-Angriff wurde nach der Reparatur noch einmal ausgeführt:
+
+| Angriff | vorher | nachher |
+| --- | --- | --- |
+| Doppelklick auf die gesperrte Tür | Spiel hängt (`beschaeftigt` = 1) | frei nach 4 s |
+| Ansehen / Hinweis / Gegenstand ansehen während des Laufens | Spiel hängt | frei, der Weg wird abgebrochen |
+| Neuladen während Maus, Fips, Büro | Sackgasse | Zustand vollständig, Büroszene endet mit Kapitelende |
+| Neuladen während Marzipas Dank | Teigreste und Lebkuchen fehlen | vorhanden |
+| Dauerklicken auf die Schublade (Uhr 90 s) | Schlüssel nach 51 s | kein Schlüssel nach 6 Uhrschlägen (422 Klicks) |
+| Langsames Dauerklicken alle 25 s Spielzeit | – | kein Schlüssel nach 10 Uhrschlägen |
+| Am Tisch warten, nach dem Schlag klicken | klappt | klappt |
+| Einmal früh im Zyklus erwischt, dann gewartet | – | klappt |
+| Kurz vor dem Schlag erwischt, sofort neu geladen | – | weiter gesperrt (Knorz schielt über die Schulter) |
+| Hinweis zweimal schnell | Stufe 2 sofort | Stufe 1 noch einmal mit „Lass uns erst selbst überlegen.“ |
+| `?kapitel=4&uhr=1&debug` unter fremdem Hostnamen | wirkt | wird ignoriert (lokal weiter aktiv) |
+| Kaputte Spielstände (5 Varianten) | Absturz der Zeichenschleife | neues Spiel, keine Fehler |
+
+Gegen die Reparatur selbst wurde versucht, die Sperre zu umgehen: durch Neuladen, durch erneutes
+Erwischtwerden während des Stempelns (das hob die Sperre in der ersten Fassung auf und ist jetzt zu,
+weil die Entscheidung beim Uhrschlag gespeichert wird) und durch langsames Dauerklicken.
+
+Prüfwerkzeuge:
+
+- `node tools/durchlauf-kapitel-1.js`: 13 von 13 Rätseln, keine Konsolenfehler
+- `node tools/angriffe-kapitel-1.js`: alle zehn Prüfungen ok
+- `node tools/durchlauf-kapitel-2.js`: 13 von 13, keine Konsolenfehler
+- `python3 baukasten/werkzeuge/abhaengigkeiten.py design/kapitel-1.json … kapitel-4.json`: Regeln erfüllt, Übergänge in Ordnung
+- `python3 tools/sternenkarte.py`: OK (genau eine Lösung)
+- **nicht gelaufen:** `durchlauf-kapitel-3.js`, `durchlauf-kapitel-4.js`, `durchlauf-komplett.js` (Sitzung nur für Kapitel 1)
