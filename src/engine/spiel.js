@@ -5,6 +5,9 @@ import { symbol } from '../art/symbole.js';
 import { klang } from './klang.js';
 
 const SPEICHER = 'wichtler-spielstand-1';
+// Rätselzeiten aller fertigen Kapitel, getrennt vom Spielstand: Der wird beim Kapitelwechsel und
+// bei „New game“ ersetzt, die Zeiten sollen für die Auswertung erhalten bleiben (design/spielzeit.md).
+const ZEITEN = 'wichtler-zeiten-1';
 const SLOT = 18;
 
 // Die URL-Schalter sind Testwerkzeuge. Sie wirken nur lokal (localhost, 127.0.0.1, als Datei
@@ -62,9 +65,9 @@ export class Spiel {
 
   naechstes() { return this.alle[this.g.nummer] || null; }
 
-  hatSpielstand() {
-    try { return !!localStorage.getItem(SPEICHER); } catch { return false; }
-  }
+  // Ein durchgespieltes Spiel (letztes Kapitel fertig) zählt nicht als Spielstand: „Continue“
+  // hätte dort nichts mehr fortzusetzen und finge still ein neues Spiel an.
+  hatSpielstand() { return this.gespeichertesKapitel() !== null; }
 
   // Liest den Spielstand und prüft, ob er zu einem Kapitel passt. Unsinn (von Hand verändert,
   // halb geschrieben, aus einer alten Version) gibt null, dann beginnt ein neues Spiel.
@@ -92,7 +95,8 @@ export class Spiel {
   gespeichertesKapitel() {
     const z = this.gelesenerStand();
     if (!z) return null;
-    return z.flags.kapitel_fertig && this.alle[z.kapitel] ? z.kapitel + 1 : z.kapitel;
+    if (!z.flags.kapitel_fertig) return z.kapitel;
+    return this.alle[z.kapitel] ? z.kapitel + 1 : null;
   }
 
   laden() {
@@ -115,6 +119,47 @@ export class Spiel {
     this.zustand.x = Math.round(this.wichtler.x);
     this.zustand.y = Math.round(this.wichtler.y);
     try { localStorage.setItem(SPEICHER, JSON.stringify(this.zustand)); } catch { /* privat-Modus */ }
+  }
+
+  // ---------- Rätselzeiten ----------
+
+  gesicherteZeiten() {
+    try {
+      const a = JSON.parse(localStorage.getItem(ZEITEN));
+      return a && typeof a === 'object' && !Array.isArray(a) ? a : {};
+    } catch { return {}; }
+  }
+
+  // Legt Spielzeit, Lösezeitpunkte und Hinweisstufen des gerade beendeten Kapitels ab. Wer ein
+  // Kapitel noch einmal spielt, überschreibt nur dieses Kapitel.
+  zeitenSichern() {
+    const z = this.zustand;
+    const a = this.gesicherteZeiten();
+    a[z.kapitel] = {
+      spielzeit: Math.round(z.spielzeit), geloest: { ...z.geloest }, hinweise: { ...z.tippStufe },
+      fertigAm: new Date().toISOString().slice(0, 16),
+    };
+    try { localStorage.setItem(ZEITEN, JSON.stringify(a)); } catch { /* privat-Modus */ }
+  }
+
+  // Für Tester in der Browser-Konsole: console.table(wichtler.zeiten())
+  // Eine Zeile pro gelöstem Rätsel, in der Reihenfolge des Lösens. „seit_vorigem“ ist die Spielzeit
+  // seit dem davor gelösten Rätsel. Das laufende, noch nicht fertige Kapitel steht mit dabei.
+  zeiten() {
+    const a = this.gesicherteZeiten();
+    const z = this.zustand;
+    if (z && !z.flags.kapitel_fertig) a[z.kapitel] = { spielzeit: Math.round(z.spielzeit), geloest: z.geloest, laeuft: true };
+    const zeilen = [];
+    for (const k of Object.keys(a).map(Number).sort((x, y) => x - y)) {
+      const e = a[k];
+      let vorher = 0;
+      for (const [id, t] of Object.entries(e.geloest || {}).sort((x, y) => x[1] - y[1])) {
+        zeilen.push({ kapitel: k, raetsel: id, geloest_bei_s: t, seit_vorigem_s: t - vorher });
+        vorher = t;
+      }
+      zeilen.push({ kapitel: k, raetsel: e.laeuft ? '(läuft noch)' : '(Kapitel gesamt)', geloest_bei_s: e.spielzeit, seit_vorigem_s: e.spielzeit - vorher });
+    }
+    return zeilen;
   }
 
   loeschen() {
@@ -254,6 +299,7 @@ export class Spiel {
     this.endeDaten = daten;
     this.setze('kapitel_fertig');
     this.speichern();
+    this.zeitenSichern();
     this.modus = 'ende';
     klang.geschafft();
   }

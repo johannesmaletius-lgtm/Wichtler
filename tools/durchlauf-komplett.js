@@ -69,6 +69,12 @@ ${hilfsCode.join('\n')}
     await page.screenshot({ path: OUT + '/d_komplett_ende_' + k + '.png' });
     if (st.modus !== 'ende' || st.kapitel !== k) throw new Error('Kapitel ' + k + ' nicht zu Ende: ' + JSON.stringify(st));
     log.push('Ende Kapitel ' + k + ': ' + JSON.stringify(st));
+    // Die Rätselzeiten aller bisherigen Kapitel müssen den Kapitelwechsel überstehen.
+    const zeiten = await page.evaluate(() => window.wichtler.gesicherteZeiten());
+    for (let j = 1; j <= k; j++) {
+      const n = zeiten[j] ? Object.keys(zeiten[j].geloest).length : 0;
+      if (n !== 13) throw new Error('Rätselzeiten von Kapitel ' + j + ' fehlen nach Kapitel ' + k + ' (' + n + ' von 13)');
+    }
   };
   const weiterKnopf = async (n) => {
     // Der Knopf „Weiter: Kapitel n“ liegt in der Welt bei x 110…210, y 141…154 (zeichneEnde in src/main.js).
@@ -99,6 +105,10 @@ ${kapitelCode}
   }
   console.log(log.join('\\n'));
   console.log('--- Übersicht ---\\n' + uebersicht.join('\\n'));
+  if (ok) {
+    const zeilen = await page.evaluate(() => window.wichtler.zeiten());
+    console.log('--- Rätselzeiten (Spielzeit in s) ---\\n' + zeilen.map((z) => z.kapitel + ' ' + z.raetsel + ': ' + z.geloest_bei_s + ' (+' + z.seit_vorigem_s + ')').join('\\n'));
+  }
   console.log('Laufzeit: ' + Math.round((Date.now() - t0) / 1000) + ' s, Sätze: ' + sag.length);
   console.log('--- letzte Sätze ---\\n' + sag.slice(-6).join('\\n'));
   console.log('--- Konsolenfehler ---\\n' + (fehler.join('\\n') || 'keine'));

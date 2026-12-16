@@ -85,3 +85,20 @@ auf falsche Versuche und Hinweisen von Fips in zwei Stufen.
 
 Wie in Detective Joseph wird die reine Spielzeit pro Kapitel **und pro Rätsel** gespeichert. Damit
 sieht man nach den ersten Testern genau, wo es hängt und wo es zu schnell geht.
+
+Die Zeiten liegen im Browser des Testers, getrennt vom Spielstand (`wichtler-zeiten-1` im
+localStorage). Beim Ende eines Kapitels wird das Kapitel dort abgelegt: Spielzeit, für jedes Rätsel
+der Zeitpunkt des Lösens und die genutzten Hinweisstufen. „Next“ und „New game“ löschen die Zeiten
+nicht; wer ein Kapitel noch einmal spielt, überschreibt nur dieses Kapitel.
+
+Auslesen: Spiel öffnen, Entwicklerkonsole (F12), dann
+
+```js
+console.table(wichtler.zeiten())
+```
+
+Eine Zeile pro Rätsel in der Reihenfolge des Lösens, mit Zeitpunkt und Spielzeit seit dem vorigen
+Rätsel, dazu je Kapitel eine Gesamtzeile. Das laufende Kapitel steht als „(läuft noch)“ dabei.
+Rohdaten mit Hinweisstufen: `wichtler.gesicherteZeiten()`. Weil oft mehrere Rätsel gleichzeitig offen
+sind, ist „seit vorigem“ eine Näherung: Sie zeigt, wo der Spieler festhing, nicht, wie lange er an
+genau diesem Rätsel saß.
