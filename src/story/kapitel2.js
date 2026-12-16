@@ -3,12 +3,11 @@ import { R, P, kreis, ellipse } from '../engine/pixel.js';
 import { LAGE, ORTE, zeichneFigur } from '../art/orte.js';
 import { LAGE2, ORTE2 } from '../art/orte2.js';
 import { klang } from '../engine/klang.js';
-import { OPT } from '../engine/spiel.js';
+import { OPT, warte } from '../engine/spiel.js';
 import { gegenstaende as gegenstaende1, sprecher as sprecher1 } from './kapitel1.js';
 import { ZUFALL, tippGeber, passtNicht, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
 
 const L = LAGE2;
-const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- Gegenstände und Themen ----------
 

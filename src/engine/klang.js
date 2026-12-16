@@ -10,6 +10,8 @@ export function klangStart() {
   if (ctx && ctx.state === 'suspended') ctx.resume();
 }
 
+export function istStumm() { return stumm; }
+
 export function stummSchalten() {
   stumm = !stumm;
   return stumm;
