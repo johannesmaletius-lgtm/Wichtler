@@ -84,7 +84,18 @@ function zeichneBlase() {
   const halb = Math.max(...zeilen.map((z) => ctx.measureText(z).width)) / (s * dpr) / 2;
   x = Math.max(halb + 3, Math.min(W - halb - 3, x));
   y = Math.max(zeilen.length * zh + 4, y);
-  zeilen.forEach((z, i) => text(z, x, y - (zeilen.length - 1 - i) * zh, { farbe: sp.farbe }));
+  // Umbrochen wird der ganze Satz, gezeigt nur, was schon geschrieben ist: So springen die Zeilen nicht.
+  // Jede Zeile steht deshalb links ab der Stelle, an der sie ganz gezeigt mittig stünde.
+  let rest = b.gezeigt;
+  zeilen.forEach((z, i) => {
+    if (rest <= 0) return;
+    const teil = z.slice(0, rest);
+    rest -= z.length + 1; // +1: das Leerzeichen, an dem umbrochen wurde
+    const ly = y - (zeilen.length - 1 - i) * zh;
+    if (teil.length === z.length) { text(z, x, ly, { farbe: sp.farbe }); return; }
+    const breite = ctx.measureText(z).width / (s * dpr);
+    text(teil, x - breite / 2, ly, { farbe: sp.farbe, ausrichtung: 'left' });
+  });
 }
 
 function zeichneAuswahl() {
@@ -291,7 +302,7 @@ addEventListener('keydown', (e) => {
   if (e.key === 'm' || e.key === 'M') tonUmschalten();
   // Escape legt den Gegenstand weg oder schließt eine Ansicht; eine offene Auswahl bleibt unberührt.
   if (e.key === 'Escape' && !spiel.auswahl) { spiel.gewaehlt = null; if (spiel.overlay && !spiel.beschaeftigt && !spiel.blase) spiel.overlay = null; }
-  if (e.key === ' ' && spiel.blase) spiel.blaseWeiter();
+  if (e.key === ' ' && spiel.blase) spiel.blaseKlick();
 });
 
 // ---------- Zwei Tabs ----------
