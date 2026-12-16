@@ -42,7 +42,9 @@ Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeite
 | Doppelklick auf einen Ausgang | sofort wechseln |
 | Leertaste / Escape / M | Text weiter / Auswahl aufheben / Ton aus |
 
-Der Spielstand wird automatisch im Browser gespeichert.
+Der Spielstand wird automatisch im Browser gespeichert. Die Rätselzeiten fertiger Kapitel bleiben auch nach „Next“ und „New game“
+erhalten; auslesen in der Browser-Konsole mit `console.table(wichtler.zeiten())` (mehr in
+[`design/spielzeit.md`](design/spielzeit.md#messen)).
 
 Zum Testen gibt es URL-Schalter, kombinierbar. Sie wirken nur lokal (`localhost`, `127.0.0.1` oder als
 Datei geöffnet), auf der veröffentlichten Seite werden sie ignoriert: `?debug` zeigt Klickflächen und die Zeit bis zum

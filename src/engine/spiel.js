@@ -5,6 +5,9 @@ import { symbol } from '../art/symbole.js';
 import { klang, istStumm } from './klang.js';
 
 const SPEICHER = 'wichtler-spielstand-1';
+// Rätselzeiten aller fertigen Kapitel, getrennt vom Spielstand: Der wird beim Kapitelwechsel und
+// bei „New game“ ersetzt, die Zeiten sollen für die Auswertung erhalten bleiben (design/spielzeit.md).
+const ZEITEN = 'wichtler-zeiten-1';
 const SLOT = 18;
 export const TON_KNOPF = [W - 16, H + 4, 13, 14]; // Ton an/aus, rechts in der Leiste (auch für Touch)
 const LEISTE_BREITE = TON_KNOPF[0] - 4 - 4;       // Platz für Gegenstände links vom Tonknopf
@@ -79,12 +82,9 @@ export class Spiel {
 
   naechstes() { return this.alle[this.g.nummer] || null; }
 
-  // Gibt es einen Spielstand, mit dem „Continue“ wirklich weitermacht? Ein kaputter Stand oder
-  // ein ganz durchgespieltes Spiel zählt nicht (sonst startet „Continue“ ohne Hinweis neu).
-  hatSpielstand() {
-    const z = this.gecachterStand();
-    return !!z && (!z.flags.kapitel_fertig || !!this.alle[z.kapitel]);
-  }
+  // Ein durchgespieltes Spiel (letztes Kapitel fertig) oder ein kaputter Stand zählt nicht als
+  // Spielstand: „Continue“ hätte nichts fortzusetzen und finge still ein neues Spiel an.
+  hatSpielstand() { return this.gespeichertesKapitel() !== null; }
 
   // Der Titel fragt jedes Bild: Nur einmal lesen, bis sich der Stand ändert.
   gecachterStand() {
@@ -116,9 +116,10 @@ export class Spiel {
 
   // Kapitel des gespeicherten Spiels, ohne es zu laden (für den Titel).
   gespeichertesKapitel() {
-    if (!this.hatSpielstand()) return null;
     const z = this.gecachterStand();
-    return z.flags.kapitel_fertig && this.alle[z.kapitel] ? z.kapitel + 1 : z.kapitel;
+    if (!z) return null;
+    if (!z.flags.kapitel_fertig) return z.kapitel;
+    return this.alle[z.kapitel] ? z.kapitel + 1 : null;
   }
 
   laden() {
@@ -147,6 +148,47 @@ export class Spiel {
     this.zustand.y = Math.round(this.wichtler.y);
     this.standCache = undefined;
     try { localStorage.setItem(SPEICHER, JSON.stringify(this.zustand)); } catch { /* privat-Modus */ }
+  }
+
+  // ---------- Rätselzeiten ----------
+
+  gesicherteZeiten() {
+    try {
+      const a = JSON.parse(localStorage.getItem(ZEITEN));
+      return a && typeof a === 'object' && !Array.isArray(a) ? a : {};
+    } catch { return {}; }
+  }
+
+  // Legt Spielzeit, Lösezeitpunkte und Hinweisstufen des gerade beendeten Kapitels ab. Wer ein
+  // Kapitel noch einmal spielt, überschreibt nur dieses Kapitel.
+  zeitenSichern() {
+    const z = this.zustand;
+    const a = this.gesicherteZeiten();
+    a[z.kapitel] = {
+      spielzeit: Math.round(z.spielzeit), geloest: { ...z.geloest }, hinweise: { ...z.tippStufe },
+      fertigAm: new Date().toISOString().slice(0, 16),
+    };
+    try { localStorage.setItem(ZEITEN, JSON.stringify(a)); } catch { /* privat-Modus */ }
+  }
+
+  // Für Tester in der Browser-Konsole: console.table(wichtler.zeiten())
+  // Eine Zeile pro gelöstem Rätsel, in der Reihenfolge des Lösens. „seit_vorigem“ ist die Spielzeit
+  // seit dem davor gelösten Rätsel. Das laufende, noch nicht fertige Kapitel steht mit dabei.
+  zeiten() {
+    const a = this.gesicherteZeiten();
+    const z = this.zustand;
+    if (z && !z.flags.kapitel_fertig) a[z.kapitel] = { spielzeit: Math.round(z.spielzeit), geloest: z.geloest, laeuft: true };
+    const zeilen = [];
+    for (const k of Object.keys(a).map(Number).sort((x, y) => x - y)) {
+      const e = a[k];
+      let vorher = 0;
+      for (const [id, t] of Object.entries(e.geloest || {}).sort((x, y) => x[1] - y[1])) {
+        zeilen.push({ kapitel: k, raetsel: id, geloest_bei_s: t, seit_vorigem_s: t - vorher });
+        vorher = t;
+      }
+      zeilen.push({ kapitel: k, raetsel: e.laeuft ? '(läuft noch)' : '(Kapitel gesamt)', geloest_bei_s: e.spielzeit, seit_vorigem_s: e.spielzeit - vorher });
+    }
+    return zeilen;
   }
 
   loeschen() {
@@ -289,6 +331,7 @@ export class Spiel {
     this.endeDaten = daten;
     this.setze('kapitel_fertig');
     this.speichern(true);
+    this.zeitenSichern();
     this.modus = 'ende';
     klang.geschafft();
   }

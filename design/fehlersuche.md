@@ -17,7 +17,7 @@ Gefunden beim Lesen des Motors (`src/engine/spiel.js`, `src/main.js`), danach im
 | 3 | hoch | Neuladen | Das Spiel speicherte alle 5 s, auch mitten in einer Szene. Jede Szene, die mehrere Dinge nacheinander ändert, konnte nach dem Neuladen halb fertig dastehen. Häufigste Fehlerart der bisherigen Läufe, bisher pro Kapitel mit `fortsetzen` geflickt. | behoben (für alle Szenen) |
 | 4 | niedrig | zwei Tabs | Zwei Tabs überschrieben sich gegenseitig den Spielstand (früher „offen (bewusst)“). | behoben |
 | 5 | niedrig | Titel | Der Titel las den Spielstand in jedem Bild aus `localStorage` (etwa 60-mal pro Sekunde). | behoben |
-| 6 | niedrig | Titel | „Continue“ erschien auch bei kaputtem Spielstand und startete dann ohne Hinweis neu. Nach dem letzten Kapitel zeigte der Titel Kapitel 4, „Start game“ begann aber Kapitel 1. | behoben |
+| 6 | niedrig | Titel | „Continue“ erschien auch bei kaputtem Spielstand und startete dann ohne Hinweis neu. Das durchgespielte Spiel ist im Lauf „Kapitelübergänge“ schon behoben, beides ist jetzt zusammengeführt. | behoben |
 | 7 | niedrig | Inventarleiste | Ab 18 Gegenständen lagen Felder außerhalb des Bildes. | behoben |
 | 8 | niedrig | Tastatur | Escape legte den gewählten Gegenstand auch bei offener Auswahl weg. | behoben |
 | 9 | niedrig | Touch | Ohne Tastatur ließ sich der Ton nicht abschalten (nur Taste M). | behoben |
@@ -61,6 +61,67 @@ Neuladen ist die Szene ganz durch, oder sie lässt sich noch einmal auslösen un
 - `node tools/angriffe-kapitel-1.js`: alle zehn Prüfungen ok (Maus, Fips, Büro: Szene jeweils noch einmal ausgelöst)
 - `node tools/angriffe-kapitel-3.js`: alle 15 Angriffe abgewehrt
 - `node tools/durchlauf-komplett.js`: alle vier Kapitel, je 13 von 13 Rätseln, keine Konsolenfehler
+
+## 15. Dezember 2026: Kapitelübergänge und Zeitfenster
+
+### Umfang
+
+`durchlauf-komplett.js` einmal am Stück (Kapitel 1 bis 4 mit Klick auf „Next: Chapter N“), dabei
+jeden Spielstand mitgeschnitten. Mit diesen Ständen dann pro Kapitel: Neuladen mitten in der
+Schlussszene, Neuladen auf dem Endbildschirm, Doppelklick auf „Next“. Außerdem die Zeitfenster
+mit normaler Sprechdauer (ohne `?schnell`) und normalem Laufen (Einzelklick auf Ausgänge, kein
+Doppelklick), einmal „geduldig“ (jede Sprechblase läuft aus) und einmal „zügig“ (Blasen nach 40 %
+weggeklickt).
+
+### Funde
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Durchlauf Kapitel 1–4 am Stück | 13 von 13 Rätseln je Kapitel, keine Konsolenfehler |
+| Neuladen in der Schlussszene (Kapitel 1–4) | Szene läuft weiter, Kapitelende erreicht |
+| Neuladen auf dem Endbildschirm (Kapitel 1–3) | Titel zeigt das nächste Kapitel, „Continue“ startet es mit Intro, Spielzeit 0 |
+| **Neuladen nach dem Ende von Kapitel 4** | **Titel zeigt „Chapter 4: The Star Path“ und „Continue“; der Knopf startet still ein neues Spiel in Kapitel 1** |
+| Doppelklick auf „Next: Chapter 2“ | Kapitel 2 startet einmal, kein Fehler |
+| Inventar am Kapitelende gegen Startinventar des nächsten Kapitels | passt (Wunschbuch geht in Kapitel 2 an Santa und kommt in Kapitel 3 zurück, Wärmflasche ist in Kapitel 4 gefroren, beides erzählt) |
+
+Zeitfenster, übrige Sekunden bei jedem Schritt:
+
+| Zeitfenster | geduldig | zügig |
+| --- | --- | --- |
+| Teigstempel (80 s): Abdruck → Durchgang → Backstube → Ofen | 77 → 70 → geschafft | 77 → 70 → geschafft |
+| Tee (30 s): Kessel → Hof → Schmiede → Amboss | 24 → 18 → 13 → geschafft | 27 → 21 → 16 → geschafft |
+| Kakao (30 s): Topf → Eisinsel → Santa | 24 → 20 → geschafft | 27 → 23 → geschafft |
+| Eislinse (75 s): einsetzen → Fernrohr → Fips mit Laterne → Fernrohr | 67 → 57 → 50 → 39, Himmel offen | 72 → 67 → 64 → 60, Himmel offen |
+
+Alle Fenster sind ohne Geschicklichkeit schaffbar. Am knappsten ist der Tee: Wer geduldig liest und
+nicht doppelklickt, kommt mit gut 10 Sekunden Rest an, die Warnung „barely steaming“ kommt genau beim
+Betreten der Schmiede.
+
+### Reparatur
+
+`gespeichertesKapitel()` gibt für ein durchgespieltes Spiel `null` zurück, und `hatSpielstand()` hängt
+daran. Der Titel zeigt danach „Chapter 1: The Workshop“ mit „Start game“ statt eines „Continue“, das
+nichts fortsetzt. Nebenbei zählen auch kaputte Spielstände nicht mehr als Spielstand (vorher
+„Continue“, das dann ein neues Spiel begann).
+
+Die Zeiten pro Rätsel (`zustand.geloest`) und die Kapitelzeit gingen beim Wechsel ins nächste Kapitel
+verloren, weil `neu()` den Zustand ersetzt. Jetzt legt `ende()` sie zusätzlich in einem eigenen
+Eintrag ab (`wichtler-zeiten-1`), den weder „Next“ noch „New game“ löscht. Auslesen:
+`console.table(wichtler.zeiten())`, siehe `spielzeit.md`, „Messen“. `durchlauf-komplett.js` prüft nach
+jedem Kapitel, dass die Zeiten aller bisherigen Kapitel noch da sind.
+
+### Bewusst offen
+
+- Endbildschirm: Kapitel 1–3 schreiben „Time played“, Kapitel 4 „Chapter four played“. Bei unter
+  90 Sekunden stünde „1 minutes“ oder „0 minutes“ (kommt bei echten Spielern nicht vor).
+- Das Zeitfenster der Spieluhr in Kapitel 3 (60 s, steht still, solange geredet wird) wurde in diesem
+  Lauf nicht mit normaler Sprechdauer gemessen.
+
+### Gegenprobe
+
+- Übergangsprüfung nach der Reparatur: alle neun Prüfungen ok
+- `node tools/durchlauf-komplett.js`: 4 × 13 Rätsel, Rätselzeiten aller Kapitel nach jedem Kapitelwechsel vorhanden, keine Konsolenfehler
+- `node tools/angriffe-kapitel-1.js`: alle Prüfungen ok, keine Konsolenfehler
 
 ## 15. Dezember 2026: Kapitel 3 „Polka und die Nacht“
 
