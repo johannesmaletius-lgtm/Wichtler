@@ -222,25 +222,42 @@ const ANGRIFFE = {
     await p.klick('polka', 'lockglocke');
     await p.waitForTimeout(5600);
     await p.neuLaden();
-    await p.ruhig();
-    await p.waitForTimeout(1500);
-    await p.wegklicken(3000);
-    await p.ruhig(30000);
-    const s = await p.stand();
-    return [s.ort === 'dach' && s.inventar.includes('gloeckchen'), `danach: ${s.ort}, ${s.inventar.join(',')}`];
+    const fertig = async () => {
+      await p.ruhig();
+      await p.waitForTimeout(1500);
+      await p.wegklicken(3000);
+      await p.ruhig(30000);
+      return p.stand();
+    };
+    let s = await fertig();
+    const ok = (s) => s.ort === 'dach' && s.inventar.includes('gloeckchen');
+    // Das Spiel speichert nur zwischen Szenen: Steht die Szene noch bevor, muss sie sich wieder auslösen lassen.
+    let info = '';
+    if (!ok(s) && s.ort === 'stall' && s.inventar.includes('lockglocke')) { info = 'Szene noch einmal, '; await p.klick('polka', 'lockglocke'); s = await fertig(); }
+    return [ok(s), `${info}danach: ${s.ort}, ${s.inventar.join(',')}`];
   },
   // Neu laden auf dem Dach, nachdem der Weihnachtsmann abgelenkt ist
   async neuLadenDach(b) {
     const p = await seite(b);
     await p.lage(AUF_DEM_DACH);
     await p.klick('polka', 'gloeckchen');
-    while (!(await p.geloest('ablenken'))) { await p.ev(() => { const g = window.wichtler; if (g.blase) g.blaseWeiter(); }); await p.waitForTimeout(50); }
+    const bisAbgelenkt = async () => { while (!(await p.geloest('ablenken'))) { await p.ev(() => { const g = window.wichtler; if (g.blase) g.blaseWeiter(); }); await p.waitForTimeout(50); } };
+    await bisAbgelenkt();
     await p.neuLaden();
     await p.ruhig();
     await p.waitForTimeout(1500);
     await p.ruhig();
-    const s = await p.stand();
-    return [s.ort === 'wohnzimmer', `danach: ${s.ort}`];
+    let s = await p.stand();
+    // Das Spiel speichert nur zwischen Szenen: Steht die Szene noch bevor, muss sie sich wieder auslösen lassen.
+    let info = '';
+    if (s.ort === 'dach' && !s.geloest.includes('ablenken')) {
+      info = 'Szene noch einmal, ';
+      await p.klick('polka', 'gloeckchen');
+      await bisAbgelenkt();
+      await p.ruhig(); await p.waitForTimeout(1500); await p.ruhig();
+      s = await p.stand();
+    }
+    return [s.ort === 'wohnzimmer', `${info}danach: ${s.ort}`];
   },
   // Neu laden, während der Hund aufwacht
   async neuLadenHund(b) {

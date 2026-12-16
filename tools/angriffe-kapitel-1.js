@@ -82,7 +82,9 @@ const NACH_MAUS = {
       await s.ctx.close();
     }
 
-    // 2. Neuladen mitten in einem Ablauf (nach dem automatischen Speichern). Früher: Sackgassen.
+    // 2. Neuladen mitten in einem Ablauf. Früher: Sackgassen. Heute speichert das Spiel nur zwischen
+    //    zwei Szenen: Nach dem Neuladen ist die Szene entweder ganz durch oder steht noch bevor.
+    //    Dann muss sie sich noch einmal auslösen lassen und zu Ende laufen.
     const neuladen = {
       Blechmaus: {
         z: { ...NACH_MAUS, ort: 'sockenkammer', x: 280, y: 158, inventar: ['t_hilferuf', 'zuckerstange', 'staubwedel', 'fips', 'kurbel', 'maus_auf'], geloest: { zuckerstange: 1, fips: 2, kurbel: 3 } },
@@ -110,8 +112,10 @@ const NACH_MAUS = {
       await s.page.waitForTimeout(400);
       await s.page.evaluate(() => window.wichtlerStart(false));
       await ruhig(s.page);
-      const st = await stand(s.page);
-      pruefe('Neuladen: ' + name, f.ok(st), JSON.stringify(st));
+      let st = await stand(s.page);
+      const nochmal = !f.ok(st);
+      if (nochmal) { await f.tu(s.page); await s.page.waitForTimeout(300); await ruhig(s.page); st = await stand(s.page); }
+      pruefe('Neuladen: ' + name, f.ok(st), (nochmal ? 'Szene noch einmal ausgelöst, ' : '') + JSON.stringify(st));
       await s.ctx.close();
     }
 

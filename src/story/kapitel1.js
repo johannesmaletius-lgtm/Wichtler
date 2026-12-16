@@ -3,7 +3,7 @@ import { R, P, kreis } from '../engine/pixel.js';
 import { LAGE, ORTE, zeichneFigur, figur } from '../art/orte.js';
 import { mausBild } from '../art/figuren.js';
 import { klang } from '../engine/klang.js';
-import { OPT } from '../engine/spiel.js';
+import { OPT, warte } from '../engine/spiel.js';
 import { ZUFALL, tippGeber, passtNicht, mitFigur as mitFigurAllgemein } from './gemeinsam.js';
 
 const L = LAGE;
@@ -228,7 +228,7 @@ const sockenkammer = {
           g.loese('socken_weg');
           klang.surren();
           mausLauf = { x: 278 };
-          while (mausLauf.x < 312) { mausLauf.x += 1.2; await new Promise((r) => setTimeout(r, 16)); }
+          while (mausLauf.x < 312) { mausLauf.x += 1.2; await warte(16); }
           mausLauf = null;
           klang.piep();
           await g.sagAlle([

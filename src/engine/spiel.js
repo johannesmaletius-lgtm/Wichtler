@@ -2,13 +2,15 @@
 import { W, H, BAR, leinwand, R } from './pixel.js';
 import { zeichneFigur, figur } from '../art/orte.js';
 import { symbol } from '../art/symbole.js';
-import { klang } from './klang.js';
+import { klang, istStumm } from './klang.js';
 
 const SPEICHER = 'wichtler-spielstand-1';
 // Rätselzeiten aller fertigen Kapitel, getrennt vom Spielstand: Der wird beim Kapitelwechsel und
 // bei „New game“ ersetzt, die Zeiten sollen für die Auswertung erhalten bleiben (design/spielzeit.md).
 const ZEITEN = 'wichtler-zeiten-1';
 const SLOT = 18;
+export const TON_KNOPF = [W - 16, H + 4, 13, 14]; // Ton an/aus, rechts in der Leiste (auch für Touch)
+const LEISTE_BREITE = TON_KNOPF[0] - 4 - 4;       // Platz für Gegenstände links vom Tonknopf
 
 // Die URL-Schalter sind Testwerkzeuge. Sie wirken nur lokal (localhost, 127.0.0.1, als Datei
 // geöffnet), nicht auf der veröffentlichten Seite: Dort wären sie ein Schummelweg.
@@ -21,7 +23,20 @@ export const OPT = {
   kapitel: Number(params.get('kapitel')) || 1,     // neues Spiel in diesem Kapitel beginnen
 };
 
-function warte(ms) { return new Promise((r) => setTimeout(r, ms)); }
+// Spieluhr für Abläufe: Warten, Sprechblasen und Hinweise zählen nur Zeit, in der das Spiel läuft.
+// Ist der Tab versteckt, steht alles still: Zwischenszene, Spielzeit und Texte bleiben beisammen.
+let uhrMs = 0;
+const wecker = [];
+export function jetztMs() { return uhrMs; }
+export function warte(ms) {
+  return new Promise((r) => { wecker.push({ bis: uhrMs + ms, r }); });
+}
+function ticke(dt) {
+  uhrMs += dt * 1000;
+  for (let i = wecker.length - 1; i >= 0; i--) {
+    if (wecker[i].bis <= uhrMs) { const w = wecker[i]; wecker.splice(i, 1); w.r(); }
+  }
+}
 
 export class Spiel {
   constructor(kapitelListe) {
@@ -47,6 +62,8 @@ export class Spiel {
     this.ueber = null;
     this.tippZeit = {};
     this.speicherZeit = 0;
+    this.standCache = undefined; // gelesener Spielstand für den Titel (undefined: noch nicht gelesen)
+    this.gesperrt = false;       // ein anderer Tab spielt weiter: hier nichts mehr speichern
   }
 
   // ---------- Spielstand ----------
@@ -65,9 +82,15 @@ export class Spiel {
 
   naechstes() { return this.alle[this.g.nummer] || null; }
 
-  // Ein durchgespieltes Spiel (letztes Kapitel fertig) zählt nicht als Spielstand: „Continue“
-  // hätte dort nichts mehr fortzusetzen und finge still ein neues Spiel an.
+  // Ein durchgespieltes Spiel (letztes Kapitel fertig) oder ein kaputter Stand zählt nicht als
+  // Spielstand: „Continue“ hätte nichts fortzusetzen und finge still ein neues Spiel an.
   hatSpielstand() { return this.gespeichertesKapitel() !== null; }
+
+  // Der Titel fragt jedes Bild: Nur einmal lesen, bis sich der Stand ändert.
+  gecachterStand() {
+    if (this.standCache === undefined) this.standCache = this.gelesenerStand();
+    return this.standCache;
+  }
 
   // Liest den Spielstand und prüft, ob er zu einem Kapitel passt. Unsinn (von Hand verändert,
   // halb geschrieben, aus einer alten Version) gibt null, dann beginnt ein neues Spiel.
@@ -93,7 +116,7 @@ export class Spiel {
 
   // Kapitel des gespeicherten Spiels, ohne es zu laden (für den Titel).
   gespeichertesKapitel() {
-    const z = this.gelesenerStand();
+    const z = this.gecachterStand();
     if (!z) return null;
     if (!z.flags.kapitel_fertig) return z.kapitel;
     return this.alle[z.kapitel] ? z.kapitel + 1 : null;
@@ -114,10 +137,16 @@ export class Spiel {
     return true;
   }
 
-  speichern() {
-    if (!this.zustand) return;
+  // Gespeichert wird nur, wenn keine Aktion läuft: Eine Szene, die mehrere Dinge nacheinander
+  // ändert, landet ganz oder gar nicht im Spielstand. Wer mittendrin neu lädt, steht wieder vor
+  // der Szene und kann sie noch einmal auslösen, statt in einem halben Zustand festzustecken.
+  // Was die Szene geändert hat, speichert aktion() an ihrem Ende. sofort: ausnahmsweise trotzdem.
+  speichern(sofort = false) {
+    if (!this.zustand || this.gesperrt) return;
+    if (this.beschaeftigt && !sofort) return;
     this.zustand.x = Math.round(this.wichtler.x);
     this.zustand.y = Math.round(this.wichtler.y);
+    this.standCache = undefined;
     try { localStorage.setItem(SPEICHER, JSON.stringify(this.zustand)); } catch { /* privat-Modus */ }
   }
 
@@ -163,6 +192,8 @@ export class Spiel {
   }
 
   loeschen() {
+    this.standCache = undefined;
+    if (this.gesperrt) return;
     try { localStorage.removeItem(SPEICHER); } catch { /* egal */ }
   }
 
@@ -215,7 +246,7 @@ export class Spiel {
     // Eine Blase, die noch steht, wird erst beendet: Sonst wartet ihr Ablauf für immer.
     if (this.blase) this.blaseWeiter();
     await new Promise((fertig) => {
-      this.blase = { wer, text, bis: performance.now() + dauer, fertig };
+      this.blase = { wer, text, bis: uhrMs + dauer, fertig };
     });
   }
 
@@ -284,6 +315,7 @@ export class Spiel {
   // Jede Aktion wartet, bis die vorige fertig ist. So reihen sich z. B. eine Warnung aus dem Takt
   // und ein Gespräch hintereinander, statt sich gegenseitig die Sprechblasen wegzunehmen.
   async aktion(f) {
+    if (!this.beschaeftigt) this.speichern(); // Stand vor der Szene: dorthin führt ein Neuladen zurück
     this.beschaeftigt++;
     const vorher = this.kette;
     let fertig;
@@ -298,14 +330,14 @@ export class Spiel {
   ende(daten) {
     this.endeDaten = daten;
     this.setze('kapitel_fertig');
-    this.speichern();
+    this.speichern(true);
     this.zeitenSichern();
     this.modus = 'ende';
     klang.geschafft();
   }
 
   hinweis(text, sek = 6) {
-    this.hinweisText = { text, bis: performance.now() + sek * 1000 };
+    this.hinweisText = { text, bis: uhrMs + sek * 1000 };
   }
 
   // ---------- Klickflächen ----------
@@ -330,10 +362,19 @@ export class Spiel {
     return null;
   }
 
+  // Abstand zweier Felder: Passen nicht alle nebeneinander, rücken sie zusammen (überlappen),
+  // statt rechts aus dem Bild zu laufen.
+  slotAbstand() {
+    const n = this.zustand.inventar.length;
+    return n * SLOT <= LEISTE_BREITE ? SLOT : (LEISTE_BREITE - SLOT) / (n - 1);
+  }
+
   slotBei(x, y) {
     if (y < H + 2 || y > H + 2 + SLOT) return -1;
-    const i = Math.floor((x - 4) / SLOT);
-    return i >= 0 && i < this.zustand.inventar.length ? i : -1;
+    const n = this.zustand.inventar.length, d = this.slotAbstand();
+    if (x < 4 || x >= 4 + (n - 1) * d + SLOT - 2) return -1;
+    const i = Math.min(n - 1, Math.floor((x - 4) / d));
+    return i >= 0 ? i : -1;
   }
 
   // ---------- Eingaben ----------
@@ -480,8 +521,12 @@ export class Spiel {
 
   // ---------- Takt ----------
 
+  // Nur die Spieluhr weiterstellen (Titel, Ende): Ein Ablauf, der noch wartet, kommt so zu Ende.
+  ticke(dt) { ticke(dt); }
+
   update(dt) {
     if (this.modus !== 'spiel') return;
+    ticke(dt);
     this.t += dt;
     const z = this.zustand;
     z.spielzeit += dt;
@@ -498,7 +543,7 @@ export class Spiel {
       if (this.fips.ziel) this.fips.ziel = [zx, zy];
       this.laufe(this.fips, dt, 52, 3);
     }
-    if (this.blase && performance.now() > this.blase.bis) this.blaseWeiter();
+    if (this.blase && uhrMs > this.blase.bis) this.blaseWeiter();
     if (this.g.takt) this.g.takt(this, dt);
     this.speicherZeit += dt;
     if (this.speicherZeit > 5) { this.speicherZeit = 0; this.speichern(); }
@@ -550,13 +595,30 @@ export class Spiel {
     R(x, '#2a1a10', 0, H, W, BAR);
     R(x, '#4a2e1c', 0, H, W, 1);
     R(x, '#1a100a', 0, H + 1, W, 1);
+    const d = this.slotAbstand();
     this.zustand.inventar.forEach((id, i) => {
-      const sx = 4 + i * SLOT, sy = H + 3;
+      const sx = Math.round(4 + i * d), sy = H + 3;
       const thema = this.g.gegenstaende[id].thema;
       R(x, this.gewaehlt === id ? '#8a6a3a' : (this.ueberSlot === i ? '#5a3a24' : '#3a2416'), sx, sy, SLOT - 2, SLOT - 2);
       if (thema) R(x, '#4a3a5a', sx, sy + SLOT - 3, SLOT - 2, 1);
       if (this.gewaehlt !== id) x.drawImage(symbol(this.g.gegenstaende[id].symbol), sx, sy);
     });
+    this.zeichneTonKnopf(x);
+  }
+
+  // Lautsprecher rechts in der Leiste; durchgestrichen, wenn der Ton aus ist.
+  zeichneTonKnopf(x) {
+    const [kx, ky] = TON_KNOPF;
+    const hell = '#c8b898', ueber = this.maus.x >= kx && this.maus.y >= ky && this.maus.x < kx + TON_KNOPF[2] && this.maus.y < ky + TON_KNOPF[3];
+    const f = ueber ? '#ffe08a' : hell;
+    R(x, f, kx + 2, ky + 5, 3, 4);                       // Gehäuse
+    for (let i = 0; i < 4; i++) R(x, f, kx + 5 + i, ky + 4 - i, 1, 6 + 2 * i); // Trichter
+    if (istStumm()) {
+      for (let i = 0; i < 5; i++) { R(x, '#d04a3a', kx + 9 + i, ky + 4 + i, 1, 1); R(x, '#d04a3a', kx + 13 - i, ky + 4 + i, 1, 1); }
+    } else {
+      R(x, f, kx + 10, ky + 5, 1, 4);
+      R(x, f, kx + 12, ky + 3, 1, 8);
+    }
   }
 
   // ---------- Hilfen für die Oberfläche ----------
@@ -614,6 +676,6 @@ export class Spiel {
 
   slotMitte(id) {
     const i = this.zustand.inventar.indexOf(id);
-    return i < 0 ? null : [4 + i * SLOT + 8, H + 3 + 8];
+    return i < 0 ? null : [Math.round(4 + i * this.slotAbstand()) + Math.min(8, this.slotAbstand() / 2), H + 3 + 8];
   }
 }

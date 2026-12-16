@@ -4,6 +4,64 @@ Berichte des Fehlersuchers: Das Spiel wird gezielt angegriffen (Bugs, Lags, Abk�
 Durchklicken), jede gefundene Lücke wird zugemacht und mit einer Gegenprobe geprüft. Neue Läufe kommen
 oben dazu.
 
+## 16. Dezember 2026: Spielmotor (alle Kapitel)
+
+### Funde
+
+Gefunden beim Lesen des Motors (`src/engine/spiel.js`, `src/main.js`), danach im Browser nachgestellt.
+
+| Nr. | Schwere | Wo | Fund | Stand |
+| --- | --- | --- | --- | --- |
+| 1 | mittel | Touch | Finger halten und dabei wischen löste nach 0,45 s trotzdem „Ansehen“ aus. Brach das System die Berührung ab, lief der Zeitgeber weiter und öffnete ebenfalls „Ansehen“. | behoben |
+| 2 | mittel | versteckter Tab | Die Spielzeit stand still, Sprechblasen (`performance.now`) und Warteschritte (`setTimeout`) liefen weiter. Wer mitten in einer Zwischenszene den Tab wechselte, verpasste Texte, Szene und Spielzeit liefen auseinander. | behoben |
+| 3 | hoch | Neuladen | Das Spiel speicherte alle 5 s, auch mitten in einer Szene. Jede Szene, die mehrere Dinge nacheinander ändert, konnte nach dem Neuladen halb fertig dastehen. Häufigste Fehlerart der bisherigen Läufe, bisher pro Kapitel mit `fortsetzen` geflickt. | behoben (für alle Szenen) |
+| 4 | niedrig | zwei Tabs | Zwei Tabs überschrieben sich gegenseitig den Spielstand (früher „offen (bewusst)“). | behoben |
+| 5 | niedrig | Titel | Der Titel las den Spielstand in jedem Bild aus `localStorage` (etwa 60-mal pro Sekunde). | behoben |
+| 6 | niedrig | Titel | „Continue“ erschien auch bei kaputtem Spielstand und startete dann ohne Hinweis neu. Das durchgespielte Spiel ist im Lauf „Kapitelübergänge“ schon behoben, beides ist jetzt zusammengeführt. | behoben |
+| 7 | niedrig | Inventarleiste | Ab 18 Gegenständen lagen Felder außerhalb des Bildes. | behoben |
+| 8 | niedrig | Tastatur | Escape legte den gewählten Gegenstand auch bei offener Auswahl weg. | behoben |
+| 9 | niedrig | Touch | Ohne Tastatur ließ sich der Ton nicht abschalten (nur Taste M). | behoben |
+
+### Was geändert wurde
+
+- **Spieluhr (2):** `spiel.js` hat eine eigene Uhr, die nur läuft, wenn das Spiel läuft. `warte()` (exportiert,
+  auch von den Kapiteln benutzt), Sprechblasen und Hinweise zählen diese Uhr. Ist der Tab versteckt,
+  steht alles zusammen still. Auf Titel- und Endbildschirm läuft sie weiter (`ticke`), damit ein noch
+  wartender Ablauf zu Ende kommt.
+- **Speichern nur zwischen Szenen (3):** `speichern()` tut nichts, solange eine Aktion läuft. Vor jeder
+  Szene speichert `aktion()` den ruhigen Stand, nach der Szene den neuen. Wer mittendrin neu lädt, steht
+  wieder vor der Szene und kann sie noch einmal auslösen. Ausnahme: `ende()` speichert sofort. Die
+  `fortsetzen`-Reparaturen der Kapitel bleiben als Netz für ältere Spielstände.
+- **Zwei Tabs (4):** Speichert ein anderer Tab, hört dieser auf zu speichern und lädt neu. Der Titel zeigt den
+  neuesten Stand und „The game was continued in another tab.“ Zusätzlich wird beim Verstecken und
+  Verlassen der Seite gespeichert (nur der ruhige Stand).
+- **Touch (1):** Wandert der Finger mehr als 12 Pixel, ist es ein Wischen (weder Ansehen noch Klick).
+  `pointercancel` bricht ab. Ein zweiter Finger ersetzt den ersten.
+- **Titel (5, 6):** Der gelesene Spielstand wird zwischengespeichert, bis gespeichert oder gelöscht wird.
+  „Continue“ nur bei einem Stand, mit dem es wirklich weitergeht.
+- **Inventar (7):** Passen die Felder nicht mehr nebeneinander, rücken sie zusammen (überlappen).
+- **Escape (8):** wirkt nicht, solange eine Auswahl offen ist.
+- **Ton (9):** Lautsprecher rechts in der Leiste, per Klick oder Tippen. Durchgestrichen, wenn der Ton aus ist.
+
+### Gegenprobe
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Touch: wischen, Berührung abbrechen, lange halten mit leichtem Zittern | nichts / nichts / Ansehen |
+| Tab 12 s versteckt mitten im Intro | Blase und `warte()` stehen, laufen danach weiter |
+| `speichern()` mitten im Intro | Stand bleibt der vor dem Intro, danach gespeichert |
+| Zweiter Tab macht weiter | erster Tab geht auf den Titel mit Hinweis |
+| Titel eine Sekunde lang | 0 Lesungen aus `localStorage` |
+| Kaputter Spielstand | kein „Continue“ |
+| 21 Gegenstände | alle im Bild, erstes und letztes Feld treffen |
+
+Die Neulade-Angriffe in `tools/angriffe-kapitel-1.js` und `tools/angriffe-kapitel-3.js` prüfen jetzt: Nach dem
+Neuladen ist die Szene ganz durch, oder sie lässt sich noch einmal auslösen und läuft zu Ende.
+
+- `node tools/angriffe-kapitel-1.js`: alle zehn Prüfungen ok (Maus, Fips, Büro: Szene jeweils noch einmal ausgelöst)
+- `node tools/angriffe-kapitel-3.js`: alle 15 Angriffe abgewehrt
+- `node tools/durchlauf-komplett.js`: alle vier Kapitel, je 13 von 13 Rätseln, keine Konsolenfehler
+
 ## 15. Dezember 2026: Kapitelübergänge und Zeitfenster
 
 ### Umfang

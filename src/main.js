@@ -1,6 +1,6 @@
 // Start, Bildschirmgröße, Schleife, Eingaben und die Oberfläche in hoher Auflösung (Text).
 import { W, H, BAR } from './engine/pixel.js';
-import { Spiel, OPT } from './engine/spiel.js';
+import { Spiel, OPT, jetztMs, TON_KNOPF } from './engine/spiel.js';
 import { klangStart, stummSchalten } from './engine/klang.js';
 import { symbol } from './art/symbole.js';
 import { kapitel1 } from './story/kapitel1.js';
@@ -106,7 +106,7 @@ function zeichneHover() {
 
 function zeichneHinweis() {
   const h = spiel.hinweisText;
-  if (!h || performance.now() > h.bis || spiel.blase || spiel.auswahl) return;
+  if (!h || jetztMs() > h.bis || spiel.blase || spiel.auswahl) return;
   const zeilen = umbrechen(h.text, 290, 6);
   kasten(0, H - 6 - zeilen.length * 8, W, zeilen.length * 8 + 4, 'rgba(18,10,12,0.75)');
   zeilen.forEach((z, i) => text(z, W / 2, H - 4 - (zeilen.length - 1 - i) * 8, { groesse: 6, farbe: '#e8dcc0', rand: false, fett: false }));
@@ -163,7 +163,8 @@ function zeichneTitel() {
     knopf('neu', 'Start game', 118);
   }
   text('Click: walk, use, talk · Right-click (or long press): look', W / 2, 168, { groesse: 5.5, farbe: '#c8bca8', fett: false });
-  text('Stuck? Click on Elfred or Pip. · M key: sound on/off', W / 2, 177, { groesse: 5.5, farbe: '#c8bca8', fett: false });
+  text('Stuck? Click on Elfred or Pip. · Sound: speaker below or M key', W / 2, 177, { groesse: 5.5, farbe: '#c8bca8', fett: false });
+  if (andererTab) text('The game was continued in another tab. Continue here to pick it up.', W / 2, 96, { groesse: 5.5, farbe: '#ffe08a', fett: false });
 }
 
 function zeichneEnde() {
@@ -185,7 +186,10 @@ let letzte = performance.now();
 function schleife(jetzt) {
   const dt = Math.min(0.1, (jetzt - letzte) / 1000);
   letzte = jetzt;
-  if (spiel.modus === 'spiel' && !document.hidden) spiel.update(dt);
+  if (!document.hidden) {
+    if (spiel.modus === 'spiel') spiel.update(dt);
+    else spiel.ticke(dt); // Abläufe, die noch warten, laufen auch auf dem Titel- und Endbildschirm zu Ende
+  }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#0c080a';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -204,7 +208,7 @@ function schleife(jetzt) {
     zeichneDebug();
     zeichneZeiger();
   }
-  canvas.style.cursor = spiel.modus === 'spiel' && spiel.gewaehlt ? 'none' : (spiel.ueber || spiel.ueberSlot >= 0 || (spiel.overlay && spiel.overlay.zeiger) || spiel.modus !== 'spiel' ? 'pointer' : 'default');
+  canvas.style.cursor = aufTonKnopf(spiel.maus.x, spiel.maus.y) ? 'pointer' : spiel.modus === 'spiel' && spiel.gewaehlt ? 'none' : (spiel.ueber || spiel.ueberSlot >= 0 || (spiel.overlay && spiel.overlay.zeiger) || spiel.modus !== 'spiel' ? 'pointer' : 'default');
   requestAnimationFrame(schleife);
 }
 requestAnimationFrame(schleife);
@@ -227,12 +231,33 @@ async function starten(neu, nummer = START_KAPITEL) {
 }
 window.wichtlerStart = starten;
 
+function tonUmschalten() {
+  klangStart();
+  spiel.hinweis(stummSchalten() ? 'Sound off' : 'Sound on', 2);
+}
+
+function aufTonKnopf(x, y) {
+  const [kx, ky, kw, kh] = TON_KNOPF;
+  return x >= kx && x < kx + kw && y >= ky && y < ky + kh;
+}
+
+// Touch: Ein Finger, der liegen bleibt, schaut an (nach 0,45 s). Wandert er weiter als ein paar
+// Pixel, war es ein Wischen: dann weder Ansehen noch Klick. Bricht das System die Berührung ab
+// (Geste, Anruf, Scrollen), passiert ebenfalls nichts.
+const WISCH_PX = 12;
 let druck = null, letzterKlick = { t: 0, x: -9, y: -9 };
+function druckWeg() { if (druck) { clearTimeout(druck.zeit); druck = null; } }
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-canvas.addEventListener('pointermove', (e) => { const [x, y] = welt(e); spiel.bewege(x, y); });
+canvas.addEventListener('pointermove', (e) => {
+  const [x, y] = welt(e);
+  spiel.bewege(x, y);
+  if (druck && e.pointerId === druck.id && Math.hypot(e.clientX - druck.cx, e.clientY - druck.cy) > WISCH_PX) druckWeg();
+});
+canvas.addEventListener('pointercancel', druckWeg);
 canvas.addEventListener('pointerdown', (e) => {
   const [x, y] = welt(e);
   spiel.bewege(x, y);
+  if (aufTonKnopf(x, y)) { druckWeg(); tonUmschalten(); return; }
   if (spiel.modus !== 'spiel') {
     const k = knopfBei(x, y);
     if (!k) return;
@@ -245,13 +270,14 @@ canvas.addEventListener('pointerdown', (e) => {
   klangStart();
   if (e.button === 2) { spiel.klick(x, y, true, false); return; }
   if (e.pointerType === 'touch') {
-    druck = { x, y, zeit: setTimeout(() => { druck = null; spiel.klick(x, y, true, false); }, 450) };
+    druckWeg(); // ein zweiter Finger ersetzt den ersten, statt zwei Klicks auszulösen
+    druck = { id: e.pointerId, x, y, cx: e.clientX, cy: e.clientY, zeit: setTimeout(() => { druck = null; spiel.klick(x, y, true, false); }, 450) };
     return;
   }
   klicke(x, y);
 });
-canvas.addEventListener('pointerup', () => {
-  if (druck) { clearTimeout(druck.zeit); const { x, y } = druck; druck = null; klicke(x, y); }
+canvas.addEventListener('pointerup', (e) => {
+  if (druck && e.pointerId === druck.id) { clearTimeout(druck.zeit); const { x, y } = druck; druck = null; klicke(x, y); }
 });
 
 function klicke(x, y) {
@@ -262,7 +288,26 @@ function klicke(x, y) {
 }
 
 addEventListener('keydown', (e) => {
-  if (e.key === 'm' || e.key === 'M') spiel.hinweis(stummSchalten() ? 'Sound off' : 'Sound on', 2);
-  if (e.key === 'Escape') { spiel.gewaehlt = null; if (spiel.overlay && !spiel.beschaeftigt && !spiel.blase) spiel.overlay = null; }
+  if (e.key === 'm' || e.key === 'M') tonUmschalten();
+  // Escape legt den Gegenstand weg oder schließt eine Ansicht; eine offene Auswahl bleibt unberührt.
+  if (e.key === 'Escape' && !spiel.auswahl) { spiel.gewaehlt = null; if (spiel.overlay && !spiel.beschaeftigt && !spiel.blase) spiel.overlay = null; }
   if (e.key === ' ' && spiel.blase) spiel.blaseWeiter();
 });
+
+// ---------- Zwei Tabs ----------
+// Speichert ein anderer Tab, spielt dort jemand weiter. Dieser Tab hört dann auf zu speichern
+// (sonst überschreibt er den neueren Stand mit seinem älteren) und lädt neu: Auf dem Titel
+// steht der neueste Stand bereit, und ein Hinweis sagt, was passiert ist.
+let andererTab = false;
+try { andererTab = sessionStorage.getItem('wichtler-anderer-tab') === '1'; sessionStorage.removeItem('wichtler-anderer-tab'); } catch { /* egal */ }
+addEventListener('storage', (e) => {
+  if (e.key !== 'wichtler-spielstand-1' && e.key !== null) return;
+  spiel.standCache = undefined;
+  if (spiel.modus === 'titel') return; // Der Titel liest einfach den neuen Stand.
+  spiel.gesperrt = true;
+  try { sessionStorage.setItem('wichtler-anderer-tab', '1'); } catch { /* egal */ }
+  location.reload();
+});
+// Beim Verlassen der Seite (oder Wechsel in den Hintergrund) den ruhigen Stand sichern.
+addEventListener('pagehide', () => { if (spiel.modus === 'spiel') spiel.speichern(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && spiel.modus === 'spiel') spiel.speichern(); });

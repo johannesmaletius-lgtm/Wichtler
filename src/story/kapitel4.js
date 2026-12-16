@@ -1,6 +1,6 @@
 // Kapitel 4: Der Sternenweg. Rätselkette siehe design/kapitel-4.json, Dialoge design/dialoge-kapitel-4.md.
 import { W, H, R, P, linie, kreis, ellipse } from '../engine/pixel.js';
-import { OPT } from '../engine/spiel.js';
+import { OPT, warte as warteSpiel } from '../engine/spiel.js';
 import { zeichneFigur } from '../art/orte.js';
 import { ORTE2 } from '../art/orte2.js';
 import {
@@ -12,7 +12,7 @@ import { kapitel2 } from './kapitel2.js';
 import { bimmeln } from './kapitel3.js';
 
 const L = LAGE4;
-const warte = (ms) => new Promise((r) => setTimeout(r, OPT.schnell ? Math.min(ms, 20) : ms));
+const warte = (ms) => warteSpiel(OPT.schnell ? Math.min(ms, 20) : ms);
 
 const KAKAO_SEKUNDEN = 30;
 const LINSE_SEKUNDEN = 75;
