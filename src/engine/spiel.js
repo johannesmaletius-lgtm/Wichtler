@@ -2,13 +2,14 @@
 import { W, H, BAR, leinwand, R } from './pixel.js';
 import { zeichneFigur, figur } from '../art/orte.js';
 import { symbol } from '../art/symbole.js';
-import { klang, istStumm } from './klang.js';
+import { klang, istStumm, plappern } from './klang.js';
 
 const SPEICHER = 'wichtler-spielstand-1';
 // Rätselzeiten aller fertigen Kapitel, getrennt vom Spielstand: Der wird beim Kapitelwechsel und
 // bei „New game“ ersetzt, die Zeiten sollen für die Auswertung erhalten bleiben (design/spielzeit.md).
 const ZEITEN = 'wichtler-zeiten-1';
 const SLOT = 18;
+const TIPP_MS = 28; // so viele Millisekunden braucht ein Buchstabe, bis er in der Sprechblase steht
 export const TON_KNOPF = [W - 16, H + 4, 13, 14]; // Ton an/aus, rechts in der Leiste (auch für Touch)
 const LEISTE_BREITE = TON_KNOPF[0] - 4 - 4;       // Platz für Gegenstände links vom Tonknopf
 
@@ -246,8 +247,28 @@ export class Spiel {
     // Eine Blase, die noch steht, wird erst beendet: Sonst wartet ihr Ablauf für immer.
     if (this.blase) this.blaseWeiter();
     await new Promise((fertig) => {
-      this.blase = { wer, text, bis: uhrMs + dauer, fertig };
+      // gezeigt: so viele Buchstaben stehen schon da. In Tests (?schnell) steht der Satz sofort ganz.
+      this.blase = { wer, text, start: uhrMs, bis: uhrMs + dauer, fertig, gezeigt: OPT.schnell ? text.length : 0 };
     });
+  }
+
+  // Klick oder Leertaste auf eine Sprechblase: Läuft der Text noch, steht er sofort ganz da;
+  // steht er schon ganz da, geht es zum nächsten Satz.
+  blaseKlick() {
+    const b = this.blase;
+    if (!b) return;
+    if (b.gezeigt < b.text.length) b.gezeigt = b.text.length;
+    else this.blaseWeiter();
+  }
+
+  // Schreibt die Sprechblase weiter und lässt den Sprecher dazu plappern.
+  blaseSchreiben() {
+    const b = this.blase;
+    if (!b || b.gezeigt >= b.text.length) return;
+    const neu = Math.min(b.text.length, Math.floor((uhrMs - b.start) / TIPP_MS));
+    if (neu <= b.gezeigt) return;
+    plappern(b.wer, b.text, b.gezeigt, neu);
+    b.gezeigt = neu;
   }
 
   async sagAlle(zeilen) {
@@ -386,7 +407,7 @@ export class Spiel {
       if (i >= 0) { const f = this.auswahl.fertig; this.auswahl = null; f(i); }
       return;
     }
-    if (this.blase) { this.blaseWeiter(); return; }
+    if (this.blase) { this.blaseKlick(); return; }
     if (this.beschaeftigt) return;
     this.hinweisText = null;
     if (this.overlay) { this.overlay.klick(this, x, y, ansehen); return; }
@@ -543,6 +564,7 @@ export class Spiel {
       if (this.fips.ziel) this.fips.ziel = [zx, zy];
       this.laufe(this.fips, dt, 52, 3);
     }
+    this.blaseSchreiben();
     if (this.blase && uhrMs > this.blase.bis) this.blaseWeiter();
     if (this.g.takt) this.g.takt(this, dt);
     this.speicherZeit += dt;

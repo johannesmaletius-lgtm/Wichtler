@@ -40,7 +40,13 @@ Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeite
 | Gegenstand unten anklicken, dann auf etwas anderes | zusammen benutzen |
 | Klick auf Elfred (Wichtler) oder Pip (Fips) | Hinweis (zweistufig) |
 | Doppelklick auf einen Ausgang | sofort wechseln |
-| Leertaste / Escape / M | Text weiter / Auswahl aufheben / Ton aus |
+| Klick / Leertaste auf eine Sprechblase | erst ganzen Satz zeigen, dann weiter |
+| Escape / M | Auswahl aufheben / Ton aus |
+
+Das Spiel hat keine Sprachaufnahmen. Sätze erscheinen Buchstabe für Buchstabe, und jede Figur „plappert“ dazu
+in ihrer eigenen Stimme: ein kurzer Ton pro Silbe, erzeugt mit WebAudio, ohne Sounddateien
+(`STIMMEN` in [`src/engine/klang.js`](src/engine/klang.js)). Der Erzähler bleibt stumm, die Tiere geben
+pro Wort einen Laut (Eulenruf, Knurren, Schnauben). Mit `?schnell` steht jeder Satz sofort ganz da.
 
 Der Spielstand wird automatisch im Browser gespeichert. Die Rätselzeiten fertiger Kapitel bleiben auch nach „Next“ und „New game“
 erhalten; auslesen in der Browser-Konsole mit `console.table(wichtler.zeiten())` (mehr in
