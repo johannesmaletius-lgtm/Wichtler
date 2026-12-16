@@ -226,7 +226,7 @@ const stall = {
         async gloeckchen(g) { await g.sag('weihnachtsmann', 'Polka\'s little bell! How did you get that away from Stampwell? No, don\'t tell me. I don\'t want to know.'); },
         async moos(g) { await g.sag('weihnachtsmann', 'North moss. The best kind. Polka goes crazy for it.'); },
         async lockglocke(g) { await g.sag('weihnachtsmann', 'The bell and the moss together! With that, you can get any reindeer out of any stable.'); },
-        async wunschbuch(g) { await g.sag('weihnachtsmann', 'You keep the Wish Book, Elfred. It\'s safer with you than with me.'); },
+        async wunschbuch(g) { await g.sag('weihnachtsmann', 'You keep the Wish Book, Elfie. It\'s safer with you than with me.'); },
         async waermflasche(g) { await g.sag('weihnachtsmann', 'Keep it. You\'ll need it.'); },
         async fips(g) { await g.sagAlle([['fips', 'Santa, do reindeer bite?'], ['weihnachtsmann', 'Only moss. And sometimes my beard.']]); },
       },
@@ -243,7 +243,7 @@ const stall = {
 };
 
 async function wmStall(g) {
-  await g.sag('weihnachtsmann', ZUFALL(['Polka! Polka! Nothing.', 'Elfred! Good thing you\'re here.']));
+  await g.sag('weihnachtsmann', ZUFALL(['Polka! Polka! Nothing.', 'Elfie! Good thing you\'re here.']));
   for (;;) {
     const opt = [['mag', 'What does Polka like?']];
     opt.push(['raus', 'Why won\'t she come out?']);
@@ -263,7 +263,7 @@ async function wmStall(g) {
       ]);
     } else if (k === 'norden') {
       g.setze('kompass_bekannt');
-      await g.sag('weihnachtsmann', 'At the North Pole? Almost everything is south, Elfred. Almost. Anvil knows about that sort of thing. He even has a compass in his hammer.');
+      await g.sag('weihnachtsmann', 'At the North Pole? Almost everything is south, Elfie. Almost. Anvil knows about that sort of thing. He even has a compass in his hammer.');
     }
   }
 }
@@ -320,7 +320,7 @@ async function polkaRaus(g) {
   polkaGang = null;
   await g.sagAlle([
     ['weihnachtsmann', 'Polka, girl. There you are.'],
-    ['weihnachtsmann', 'Elfred. Get in. You\'re coming with me.'],
+    ['weihnachtsmann', 'Elfie. Get in. You\'re coming with me.'],
     ['wichtler', 'Me?'],
     ['weihnachtsmann', 'Anyone who can get a reindeer out of a stable can get presents down a chimney.'],
     ['fips', 'Fly? In the dark? With the lantern.'],
@@ -330,7 +330,7 @@ async function polkaRaus(g) {
 
 // Nach dem Neuladen: Polka ist schon draußen, aber der Schlitten noch am Boden.
 async function abflug(g) {
-  await g.sag('weihnachtsmann', 'Elfred! Get in, we\'re flying.');
+  await g.sag('weihnachtsmann', 'Elfie! Get in, we\'re flying.');
   await g.geheZu('flug', 'start');
 }
 
@@ -467,7 +467,7 @@ async function glockeNehmen(g) {
 }
 
 async function knorzGespraech(g) {
-  await g.sag('knorz', ZUFALL(['Elfred. At this hour?', 'What is it? I am counting.']));
+  await g.sag('knorz', ZUFALL(['Elfie. At this hour?', 'What is it? I am counting.']));
   for (;;) {
     const opt = [];
     if (!g.geloest('glocke')) opt.push(['glocke', 'Can I have the bell? It\'s for Polka.']);
@@ -661,7 +661,7 @@ const dach = {
         async fips(g) { await g.sagAlle([['fips', 'Can I go down? I\'m small!'], ['weihnachtsmann', 'An elf alone in a chimney? Not even a small one.']]); },
         async waermflasche(g) { await g.sag('weihnachtsmann', 'I\'m already warm. From getting stuck.'); },
       },
-      async mitSonst(g) { await g.sag('weihnachtsmann', 'In a moment, Elfred. I\'m taking a running start.'); },
+      async mitSonst(g) { await g.sag('weihnachtsmann', 'In a moment, Elfie. I\'m taking a running start.'); },
     },
     {
       id: 'kamin', name: 'Chimney', rechteck: [146, 52, 36, 72], geh: [150, 158], blick: 'rechts',
@@ -698,7 +698,7 @@ const dach = {
 };
 
 async function wmDach(g) {
-  await g.sag('weihnachtsmann', ZUFALL(['In a moment, Elfred. I\'m taking a running start.', 'I\'ll fit. I always fit.']));
+  await g.sag('weihnachtsmann', ZUFALL(['In a moment, Elfie. I\'m taking a running start.', 'I\'ll fit. I always fit.']));
   for (;;) {
     const opt = [['runter', 'Can I go down?'], ['passen', 'You don\'t fit.'], ['kind', 'Who lives here?'], ['tschuess', 'Good luck with the running start.']];
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
@@ -717,7 +717,7 @@ async function klingelnVorAugen(g, direkt) {
     await g.sag('weihnachtsmann', 'Polka? Oh, it\'s just you. For a moment I thought Polka was calling. For Polka, I drop everything.');
     return;
   }
-  await g.sag('weihnachtsmann', 'Oh, it\'s you, Elfred. I\'ve got my eye on you.');
+  await g.sag('weihnachtsmann', 'Oh, it\'s you, Elfie. I\'ve got my eye on you.');
 }
 
 async function ablenken(g) {
@@ -1197,9 +1197,9 @@ async function balkonEnde(g) {
   if (g.wichtler.x < 0) { g.wichtler.x = 96; g.wichtler.y = 140; }
   balkonSchlitten = [330, -40];
   klang.kling();
-  await g.sag('erzaehler', 'Elfred climbs onto the railing. A little bell rings from above.');
+  await g.sag('erzaehler', 'Elfie climbs onto the railing. A little bell rings from above.');
   await gleite((p) => { balkonSchlitten = p; }, [330, -40], [176, 76], 2200);
-  await g.sag('erzaehler', 'Polka lowers the sleigh, and Santa pulls Elfred and Pip aboard.');
+  await g.sag('erzaehler', 'Polka lowers the sleigh, and Santa pulls Elfie and Pip aboard.');
   imSchlitten = true;
   g.wichtler.x = -60;
   await g.sagAlle([
@@ -1344,10 +1344,10 @@ function uhrschlag(g) {
     if (ort === 'werkstatt' && !g.beschaeftigt) {
       g.aktion(() => g.sagAlle([
         ['knorz', 'Bong. Bong. Wait. Why does my clock go "bong" and not "bong, ding"?'],
-        ['knorz', 'Elfred!'],
+        ['knorz', 'Elfie!'],
         ['wichtler', 'I\'m already gone!'],
       ]));
-    } else g.hinweis('From the workshop you can hear: bong, bong, Elfred!', 4);
+    } else g.hinweis('From the workshop you can hear: bong, bong, Elfie!', 4);
     return;
   }
   if (ort === 'werkstatt') g.hinweis(ohne ? 'Bong, bong.' : wacheAktiv(g) ? 'Bong, bong, ding. The pendulum stands still. But Stampwell is looking this way.' : 'Bong, bong, ding. The pendulum stands still!', 3);
@@ -1364,7 +1364,7 @@ async function intro(g) {
     ['wichtler', 'So what does Polka like?'],
     ['weihnachtsmann', 'Moss. But only from the north side. And bells. She follows any bell.'],
     ['weihnachtsmann', 'She used to have one on her harness, but Stampwell confiscated it for the workshop clock. Order.'],
-    ['weihnachtsmann', 'You keep the Wish Book, Elfred. It\'s safer with you than with me.'],
+    ['weihnachtsmann', 'You keep the Wish Book, Elfie. It\'s safer with you than with me.'],
   ]);
   g.hinweis('Chapter three: Polka and the Night. On the left is the workshop, on the right are the rocks. Stuck? Click on Pip.', 8);
 }

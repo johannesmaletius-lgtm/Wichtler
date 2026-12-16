@@ -130,7 +130,7 @@ const buero = {
           if (!g.flag('wm_flasche_gefragt')) {
             return g.sagAlle([
               ['weihnachtsmann', 'Gingerbread! A crooked one. The crooked ones taste the best.'],
-              ['weihnachtsmann', 'But I\'ll eat it after work. So, what is it you want from me, Elfred?'],
+              ['weihnachtsmann', 'But I\'ll eat it after work. So, what is it you want from me, Elfie?'],
             ]);
           }
           // Erst den ganzen Zustand ändern, dann reden: Wer mitten im Satz neu lädt, verliert nichts.
@@ -158,7 +158,7 @@ const buero = {
         async t_baum(g) { await g.sag('weihnachtsmann', 'The tinsel freezes every year. And every year, Hoohoo is happy when it thaws.'); },
         async t_eulennest(g) { await g.sag('weihnachtsmann', 'Hoohoo\'s nest! My reading glasses are up there too. Since nineteen eighty-seven.'); },
       },
-      async mitSonst(g) { await g.sag('weihnachtsmann', g.flag('wm_schlaeft') ? 'Mmm. Five more minutes.' : 'What would I do with that, Elfred?'); },
+      async mitSonst(g) { await g.sag('weihnachtsmann', g.flag('wm_schlaeft') ? 'Mmm. Five more minutes.' : 'What would I do with that, Elfie?'); },
     },
     { id: 'kamin', name: 'Fireplace', rechteck: [12, 52, 84, 70], ansehen: 'The fireplace. Three stockings are hanging on it. One has a hole. I\'m sure I sorted that one.' },
     { id: 'karte', name: 'World map', rechteck: [118, 24, 74, 46], ansehen: 'The world map with tonight\'s route. It goes once around everything.' },
@@ -168,7 +168,7 @@ const buero = {
 };
 
 async function wmGespraech(g) {
-  await g.sag('weihnachtsmann', 'Yes, Elfred?');
+  await g.sag('weihnachtsmann', 'Yes, Elfie?');
   for (;;) {
     const opt = [];
     if (!g.geloest('mittagsschlaf')) opt.push(['flasche', 'Can I borrow your hot water bottle?']);
@@ -214,7 +214,7 @@ async function abschluss(g) {
 // Die Schlussszene. Läuft nach dem Neuladen noch einmal (fortsetzen), falls sie unterbrochen wurde.
 async function abschlussSzene(g) {
   await g.sagAlle([
-    ['weihnachtsmann', 'Elfred. You have both?'],
+    ['weihnachtsmann', 'Elfie. You have both?'],
     ['wichtler', 'And I only borrowed your hot water bottle.'],
     ['weihnachtsmann', 'Keep it. You\'ll need it.'],
     ['weihnachtsmann', 'Because, third: Polka, my lead reindeer, won\'t come out of the stable.'],
@@ -882,7 +882,7 @@ async function teeHolen(g) {
 const TEE_SEKUNDEN = 30;
 
 async function marzipaGespraech(g) {
-  await g.sag('marzipa', ZUFALL(['Well, sweetie?', 'What\'s up, Elfred?']));
+  await g.sag('marzipa', ZUFALL(['Well, sweetie?', 'What\'s up, Elfie?']));
   for (;;) {
     const opt = [['neu', 'What\'s new?']];
     if (!g.geloest('tee')) opt.push(['tee', 'Do you have any tea?']);
@@ -974,7 +974,7 @@ async function intro(g) {
   g.schau('rechts');
   await g.geh(150, 164);
   await g.sagAlle([
-    ['weihnachtsmann', 'The Wish Book, Elfred. Without the book, I don\'t know who gets what.'],
+    ['weihnachtsmann', 'The Wish Book, Elfie. Without the book, I don\'t know who gets what.'],
     ['weihnachtsmann', 'And without a runner, the sleigh flies in circles. I flew in circles once. In eighteen seventy-three.'],
     ['weihnachtsmann', 'Three children got a horse. The same horse. Three times.'],
     ['fips', 'How does that work?'],

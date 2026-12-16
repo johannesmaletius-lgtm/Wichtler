@@ -356,7 +356,7 @@ export class Spiel {
   treffer(x, y) {
     if (y >= H) return null;
     const drin = ([rx, ry, rw, rh]) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
-    if (drin(this.figurRechteck(this.wichtler, 'wichtler'))) return { figur: 'wichtler', name: 'Elfred' };
+    if (drin(this.figurRechteck(this.wichtler, 'wichtler'))) return { figur: 'wichtler', name: 'Elfie' };
     if (this.fipsDabei() && drin(this.figurRechteck(this.fips, 'fips'))) return { figur: 'fips', name: 'Pip' };
     for (const f of this.flaechen()) if (drin(this.rechteck(f))) return f;
     return null;
