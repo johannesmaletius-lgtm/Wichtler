@@ -265,9 +265,10 @@ canvas.addEventListener('pointermove', (e) => {
   spiel.bewege(x, y);
   if (druck && e.pointerId === druck.id && Math.hypot(e.clientX - druck.cx, e.clientY - druck.cy) > WISCH_PX) druckWeg();
 });
-canvas.addEventListener('pointercancel', druckWeg);
+canvas.addEventListener('pointercancel', () => { spiel.maus.unten = false; druckWeg(); });
 canvas.addEventListener('pointerdown', (e) => {
   const [x, y] = welt(e);
+  spiel.maus.unten = true; // für Minispiele, die Ziehen brauchen (Drechseln)
   spiel.bewege(x, y);
   if (aufTonKnopf(x, y)) { druckWeg(); tonUmschalten(); return; }
   if (spiel.modus !== 'spiel') {
@@ -289,6 +290,7 @@ canvas.addEventListener('pointerdown', (e) => {
   klicke(x, y);
 });
 canvas.addEventListener('pointerup', (e) => {
+  spiel.maus.unten = false;
   if (druck && e.pointerId === druck.id) { clearTimeout(druck.zeit); const { x, y } = druck; druck = null; klicke(x, y); }
 });
 
@@ -299,11 +301,18 @@ function klicke(x, y) {
   spiel.klick(x, y, false, doppelt);
 }
 
+addEventListener('keyup', (e) => {
+  if (spiel.modus === 'spiel' && spiel.overlay && spiel.overlay.taste) spiel.overlay.taste(spiel, e.key, false);
+});
 addEventListener('keydown', (e) => {
   if (e.key === 'm' || e.key === 'M') tonUmschalten();
   // Escape legt den Gegenstand weg oder schließt eine Ansicht; eine offene Auswahl bleibt unberührt.
   if (e.key === 'Escape' && !spiel.auswahl) { spiel.gewaehlt = null; if (spiel.overlay && !spiel.beschaeftigt && !spiel.blase) spiel.overlay = null; }
   if (e.key === ' ' && spiel.blase) spiel.blaseKlick();
+  // Minispiele dürfen Tasten haben (Pfeile, WASD). Sie bekommen sie nur, wenn gerade niemand redet.
+  if (spiel.modus === 'spiel' && spiel.overlay && spiel.overlay.taste && !spiel.blase && !spiel.auswahl) {
+    if (spiel.overlay.taste(spiel, e.key, true)) e.preventDefault();
+  }
 });
 
 // ---------- Zwei Tabs ----------

@@ -2,8 +2,7 @@
 // Dazu Polka, der Schlitten mit dem Weihnachtsmann, Brummbart und die Sternbilder.
 // Die Maße stehen in LAGE4, damit Bilder und Klickflächen in kapitel4.js zusammenpassen.
 import { W, H, leinwand, R, P, raster, linie, kreis, ellipse, zufall, umriss, gespiegelt } from '../engine/pixel.js';
-import { bild, dielen, bogen, brettRegal, schein, laterneBild, decke, zeichneFigur, figur } from './orte.js';
-import { TYPEN } from './figuren.js';
+import { bild, dielen, bogen, brettRegal, schein, laterneBild, decke } from './orte.js';
 
 export const LAGE4 = {
   nebel: { schlitten: [90, 100], polka: [16, 90], hand: [103, 125], geschirr: [29, 114], wm: [128, 96] },
@@ -13,7 +12,7 @@ export const LAGE4 = {
     rinne: [246, 50, 74, 4], boden: 112, brummbart: [28, 172],
   },
   sternwarte: {
-    tuer: [0, 48, 24, 100], stuhl: [56, 104], brummbartSitzt: [78, 156], brummbartSteht: [112, 162],
+    tuer: [0, 48, 24, 100], stuhl: [78, 156], brummbartSitzt: [78, 156], brummbartSteht: [112, 162],
     ofen: [128, 92, 40, 58], kessel: [134, 82], topf: [178, 96], regal: [204, 36, 50, 64], fenster: [96, 26, 24, 30],
     treppe: [262, 16, 54, 140], boden: 140,
   },
@@ -158,88 +157,293 @@ function schlittenWandBild() {
 }
 
 // ---------- Brummbart ----------
+// Brummbart wird nicht aus dem Figurenbaukasten gebaut, sondern eigens gemalt: ein uralter Wichtel
+// im Schaukelstuhl, von der Seite (Blick nach rechts zum Ofen). Alles sind Vielecke, die Zeile für
+// Zeile gefüllt werden. So lässt sich das ganze Bild um die Kufe drehen (Schaukeln) und bleibt
+// trotzdem pixelscharf.
 
-// Brummbart im Schaukelstuhl: erst die Lehne, dann er, dann Sitz und Kufen davor.
-function stuhlHinten(x, X, Y, wipp) {
-  R(x, '#5e3c24', X + 4, Y + wipp, 4, 44);
-  R(x, '#5e3c24', X + 36, Y + wipp, 4, 44);
-  for (let j = 4; j < 36; j += 6) R(x, '#6e4a2e', X + 8, Y + j + wipp, 28, 3);
-  R(x, '#86583a', X + 2, Y - 2 + wipp, 40, 4);
+// Füllt ein Vieleck pixelgenau (ohne Kantenglättung).
+function vieleck(x, farbe, pts) {
+  let y0 = Infinity, y1 = -Infinity;
+  for (const [, py] of pts) { y0 = Math.min(y0, py); y1 = Math.max(y1, py); }
+  x.fillStyle = farbe;
+  for (let j = Math.floor(y0); j <= Math.ceil(y1); j++) {
+    const yy = j + 0.5;
+    const xs = [];
+    for (let i = 0; i < pts.length; i++) {
+      const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+      if ((ay <= yy && by > yy) || (by <= yy && ay > yy)) xs.push(ax + ((yy - ay) / (by - ay)) * (bx - ax));
+    }
+    xs.sort((a, b) => a - b);
+    for (let k = 0; k + 1 < xs.length; k += 2) {
+      const a = Math.round(xs[k]), b = Math.round(xs[k + 1]);
+      if (b > a) x.fillRect(a, j, b - a, 1);
+    }
+  }
 }
 
-function stuhlVorn(x, X, Y, wipp, eis) {
-  R(x, '#6e4a2e', X, Y + 34 + wipp, 44, 5);
-  R(x, '#86583a', X, Y + 34 + wipp, 44, 1);
-  R(x, '#4a2e1c', X + 4, Y + 39 + wipp, 3, 9);
-  R(x, '#4a2e1c', X + 37, Y + 39 + wipp, 3, 9);
-  for (let i = 0; i < 52; i++) {
-    const dy = Math.round(((i - 26) / 26) ** 2 * 4);
-    R(x, '#5e3c24', X - 4 + i, Y + 48 - dy, 1, 2);
+// Malwerkzeug mit Verschiebung und Drehung (um den Punkt [px, py], Winkel w).
+function maler(x, { dx = 0, dy = 0, px = 0, py = 0, w = 0, spiegel = 0 } = {}) {
+  const c = Math.cos(w), s = Math.sin(w);
+  const T = ([ax, ay]) => {
+    if (spiegel) ax = spiegel - ax;
+    const rx = ax - px, ry = ay - py;
+    return [px + rx * c - ry * s + dx, py + rx * s + ry * c + dy];
+  };
+  const m = {
+    T,
+    poly(f, pts) { vieleck(x, f, pts.map(T)); },
+    // dicker Strich von a nach b
+    strich(f, a, b, d = 1) {
+      const lx = b[0] - a[0], ly = b[1] - a[1], len = Math.hypot(lx, ly) || 1;
+      const nx = (-ly / len) * d / 2, ny = (lx / len) * d / 2;
+      m.poly(f, [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]]);
+    },
+    // Linienzug aus mehreren Punkten
+    zug(f, pts, d = 1) { for (let i = 1; i < pts.length; i++) m.strich(f, pts[i - 1], pts[i], d); },
+    rund(f, cx, cy, rx, ry = rx) {
+      const pts = [];
+      for (let k = 0; k < 20; k++) pts.push([cx + Math.cos((k / 20) * Math.PI * 2) * rx, cy + Math.sin((k / 20) * Math.PI * 2) * ry]);
+      m.poly(f, pts);
+    },
+    pkt(f, ax, ay) { const [qx, qy] = T([ax + 0.5, ay + 0.5]); x.fillStyle = f; x.fillRect(Math.floor(qx), Math.floor(qy), 1, 1); },
+  };
+  return m;
+}
+
+const BB = {
+  kittel: '#5e4c78', kittelD: '#3f3256', kittelH: '#7a6896',
+  hut: '#3c4c86', hutD: '#28335e', hutH: '#5468a8', stern: '#f0c860',
+  haut: '#f0c09a', hautD: '#d49a78', nase: '#e88e7c',
+  bart: '#f6f2ea', bartM: '#dcd6cc', bartD: '#b8b2a8',
+  holz: '#6e4a2e', holzD: '#4a2e1c', holzH: '#8e6440', holzF: '#3a2416',
+  eis: '#bfe0f2', eisD: '#8cc0e0', eisH: '#ffffff', stiefel: '#2e1e16', schuh: '#8a2a34', schuhH: '#b8404a',
+};
+
+// Schaukelstuhl, Seitenansicht, in drei Lagen gemalt, damit Brummbart dazwischen sitzen kann:
+// 'hinten' (ferne Seite und Lehne), 'unten' (Sitz, Beine, Kufe), 'vorn' (naher Pfosten, Armlehne).
+function schaukelstuhl(m, lage) {
+  const kufe = (ox, oy) => {
+    const pts = [];
+    for (let i = 0; i <= 12; i++) {
+      const xx = 4 + i * 5;
+      pts.push([xx + ox, 64 - ((xx - 34) / 30) ** 2 * 6 + oy]);
+    }
+    return pts;
+  };
+  if (lage === 'hinten') {
+    // ferne Seite: dunkler, etwas nach rechts oben versetzt
+    m.zug(BB.holzF, kufe(4, -3), 2);
+    m.strich(BB.holzF, [22, 44], [21, 60], 2.6);
+    m.strich(BB.holzF, [55, 44], [57, 59], 2.6);
+    m.strich(BB.holzF, [16, 24], [48, 26], 2);
+    // Lehne: Fläche zwischen den Pfosten mit Querleisten
+    m.poly(BB.holzF, [[7, 6], [13, 4], [22, 42], [16, 44]]);
+    for (const k of [0.15, 0.35, 0.55, 0.75]) {
+      const ax = 7 + 9 * k, ay = 6 + 38 * k;
+      m.strich(BB.holzD, [ax, ay], [ax + 6, ay - 2], 1.6);
+    }
+    m.strich(BB.holzD, [7, 5], [14, 3], 2.6);
+    return;
   }
+  if (lage === 'unten') {
+    m.poly(BB.holz, [[13, 41], [55, 42], [55, 46], [13, 45]]);
+    m.strich(BB.holzH, [13, 41.5], [55, 42.5], 1);
+    m.strich(BB.holzD, [17, 45], [15, 61], 3);
+    m.strich(BB.holzD, [51, 45], [53, 61], 3);
+    m.zug(BB.holzD, kufe(0, 0), 3);
+    m.zug(BB.holzH, kufe(0, -1.2), 1);
+    m.rund(BB.holzD, 4, 60, 1.6); m.rund(BB.holzD, 64, 60, 1.6);
+    return;
+  }
+  // naher Pfosten der Lehne mit Knauf
+  m.strich(BB.holz, [16, 44], [7, 6], 3);
+  m.strich(BB.holzH, [15, 42], [6.5, 8], 1);
+  m.rund(BB.holz, 6.5, 4, 2.2);
+  m.pkt(BB.holzH, 5, 3);
+  // Armlehne mit Stütze, schneckenförmiges Ende
+  m.strich(BB.holz, [14, 27], [48, 29], 2.4);
+  m.strich(BB.holzH, [14, 26.2], [48, 28.2], 1);
+  m.strich(BB.holz, [46, 30], [49, 42], 2.4);
+  m.rund(BB.holz, 49, 29, 2);
+  m.pkt(BB.holzH, 49, 28);
+}
+
+// Der schlafende (oder wache) Brummbart im Stuhl. Bild 72 × 76, Kufe am Boden bei (34, 70).
+function brummbartSitztBild(winkel, wach, eis) {
+  const { c, x } = leinwand(72, 76);
+  const m = maler(x, { dy: 6, px: 34, py: 64, w: winkel });
+  schaukelstuhl(m, 'hinten');
+  // Mütze hängt hinter der Lehne herab (zuerst, sie liegt hinten)
+  m.poly(BB.hut, [[24, 6], [37, 4], [33, -3], [24, -4.5], [15, -1.5], [8, 6], [5, 14], [8, 15], [12, 8], [19, 3]]);
+  m.poly(BB.hutD, [[15, -1], [8, 6], [5, 14], [7, 14.5], [11, 7], [18, 2]]);
+  m.strich(BB.hutH, [25, -3], [33, -2], 1);
+  for (const [sx, sy] of [[29, -1], [20, 0], [12, 6], [25, 2], [8, 11]]) m.pkt(BB.stern, sx, sy);
+  m.rund(BB.bart, 6, 16.5, 2.6);
+  m.pkt(BB.bartD, 5, 18); m.pkt(BB.bartD, 7, 18);
+  // Körper: langer Kittel, leicht zurückgelehnt; Oberschenkel auf dem Sitz
+  m.poly(BB.kittel, [[17, 16], [31, 16], [35, 41], [15, 43]]);
+  m.poly(BB.kittelD, [[17, 16], [21, 16], [19, 43], [15, 43]]);
+  m.poly(BB.kittel, [[20, 32], [52, 33], [56, 41], [19, 43]]);
+  m.strich(BB.kittelH, [36, 32.6], [52, 33.3], 1);
+  schaukelstuhl(m, 'unten');
+  // Unterschenkel hängen über die Sitzkante, Stiefel mit eingerollter Spitze
+  m.poly(BB.kittelD, [[50, 39], [57, 39], [57, 54], [51, 54]]);
+  m.poly(BB.kittel, [[52, 37], [57, 38], [56.5, 53], [53, 53]]);
+  m.poly(BB.schuh, [[49, 53], [59, 53], [63, 50], [65, 51], [63, 56], [49, 57]]);
+  m.strich(BB.schuhH, [50, 53.6], [60, 53.4], 1);
+  m.rund(BB.stern, 65, 49, 1.2);
+  schaukelstuhl(m, 'vorn');
+  // Arm: Ärmel bis zur Armlehne, Hand ruht darauf
+  m.strich(BB.kittelD, [23, 19], [27, 29], 5);
+  m.strich(BB.kittel, [27, 28], [40, 26.5], 4.4);
+  m.strich(BB.kittelH, [26, 26.4], [39, 24.8], 1);
+  m.rund(BB.haut, 42, 26.5, 2.4, 2);
+  m.pkt(BB.hautD, 42, 28);
+  // Kopf mit spitzem Ohr und weißem Haar am Hinterkopf
+  m.rund(BB.haut, 31.5, 11, 7, 6.5);
+  m.poly(BB.hautD, [[25, 9], [26, 15], [29, 17], [25, 16]]);
+  m.poly(BB.haut, [[27, 9], [20, 5], [25, 13]]);
+  m.pkt(BB.hautD, 23, 7); m.pkt(BB.hautD, 24, 9);
+  m.poly(BB.bart, [[25, 10], [27, 16], [30, 18], [24, 18], [23, 13]]);
+  m.pkt(BB.bartD, 25, 15);
+  // Mützenrand über der Stirn
+  m.poly(BB.hutD, [[23, 6], [38, 3.5], [38.6, 6.4], [23.5, 8.6]]);
+  m.strich(BB.hutH, [24, 6], [37, 4], 1);
+  // buschige Augenbraue, Auge, Wange
+  m.poly(BB.bart, [[33, 7], [39, 6.4], [41.5, 8.6], [38, 8.6], [34, 9.2]]);
+  m.pkt(BB.bartD, 34, 9);
+  if (wach) {
+    m.poly('#1a1212', [[35, 9.6], [37, 9.6], [37, 11.6], [35, 11.6]]);
+    m.pkt('#ffffff', 36, 10);
+  } else {
+    // geschlossenes Auge: ein kleiner Bogen nach unten
+    for (const [ax, ay] of [[34, 10], [35, 11], [36, 11], [37, 10]]) m.pkt('#4a2418', ax, ay);
+  }
+  m.pkt('#e8908a', 33, 13); m.pkt('#e8908a', 34, 13); m.pkt('#e8908a', 33, 14);
+  // große Knollennase
+  m.rund(BB.nase, 40.5, 12, 2.6, 2.4);
+  m.pkt('#ffd8c8', 40, 11);
+  m.pkt('#c86a5c', 41, 14);
+  // Bart: vom Kinn über den Schoß bis zum Boden
+  m.poly(BB.bart, [[27, 15], [34, 16], [42, 16], [45, 21], [47, 29], [49, 37], [50, 45], [48, 53], [46, 60], [44, 64], [38, 64], [39, 58], [38, 50], [36, 42], [32, 33], [28, 24]]);
+  m.poly(BB.bartM, [[27, 15], [30, 16], [31, 24], [35, 34], [38, 43], [40, 52], [41, 64], [38, 64], [39, 58], [38, 50], [36, 42], [32, 33], [28, 24]]);
+  m.zug(BB.bartM, [[37, 19], [41, 28], [45, 38], [46, 48], [44, 58]], 1);
+  m.zug(BB.bartM, [[41, 18], [44, 26], [47, 35], [48, 43]], 1);
+  m.zug(BB.bartD, [[33, 20], [36, 30], [40, 40], [42, 50], [42, 62]], 1);
+  // Schnurrbart hängt über den Mund
+  m.poly(BB.bart, [[34, 14], [43, 13.6], [45.5, 17.5], [40, 16.6], [35, 17.6], [32, 16]]);
+  m.strich(BB.bartD, [36, 16.8], [41, 16.2], 1);
+  m.pkt(BB.bartD, 44, 17);
   if (eis) {
-    for (let i = 0; i < 9; i++) R(x, i % 2 ? '#cfe6f4' : '#a8d0ea', X + 17 + i, Y + 30 + wipp, 1, 5 + (i % 3));
-    P(x, '#ffffff', X + 19, Y + 31 + wipp); P(x, '#ffffff', X + 23, Y + 33 + wipp);
+    // Bart ist am Stuhl festgefroren: Eis vom Bart bis auf die Kufe, Zapfen unter dem Sitz
+    m.poly(BB.eis, [[38, 54], [47, 54], [48, 60], [47, 66], [36, 66], [37, 60]]);
+    m.poly(BB.eisD, [[37, 62], [48, 62], [48, 66], [36, 66]]);
+    m.strich(BB.eisH, [40, 55], [39, 61], 1);
+    m.pkt(BB.eisH, 44, 57); m.pkt(BB.eisH, 46, 63);
+    for (const [ix, l] of [[19, 4], [23, 6], [27, 3], [31, 5], [53, 4]]) m.strich(BB.eis, [ix, 46], [ix, 46 + l], 1.2);
+    m.pkt(BB.eisH, 23, 47); m.pkt(BB.eisH, 31, 47);
+    // Raureif auf Armlehne, Mütze und Bartspitzen
+    for (const [fx, fy] of [[20, 26], [30, 27], [8, 5], [31, -2], [17, 1], [44, 34], [47, 44]]) m.pkt(BB.eisH, fx, fy);
   }
+  umriss(c);
+  return c;
 }
 
-// Bart bis zum Boden (über die Figur gemalt, wenn er sitzt).
-function langerBart(x, cx, oben, unten, eis) {
-  for (let y = oben; y < unten; y++) {
-    const w = Math.max(2, 6 - Math.floor((y - oben) / 6));
-    R(x, '#f4f0e8', cx - Math.floor(w / 2), y, w, 1);
-    if ((y - oben) % 4 === 0) P(x, '#c8c2b8', cx - Math.floor(w / 2), y);
+// Brummbart steht (draußen im Schnee), Blick nach rechts. Bild 44 × 56, Füße bei (20, 52).
+// Der Bart weht im Wind; bild 0…2 sind drei Stellungen.
+function brummbartStehtBild(bild, hufeisen) {
+  const { c, x } = leinwand(44, 56);
+  const m = maler(x, { dy: 2 });
+  const weh = [0, 2, 4][bild];
+  // Mützenzipfel weht nach hinten
+  m.poly(BB.hut, [[15, 10], [28, 9], [25, 3], [17, 1], [9, 1 + weh * 0.5], [3, 3 + weh], [6, 5 + weh], [12, 5]]);
+  m.poly(BB.hutD, [[12, 5], [6, 5 + weh], [3, 3 + weh], [9, 3]]);
+  m.rund(BB.bart, 3, 4 + weh, 2);
+  for (const [sx, sy] of [[21, 4], [14, 4], [9, 4 + weh * 0.3]]) m.pkt(BB.stern, sx, sy);
+  // Kittel bis zum Boden
+  m.poly(BB.kittel, [[14, 19], [27, 19], [30, 50], [10, 50]]);
+  m.poly(BB.kittelD, [[14, 19], [17, 19], [14, 50], [10, 50]]);
+  m.strich(BB.kittelH, [10, 49.5], [30, 49.5], 1);
+  // Stiefel
+  m.poly(BB.stiefel, [[12, 49], [19, 49], [19, 53], [11, 53]]);
+  m.poly(BB.stiefel, [[22, 49], [29, 49], [33, 47], [34, 48], [31, 53], [22, 53]]);
+  // hinterer Arm
+  m.strich(BB.kittelD, [16, 22], [13, 34], 4);
+  m.rund(BB.hautD, 13, 35, 1.8);
+  // Kopf
+  m.rund(BB.haut, 21, 13, 5.4, 5.2);
+  m.poly(BB.haut, [[17, 11], [11, 8], [16, 15]]);
+  m.pkt(BB.hautD, 14, 10);
+  m.poly(BB.bart, [[15, 12], [17, 18], [19, 19], [14, 19]]);
+  m.poly(BB.hutD, [[14, 10], [28, 8], [28.5, 10.5], [14.5, 12]]);
+  m.poly(BB.bart, [[22, 10.5], [27, 10], [29, 12], [23, 12.5]]);
+  m.pkt('#1a1212', 24, 13); m.pkt('#1a1212', 25, 13); m.pkt('#ffffff', 25, 13);
+  m.rund(BB.nase, 28, 15, 2, 1.8);
+  m.pkt('#ffd8c8', 28, 14);
+  m.pkt('#e8908a', 22, 16);
+  // Bart bis zum Boden, unten weht er nach hinten
+  m.poly(BB.bart, [[17, 16], [29, 17], [30, 25], [29, 33], [27, 40], [24 - weh, 46], [18 - weh * 2, 50], [16 - weh * 2, 48], [19 - weh, 42], [20, 34], [18, 25]]);
+  m.zug(BB.bartM, [[23, 19], [25, 28], [24, 36], [21 - weh, 44]], 1);
+  m.zug(BB.bartD, [[19, 20], [20, 30], [20, 38], [17 - weh, 46]], 1);
+  m.poly(BB.bart, [[22, 16], [30, 16], [31, 19], [27, 18.5], [23, 19.5]]);
+  // vorderer Arm mit Stock, oder mit Hammer und Hufeisen
+  m.strich(BB.kittel, [25, 22], [31, 30], 4);
+  m.rund(BB.haut, 32, 31, 2);
+  if (hufeisen) {
+    // hält Polkas Hufeisen hoch
+    m.zug('#9a9aa6', [[31, 30], [31, 25], [33, 22.6], [36, 22.6], [38, 25], [38, 30]], 1.8);
+    m.pkt('#d8d8e4', 32, 25); m.pkt('#d8d8e4', 37, 25);
+  } else {
+    m.strich('#6a4428', [33, 30], [35, 52], 1.8);
+    m.zug('#6a4428', [[33, 30], [32, 27], [34, 26]], 1.6);
   }
-  if (eis) { R(x, '#a8d0ea', cx - 2, unten - 2, 4, 2); P(x, '#ffffff', cx, unten - 2); }
+  umriss(c);
+  return c;
 }
+
+const bbCache = {};
+function bbBild(k, f) { if (!bbCache[k]) bbCache[k] = f(); return bbCache[k]; }
 
 export function brummbartZeichnen(x, g, t, wo) {
   const L = LAGE4.sternwarte;
+  const [sx, sy] = L.stuhl; // Mitte der Kufe am Boden
   if (wo === 'stuhlLeer') {
-    const [sx, sy] = L.stuhl;
-    stuhlHinten(x, sx, sy, 0);
-    stuhlVorn(x, sx, sy, 0, false);
+    // Der leere Stuhl schaukelt noch ein wenig nach
+    const w = Math.round(Math.sin(t * 1.6) * 2) * 0.025;
+    x.drawImage(bbBild(`leer_${w}`, () => {
+      const { c, x: xx } = leinwand(72, 76);
+      const m = maler(xx, { dy: 6, px: 34, py: 64, w });
+      for (const lage of ['hinten', 'unten', 'vorn']) schaukelstuhl(m, lage);
+      umriss(c);
+      return c;
+    }), sx - 34, sy - 70);
     return;
   }
   if (wo === 'stuhl') {
-    const [sx, sy] = L.stuhl;
-    const wach = g.flag('brummbart_wach_bis') && g.zustand.flags.brummbart_wach_bis > g.zustand.spielzeit;
-    const wipp = Math.round(Math.sin(t * 1.3) * (g.geloest('brummbart') ? 1 : 0.6));
-    stuhlHinten(x, sx, sy, wipp);
-    const [bx, by] = L.brummbartSitzt;
-    zeichneFigur(x, 'brummbart', 'vorn', 0, bx, by + wipp);
-    const augen = augenLage(bx, by + wipp);
-    if (!wach && !g.geloest('brummbart')) {
-      for (const ex of augen.x) { R(x, '#f2c29c', ex - 1, augen.y - 1, 3, 3); R(x, '#1a1212', ex - 1, augen.y, 3, 1); }
-      // Schnarch-Zett
+    const wach = g.geloest('brummbart') || (g.zustand.flags.brummbart_wach_bis || 0) > g.zustand.spielzeit;
+    const eis = !g.flag('ofen_warm');
+    // Schaukeln in fünf Stufen; festgefroren schaukelt er kaum
+    const stufe = Math.round(Math.sin(t * 1.3) * (eis ? 1 : 2));
+    const w = stufe * 0.03;
+    x.drawImage(bbBild(`sitzt_${stufe}_${wach}_${eis}`, () => brummbartSitztBild(w, wach, eis)), sx - 34, sy - 70);
+    if (!wach) {
+      // Schnarch-Zett steigt auf
       const k = (t * 0.6) % 1;
       x.save(); x.globalAlpha = 1 - k;
-      const zx = bx + 8 + Math.round(k * 8), zy = by - 44 - Math.round(k * 14);
+      const zx = sx + 6 + Math.round(k * 8), zy = sy - 60 - Math.round(k * 12);
       R(x, '#f4efe6', zx, zy, 4, 1); P(x, '#f4efe6', zx + 2, zy + 1); P(x, '#f4efe6', zx + 1, zy + 2); R(x, '#f4efe6', zx, zy + 3, 4, 1);
       x.restore();
     }
-    langerBart(x, bx, augen.y + 14, sy + 36 + wipp, !g.flag('ofen_warm'));
-    stuhlVorn(x, sx, sy, wipp, !g.flag('ofen_warm'));
     return;
   }
   const [bx, by] = wo === 'draussen' ? LAGE4.eisinsel.brummbart : L.brummbartSteht;
-  const richtung = g.wichtler.x < bx ? 'links' : 'rechts';
-  zeichneFigur(x, 'brummbart', richtung, 0, bx, by);
-  const f = figur('brummbart');
-  const o = TYPEN.brummbart;
-  const ay = by - (o.bein + 1 + o.koerper + o.kopf) + Math.floor(o.kopf * 0.42);
-  const bartX = bx + (richtung === 'rechts' ? 3 : -3);
-  langerBart(x, bartX, ay + 12, by - 1, false);
-  if (wo === 'draussen' && g.flag('hufeisen_bei_brummbart')) {
-    const hx = bx + (richtung === 'rechts' ? 7 : -12);
-    R(x, '#8a8a92', hx, by - 16, 5, 2); R(x, '#8a8a92', hx, by - 18, 1, 3); R(x, '#8a8a92', hx + 4, by - 18, 1, 3);
-  }
-  return f;
-}
-
-function augenLage(bx, by) {
-  const o = TYPEN.brummbart;
-  const ay = by - (o.bein + 1 + o.koerper + o.kopf) + Math.floor(o.kopf * 0.42);
-  return { x: [bx - 2, bx + 2], y: ay };
+  const links = g.wichtler.x < bx;
+  const huf = wo === 'draussen' && g.flag('hufeisen_bei_brummbart');
+  const nr = Math.floor(t * 3) % 4;
+  const b = [0, 1, 2, 1][nr];
+  const bildC = bbBild(`steht_${b}_${huf}_${links}`, () => (links ? gespiegelt(brummbartStehtBild(b, huf)) : brummbartStehtBild(b, huf)));
+  x.drawImage(bildC, Math.round(bx - (links ? 24 : 20)), by - 54);
 }
 
 // ---------- Schlitten im Nebel ----------
@@ -741,6 +945,31 @@ function nordpolNacht(hofBild) {
   // Fenster leuchten
   for (const [fx, fy, fw, fh] of [[46, 56, 20, 18], [270, 68, 8, 12]]) R(x, '#ffe08a', fx + 2, fy + 2, fw - 4, fh - 4);
   return c;
+}
+
+// Schneefall vorn im Bild. Jede Flocke hat ihre eigene Spalte, ihr Tempo und ihr Schaukeln.
+// Gerechnet wird mit der Fallstrecke: Wer unten hinausfällt, kommt oben wieder herein, und
+// zwar stetig, ohne Sprung (die Strecke ist länger als das Bild, der Übergang liegt außerhalb).
+const FLOCKEN = (() => {
+  const r = zufall(451);
+  return Array.from({ length: 90 }, (_, i) => {
+    const nah = i % 6 === 0, fern = i % 3 === 1;
+    return {
+      x0: r() * (W + 20), y0: r() * (H + 20),
+      v: nah ? 22 + r() * 8 : fern ? 7 + r() * 3 : 12 + r() * 5,
+      wind: nah ? 5 : fern ? 2 : 3.5,
+      amp: 1 + r() * (nah ? 4 : 2.5), f: 0.8 + r() * 1.4, ph: r() * 6.3,
+      nah, farbe: fern ? '#9aa4c8' : (r() < 0.5 ? '#ffffff' : '#dfe6f4'),
+    };
+  });
+})();
+export function schneefall(x, t) {
+  const sh = H + 20, sw = W + 20;
+  for (const f of FLOCKEN) {
+    const y = (((f.y0 + t * f.v) % sh) + sh) % sh - 10;
+    const xx = (((f.x0 + t * f.wind + Math.sin(t * f.f + f.ph) * f.amp) % sw) + sw) % sw - 10;
+    if (f.nah) { R(x, '#ffffff', xx, y, 2, 2); P(x, '#c8d4ec', xx + 1, y + 1); } else P(x, f.farbe, xx, y);
+  }
 }
 
 // ---------- Sammlung ----------

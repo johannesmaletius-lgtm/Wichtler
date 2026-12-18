@@ -53,6 +53,12 @@ in ihrer eigenen Stimme: ein kurzer Ton pro Silbe, erzeugt mit WebAudio, ohne So
 (`STIMMEN` in [`src/engine/klang.js`](src/engine/klang.js)). Der Erzähler bleibt stumm, die Tiere geben
 pro Wort einen Laut (Eulenruf, Knurren, Schnauben). Mit `?schnell` steht jeder Satz sofort ganz da.
 
+Jedes Kapitel hat ein Minispiel (Code in [`src/minispiele/`](src/minispiele)): Kapitel 1 Socken-Memory am
+Sockenberg, Kapitel 2 Drechseln für Anvil in der Schmiede (drei Holzteile), Kapitel 3 ein dunkles Labyrinth im Stall
+(Pip sucht mit der Laterne Brot und Riegel), Kapitel 4 der Heimflug als Ausweich-Spiel (Pfeiltasten/A-D oder Tippen
+links/rechts). Minispiele sind Ansichten (`g.overlay`) mit `takt`, `taste` und `loesen`; in Tests löst
+`wichtler.minispielLoesen()` das offene Minispiel sofort (nur lokal).
+
 Der Spielstand wird automatisch im Browser gespeichert. Die Rätselzeiten fertiger Kapitel bleiben auch nach „Next“ und „New game“
 erhalten; auslesen in der Browser-Konsole mit `console.table(wichtler.zeiten())` (mehr in
 [`design/spielzeit.md`](design/spielzeit.md#messen)).
@@ -62,7 +68,7 @@ Datei geöffnet), auf der veröffentlichten Seite werden sie ignoriert: `?debug`
 nächsten Uhrschlag, `?schnell` verkürzt die Sprechblasen, `?uhr=20` lässt die große Uhr alle
 20 Sekunden schlagen statt alle 90, `?kapitel=2`, `?kapitel=3` oder `?kapitel=4` startet ein neues Spiel direkt in diesem Kapitel.
 Beispiel: `http://localhost:8150/?debug&schnell&uhr=20&kapitel=2`.
-`node tools/durchlauf-kapitel-1.js` bis `-4.js` spielen die Kapitel automatisch durch (Server auf Port 8150).
+`node tools/durchlauf-kapitel-1.js` bis `-4.js` spielen die Kapitel automatisch durch (Server auf Port 8150, anderer Port mit `PORT=…`).
 `node tools/durchlauf-komplett.js` spielt das ganze Spiel am Stück von Kapitel 1 bis 4 durch und klickt
 dazwischen auf „Weiter: Kapitel N“. Er nimmt die Schritte aus den vier Kapitel-Durchläufen.
 `node tools/angriffe-kapitel-1.js` greift Kapitel 1 mit den Tricks aus der Fehlersuche an (Doppelklick,

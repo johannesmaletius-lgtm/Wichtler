@@ -24,6 +24,7 @@ export const LAGE3 = {
     kuechentuer: [114, 50, 28, 76], treppe: [150, 24, 50, 102], baum: [204, 18, 44, 112], geschenk: [212, 134, 20, 12],
     vorhang: [248, 26, 18, 112], balkontuer: [268, 34, 40, 92], sack: [74, 150], boden: 126,
   },
+  werkstatt: { aussentuer: [276, 52, 14, 58], hocker: [86, 148], stapel: [62, 149] },
   kueche: {
     tuer: [0, 40, 26, 84], fenster: [96, 26, 40, 34], tisch: [140, 104, 64, 40], kekse: [156, 96, 30, 10],
     kuehlschrank: [244, 30, 46, 96], zettel: [256, 52, 14, 16], herd: [40, 70, 46, 56], boden: 126,
@@ -35,6 +36,43 @@ export const LAGE3 = {
 function verlauf(x, farben, y0, y1) {
   const h = y1 - y0;
   for (let j = 0; j < h; j++) R(x, farben[Math.min(farben.length - 1, Math.floor((j / h) * farben.length))], 0, y0 + j, W, 1);
+}
+
+// Verlauf mit geordnetem Raster an den Übergängen statt harter Streifen.
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function verlaufWeich(x, farben, y0, y1) {
+  const h = y1 - y0, n = farben.length - 1;
+  for (let j = 0; j < h; j++) {
+    const f = (j / h) * n, i = Math.min(n - 1, Math.floor(f)), rest = f - i;
+    R(x, farben[i], 0, y0 + j, W, 1);
+    for (let k = 0; k < W; k++) if (BAYER[(j % 4) * 4 + (k % 4)] / 16 < rest) P(x, farben[i + 1], k, y0 + j);
+  }
+}
+
+// Eine Tanne in Stufen, mit Stamm und Schnee auf den Zweigspitzen. farben: [dunkel, hell, schnee]
+function tanne(x, cx, basis, hoehe, [dunkel, hell, weiss], r) {
+  const stamm = Math.max(1, Math.round(hoehe / 8));
+  R(x, '#3a2a24', cx - (hoehe > 14 ? 1 : 0), basis - stamm, hoehe > 14 ? 2 : 1, stamm);
+  const krone = hoehe - stamm;
+  const stufe = Math.max(3, Math.round(krone / 4));
+  for (let k = 0; k < krone; k++) {
+    const inStufe = k % stufe;
+    const w = Math.max(1, Math.round(k * 0.32 + inStufe * 0.9));
+    const y = basis - stamm - krone + k;
+    R(x, dunkel, cx - w, y, w * 2 + 1, 1);
+    if (w > 1) R(x, hell, cx - w, y, Math.max(1, Math.round(w * 0.7)), 1);
+    if (inStufe === stufe - 1 || k === krone - 1) { P(x, weiss, cx - w, y); if (r() < 0.6) P(x, weiss, cx + w, y); }
+    else if (inStufe === 0 && k > 0) P(x, weiss, cx - Math.max(0, w - 1), y);
+  }
+  P(x, weiss, cx, basis - stamm - krone);
+}
+
+// Ein Wald, dessen Bäume auf einer Linie stehen (z. B. dem Hügelrand).
+function wald(x, boden, r, farben, hMin, hMax, abstand) {
+  for (let i = 2 + Math.floor(r() * 4); i < W; i += abstand + Math.floor(r() * 6)) {
+    if (r() < 0.2) continue;
+    tanne(x, i, boden(i), hMin + Math.floor(r() * (hMax - hMin)), farben, r);
+  }
 }
 
 function sterne(x, r, n, yMax) {
@@ -58,9 +96,11 @@ function nordlicht(x, t, y0 = 14, staerke = 1) {
   x.restore();
 }
 
+function huegelHoehe(i, phase) { return 14 + Math.round(Math.sin(i * 0.028 + phase) * 6 + Math.sin(i * 0.1 + phase) * 2); }
+
 function huegel(x, y, farbe, kante, r, phase = 0) {
   for (let i = 0; i < W; i++) {
-    const h = 14 + Math.round(Math.sin(i * 0.028 + phase) * 6 + Math.sin(i * 0.1 + phase) * 2);
+    const h = huegelHoehe(i, phase);
     R(x, farbe, i, y - h, 1, h + 40);
     P(x, kante, i, y - h);
   }
@@ -261,11 +301,16 @@ function stall() {
   const { c, x } = leinwand(W, H);
   const r = zufall(103);
   const L = LAGE3.stall;
-  verlauf(x, ['#2a2850', '#3a3462', '#56406e', '#7a5070', '#a8686a', '#d08a6a'], 0, 96);
-  sterne(x, r, 25, 40);
-  huegel(x, 100, '#b8bcd8', '#d0d4ec', r, 1.3);
-  tannen(x, 92, '#3a4a5a', r);
+  verlaufWeich(x, ['#262650', '#34325e', '#4a3c6a', '#6a4a70', '#94606e', '#c0806c'], 0, 104);
+  sterne(x, r, 30, 44);
+  // ferne Hügelkette, darauf ein Wald, der dem Hügel folgt (die Bäume stehen auf dem Hang)
+  huegel(x, 104, '#9ea4c8', '#b8bede', r, 0.4);
+  wald(x, (i) => 104 - huegelHoehe(i, 0.4) + 3, r, ['#56607e', '#6a7494', '#c8cee6'], 7, 11, 9);
+  huegel(x, 112, '#b8bcd8', '#d4d8ee', r, 1.3);
+  wald(x, (i) => 112 - huegelHoehe(i, 1.3) + 4, r, ['#3a4a5a', '#4a5c6c', '#e4e8f4'], 10, 16, 13);
   schneeboden(x, L.boden, r);
+  // zwei nahe Tannen zwischen Werkstatt und Stall, auf dem Schnee
+  for (const [tx, th] of [[150, 30], [172, 24], [58, 22]]) tanne(x, tx, L.boden + 2, th, ['#2a3a44', '#3a4c58', '#eef2fa'], r);
   for (let i = 0; i < W; i++) {
     const y = 150 + Math.round(Math.sin(i * 0.035) * 3);
     R(x, '#c8d0e2', i, y, 1, 12);
@@ -507,22 +552,41 @@ function flugHimmel() {
   return c;
 }
 
+// Höhe des verschneiten Bodens unter dem Flug an einer Weltstelle wx.
+function flugHoehe(wx) { return 22 + Math.round(Math.sin(wx * 0.02) * 6 + Math.sin(wx * 0.07) * 2); }
+
 function flugBoden(x, t) {
-  // Der Nordpol zieht unten vorbei: Hügel, Häuser mit Licht.
+  // Der Nordpol zieht unten vorbei: Hügel, Häuser mit Licht. Die Häuser stehen auf dem Hang:
+  // Ihr Fuß sitzt dort, wo der Boden unter ihrer Mitte ist, und sie stecken unten im Schnee.
   const off = (t * 40) % 640;
   for (let i = 0; i < W; i++) {
-    const wx = i + off;
-    const h = 22 + Math.round(Math.sin(wx * 0.02) * 6 + Math.sin(wx * 0.07) * 2);
+    const h = flugHoehe(i + off);
     R(x, '#c8d0e8', i, H - h, 1, h);
     P(x, '#e4e8f6', i, H - h);
   }
   for (let k = 0; k < 8; k++) {
-    let hx = ((k * 83 - off) % 640 + 640) % 640;
-    if (hx > W) continue;
-    const hy = H - 26 - (k % 3) * 3;
-    R(x, '#3a2a2a', hx, hy, 12, 8);
-    for (let j = 0; j < 4; j++) R(x, '#5a2a22', hx - 1 + j, hy - 4 + j, 14 - j * 2, 1);
-    P(x, '#ffe08a', hx + 3, hy + 3); P(x, '#ffe08a', hx + 8, hy + 3);
+    const hx = ((k * 83 - off) % 640 + 640) % 640;
+    if (hx > W + 8) continue;
+    const breit = 12 + (k % 2) * 4, hoch = 7 + (k % 3);
+    const mitteX = hx + breit / 2;
+    const fuss = H - Math.min(flugHoehe(hx + off), flugHoehe(hx + breit + off), flugHoehe(mitteX + off)) + 2;
+    const oben = fuss - hoch;
+    R(x, k % 2 ? '#4a3434' : '#3a2a2a', hx, oben, breit, hoch);
+    // Giebeldach: unten breit (Traufe), oben spitz, Schnee obendrauf
+    const giebel = Math.ceil(breit / 2) + 1;
+    for (let j = 0; j < giebel; j++) {
+      const w = breit + 2 - j * 2;
+      if (w <= 0) break;
+      R(x, '#5a2a22', hx - 1 + j, oben - 1 - j, w, 1);
+      P(x, '#eef2fa', hx - 1 + j, oben - 1 - j); P(x, '#eef2fa', hx + j + w - 2, oben - 1 - j);
+    }
+    R(x, '#eef2fa', hx - 1, oben - 1, breit + 2, 1);
+    // Schornstein und warmes Licht in den Fenstern
+    R(x, '#4a2a22', hx + breit - 4, oben - giebel + 1, 2, 3);
+    P(x, '#ffe08a', hx + 3, oben + 3); P(x, '#ffe08a', hx + breit - 4, oben + 3);
+    P(x, '#fff0b0', hx + 3, oben + 2);
+    // Schnee häuft sich an der Hauswand
+    R(x, '#e4e8f6', hx - 1, fuss - 1, breit + 2, 1);
   }
 }
 
@@ -1056,6 +1120,78 @@ function nordlichtStatisch(x) {
   x.restore();
 }
 
+// ---------- Werkstatt am Abend (Ergänzungen für Kapitel 3) ----------
+
+// Die Hintertür der Werkstatt nach draußen zum Stall, zwischen Spielzeugregal und Backstube.
+// Dieselbe Tür ist draußen am Stall die Tür mit dem Schild WORKSHOP.
+function werkstattAussentuer(x) {
+  const [tx, ty, tw, th] = LAGE3.werkstatt.aussentuer;
+  R(x, '#2a1a10', tx - 2, ty - 2, tw + 4, th + 2);
+  R(x, '#6a4428', tx, ty, tw, th);
+  for (let i = tx + 3; i < tx + tw; i += 4) R(x, '#583820', i, ty, 1, th);
+  R(x, '#7e5432', tx, ty, 1, th);
+  // Querriegel und Strebe wie an der Stalltür
+  R(x, '#4a2c18', tx, ty + 12, tw, 2); R(x, '#4a2c18', tx, ty + th - 12, tw, 2);
+  linie(x, '#4a2c18', tx + 1, ty + th - 13, tx + tw - 2, ty + 15);
+  // kleines Fenster: draußen ist Nacht, Eisblumen in der Ecke
+  R(x, '#2a1a10', tx + 4, ty + 3, 8, 7);
+  R(x, '#1a2448', tx + 5, ty + 4, 6, 5);
+  P(x, '#f4efd8', tx + 9, ty + 5); P(x, '#cfe6f4', tx + 5, ty + 8); P(x, '#cfe6f4', tx + 6, ty + 8); P(x, '#cfe6f4', tx + 5, ty + 7);
+  // Klinke, kalter Luftzug: Schnee auf der Schwelle
+  R(x, '#c9962a', tx + tw - 4, ty + 30, 2, 1); P(x, '#8a6a2a', tx + tw - 4, ty + 31);
+  R(x, '#e8ecf6', tx - 2, ty + th - 2, tw + 4, 2);
+  P(x, '#ffffff', tx + 1, ty + th - 2); P(x, '#ffffff', tx + 9, ty + th - 2);
+  // Hufeisen über der Tür: dahinter geht es zu den Rentieren
+  const hx = tx + tw / 2 - 3, hy = ty - 9;
+  R(x, '#8a8a92', hx, hy, 1, 5); R(x, '#8a8a92', hx + 6, hy, 1, 5); R(x, '#8a8a92', hx + 1, hy + 5, 5, 1);
+  P(x, '#c8c8d0', hx, hy); P(x, '#c8c8d0', hx + 6, hy); P(x, '#5a5a62', hx + 3, hy + 5);
+}
+
+// Ein Hocker vor Knorz mit Brett und Brot. geschnitten: so viele Scheiben liegen schon auf
+// ordentlichen Stapeln daneben; gegessen: so viele davon sind schon weg.
+function brotHocker(x, geschnitten, gegessen) {
+  const [hx, hy] = LAGE3.werkstatt.hocker;
+  const kante = '#1b1216';
+  // Schatten und Hocker mit dunklem Umriss, damit er sich vom Dielenboden abhebt
+  R(x, 'rgba(0,0,0,0.25)', hx - 1, hy - 1, 20, 2);
+  R(x, kante, hx - 1, hy - 13, 20, 5);
+  R(x, kante, hx + 1, hy - 9, 4, 9); R(x, kante, hx + 13, hy - 9, 4, 9);
+  R(x, '#8a5a32', hx, hy - 12, 18, 3); R(x, '#a8743e', hx, hy - 12, 18, 1);
+  R(x, '#6e4428', hx + 2, hy - 9, 2, 9); R(x, '#6e4428', hx + 14, hy - 9, 2, 9);
+  R(x, '#5a3a22', hx + 4, hy - 5, 10, 1);
+  // Brett und der Rest vom Laib
+  R(x, kante, hx, hy - 15, 18, 4);
+  R(x, '#c8a068', hx + 1, hy - 14, 16, 2); R(x, '#e0bc80', hx + 1, hy - 14, 16, 1);
+  const rest = Math.max(0, Math.round(12 * (1 - geschnitten / 100)));
+  if (rest > 0) {
+    R(x, kante, hx + 2, hy - 20, rest + 2, 6);
+    R(x, '#a8642a', hx + 3, hy - 18, rest, 4); R(x, '#c8843a', hx + 3, hy - 19, rest, 1);
+    R(x, '#f0d8a0', hx + 3 + rest - 1, hy - 18, 1, 4);
+    for (let i = hx + 4; i < hx + 3 + rest - 1; i += 3) P(x, '#7a4418', i, hy - 18);
+  }
+  // Ein paar Krümel, ordentlich in einer Reihe
+  for (let i = 0; i < Math.min(5, Math.floor(geschnitten / 20)); i++) P(x, '#e8c890', hx + 3 + i * 3, hy - 15);
+  // Scheiben auf vier Stapeln am Boden, je fünfundzwanzig, ein Pixel für zwei Scheiben
+  const da = Math.max(0, geschnitten - gegessen);
+  for (let k = 0; k < 4; k++) {
+    const n = Math.max(0, Math.min(25, da - k * 25));
+    const hoehe = Math.ceil(n / 2);
+    const sx = LAGE3.werkstatt.stapel[0] + k * 6, sy = LAGE3.werkstatt.stapel[1];
+    if (hoehe > 0) R(x, '#1b1216', sx - 1, sy - hoehe - 1, 7, hoehe + 1);
+    for (let j = 0; j < hoehe; j++) { R(x, j % 2 ? '#f0d8a0' : '#e8c890', sx, sy - 1 - j, 5, 1); P(x, '#a8642a', sx, sy - 1 - j); P(x, '#a8642a', sx + 4, sy - 1 - j); }
+  }
+}
+
+// Eine kleine Laterne in der Hand einer Figur (X, Y: Henkel).
+function handLaterne(x, X, Y) {
+  R(x, '#3a3a3a', X + 1, Y - 1, 2, 1);
+  R(x, '#4a4a4a', X, Y, 4, 1);
+  R(x, '#ffe08a', X, Y + 1, 4, 4);
+  P(x, '#fff4c0', X + 1, Y + 2);
+  R(x, '#4a4a4a', X, Y + 5, 4, 1);
+  P(x, '#2a2a2a', X, Y + 1); P(x, '#2a2a2a', X + 3, Y + 1);
+}
+
 // ---------- Sammlung ----------
 
 export const ORTE3 = {
@@ -1063,6 +1199,7 @@ export const ORTE3 = {
   felsen: { hintergrund: () => bild('felsen3', felsen), nordlicht, moosWeg },
   flug: { hintergrund: () => bild('flug3', flugHimmel), boden: flugBoden, nordlicht },
   dach: { hintergrund: () => bild('dach3', dach) },
+  werkstatt: { aussentuer: werkstattAussentuer, brotHocker },
   wohnzimmer: {
     hintergrund: () => bild('wohnzimmer3', wohnzimmer),
     balkontuer: balkontuerBild, vorhang: vorhangBild, baumLichter, geschenk: geschenkBild, sack: sackBild,
@@ -1082,6 +1219,7 @@ export const ORTE3 = {
   hund: (wach) => figurBild(wach ? 'hundWach' : 'hundSchlaeft', () => hundBild(wach)),
   kind: () => figurBild('kind', kindBild),
   laterneBild,
+  handLaterne,
   schnee,
   schein,
 };

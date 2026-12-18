@@ -3,8 +3,8 @@
 // durch Dauerklicken. Der gewollte Weg (warten, bis Knorz sich wegdreht) muss weiter klappen.
 // Aufruf: Repo-Ordner mit einem lokalen Server ausliefern
 //   python3 -m http.server 8150 --bind 127.0.0.1
-// dann: node tools/angriffe-kapitel-1.js
-// Braucht Playwright mit Chromium. Dauert etwa vier Minuten.
+// dann: node tools/angriffe-kapitel-1.js   (anderer Port: PORT=8161 node …)
+// Braucht Playwright mit Chromium. Dauert etwa fünf Minuten.
 const { chromium } = require('playwright');
 
 // Zustand direkt nach dem Mausrätsel: Knorz ist abgelenkt, Vorzimmer frei.
@@ -27,7 +27,7 @@ const NACH_MAUS = {
     const fehler = [];
     page.on('pageerror', (e) => fehler.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
-    await page.goto('http://127.0.0.1:8150/' + query);
+    await page.goto(`http://127.0.0.1:${process.env.PORT || 8150}/` + query);
     await page.waitForTimeout(400);
     await page.evaluate(() => { localStorage.clear(); window.wichtlerStart(true, 1); });
     await beschleunige(page, tempo);
@@ -148,6 +148,38 @@ const NACH_MAUS = {
     await ruhig(s.page);
     pruefe('Warten auf den Uhrschlag klappt (auch nach frühem Erwischtwerden)', await schluessel(s.page));
     pruefe('Keine Konsolenfehler', !s.fehler.length, s.fehler.join(' | '));
+    await s.ctx.close();
+
+    // 4. Bürotür, während Knorz mit dem Rücken zum Raum stempelt: Er sieht nichts, aber er hört die Tür.
+    s = await oeffne('?uhr=20&schnell');
+    await ruhig(s.page);
+    await setze(s.page, { ...NACH_MAUS, x: 254, y: 156, spielzeit: 30, letzterSchlag: 0 });
+    await s.page.evaluate(() => { const g = window.wichtler, alt = g.sag.bind(g); window.gesagt = []; g.sag = (w, t) => { window.gesagt.push(w + ': ' + t); return alt(w, t); }; });
+    for (;;) { const t = await s.page.evaluate(() => window.wichtler.seitSchlag()); if (t > 1.6 && t < 5) break; await s.page.waitForTimeout(30); }
+    await klick(s.page, 'buero');
+    await ruhig(s.page);
+    let gesagt = await s.page.evaluate(() => window.gesagt);
+    pruefe('Bürotür beim Stempeln: Knorz hört es, kein Zutritt', (await stand(s.page)).ort === 'vorzimmer' && gesagt.some((z) => z.startsWith('knorz: ') && /heard|[Ss]queak/.test(z)), gesagt.join(' / '));
+    await s.ctx.close();
+
+    // 5. Socken-Memory: Abbrechen gibt nichts, Lösen gibt die Zuckerstange.
+    s = await oeffne('?uhr=90');
+    await ruhig(s.page);
+    await setze(s.page, { ort: 'sockenkammer', x: 70, y: 164, inventar: ['t_hilferuf'], flags: { intro_gesehen: true }, geloest: {}, spielzeit: 30, letzterSchlag: 0 });
+    await klick(s.page, 'sockenberg');
+    await ruhig(s.page);
+    const memoryOffen = () => s.page.evaluate(() => !!window.wichtler.overlay && window.wichtler.overlay.art === 'socken');
+    const offen1 = await memoryOffen();
+    await klickXY(s.page, 278, 15); // Knopf „Close“
+    await ruhig(s.page);
+    const zu1 = !(await memoryOffen()) && !(await stand(s.page)).inv.includes('zuckerstange');
+    await klick(s.page, 'sockenberg');
+    await ruhig(s.page);
+    await s.page.evaluate(() => window.wichtler.minispielLoesen());
+    await ruhig(s.page);
+    const st5 = await stand(s.page);
+    pruefe('Socken-Memory: öffnen, abbrechen, lösen', offen1 && zu1 && !(await memoryOffen()) && st5.inv.includes('zuckerstange') && st5.geloest.includes('zuckerstange'), JSON.stringify(st5));
+    pruefe('Keine Konsolenfehler (Tür, Memory)', !s.fehler.length, s.fehler.join(' | '));
     await s.ctx.close();
   } catch (e) {
     pruefe('Ablauf', false, e.message);

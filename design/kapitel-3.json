@@ -11,8 +11,8 @@
   ],
   "ziel": "Zurück am Schlitten",
   "orte": [
-    "Werkstatt (Uhrwerk)",
-    "Stall und Heuboden",
+    "Werkstatt (Uhrwerk, Hintertür zum Stall)",
+    "Stall und Heuboden (Labyrinth im Dunkeln)",
     "Felsen",
     "Dach",
     "Wohnzimmer",
@@ -20,18 +20,21 @@
   ],
   "story_minuten": 6,
   "mitnehmen": [
-    "Glöckchen"
+    "Glöckchen",
+    "Geschenksack"
   ],
   "raetsel": [
     {
       "id": "glocke",
-      "name": "Glöckchen vom Uhrwerk nehmen, solange das Pendel beim Schlag steht und Knorz nicht aufpasst",
+      "name": "Knorz das Brot geben: Er schneidet es in genau hundert Scheiben und zählt mit. Abgelenkt merkt er nicht, wie Wichtler das Glöckchen vom Pendel nimmt (ohne Brot erwischt er jeden Griff)",
       "muster": [
-        13,
-        23
+        1,
+        13
       ],
-      "aufwand": "schwer",
-      "braucht": [],
+      "aufwand": "mittel",
+      "braucht": [
+        "Brot"
+      ],
       "ergibt": [
         "Glöckchen"
       ]
@@ -66,18 +69,20 @@
     },
     {
       "id": "stall_rein",
-      "name": "Über den Heuboden: Fips fragen, ob er durchs Fenster klettert, dann mit Laterne gegen die Angst",
+      "name": "Über den Heuboden: Fips fragen, ob er durchs Fenster klettert, mit Laterne gegen die Angst. Minispiel: dunkles Labyrinth aus Heuballen, Fips findet das Brot in Polkas Krippe und den Riegel der Stalltür",
       "muster": [
         17,
-        6
+        6,
+        15
       ],
-      "aufwand": "mittel",
+      "aufwand": "schwer",
       "braucht": [
         "Laterne brennend",
         "Fips dabei"
       ],
       "ergibt": [
-        "Im Stall"
+        "Im Stall",
+        "Brot"
       ]
     },
     {
@@ -109,7 +114,8 @@
         "Glöckchen"
       ],
       "ergibt": [
-        "Im Kamin"
+        "Im Kamin",
+        "Geschenksack"
       ]
     },
     {
@@ -190,7 +196,7 @@
     },
     {
       "id": "umpacken",
-      "name": "Im Wunschbuch das richtige Geschenk finden, im alten Papier neu einpacken",
+      "name": "Im Wunschbuch das richtige Geschenk finden, Fips sucht es im Geschenksack, im alten Papier neu einpacken",
       "muster": [
         11,
         22
@@ -199,7 +205,8 @@
       "braucht": [
         "Falsches Geschenk",
         "Thema: richtiger Wunsch",
-        "Wunschbuch"
+        "Wunschbuch",
+        "Geschenksack"
       ],
       "ergibt": [
         "Geschenk richtig"

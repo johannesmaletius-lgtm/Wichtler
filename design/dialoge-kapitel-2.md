@@ -10,6 +10,39 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel2.js`.
 
 - **Karte:** Der Hof ist die Mitte. Von dort geht es ins Büro, in die Backstube (Hintertür), ins
   Archiv (Turm) und rechts hinaus in die Schmiede.
+- **Türen bleiben Türen:** Jede gezeichnete Tür führt in allen Kapiteln an denselben Ort. Die linke
+  Tür der Backstube führt wie in Kapitel 1 in die Werkstatt; die ist jetzt abgeschlossen („Knorz
+  schließt mittags die Werkstatt ab, damit ihn beim Zählen keiner stört. Nimm die Hintertür, die mit
+  dem Schnee.“ sagt Marzipa). Neu gezeichnet ist die Hintertür unter dem Gewürzregal: graues
+  Holz, Fensterchen mit Schnee und Eisblumen, Eiszapfen, hereingewehter Schnee, ein Schal am Haken.
+  Sie passt zur Backstubentür am Haupthaus im Hof. Das Büro hatte schon in Kapitel 1 rechts die
+  Tür zum Hof (dort nur nicht begehbar); in Kapitel 2 ist es dieselbe Tür.
+- **Uhrzeit:** Die große Uhr schlägt jede Viertelstunde; Kapitel 2 beginnt kurz vor ein Uhr mittags
+  (`uhrStart: 13`, der Weihnachtsmann hält Mittagsruhe).
+- **Archivuhr:** Neben dem Pult hängt eine kleine Pendeluhr mit einer geschnitzten Eule obendrauf.
+  Die Viertelstunden sind orange markiert. Sie geht mit der großen Uhr (Zeiger nach `g.uhrZeit()`),
+  man sieht also, wann der nächste Schlag kommt und Huhu fliegt. Ansehen kurz vor dem Schlag: „Der
+  große Zeiger ist fast an der nächsten orangen Marke.“
+- **Drechseln (Minispiel, `drechseln`):** Nach der Zeichnung sagt Amboss, dass zur Kufe auch
+  Holzteile gehören: ein Griff, eine Strebe und ein Zapfen. Seine Drechselbank steht an der rechten
+  Wand der Schmiede, „meine Finger sind zu dick für so feine Arbeit“. Im Minispiel
+  (`src/minispiele/drechseln.js`) dreht sich ein Klotz zwischen Spindelstock und Reitstock; man hält
+  die Maustaste (oder den Finger) gedrückt und führt den Meißel an der gestrichelten Zielform entlang
+  (Tasten: Pfeile, Leertaste schneidet, Enter prüft). Späne fliegen, die Maserung dreht sich mit. Die
+  Linie ist gelb, wo noch Holz weg muss, grün, wo es passt, rot, wo zu tief geschnitten wurde. Bei
+  „Done“ müssen mindestens 80 Prozent passen; zu tief geht nicht mehr weg. Wer so viel verdorben hat,
+  dass 80 Prozent nicht mehr gehen, bekommt von Amboss einen neuen Klotz („Das ist jetzt Brennholz,
+  Kleine.“). Fortschritt bleibt pro Teil (`drechsel_teil`), man kann zwischendurch gehen. Danach
+  liegen die „Gedrechselten Holzteile“ im Inventar; Amboss bekommt sie, und erst dann (mit Hammer und
+  heißer Esse) schmiedet er die Kufe. Die fertigen Teile lehnen bis dahin neben der Drechselbank.
+- **Wiederholungen:** Fragt man Weihnachtsmann, Herrn Frost, Amboss oder Marzipa dasselbe noch
+  einmal, merken sie es („Das hab ich dir doch schon gesagt.“ usw., `nochmalGefragt`). Wer immer
+  wieder dasselbe benutzt (Hammer aus dem Eis ziehen, Lametta abreißen, leere Tasse, Amboss beim
+  Hämmern), bekommt wechselnde Sätze. Viele neue eigene Antworten für falsche Gegenstände an Figuren
+  und Dingen, dazu mehr Kombinationen im Inventar.
+- **Weniger Vorsagen:** Normale Sätze verraten den nötigen Gegenstand nicht mehr direkt (Herr Frost
+  zum Brunnen: „Das Eis muss von selbst aufgeben“, Amboss zur Esse: „Irgendwie muss sie wieder atmen“,
+  Fips nach dem Einschlafen: „Jetzt ist unsere Chance“). Konkret bleiben nur die Hinweise von Fips.
 - **Christbaum und Herr Frost:** Der Baum steht im Hof, Herr Frost direkt daneben. Wer die
   Wärmflasche am Baum benutzt, solange Frost dort steht, bringt ihn zum Schmelzen: Er wird für ein
   paar Sekunden vergesslich, danach gibt es im Gespräch die neue Frage „Könnten Sie kurz in den
@@ -150,6 +183,9 @@ nimmt (etwa zwei Bildschirme Spielraum).*
 | Blasebalg benutzen | *Pfffft.* **Wichtler:** Mehr Pfeifen als Blasen. |
 | Teigreste auf Blasebalg ✔ | **Wichtler:** Teig ist das beste Flickzeug. Klebt, wird hart, riecht gut. *(Die Esse glüht.)* |
 | Laterne an die Esse ✔ | **Wichtler:** Eine ganze Laterne! Nicht mehr nur eine halbe. |
+| Drechselbank vor der Zeichnung | **Amboss:** Finger weg von meiner Drechselbank, Kleine. Erst sag mir, was wir bauen. |
+| Drechselbank nach der Zeichnung ✔ | **Amboss:** Nur zu. Pedal treten, Meißel ans Holz. Sanft. Der Linie nach. Und nicht zu tief. Holz wächst nicht nach. *(Minispiel, drei Teile; nach jedem Teil ein Satz von Amboss)* |
+| Holzteile geben ✔ | **Amboss:** Griff, Strebe und Zapfen. Gar nicht schlecht für so kleine Hände. Besser als meine ersten. |
 | Hammer geben ✔ | **Amboss:** *(drückt den Hammer an die Brust)* Mein Glückshammer. *(schmiedet; Funken, Musik; dann gibt er ihn zurück)* Nimm ihn mit. Ein Glückshammer gehört dahin, wo Glück gebraucht wird. |
 
 ## Schluss
@@ -175,4 +211,6 @@ Leitrentier, will nicht aus dem Stall. Ohne Polka findet keiner den Weg.
 | `tee` | Amboss hört nicht zu. Aber er macht Pausen. | Seine Teekanne ist leer. Marzipa hat Tee. Schnell, bevor er kalt wird. |
 | `zeigen` | Er versteht nur, was man ihm zeigt. | Wie soll die Kufe aussehen? Das stand im Buch. |
 | `blasebalg` | Der Blasebalg hat Löcher. | Wir haben noch was Klebriges von Marzipa. |
-| `kufe` | Amboss weiß jetzt, was er tun soll. | Aber nicht ohne seinen Glückshammer und ohne Feuer. |
+| `drechseln` | Amboss braucht drei Holzteile für die Kufe: Griff, Strebe, Zapfen. | Die Drechselbank steht in der Schmiede an der rechten Wand. Meißel an das drehende Holz, der gestrichelten Linie nach. Sanft, nicht zu tief. |
+| `teile` | Amboss wartet auf seine Holzteile. | Gib Amboss die gedrechselten Teile. |
+| `kufe` | Amboss weiß jetzt, was er tun soll. | Aber nicht ohne seinen Glückshammer, ohne Feuer und ohne die Holzteile. |

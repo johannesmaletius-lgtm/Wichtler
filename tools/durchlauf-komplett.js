@@ -53,7 +53,7 @@ const programm = `
   const fehler = [];
   page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
   page.on('pageerror', (e) => fehler.push(String(e)));
-  await page.goto('http://127.0.0.1:8150/?schnell&uhr=20&debug');
+  await page.goto('http://127.0.0.1:' + (process.env.PORT || 8150) + '/?schnell&uhr=20&debug');
   await page.waitForTimeout(500);
   await page.evaluate(() => { localStorage.clear(); window.wichtlerStart(true, 1); });
 ${hilfsCode.join('\n')}
@@ -62,8 +62,13 @@ ${hilfsCode.join('\n')}
     return { kapitel: g.g.nummer, modus: g.modus, ort: g.zustand.ort, geloest: Object.keys(g.zustand.geloest).length, spielzeit: Math.round(g.zustand.spielzeit) };
   });
   const uebersicht = [];
+  const RAETSEL = {};
   const pruefeEnde = async (k) => {
     const st = await stand();
+    RAETSEL[k] = st.geloest;
+    const e0 = (await page.evaluate(() => window.wichtler.endeDaten)) || {};
+    const m = (e0.zeilen || []).join(' ').match(/Puzzles solved: (\d+) of (\d+)/);
+    if (m && m[1] !== m[2]) throw new Error('Kapitel ' + k + ': nur ' + m[1] + ' von ' + m[2] + ' Rätseln gelöst');
     const e = (await page.evaluate(() => window.wichtler.endeDaten)) || {};
     uebersicht.push('Kapitel ' + k + ': ' + st.geloest + ' Rätsel, ' + st.spielzeit + ' s Spielzeit – ' + [e.titel, ...(e.zeilen || [])].filter(Boolean).join(' / '));
     await page.screenshot({ path: OUT + '/d_komplett_ende_' + k + '.png' });
@@ -73,7 +78,9 @@ ${hilfsCode.join('\n')}
     const zeiten = await page.evaluate(() => window.wichtler.gesicherteZeiten());
     for (let j = 1; j <= k; j++) {
       const n = zeiten[j] ? Object.keys(zeiten[j].geloest).length : 0;
-      if (n !== 13) throw new Error('Rätselzeiten von Kapitel ' + j + ' fehlen nach Kapitel ' + k + ' (' + n + ' von 13)');
+      // Jedes Kapitel nennt seine Rätselzahl im Endbildschirm („Puzzles solved: x of y“) – die ist der Maßstab.
+      const soll = RAETSEL[j];
+      if (n !== soll) throw new Error('Rätselzeiten von Kapitel ' + j + ' fehlen nach Kapitel ' + k + ' (' + n + ' von ' + soll + ')');
     }
   };
   const weiterKnopf = async (n) => {

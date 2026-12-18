@@ -15,7 +15,8 @@
     "Schlitten im Nebel",
     "Eisinsel",
     "Sternwarte",
-    "Kuppel"
+    "Kuppel",
+    "Heimflug (Minispiel)"
   ],
   "story_minuten": 9,
   "raetsel": [
@@ -226,5 +227,14 @@
         "Heimweg"
       ]
     }
-  ]
+  ],
+  "minispiel": {
+    "id": "heimflug",
+    "name": "Heimflug: Elfie lenkt den Schlitten (von hinten gesehen, drei Spuren) durch vereiste Wolken und befolgt an den Sternbildern den Reim: Glocke links, genau über der Tanne, nie über den Hut",
+    "datei": "src/minispiele/heimflug.js",
+    "dauer_sekunden": "etwa 70 ohne Fehler",
+    "steuerung": "Pfeiltasten oder A/D, Klick/Tippen auf linke oder rechte Bildhälfte",
+    "fehler": "drei Fehler in einem Abschnitt: dieser Abschnitt beginnt neu",
+    "kein_raetsel": "zählt nicht zu den 13 Rätseln (Flag heimflug_geschafft)"
+  }
 }
