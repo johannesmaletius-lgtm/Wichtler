@@ -4,8 +4,9 @@ import { W, H, leinwand, R, P, raster, raster4, linie, kreis, ellipse, zufall, u
 import { pixelTextMitte } from './schrift.js';
 import { weihnachtsmannImSessel } from './figuren.js';
 import {
-  bild, decke, dielen, fliesenBoden, fenster, tuer, bogen, brettRegal, kiste, lampe, schein, schnee, laterneBild,
+  ORTE, LAGE, bild, decke, dielen, fliesenBoden, fenster, tuer, bogen, brettRegal, kiste, lampe, schein, schnee, laterneBild,
 } from './orte.js';
+import { neueSymbole } from './symbole.js';
 
 export const LAGE2 = {
   hof: {
@@ -16,14 +17,17 @@ export const LAGE2 = {
   archiv: {
     tuer: [0, 40, 26, 82], regalLinks: [32, 18, 78, 104], regalRechts: [198, 34, 66, 88], pult: [138, 98, 30, 30],
     buch: [140, 92, 26, 7], nest: [222, 13, 42, 14], ecke: [272, 124, 44, 30], fenster: [126, 24, 24, 24], boden: 124,
-    huhuBuch: [153, 92], huhuEcke: [292, 146],
+    huhuBuch: [153, 92], huhuEcke: [292, 146], uhr: [183, 38],
   },
   schmiede: {
     tuer: [0, 40, 26, 82], esse: [34, 18, 78, 110], glut: [44, 94, 58, 7], blasebalg: [114, 100, 34, 22],
     amboss: [168, 124, 32, 16], werkzeug: [128, 40, 44, 30], regal: [246, 104, 54, 4], tasse: [262, 96, 10, 8],
     zeichnung: [220, 52, 28, 20], kufe: [222, 152, 76, 9], boden: 126, schmied: [220, 152],
+    drechselbank: [252, 114, 56, 32],
   },
   buero: { wm: [166, 88], flasche: [194, 140, 14, 9] },
+  // Hintertür der Backstube zum Hof (unter dem Gewürzregal). Die linke Tür bleibt die zur Werkstatt.
+  backstube: { hintertuer: [82, 68, 24, 42] },
 };
 
 // ---------- Hof ----------
@@ -489,6 +493,10 @@ function schmiede() {
   P(x, '#1a1a22', ax + aw - 6, ay + 1); P(x, '#1a1a22', ax + aw - 5, ay + 1);
   P(x, '#c8c8d4', ax + 6, ay); P(x, '#c8c8d4', ax + 18, ay);
 
+  // Drechselbank an der rechten Wand: Bett auf zwei Holzböcken, links der Spindelstock mit
+  // Riemenscheibe und Tretpedal, rechts der Reitstock, dazwischen die Handauflage.
+  drechselbankStatisch(x, r);
+
   // Tür zum Hof
   bogen(x, ...L.tuer, '#2a1e18');
   R(x, '#cfe0ec', L.tuer[0] + 4, L.tuer[1] + 10, L.tuer[2] - 8, L.tuer[3] - 10);
@@ -496,6 +504,196 @@ function schmiede() {
   verlauf(x, '#cfe0ec', L.tuer[0] + 22, L.boden + 1, 14, 6, 0.18, 0);
   return c;
 }
+
+function drechselbankStatisch(x, r) {
+  const [dx, dy, dw] = LAGE2.schmiede.drechselbank;
+  const bett = dy + 14;
+  verlauf(x, '#000000', dx - 2, dy + 30, dw + 4, 3, 0.35, 0.05);
+  // Böcke: schräge Beine, Querstrebe
+  for (const bx of [dx + 6, dx + dw - 10]) {
+    linie(x, '#3a2416', bx, bett + 4, bx - 3, dy + 31);
+    linie(x, '#5e3c24', bx + 1, bett + 4, bx - 2, dy + 31);
+    linie(x, '#3a2416', bx + 4, bett + 4, bx + 7, dy + 31);
+    linie(x, '#6e4a2e', bx + 5, bett + 4, bx + 8, dy + 31);
+    R(x, '#4a2e1c', bx - 1, dy + 24, 8, 2);
+  }
+  // Tretpedal mit Schnur zur Riemenscheibe
+  R(x, '#4a2e1c', dx + 2, dy + 28, 18, 2); R(x, '#6e4a2e', dx + 2, dy + 28, 18, 1);
+  linie(x, '#c8b898', dx + 9, dy + 6, dx + 15, dy + 28);
+  // Bett: zwei Holzwangen
+  R(x, '#2a1a10', dx - 1, bett - 1, dw + 2, 6);
+  R(x, '#7a5232', dx, bett, dw, 4);
+  R(x, '#946640', dx, bett, dw, 1);
+  R(x, '#4a2e1c', dx, bett + 2, dw, 1);
+  for (let i = dx + 3; i < dx + dw - 2; i += 9) P(x, '#5e3c24', i, bett + 3);
+  // Spindelstock (Eisen) mit Riemenscheibe
+  R(x, '#1e1e26', dx + 1, dy + 1, 13, bett - dy);
+  R(x, '#4a4a58', dx + 2, dy + 2, 11, bett - dy - 2);
+  R(x, '#6a6a7a', dx + 2, dy + 2, 11, 1);
+  R(x, '#33333e', dx + 10, dy + 3, 3, bett - dy - 3);
+  kreis(x, '#1e1e26', dx + 7, dy + 7, 5);
+  kreis(x, '#6a5a3a', dx + 7, dy + 7, 4);
+  kreis(x, '#3a3226', dx + 7, dy + 7, 1);
+  R(x, '#8a8a96', dx + 14, dy + 7, 4, 3); // Spitze, auf der das Holz sitzt
+  // Reitstock rechts
+  const rx = dx + dw - 12;
+  R(x, '#1e1e26', rx - 1, dy + 4, 10, bett - dy - 3);
+  R(x, '#4a4a58', rx, dy + 5, 8, bett - dy - 5);
+  R(x, '#6a6a7a', rx, dy + 5, 8, 1);
+  R(x, '#8a8a96', rx - 4, dy + 7, 4, 3);
+  R(x, '#8a8a96', rx + 9, dy + 8, 3, 1);
+  kreis(x, '#2a2a34', rx + 12, dy + 8, 3); P(x, '#8a8a96', rx + 12, dy + 8);
+  // Handauflage
+  R(x, '#2a2a34', dx + 28, dy + 12, 2, 3);
+  R(x, '#5a5a66', dx + 20, dy + 11, 18, 2); R(x, '#8a8a96', dx + 20, dy + 11, 18, 1);
+  // ein Häufchen Späne zwischen den Böcken
+  const span = ['#c8a068', '#b08a58', '#d8b276'];
+  for (let k = 0; k < 9; k++) {
+    const sx = dx + 20 + Math.floor(r() * 16), sy = dy + 27 + Math.floor(r() * 3);
+    P(x, span[k % 3], sx, sy); if (k % 3 === 0) P(x, span[(k + 1) % 3], sx + 1, sy - 1);
+  }
+}
+
+// Holz auf der Drechselbank: ein roher Klotz, solange noch etwas zu drechseln ist.
+function drechselHolz(x, t, aktiv) {
+  const [dx, dy] = LAGE2.schmiede.drechselbank;
+  const y = dy + 6;
+  R(x, '#5a3a20', dx + 18, y, 26, 6);
+  R(x, '#b08048', dx + 18, y, 26, 5);
+  R(x, '#c89a5a', dx + 18, y + 1, 26, 1);
+  R(x, '#8a6034', dx + 18, y + 4, 26, 1);
+  if (aktiv) for (let i = 0; i < 26; i += 5) P(x, '#7a5230', dx + 18 + ((i + Math.floor(t * 30)) % 26), y + 2);
+}
+
+// Fertige Drechselteile, aufrecht an die Wand neben der Drechselbank gelehnt: Griff, Strebe,
+// Zapfen (so viele, wie schon fertig sind).
+function drechselTeileRegal(x, n) {
+  const sx = 238, sy = 128; // Fußpunkt an der Wand
+  const holz = '#d8ac6c', dunkel = '#8a6034', hell = '#f2d6a0', rand = '#1b1216';
+  if (n >= 1) { // Griff: dick, oben Zwinge
+    R(x, rand, sx - 1, sy - 12, 5, 12);
+    R(x, holz, sx, sy - 10, 3, 10); R(x, hell, sx, sy - 10, 1, 9); R(x, dunkel, sx + 2, sy - 10, 1, 10);
+    R(x, holz, sx + 1, sy - 11, 1, 1); R(x, '#c9962a', sx, sy - 2, 3, 1);
+  }
+  if (n >= 2) { // Strebe: lang und dünn, zwei Perlen
+    R(x, rand, sx + 4, sy - 17, 4, 17);
+    R(x, holz, sx + 5, sy - 16, 2, 16); R(x, hell, sx + 5, sy - 16, 1, 16);
+    for (const py of [sy - 14, sy - 4]) { R(x, rand, sx + 3, py - 1, 6, 4); R(x, holz, sx + 4, py, 4, 2); P(x, hell, sx + 4, py); }
+  }
+  if (n >= 3) { // Zapfen: Kopf oben, kurzer Schaft
+    R(x, rand, sx + 9, sy - 9, 7, 9);
+    R(x, holz, sx + 10, sy - 8, 5, 3); R(x, hell, sx + 10, sy - 8, 2, 1);
+    R(x, holz, sx + 11, sy - 5, 3, 5); R(x, dunkel, sx + 13, sy - 5, 1, 5);
+  }
+}
+
+// ---------- Backstube: Hintertür zum Hof ----------
+
+// Die Backstube aus Kapitel 1, dazu eine Hintertür, die in den verschneiten Hof führt.
+function backstubeMitHintertuer() {
+  const { c, x } = leinwand(W, H);
+  x.drawImage(ORTE.backstube.hintergrund(), 0, 0);
+  const [tx, ty, tw, th] = LAGE2.backstube.hintertuer;
+  // Rahmen und Türblatt aus kaltem, grauem Holz
+  R(x, '#2a1a10', tx - 3, ty - 3, tw + 6, th + 3);
+  R(x, '#6a4a32', tx - 2, ty - 2, tw + 4, th + 2);
+  R(x, '#7a6a5a', tx, ty, tw, th);
+  for (let i = tx + 4; i < tx + tw; i += 5) R(x, '#5e5044', i, ty, 1, th);
+  R(x, '#9a8a78', tx + 1, ty + 1, 1, th - 1);
+  R(x, '#5e5044', tx, ty + th - 10, tw, 2);
+  // Fensterchen: draußen Schnee
+  const fx = tx + 5, fy = ty + 5, fw = tw - 10, fh = 12;
+  R(x, '#3a2a1e', fx - 1, fy - 1, fw + 2, fh + 2);
+  const himmel = ['#9cc4e4', '#b6d4ea', '#d2e4f2'];
+  for (let j = 0; j < fh; j++) R(x, himmel[Math.min(2, Math.floor(j / 4))], fx, fy + j, fw, 1);
+  R(x, '#f4f8fb', fx, fy + fh - 4, fw, 4);
+  R(x, '#ffffff', fx, fy + fh - 5, fw, 1);
+  R(x, '#3a2a1e', fx + Math.floor(fw / 2), fy, 1, fh);
+  // Eisblumen in den Ecken
+  for (const [ex, ey] of [[fx, fy], [fx + fw - 1, fy], [fx, fy + fh - 6]]) { P(x, '#ffffff', ex, ey); P(x, '#e6f4fc', ex + (ex === fx ? 1 : -1), ey + 1); }
+  // Riegel und Klinke
+  R(x, '#3a3a42', tx + tw - 6, ty + 22, 4, 2); P(x, '#8a8a92', tx + tw - 6, ty + 22);
+  // Schneeschicht auf dem Türsturz, Eiszapfen
+  R(x, '#f4f8fb', tx - 3, ty - 4, tw + 6, 2);
+  for (const [ix, il] of [[2, 3], [7, 2], [13, 4], [19, 2], [23, 3]]) R(x, '#dceef8', tx - 2 + ix, ty - 2, 1, il);
+  // Schnee, der unter der Tür hereingeweht ist, und eine Fußmatte
+  const by = LAGE.backstube.boden;
+  R(x, '#6a5a3a', tx - 4, by, tw + 8, 3);
+  for (let i = 0; i < tw + 8; i += 2) P(x, '#4a3a22', tx - 4 + i, by + 1);
+  // Schneewehe: an der Schwelle hoch, nach vorn in den Raum flacher auslaufend
+  for (let j = 0; j < 7; j++) {
+    const halb = tw / 2 - 2 + j * 1.5;
+    R(x, j < 2 ? '#ffffff' : '#eef4f8', tx + tw / 2 - halb, by - 1 + j, halb * 2, 1);
+    if (j > 1) R(x, '#d6e2ec', tx + tw / 2 - halb, by - 1 + j, 2, 1);
+  }
+  R(x, '#ffffff', tx + 3, by - 2, tw - 6, 1);
+  for (const [px, py] of [[-6, 9], [tw + 4, 8], [tw / 2, 10], [2, 11]]) P(x, '#ffffff', tx + px, by + py);
+  // Haken mit Schal neben der Tür: Wer hier rausgeht, geht in die Kälte
+  R(x, '#3a3a42', tx + tw + 4, ty + 8, 2, 1);
+  R(x, '#3f8f4a', tx + tw + 3, ty + 9, 4, 3);
+  R(x, '#2b6636', tx + tw + 3, ty + 12, 2, 12); R(x, '#3f8f4a', tx + tw + 5, ty + 12, 2, 9);
+  R(x, '#c8323c', tx + tw + 3, ty + 16, 2, 1); R(x, '#c8323c', tx + tw + 5, ty + 17, 2, 1);
+  return c;
+}
+
+// ---------- Archiv: Wanduhr ----------
+
+// Kleine Pendeluhr an der Archivwand. Sie geht wie die große Werkstattuhr: Bei jedem Schlag steht
+// der große Zeiger auf einer Viertelstunde, und genau dann fliegt Huhu. Die Viertel sind orange.
+function archivUhr(x, g, t) {
+  const [cx, cy] = LAGE2.archiv.uhr;
+  // Gehäuse
+  R(x, '#1e140c', cx - 11, cy - 11, 23, 50);
+  R(x, '#5e3c24', cx - 10, cy - 10, 21, 48);
+  R(x, '#7a5232', cx - 10, cy - 10, 21, 1);
+  R(x, '#3e2616', cx + 9, cy - 9, 2, 47);
+  // kleine geschnitzte Eule obendrauf
+  R(x, '#1e140c', cx - 4, cy - 17, 9, 7);
+  R(x, '#7a5a3a', cx - 3, cy - 16, 7, 6);
+  P(x, '#7a5a3a', cx - 3, cy - 17); P(x, '#7a5a3a', cx + 3, cy - 17);
+  P(x, '#e8c890', cx - 1, cy - 14); P(x, '#e8c890', cx + 1, cy - 14); P(x, '#c9962a', cx, cy - 12);
+  // Zifferblatt
+  kreis(x, '#c9962a', cx, cy, 9);
+  kreis(x, '#f4efe6', cx, cy, 8);
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2;
+    const viertel = k % 3 === 0;
+    const rr = viertel ? 6 : 7;
+    P(x, viertel ? '#e07a2a' : '#6a5a4a', cx + Math.round(Math.sin(a) * rr), cy - Math.round(Math.cos(a) * rr));
+    if (viertel) P(x, '#e07a2a', cx + Math.round(Math.sin(a) * 7), cy - Math.round(Math.cos(a) * 7));
+  }
+  const z = g.uhrZeit();
+  const aM = (z.minute / 60) * Math.PI * 2;
+  const aS = ((z.stunde + z.minute / 60) / 12) * Math.PI * 2;
+  linie(x, '#2a1a12', cx, cy, cx + Math.round(Math.sin(aS) * 4), cy - Math.round(Math.cos(aS) * 4));
+  linie(x, '#8a2a2a', cx, cy, cx + Math.round(Math.sin(aM) * 6), cy - Math.round(Math.cos(aM) * 6));
+  P(x, '#2a1a12', cx, cy);
+  // Pendelkasten mit Glas
+  R(x, '#2a2026', cx - 6, cy + 12, 13, 22);
+  R(x, '#3a3440', cx - 5, cy + 13, 11, 20);
+  const still = g.seitSchlag() < 2;
+  const w = still ? 0 : Math.sin(t * 2.6) * 0.3;
+  const px = cx + Math.round(Math.sin(w) * 16), py = cy + 12 + Math.round(Math.cos(w) * 16);
+  linie(x, '#c9962a', cx, cy + 13, px, py);
+  kreis(x, '#e7b84a', px, py, 2); P(x, '#fff2b0', px - 1, py - 1);
+  x.save(); x.globalAlpha = 0.25; R(x, '#cfe0ec', cx - 5, cy + 13, 2, 20); x.restore();
+  R(x, '#5e3c24', cx - 7, cy + 34, 15, 3);
+  R(x, '#3e2616', cx - 3, cy + 37, 7, 2);
+}
+
+// Symbol: drei gedrechselte Holzteile
+neueSymbole({
+  drechselteile(x) {
+    const holz = '#d8ac6c', dunkel = '#8a6034', hell = '#f2d6a0';
+    // Griff
+    R(x, dunkel, 2, 3, 12, 4); R(x, holz, 2, 3, 12, 3); R(x, hell, 4, 3, 7, 1); R(x, '#c9962a', 1, 4, 1, 2);
+    // Strebe mit Perlen
+    R(x, holz, 2, 9, 12, 2); R(x, dunkel, 2, 10, 12, 1); R(x, holz, 3, 8, 2, 4); R(x, holz, 11, 8, 2, 4);
+    P(x, hell, 3, 8); P(x, hell, 11, 8);
+    // Zapfen
+    R(x, holz, 4, 12, 4, 3); P(x, hell, 4, 12); R(x, dunkel, 8, 13, 6, 2); R(x, holz, 8, 13, 6, 1);
+  },
+});
 
 // Blasebalg von der Seite: zwei Bretter, dazwischen Leder in Falten, die Düse zeigt in die Esse.
 function blasebalgBild(x, X, Y, zusammen, geflickt) {
@@ -618,6 +816,7 @@ export const ORTE2 = {
     huhuFliegt: (n) => figurBild('huhuF' + n, () => huhuFliegt(n)),
     huhuFliegtLinks: (n) => figurBild('huhuFL' + n, () => gespiegelt(huhuFliegt(n))),
     laterneBild,
+    uhr: archivUhr,
   },
   schmiede: {
     hintergrund: () => bild('schmiede', schmiede),
@@ -646,8 +845,19 @@ export const ORTE2 = {
         R(x, '#e8dcc0', tx, ty, 7, 8); R(x, '#e8dcc0', tx + 7, ty + 2, 2, 4); R(x, '#c8323c', tx + 1, ty + 3, 5, 1);
       }
       if (!g.geloest('kufe')) kufeBild(x, ...LAGE2.schmiede.kufe.slice(0, 2), false);
+      const teile = Math.min(3, g.zustand.flags.drechsel_teil || 0);
+      if (!g.geloest('kufe') && (teile < 3 || g.flag('teile_bei_amboss'))) drechselTeileRegal(x, teile);
+      if (teile < 3) drechselHolz(x, t, !!g.overlay);
     },
     kufeBild,
+  },
+  backstube: {
+    hintergrund: () => bild('backstube_hintertuer', backstubeMitHintertuer),
+    // Schneeflocken vor dem Fensterchen der Hintertür
+    hinten(x, g, t) {
+      const [tx, ty, tw] = LAGE2.backstube.hintertuer;
+      schnee(x, t, [tx + 5, ty + 5, tw - 10, 8], 3, 4);
+    },
   },
   buero: {
     weihnachtsmann: (schlaeft) => figurBild(schlaeft ? 'wm_schlaeft' : 'wm', () => weihnachtsmannImSessel(schlaeft)),
