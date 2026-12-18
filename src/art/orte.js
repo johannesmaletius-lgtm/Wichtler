@@ -25,7 +25,7 @@ export const LAGE = {
     schuessel: [164, 94, 28, 11], blech: [196, 99, 22, 6], ofen: [234, 36, 70, 116], tuerLinks: [0, 40, 26, 72], boden: 110,
   },
   lagerkeller: {
-    treppe: [4, 18, 68, 106], fenster: [234, 22, 32, 20], formulare: [96, 112, 40, 32], laterne: [181, 103, 10, 15],
+    treppe: [4, 18, 68, 106], fenster: [230, 20, 40, 24], formulare: [96, 112, 40, 32], laterne: [181, 103, 10, 15],
     kiste: [170, 118, 32, 28], boden: 124,
   },
   buero: { boden: 120 },
@@ -360,8 +360,8 @@ function vorzimmer() {
   R(x, '#3e2616', sx, sy, sw, sh);
   R(x, '#5e3c24', sx + 2, sy + 2, sw - 4, sh - 4);
   kreis(x, '#f4efe6', sx + sw / 2, sy + 11, 7);
-  P(x, '#1a1212', sx + sw / 2, sy + 11);
-  linie(x, '#1a1212', sx + sw / 2, sy + 11, sx + sw / 2, sy + 6);
+  for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; P(x, '#3a2416', sx + sw / 2 + Math.round(Math.sin(a) * 6), sy + 11 - Math.round(Math.cos(a) * 6)); }
+  // die Zeiger malt uhrZeiger() in jedem Bild
   R(x, '#2a1a10', sx + 6, sy + 22, sw - 12, 3); // Schlitz
   for (let k = 0; k < 4; k++) R(x, '#e8dcc0', sx + 4 + k * 4, sy + 30, 3, 14); // Stempelkarten
   // Schild
@@ -511,9 +511,12 @@ function werkstatt() {
   R(x, '#c9962a', ux - 2, uy + 2, uw + 4, 1);
   kreis(x, '#c9962a', ux + uw / 2, uy + 22, 12);
   kreis(x, '#f4ecd8', ux + uw / 2, uy + 22, 10);
+  // Stundenstriche; die Viertel (zwölf, drei, sechs, neun) doppelt, damit man die Viertelstunden sieht
   for (let k = 0; k < 12; k++) {
     const a = (k / 12) * Math.PI * 2;
-    P(x, '#3a2416', ux + uw / 2 + Math.round(Math.sin(a) * 8), uy + 22 - Math.round(Math.cos(a) * 8));
+    const sx = Math.sin(a), sy = Math.cos(a);
+    P(x, '#3a2416', ux + uw / 2 + Math.round(sx * 9), uy + 22 - Math.round(sy * 9));
+    if (k % 3 === 0) P(x, '#3a2416', ux + uw / 2 + Math.round(sx * 8), uy + 22 - Math.round(sy * 8));
   }
   R(x, '#1a1210', ux + 8, uy + 42, uw - 16, 48);
   R(x, '#c9962a', ux + 7, uy + 41, uw - 14, 1);
@@ -660,6 +663,8 @@ function lagerkeller() {
   // Fenster (Rahmen, Inhalt dynamisch)
   const [fx, fy, fw, fh] = L.fenster;
   R(x, '#2a2420', fx - 3, fy - 3, fw + 6, fh + 6);
+  R(x, '#6a625a', fx - 5, fy + fh + 3, fw + 10, 3); // steinernes Sims
+  R(x, '#2a2420', fx - 5, fy + fh + 6, fw + 10, 1);
   // Kisten und Regal
   brettRegal(x, 92, 60, 72, 46, [14, 32]);
   for (let k = 0; k < 6; k++) R(x, '#86603a', 98 + k * 10, 64, 8, 10);
@@ -675,6 +680,90 @@ function lagerkeller() {
   pixelTextMitte(x, 'ORDER', ax + aw / 2, ay + 14, '#3a2416');
   for (let k = 0; k < 30; k++) P(x, '#2a2420', Math.floor(r() * W), L.boden + Math.floor(r() * (H - L.boden)));
   return c;
+}
+
+// Kellerfenster, oben in der Wand. zu: Eine Schneewehe drückt von außen gegen die Scheibe, nur oben
+// ein Streifen Himmel mit fallenden Flocken, Eisblumen in den Ecken, Schnee rieselt aufs Sims.
+// frei: freigekratzt, unten bleibt ein Rest der Wehe mit Kratzspuren.
+function kellerFenster(x, t, frei) {
+  const [fx, fy, fw, fh] = LAGE.lagerkeller.fenster;
+  const welle = (i) => Math.sin(i * 0.33) * 1.6 + Math.sin(i * 0.9 + 1) * 0.7;
+  const r = zufall(91);
+  if (!frei) {
+    // kalter Schimmer um das Fenster, gerastert, damit man es im Dunkeln findet
+    x.save(); x.globalAlpha = 0.35;
+    for (let j = fy - 12; j < fy + fh + 14; j++) {
+      for (let i = fx - 14; i < fx + fw + 14; i++) {
+        const d = Math.max(fx - 3 - i, i - (fx + fw + 2), fy - 3 - j, j - (fy + fh + 6));
+        if (d <= 0) continue;
+        const n = d <= 3 ? 2 : d <= 7 ? 3 : 5;
+        if ((i + j * (n === 2 ? 1 : 2)) % n === 0) P(x, '#8fb4d0', i, j);
+      }
+    }
+    x.restore();
+  }
+  // Rahmen und Sims (im Hintergrund liegen sie unter der Dunkelheit)
+  R(x, '#3a322c', fx - 3, fy - 3, fw + 6, fh + 6);
+  R(x, '#4a423a', fx - 3, fy - 3, fw + 6, 1);
+  R(x, '#6a625a', fx - 5, fy + fh + 3, fw + 10, 3);
+  R(x, '#2a2420', fx - 5, fy + fh + 6, fw + 10, 1);
+  if (!frei) {
+    R(x, '#34485e', fx, fy, fw, fh);
+    // Die Wehe liegt schräg an der Scheibe: links fast bis oben, rechts etwas tiefer
+    for (let i = 0; i < fw; i++) {
+      const oben = Math.max(1, Math.round(2 + (i / fw) * 4 + welle(i)));
+      for (let j = oben; j < fh; j++) {
+        let f = '#e2ecf3';
+        const z = r();
+        if (z < 0.07) f = '#f4f8fb'; else if (z > 0.94) f = '#c8d8e4'; // körniger Schnee
+        if (j === oben) f = '#ffffff';
+        else if (j === oben + 1) f = '#f4f8fb';
+        else if (j > fh - 6 && z > 0.5) f = '#c8d8e4';
+        // Schichten der Wehe, wie sie gegen das Glas gedrückt ist
+        if (j === Math.round(11 + welle(i + 7) * 0.8) || j === Math.round(18 + welle(i + 19) * 0.7)) f = '#b0c4d6';
+        if (j === Math.round(10 + welle(i + 7) * 0.8)) f = '#f8fbfd';
+        P(x, f, fx + i, fy + j);
+      }
+    }
+    // Flocken im schmalen Himmelsstreifen
+    for (let k = 0; k < 4; k++) {
+      const px = fx + 12 + ((k * 7 + Math.floor(t * 3)) % (fw - 12));
+      const py = fy + ((k + Math.floor(t * 2.5)) % 3);
+      P(x, '#ffffff', px, py);
+    }
+    // Eisblumen in den Ecken
+    const eis = (ex, ey, sx, sy) => {
+      for (let k = 0; k < 5; k++) P(x, '#ffffff', ex + k * sx, ey);
+      for (let k = 0; k < 5; k++) P(x, '#ffffff', ex, ey + k * sy);
+      for (let k = 1; k < 4; k++) P(x, '#dcecf8', ex + k * sx, ey + k * sy);
+      P(x, '#ffffff', ex + 2 * sx, ey + 1 * sy); P(x, '#ffffff', ex + 1 * sx, ey + 2 * sy);
+    };
+    eis(fx, fy, 1, 1); eis(fx + fw - 1, fy, -1, 1); eis(fx, fy + fh - 1, 1, -1); eis(fx + fw - 1, fy + fh - 1, -1, -1);
+    // Schnee rieselt durch die Ritze aufs Sims
+    R(x, '#e8f0f4', fx + 2, fy + fh + 1, fw - 4, 2);
+    R(x, '#ffffff', fx + 4, fy + fh, 12, 1); R(x, '#ffffff', fx + 22, fy + fh, 10, 1);
+    R(x, '#e8f0f4', fx + 8, fy + fh - 1, 5, 1);
+    const riesel = Math.floor(t * 6) % 8;
+    P(x, '#ffffff', fx + 14, fy + fh + 6 + riesel); P(x, '#dcecf8', fx + 27, fy + fh + 6 + ((riesel + 4) % 8));
+  } else {
+    const himmel = ['#8cb8dc', '#9cc4e4', '#acd0ea', '#bcdaee', '#cce4f2'];
+    for (let j = 0; j < fh; j++) R(x, himmel[Math.floor((j / fh) * himmel.length)], fx, fy + j, fw, 1);
+    schnee(x, t, [fx, fy, fw, fh - 6], 9, 3);
+    // Rest der Wehe unten, schräg abgekratzt
+    for (let i = 0; i < fw; i++) {
+      const oben = Math.round(fh - 5 - (i < 8 ? (8 - i) * 0.9 : 0) + welle(i) * 0.6);
+      R(x, '#e2ecf3', fx + i, fy + oben, 1, fh - oben);
+      P(x, '#ffffff', fx + i, fy + oben);
+    }
+    // Kratzspuren der Zuckerstange
+    for (let k = 0; k < 3; k++) for (let i = 0; i < 9; i++) P(x, '#f4f8fb', fx + 10 + k * 9 + i, fy + fh - 8 - Math.floor(i / 2));
+    R(x, '#f4f8fb', fx, fy, 3, 3); P(x, '#ffffff', fx + fw - 1, fy); P(x, '#ffffff', fx + fw - 2, fy);
+    R(x, '#e8f0f4', fx + 2, fy + fh + 1, fw - 4, 2); // abgekratzter Schnee auf dem Sims
+    R(x, '#ffffff', fx + 10, fy + fh, 14, 1);
+  }
+  // Gitterstäbe
+  for (const i of [13, 26]) R(x, '#2a2420', fx + i, fy, 1, fh);
+  R(x, '#2a2420', fx, fy + Math.floor(fh / 2), fw, 1);
 }
 
 function laterneBild(x, X, Y, an) {
@@ -726,6 +815,17 @@ function buero(mitWeihnachtsmann = true) {
   return c;
 }
 
+// Zeiger einer Uhr, die richtig geht: Jeder Uhrschlag ist eine Viertelstunde (g.uhrZeit). Beim Schlag
+// steht der große Zeiger genau auf einer Viertelstunde, dazwischen wandert er gleichmäßig weiter.
+function uhrZeiger(x, g, mx, my, langMin, langStd) {
+  const { stunde, minute } = g.uhrZeit();
+  const aMin = (minute / 60) * Math.PI * 2;
+  const aStd = ((stunde + minute / 60) / 12) * Math.PI * 2;
+  linie(x, '#8a2a2a', mx, my, mx + Math.round(Math.sin(aStd) * langStd), my - Math.round(Math.cos(aStd) * langStd));
+  linie(x, '#1a1212', mx, my, mx + Math.round(Math.sin(aMin) * langMin), my - Math.round(Math.cos(aMin) * langMin));
+  P(x, '#c9962a', mx, my);
+}
+
 // ---------- Zusammenbau ----------
 
 const cache = {};
@@ -771,6 +871,11 @@ export const ORTE = {
   },
   vorzimmer: {
     hintergrund: () => bild('vorzimmer', vorzimmer),
+    // Zeiger der Stempeluhr: Sie geht so richtig wie die große Werkstattuhr.
+    stempeluhrZeiger(x, g) {
+      const [sx, sy, sw] = LAGE.vorzimmer.stempeluhr;
+      uhrZeiger(x, g, sx + sw / 2, sy + 11, 5, 3);
+    },
     tischVorn: () => bild('tischVorn', tischVorn),
     stempelBild,
   },
@@ -780,10 +885,7 @@ export const ORTE = {
     hinten(x, g, t) {
       const [ux, uy, uw] = LAGE.werkstatt.uhr;
       const mx = ux + uw / 2, my = uy + 22;
-      const phase = g.uhrPhase();
-      const min = phase * Math.PI * 2;
-      linie(x, '#1a1212', mx, my, mx + Math.round(Math.sin(min) * 8), my - Math.round(Math.cos(min) * 8));
-      linie(x, '#8a2a2a', mx, my, mx + Math.round(Math.sin(min / 12 + 2) * 5), my - Math.round(Math.cos(min / 12 + 2) * 5));
+      uhrZeiger(x, g, mx, my, 7, 4);
       // Pendel (steht beim Uhrschlag kurz still)
       const still = g.seitSchlag() < 3;
       const w = still ? 0 : Math.sin(t * 2.4) * 0.35;
@@ -836,6 +938,7 @@ export const ORTE = {
   lagerkeller: {
     hintergrund: () => bild('lagerkeller', lagerkeller),
     laterneBild,
+    fenster: kellerFenster,
   },
   buero: {
     hintergrund: () => bild('buero', buero),

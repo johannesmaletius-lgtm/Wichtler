@@ -1,7 +1,7 @@
 // Spielt Kapitel 1 komplett durch und macht Bilder jeder Szene.
 // Aufruf: Repo-Ordner mit einem lokalen Server ausliefern
 //   python3 -m http.server 8150 --bind 127.0.0.1
-// dann: node tools/durchlauf-kapitel-1.js <Bilderordner>
+// dann: node tools/durchlauf-kapitel-1.js <Bilderordner>   (anderer Port: PORT=8161 node …)
 // Braucht Playwright mit Chromium.
 const { chromium } = require('playwright');
 const OUT = process.argv[2] || '.';
@@ -12,7 +12,7 @@ const OUT = process.argv[2] || '.';
   const fehler = [];
   page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
   page.on('pageerror', (e) => fehler.push(String(e)));
-  await page.goto('http://127.0.0.1:8150/?schnell&uhr=20&debug');
+  await page.goto(`http://127.0.0.1:${process.env.PORT || 8150}/?schnell&uhr=20&debug`);
   await page.waitForTimeout(500);
   await page.evaluate(() => { localStorage.clear(); window.wichtlerStart(true); });
 
@@ -98,6 +98,15 @@ const OUT = process.argv[2] || '.';
     // Hinweis testen
     await klick('wichtler');
     await klick('sockenberg');
+    // Socken-Memory: einmal zwei Socken umdrehen (Bild), dann lösen
+    await page.evaluate(() => { const o = window.wichtler.overlay; if (!o || o.art !== 'socken') throw new Error('kein Socken-Memory'); });
+    await page.evaluate(() => { const o = window.wichtler.overlay, s = o.socken; o.klick(window.wichtler, s[0].x + 9, s[0].y + 10); o.klick(window.wichtler, s[1].x + 9, s[1].y + 10); });
+    await page.waitForTimeout(300);
+    await bild('01b_socken_memory');
+    await ruhig();
+    await page.evaluate(() => window.wichtler.minispielLoesen());
+    await ruhig();
+    log.push('Memory gelöst, Inventar: ' + (await inv()));
     await klick('wedel');
     await klick('rolle', 'staubwedel');
     await klick('spieluhr', 'fips');
@@ -117,6 +126,8 @@ const OUT = process.argv[2] || '.';
     await klick('schublade');
     await raus('durchgang');
     await bild('05_werkstatt');
+    await klick('uhr', null, true);
+    log.push('Uhr: ' + sag.slice(-2).join(' / '));
     await klick('feile');
     await klick('falltuerZu', 'kellerschluessel');
     await raus('falltuerOffen');

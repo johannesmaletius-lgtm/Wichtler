@@ -24,15 +24,16 @@
   "raetsel": [
     {
       "id": "zuckerstange",
-      "name": "Im Sockenberg wühlen: Zuckerstange (Steuerung lernen)",
+      "name": "Minispiel Socken-Memory: Socken verdeckt auf dem Boden, Zeichen auf der Sohle (Stern, Baum, Glocke …), neun Paare finden; darunter liegt die Zuckerstange",
       "muster": [
         19
       ],
-      "aufwand": "leicht",
+      "aufwand": "mittel",
       "braucht": [],
       "ergibt": [
         "Zuckerstange"
-      ]
+      ],
+      "minispiel": "src/minispiele/socken.js"
     },
     {
       "id": "fips",
@@ -220,5 +221,6 @@
         "Passierschein"
       ]
     }
-  ]
+  ],
+  "uhr": "Die große Werkstattuhr geht richtig: erster Schlag um zehn Uhr (uhrStart 10), jeder Schlag eine Viertelstunde, Mittag nach acht Schlägen. Knorz stempelt bei jedem Schlag."
 }

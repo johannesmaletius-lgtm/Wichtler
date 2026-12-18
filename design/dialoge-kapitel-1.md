@@ -12,7 +12,7 @@ Antwortmöglichkeit die Reaktion; ✔ markiert den Weg, der weiterführt.
 *Ein Berg Socken bis zur Decke. Wichtler sitzt davor und hält zwei Socken hoch, eine rot, eine grün.*
 
 **Wichtler:** Die hier passen zusammen. Beide sind … Socken.
-**Knorz:** *(aus dem Vorzimmer, ohne aufzusehen)* Paarweise, Wichtler. Gleiche Farbe, gleiche Größe, gleicher Geruch.
+**Knorz:** *(aus dem Vorzimmer, ohne aufzusehen)* Paarweise, Wichtler. Jede Socke hat ein Zeichen auf der Sohle. Stern zu Stern, Glocke zu Glocke. Und gleicher Geruch.
 **Wichtler:** Gleicher *Geruch*?
 **Knorz:** Zweitausendvierhundert Paar bis zum Mittagsläuten. Ordnung ist das halbe Weihnachten.
 
@@ -42,12 +42,33 @@ Nie-mand.
 **Fips:** Ein Abenteuer? *(überlegt)* Ein sicheres?
 **Wichtler:** Ganz sicher. Fast.
 **Fips:** Fast ist gut. Fast ist fast ganz.
+**Wichtler:** Und du bist der beste Kletterer am Nordpol. Das kann nützlich sein.
+**Fips:** Regale, Vorhänge, Weihnachtsbäume. Wenn es nach oben geht, geh ich mit. Nur nicht ins Dunkle. Das Dunkle und ich sind keine Freunde.
 
 *Ab jetzt folgt Fips Wichtler. Fips kann man auf kleine Öffnungen anwenden.*
+
+## Socken-Memory (Minispiel, Sockenberg)
+
+*Klick auf den Sockenberg: Achtzehn Socken liegen verdeckt auf den Dielen, jede in einer anderen Farbe. Auf jeder
+Sohle ist ein Zeichen aufgestickt (Stern, Baum, Glocke, Herz, Schneeflocke, Mond, Geschenk, Zuckerstange, Kerze).
+Zwei umdrehen; gleiche Zeichen sind ein Paar und kommen weg, sonst drehen sie sich wieder um. „Close“ bricht ab,
+der Fortschritt ist dann weg. Code: `src/minispiele/socken.js`, Sätze in `kapitel1.js` (sockenOeffnen).*
+
+**Wichtler:** *(beim ersten Mal)* Jede Socke hat ein kleines Zeichen auf die Sohle gestickt. Stern zu Stern, Glocke zu Glocke. Los geht's.
+
+| Fall | Reaktion |
+| --- | --- |
+| Zweiter Fehlversuch | **Wichtler:** Die zwei passen nicht. Nicht mal ein bisschen. |
+| Fehlversuch, obwohl das Gegenstück schon offen war (jedes zweite Mal) | **Wichtler:** Moment. Das Zeichen hab ich doch gerade gesehen. Wo war das? |
+| Jeder sechste Fehlversuch | **Fips** (oder Wichtler allein): Von oben sehen sie alle gleich aus. Das ist das Gemeine. |
+| Erstes Paar / fünftes Paar | **Wichtler:** Ein Paar! Knorz wäre stolz. Ein winziges bisschen. / Mehr als die Hälfte! |
+| Abbrechen | **Wichtler:** Später. Die Socken laufen nicht weg. |
+| Alle neun Paare ✔ | **Wichtler:** Neun Paare! Nur noch zweitausenddreihunderteinundneunzig. **Knorz:** Was raschelt da? Sag mir, dass das keine Maus ist! **Wichtler:** Nur Socken. Und unter den Socken … eine Zuckerstange! **Knorz:** Mäuse sind gegen die Vorschriften. |
 
 ## Spieluhr (Ausschusskiste)
 
 **Wichtler:** Eine kaputte Spieluhr. Drinnen klappert etwas. Das Loch ist zu klein für meine Hand.
+*(benutzen)* Ich komm mit der Hand nicht rein. Nicht mal mit dem kleinsten Finger.
 **Fips:** *(wenn man Fips auf die Spieluhr anwendet)* Ich seh was! Eine Kurbel … und eine Maus! Keine
 Angst, sie ist aus Blech.
 
@@ -61,6 +82,9 @@ Angst, sie ist aus Blech.
 | Knorz ansprechen: „Hilferuf“ | **Knorz:** Der Weihnachtsmann braucht Hilfe von Fachkräften. Du bist eine Sockenkraft. |
 | Aufziehmaus ohne Kurbel hinlegen | **Wichtler:** Sie liegt nur da. Wie eine Maus, die keine Lust hat. |
 | Kurbel auf Maus, dann Maus auf Boden ✔ | *Die Maus surrt quer durchs Vorzimmer.* **Knorz:** EINE MAUS! *(springt auf den Schreibtisch)* Wichtler! Tu was! Nein, tu nichts! Bleib, wo du bist! |
+
+*Blechmaus ansehen: „Eine Maus aus Blech. Sie bewegt sich nicht. Irgendwie muss ich sie zum Laufen bringen.“
+(Normale Texte verraten den nötigen Gegenstand nicht mehr; das tun nur die Hinweise.)*
 
 *Knorz steht ab jetzt immer wieder auf dem Tisch und lässt Wichtler aus den Augen, kommt aber beim
 Uhrschlag herunter, um zu stempeln. Thema „Knorz und die Maus“ im Inventar.*
@@ -130,6 +154,8 @@ Aber … das riecht nach Lebkuchen.
 | Schublade, Knorz sitzt | **Knorz:** Finger weg von meiner Schublade! Dich behalte ich im Auge. Auch nachher beim Stempeln. |
 | Erwischt im letzten Drittel vor dem Uhrschlag | *Beim nächsten Schlag stempelt Knorz mit dem Blick über die Schulter, Schublade und Stempel bleiben zu.* *(Hinweistext:)* Bong … Bong … kling. Knorz stempelt, aber er schielt dabei über die Schulter zu dir. |
 | Zugreifen, während Knorz geht, zurückkommt oder über die Schulter schielt | **Knorz:** Ich seh dich, Wichtler! Finger weg! Heute hab ich Augen im Hinterkopf. |
+| Bürotür, während Knorz mit dem Rücken stempelt | **Wichtler:** Auf Zehenspitzen. *(Die Tür quietscht.)* **Knorz:** Das hab ich gehört! Das war die Bürotür. Ohne Passierschein kommt da keiner rein, Wichtler. Auch nicht auf Zehenspitzen. *(beim nächsten Mal: Quietsch macht die Tür, und quietsch macht meine Geduld.)* |
+| Bürotür, Knorz sitzt (wiederholt) | **Knorz:** Immer noch kein Passierschein. Immer noch kein Büro. |
 
 *Dauerklicken hilft so nicht: Wer kurz vor dem Schlag noch an Knorz' Sachen war, verpasst dieses
 Fenster. Wer das Muster erkannt hat und ruhig vor dem Tisch wartet, verliert nichts.*
@@ -143,6 +169,21 @@ Fenster. Wer das Muster erkannt hat und ruhig vor dem Tisch wartet, verliert nic
 **Wichtler:** Das Kellerfenster ist voller Schnee. *(mit Zuckerstange)* Kratz, kratz … Licht! Kisten, Regale … und eine Laterne!
 **Wichtler:** *(Formularkiste)* Passierscheine, Typ W. Knorz hat bis zum Jahr 2600 vorgesorgt. Eins reicht mir.
 **Wichtler:** *(Laterne)* Eine alte Laterne ohne Flamme. Eine Laterne ohne Flamme ist immer noch eine halbe Laterne.
+
+## Die große Werkstattuhr
+
+Die Uhr geht richtig: Der erste Schlag fällt um zehn, jeder Schlag ist eine Viertelstunde, zwischen zwei Schlägen
+wandert der große Zeiger gleichmäßig weiter. Knorz stempelt bei jedem Schlag. Beim Ansehen liest Wichtler die Uhrzeit
+in Worten ab („Die Zeiger sagen Viertel nach zehn.“), kurz vor dem Schlag: „Gleich schlägt sie wieder.“ Beim
+Mittagsläuten (zwölf Uhr), solange die Socken noch nicht erledigt sind: **Knorz:** Das Mittagsläuten! Und die Socken,
+Wichtler? Zweitausendvierhundert Paar, hab ich gesagt. Nicht vierundzwanzig.
+
+## Wiederholungen und Falsches
+
+Wer dieselbe Frage nochmal stellt (Knorz, Marzipa, Hobel, Feile, Themen), hört vorher einen Satz wie „Das hab ich
+dir schon gesagt.“ (`nochmalGefragt`). Dieselbe falsche Antwort bei Marzipas Rezept: „Das hast du schon gesagt.
+Es war da auch schon falsch.“ Fast alle Figuren und viele Dinge haben eigene Antworten auf Gegenstände
+(z. B. Knorz und der Staubwedel, Marzipa und der Kellerschlüssel, Hobel und die Blechmaus).
 
 ## Schluss (Büro des Weihnachtsmanns)
 
@@ -163,7 +204,7 @@ danach noch einmal Stufe 1. Ist nichts mehr offen: „Ich häng auch fest. Lass 
 
 | Rätsel | Stufe 1 | Stufe 2 |
 | --- | --- | --- |
-| `zuckerstange` (ohne Fips) | Der Sockenberg ist riesig. Wer weiß, was da drin steckt. | Wühl im Sockenberg. Einfach draufklicken. |
+| `zuckerstange` (ohne Fips) | Knorz will die Socken sortiert haben. Wer weiß, was beim Sortieren auftaucht. | Klick auf den Sockenberg und finde alle Paare. Zwei auf einmal umdrehen, die Zeichen auf den Sohlen müssen gleich sein. |
 | `fips` (ohne Fips) | Die Papierrolle hat gekichert. Wer kichert, ist kitzlig. | Womit kitzelt man jemanden in einer Rolle? Mit etwas Weichem, Langem. |
 | `kurbel` | In der Spieluhr klappert was. Ich pass da durch. | Wende mich auf die Spieluhr an. |
 | `socken_weg` | Knorz hat vor irgendwas Angst. Hast du gesehen, wie er beim Rascheln zusammenzuckt? | Eine Maus, die sich bewegt. Die Blechmaus braucht nur Schwung. |
