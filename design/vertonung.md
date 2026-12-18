@@ -2,12 +2,12 @@
 
 Vorlage: [`sprachskript.csv`](sprachskript.csv), erzeugt mit `python3 tools/sprachskript.py`.
 Spalten: `nr`, `chapter` (1–4, `all` = in jedem Kapitel), `speaker`, `characters`, `text`.
-Die Sprecher heißen dort mit ihren englischen Spielnamen (Elfred, Pip, Stampwell, Sugarplum; siehe README).
+Die Sprecher heißen dort mit ihren englischen Spielnamen (Elfie, Pip, Stampwell, Sugarplum; siehe README).
 Jeder Satz steht genau einmal pro Sprecher – derselbe Satz an mehreren Stellen im Spiel wird nur einmal aufgenommen.
 
 ## Was gesprochen wird und was nicht
 
-- Gesprochen wird alles aus `g.sag`, `g.sagAlle`, `ansehen`-Texten (Elfred), Tipps und den Antwortzeilen,
+- Gesprochen wird alles aus `g.sag`, `g.sagAlle`, `ansehen`-Texten (Elfie), Tipps und den Antwortzeilen,
   die nach einer Auswahl im Gespräch gesagt werden.
 - Nicht gesprochen: Hinweise am Bildschirmrand (`g.hinweis`), Namen von Ausgängen (Rechtsklick auf einen Ausgang
   zeigt nur „→ Name“), Gegenstandsnamen, Kapiteltitel, der Abspann.
@@ -23,13 +23,13 @@ Wenn ein Tipp kurz hintereinander zweimal abgefragt wird, sagt Pip erst
 ## Tipps
 
 Sobald Pip dabei ist, gibt er die Tipps – auch wenn er gerade nicht im Bild ist (dann kommt seine Stimme
-vom Bildrand, im Lagerkeller von oben). Vorher denkt Elfred laut. Beide Sprecher haben deshalb Tipp-Zeilen.
+vom Bildrand, im Lagerkeller von oben). Vorher denkt Elfie laut. Beide Sprecher haben deshalb Tipp-Zeilen.
 
 ## Aussprache (Hinweise für die Stimme)
 
 | Name | Aussprache |
 | --- | --- |
-| Elfred | „ELF-red“ (wie Alfred, nur mit Elf) |
+| Elfie | „ELF-ee“ (wie Elfe, mit langem i am Ende) |
 | Pip | kurz und hell |
 | Stampwell | „STAMP-well“ |
 | Sugarplum | „SHUG-ar-plum“ |
@@ -43,8 +43,8 @@ Charakter nach [`konzept.md`](konzept.md):
 
 | Sprecher | Wer | Für die Stimme |
 | --- | --- | --- |
-| Elfred | Wichtler, kleinster Wichtel, Spielfigur | die meisten Zeilen; neugierig, redet auch mit Gegenständen |
-| Pip | Fips, sein Freund, Tippgeber | will Abenteuer, aber sichere; Angst im Dunkeln |
+| Elfie | Wichtler, kleinste Wichtelin, Spielfigur | weibliche Stimme, jung und hell; die meisten Zeilen; neugierig, redet auch mit Gegenständen |
+| Pip | Fips, ihr Freund, Tippgeber | will Abenteuer, aber sichere; Angst im Dunkeln |
 | Santa | der Weihnachtsmann | erkältet, vergesslich, friert leicht |
 | Stampwell | Oberwichtel Knorz | Ordnung, Stempel; eitel wegen seines Barts |
 | Sugarplum | Bäckerin Marzipa | lässt alle probieren, neugierig auf Klatsch |

@@ -5,14 +5,14 @@ Point-and-Click-Adventure im Pixel-Stil. Alle vier Kapitel sind spielbar.
 Das Spiel ist auf Englisch. Die Sätze sind für eine KI-Vertonung geschrieben: keine Regieanweisungen
 in Sternchen, keine Ziffern, keine Großbuchstaben-Rufe, Lautmalerei nur, wo eine Stimme sie sprechen kann.
 
-Wichtler, der kleinste Wichtel am Nordpol, muss am 24. Dezember dem Weihnachtsmann helfen, damit der
+Wichtler (im Spiel Elfie), die kleinste Wichtelin am Nordpol, muss am 24. Dezember dem Weihnachtsmann helfen, damit der
 Schlitten in der Nacht abheben kann.
 
 Im englischen Spiel heißen die Figuren anders, damit die Namen englisch klingen:
 
 | Entwurf (deutsch) | Im Spiel |
 | --- | --- |
-| Wichtler | Elfred (Spieltitel) |
+| Wichtler | Elfie (Spieltitel) |
 | Fips | Pip |
 | Oberwichtel Knorz | Head Elf Stampwell |
 | Bäckerin Marzipa | Sugarplum |
@@ -38,7 +38,7 @@ Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeite
 | Klick | gehen, benutzen, reden |
 | Rechtsklick, am Tablet lange drücken | ansehen |
 | Gegenstand unten anklicken, dann auf etwas anderes | zusammen benutzen |
-| Klick auf Elfred (Wichtler) oder Pip (Fips) | Hinweis (zweistufig) |
+| Klick auf Elfie (Wichtler) oder Pip (Fips) | Hinweis (zweistufig) |
 | Doppelklick auf einen Ausgang | sofort wechseln |
 | Klick / Leertaste auf eine Sprechblase | erst ganzen Satz zeigen, dann weiter |
 | Escape / M | Auswahl aufheben / Ton aus |

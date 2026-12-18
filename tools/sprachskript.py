@@ -9,8 +9,8 @@ python3 tools/sprachskript.py --pruefe saetze.txt (jeder im Spiel gesagte Satz m
 Der Sprecher ergibt sich aus der Stelle im Code, nicht aus der Nähe zu anderen Sätzen:
   g.sag('fips', …)            -> Pip (auch durch ZUFALL([…]), Bedingungen und Auswahl-Listen hindurch)
   ['knorz', '…'] (Paare)      -> Stampwell (sagAlle, Szenen-Listen)
-  ansehen: '…'                -> Elfred
-  TIPPS                       -> Pip, TIPPS_ALLEIN (Hinweise, bevor Fips dabei ist) -> Elfred
+  ansehen: '…'                -> Elfie
+  TIPPS                       -> Pip, TIPPS_ALLEIN (Hinweise, bevor Fips dabei ist) -> Elfie
   werkelSaetze.hobel / .feile -> Chisel / Rasp, g.sag(id, …) in werkel() -> beide
   erwischt(g, '…')            -> Stampwell
 Anzeige-Texte (name, titel, hinweis(), Auswahlzeilen in opt, Endtafel) sind keine Sprache.
@@ -27,7 +27,7 @@ import sys
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAPITEL = [os.path.join(WURZEL, 'src', 'story', f'kapitel{n}.js') for n in range(1, 5)]
 GEMEINSAM = os.path.join(WURZEL, 'src', 'story', 'gemeinsam.js')
-NAMEN = {'wichtler': 'Elfred', 'fips': 'Pip', 'knorz': 'Stampwell', 'marzipa': 'Sugarplum', 'weihnachtsmann': 'Santa',
+NAMEN = {'wichtler': 'Elfie', 'fips': 'Pip', 'knorz': 'Stampwell', 'marzipa': 'Sugarplum', 'weihnachtsmann': 'Santa',
          'hobel': 'Chisel', 'feile': 'Rasp', 'frost': 'Mister Frost', 'amboss': 'Anvil', 'kind': 'Nora',
          'erzaehler': 'Narrator', 'brummbart': 'Grumblebeard'}
 TIERE = {'hund', 'huhu', 'polka'}

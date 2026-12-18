@@ -163,7 +163,7 @@ function knopf(id, t, ly) {
 function zeichneTitel() {
   knoepfe.length = 0;
   kasten(0, 0, W, H + BAR, 'rgba(10,8,16,0.55)');
-  text('Elfred', W / 2, 62, { groesse: 30, farbe: '#ffe08a' });
+  text('Elfie', W / 2, 62, { groesse: 30, farbe: '#ffe08a' });
   const nr = spiel.gespeichertesKapitel() || START_KAPITEL;
   const k = spiel.alle[nr - 1];
   text(`Chapter ${k.nummer}: ${k.titel}`, W / 2, 80, { groesse: 8, farbe: '#f4efe6' });
@@ -174,7 +174,7 @@ function zeichneTitel() {
     knopf('neu', 'Start game', 118);
   }
   text('Click: walk, use, talk · Right-click (or long press): look', W / 2, 168, { groesse: 5.5, farbe: '#c8bca8', fett: false });
-  text('Stuck? Click on Elfred or Pip. · Sound: speaker below or M key', W / 2, 177, { groesse: 5.5, farbe: '#c8bca8', fett: false });
+  text('Stuck? Click on Elfie or Pip. · Sound: speaker below or M key', W / 2, 177, { groesse: 5.5, farbe: '#c8bca8', fett: false });
   if (andererTab) text('The game was continued in another tab. Continue here to pick it up.', W / 2, 96, { groesse: 5.5, farbe: '#ffe08a', fett: false });
 }
 

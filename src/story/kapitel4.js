@@ -176,18 +176,18 @@ const nebelOrt = {
     {
       id: 'weihnachtsmann', name: 'Santa', rechteck: [114, 96, 32, 36],
       ansehen: 'Santa. He\'s shivering so hard that the whole sleigh is shaking. His nose is blue.',
-      async benutzen(g) { await g.sag('weihnachtsmann', ZUFALL(['Hold on tight, Elfred. And don\'t ask where we are. I don\'t know.', 'Brr. Polka is flying in circles. I think it\'s circles.'])); },
+      async benutzen(g) { await g.sag('weihnachtsmann', ZUFALL(['Hold on tight, Elfie. And don\'t ask where we are. I don\'t know.', 'Brr. Polka is flying in circles. I think it\'s circles.'])); },
       mit: {
-        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Elfred. I\'m not a reindeer.'); },
+        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Elfie. I\'m not a reindeer.'); },
         async waermflasche_kalt(g) { await g.sag('weihnachtsmann', 'My hot water bottle? It\'s colder than I am.'); },
         async laterne_an(g) { await g.sag('wichtler', 'The fog swallows the light. All I can see is my own nose.'); },
       },
-      async mitSonst(g) { await g.sag('weihnachtsmann', 'Not now, Elfred.'); },
+      async mitSonst(g) { await g.sag('weihnachtsmann', 'Not now, Elfie.'); },
     },
     {
       id: 'zuegel', name: 'Reins', rechteck: [56, 112, 50, 16],
       ansehen: 'The reins. Santa is holding them with both hands. His fingers are completely stiff.',
-      async benutzen(g) { await g.sag('weihnachtsmann', 'The reins stay with me. Four hundred years, Elfred.'); },
+      async benutzen(g) { await g.sag('weihnachtsmann', 'The reins stay with me. Four hundred years, Elfie.'); },
     },
     {
       id: 'sack', name: 'Sack of presents', rechteck: [192, 112, 28, 22],
@@ -308,17 +308,17 @@ const eisinsel = {
       async benutzen(g) { await wmGespraech(g); },
       mit: {
         async kakao_heiss(g) { await kakaoBringen(g); },
-        async kakao_kalt(g) { await g.sag('weihnachtsmann', 'Thank you, Elfred. But this is ice with a cocoa flavor.'); },
+        async kakao_kalt(g) { await g.sag('weihnachtsmann', 'Thank you, Elfie. But this is ice with a cocoa flavor.'); },
         async waermflasche(g) { await g.sag('weihnachtsmann', 'That\'s sweet of you. But the cold is on the inside. Only something hot to drink will help.'); },
         async waermflasche_kalt(g) { await g.sag('weihnachtsmann', 'My hot water bottle? It\'s colder than I am.'); },
-        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Elfred. I\'m not a reindeer.'); },
+        async gloeckchen(g) { await g.sag('weihnachtsmann', 'Don\'t ring it for me, Elfie. I\'m not a reindeer.'); },
         async hufeisen(g) { await g.sag('weihnachtsmann', 'Polka\'s horseshoe! It needs someone who knows how to nail it on. I can\'t, not with these hands.'); },
         async t_losung(g) { await g.sag('weihnachtsmann', '"Those who give grow rich." My grandfather always used to say that. Where did you hear it?'); },
         async t_sternbilder(g) { await g.sag('weihnachtsmann', 'The Bell upside down? I never look up. I have my compass, after all.'); },
         async eislinse(g) { await g.sag('weihnachtsmann', 'Ice? No thank you. Really not.'); },
         async eiszapfen(g) { await g.sag('weihnachtsmann', 'Ice? No thank you. Really not.'); },
       },
-      async mitSonst(g) { await g.sag('weihnachtsmann', 'What would I do with that, Elfred?'); },
+      async mitSonst(g) { await g.sag('weihnachtsmann', 'What would I do with that, Elfie?'); },
     },
     {
       id: 'spitze', name: 'Front of the sleigh', rechteck: [44, 100, 18, 34], geh: [60, 168], blick: 'links',
@@ -327,7 +327,7 @@ const eisinsel = {
       },
       mit: {
         async laterne_an(g) {
-          if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Hands off my sleigh, Elfred. Only the driver hangs things on the front.');
+          if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Hands off my sleigh, Elfie. Only the driver hangs things on the front.');
           g.nimm('laterne_an');
           g.setze('leuchtfeuer');
           g.loese('leuchtfeuer');
@@ -424,9 +424,9 @@ async function beschlagen(g) {
 
 async function wmGespraech(g) {
   if (g.geloest('kakao')) {
-    return g.sag('weihnachtsmann', g.geloest('route') ? 'Ho, ho, ho.' : ZUFALL(['Take us home, Elfred.', 'You steer. I\'ll have another sip.']));
+    return g.sag('weihnachtsmann', g.geloest('route') ? 'Ho, ho, ho.' : ZUFALL(['Take us home, Elfie.', 'You steer. I\'ll have another sip.']));
   }
-  await g.sag('weihnachtsmann', ZUFALL(['Brr. Elfred.', 'Yes, Elfred?']));
+  await g.sag('weihnachtsmann', ZUFALL(['Brr. Elfie.', 'Yes, Elfie?']));
   for (;;) {
     const opt = [['wie', 'How are you feeling?'], ['was', 'What do we do now?'], ['zuegel', 'Can I hold the reins?'], ['tschuess', 'Back soon!']];
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
@@ -445,7 +445,7 @@ async function kakaoBringen(g) {
   g.loese('kakao');
   await g.sagAlle([
     ['weihnachtsmann', 'Ahh. That\'s better.'],
-    ['weihnachtsmann', 'Elfred. I can\'t hold the reins anymore tonight. My hands are too cold.'],
+    ['weihnachtsmann', 'Elfie. I can\'t hold the reins anymore tonight. My hands are too cold.'],
     ['weihnachtsmann', 'Here. Take us home.'],
   ]);
   klang.aufheben();
@@ -462,7 +462,7 @@ async function sommerwichtel(g) {
 
 async function schlittenBenutzen(g) {
   if (g.geloest('route')) return g.geheZu('flug', 'start');
-  if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Where to, Elfred? Without a compass, we\'ll fly in circles. And with these hands, I can\'t hold the reins much longer.');
+  if (!g.hat('zuegel')) return g.sag('weihnachtsmann', 'Where to, Elfie? Without a compass, we\'ll fly in circles. And with these hands, I can\'t hold the reins much longer.');
   if (!g.geloest('beschlagen')) return g.sag('wichtler', 'Polka is limping. With only three horseshoes, she won\'t fly a single mile.');
   if (!g.flag('leuchtfeuer')) return g.sag('wichtler', 'It\'s pitch dark out there. Polka won\'t fly into the dark. We need a light at the front.');
   if (!g.hat('t_sternbilder')) return g.sag('wichtler', 'And where to? Without a compass, all we have left are the stars. I have to look at them first. Through the telescope.');
@@ -914,7 +914,7 @@ async function losungRichtig(g) {
     ['wichtler', 'Those who give grow rich.'],
     ['brummbart', 'And those who are rich, give.'],
     ['brummbart', 'That\'s how we used to greet each other in the workshop. Who are you?'],
-    ['wichtler', 'Elfred. And this is Pip. And Santa is sitting outside in the sleigh.'],
+    ['wichtler', 'Elfie. And this is Pip. And Santa is sitting outside in the sleigh.'],
     ['brummbart', 'Santa? Here? The poor fellow is blue with cold.'],
     ['brummbart', 'And my stove is out. I haven\'t lit it in years. I don\'t have any fire left.'],
     ['brummbart', 'And I can\'t get up, either. My beard is frozen to the chair.'],
@@ -1138,7 +1138,7 @@ const nordpol = {
   },
   async betreten(g) {
     await g.sagAlle([
-      ['knorz', 'Elfred. You steered the sleigh. Without permission.'],
+      ['knorz', 'Elfie. You steered the sleigh. Without permission.'],
       ['wichtler', 'I...'],
       ['knorz', 'Approved. After the fact.'],
       ['knorz', 'And you can keep the mouse.'],
@@ -1147,7 +1147,7 @@ const nordpol = {
       ['wichtler', 'We\'re supposed to give this back to you. From Grumblebeard. He says: those who give grow rich.'],
       ['amboss', 'Grumblebeard is still alive? Ha ha ha!'],
       ['frost', 'I saw everything. And I won\'t forget it. It\'s nighttime, after all.'],
-      ['weihnachtsmann', 'Next year, Elfred, I\'ll need someone to sit up front.'],
+      ['weihnachtsmann', 'Next year, Elfie, I\'ll need someone to sit up front.'],
       ['fips', 'And in the back? Who sits in the back?'],
       ['weihnachtsmann', 'Someone who giggles when it gets bumpy.'],
     ]);
@@ -1160,7 +1160,7 @@ const nordpol = {
         `Chapter four played: ${min} minutes`,
         `Puzzles solved: ${anzahl} of ${RAETSEL_ANZAHL}`,
         '',
-        'Elfred steered the sleigh home.',
+        'Elfie steered the sleigh home.',
         'The End. Thank you for playing!',
       ],
     });

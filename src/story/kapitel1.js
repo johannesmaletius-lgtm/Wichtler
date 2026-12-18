@@ -42,7 +42,7 @@ function knorzWeg(g) {
 async function erwischt(g, satz) {
   const amTisch = knorzLage(g).modus === 'sitzt';
   g.zustand.flags.erwischt = Math.round(g.zustand.spielzeit * 10) / 10;
-  if (!amTisch) return g.sag('knorz', 'I see you, Elfred! Hands off! Today I have eyes in the back of my head.');
+  if (!amTisch) return g.sag('knorz', 'I see you, Elfie! Hands off! Today I have eyes in the back of my head.');
   await g.sag('knorz', satz);
   await g.sag('knorz', 'I\'m keeping an eye on you. Later, while I clock in, too.');
 }
@@ -74,7 +74,7 @@ const gegenstaende = {
 };
 
 const sprecher = {
-  wichtler: { name: 'Elfred', farbe: '#a6e88e' },
+  wichtler: { name: 'Elfie', farbe: '#a6e88e' },
   fips: { name: 'Pip', farbe: '#9fd0ff' },
   knorz: {
     name: 'Stampwell', farbe: '#ffd772',
@@ -196,7 +196,7 @@ const sockenkammer = {
       async benutzen(g) {
         if (g.geloest('zuckerstange')) return g.sag('wichtler', 'A sock with a hole. A sock with two holes. A sock that is nothing but hole.');
         await g.sag('wichtler', 'Dig, dig, dig.');
-        await g.sag('knorz', 'What\'s rustling over there? Elfred! Tell me that\'s not a mouse!');
+        await g.sag('knorz', 'What\'s rustling over there? Elfie! Tell me that\'s not a mouse!');
         await g.sag('wichtler', 'Just socks. And...');
         g.gib('zuckerstange');
         g.loese('zuckerstange');
@@ -215,7 +215,7 @@ const sockenkammer = {
       id: 'tuer', name: 'Front office', rechteck: [274, 46, 36, 80], geh: [290, 158], ausgang: 'vorzimmer', eingang: 'sockenkammer',
       async darf(g) {
         if (g.geloest('socken_weg')) return true;
-        await g.sag('knorz', ZUFALL(['Socks, Elfred. They won\'t walk away on their own.', 'Where are you going, Elfred? The socks won\'t sort themselves.']));
+        await g.sag('knorz', ZUFALL(['Socks, Elfie. They won\'t walk away on their own.', 'Where are you going, Elfie? The socks won\'t sort themselves.']));
         return false;
       },
       mit: {
@@ -233,7 +233,7 @@ const sockenkammer = {
           klang.piep();
           await g.sagAlle([
             ['knorz', 'A mouse! A mouse!'],
-            ['knorz', 'Elfred! Do something! No, don\'t do anything! Stay where you are!'],
+            ['knorz', 'Elfie! Do something! No, don\'t do anything! Stay where you are!'],
             ['wichtler', 'I\'ll stay where I am. And where I am is about to be somewhere else.'],
           ]);
           klang.aufheben();
@@ -297,7 +297,7 @@ const vorzimmer = {
       },
       mit: {
         async teig(g) {
-          if (!knorzWeg(g)) return erwischt(g, 'Elfred. What. Are. You. Doing. With. Dough.');
+          if (!knorzWeg(g)) return erwischt(g, 'Elfie. What. Are. You. Doing. With. Dough.');
           g.tausche('teig', 'teigstempel_weich');
           g.zustand.timer.teig = g.zustand.spielzeit + 80;
           g.zustand.timer.teigWarnung = false;
@@ -546,7 +546,7 @@ const backstube = {
   async betreten(g) {
     if (!g.flag('marzipa_hallo')) {
       g.setze('marzipa_hallo');
-      await g.sag('marzipa', 'Elfred! You\'re just the one I need.');
+      await g.sag('marzipa', 'Elfie! You\'re just the one I need.');
     }
   },
   flaechen: [
@@ -653,7 +653,7 @@ const backstube = {
 };
 
 async function marzipaGespraech(g) {
-  await g.sag('marzipa', ZUFALL(['Well, sweetie?', 'What\'s up, Elfred?']));
+  await g.sag('marzipa', ZUFALL(['Well, sweetie?', 'What\'s up, Elfie?']));
   for (;;) {
     const opt = [];
     if (!g.geloest('rezept')) opt.push(['rezept', 'What are you baking?']);
@@ -825,8 +825,8 @@ const buero = {
     await g.geh(146, 162);
     await g.sagAlle([
       ['weihnachtsmann', 'An elf! Finally! Achoo! What\'s your name?'],
-      ['wichtler', 'Elfred.'],
-      ['weihnachtsmann', 'Elfred. Good. Listen, Elfred, everything is going wrong today.'],
+      ['wichtler', 'Elfie.'],
+      ['weihnachtsmann', 'Elfie. Good. Listen, Elfie, everything is going wrong today.'],
       ['weihnachtsmann', 'First: the Wish Book is in the archive, and Hoohoo the owl is sitting on it and won\'t give it back.'],
       ['weihnachtsmann', 'Second: one of the sleigh runners is broken, and Anvil, the blacksmith, can\'t hear me.'],
       ['weihnachtsmann', 'And third...'],
@@ -841,7 +841,7 @@ const buero = {
         `Time played: ${min} minutes`,
         `Puzzles solved: ${anzahl} of ${RAETSEL_ANZAHL}`,
         '',
-        'Elfred made it to Santa.',
+        'Elfie made it to Santa.',
         'Up next, chapter two: The Wish Book and the Runner.',
       ],
     });
@@ -949,7 +949,7 @@ async function intro(g) {
   g.schau('rechts');
   await g.sagAlle([
     ['wichtler', 'These two go together. They\'re both socks.'],
-    ['knorz', 'In pairs, Elfred. Same color, same size, same smell.'],
+    ['knorz', 'In pairs, Elfie. Same color, same size, same smell.'],
     ['wichtler', 'Same smell?'],
     ['knorz', 'Twenty-four hundred pairs by the noon bell. Order is half of Christmas.'],
     ['weihnachtsmann', 'Ho, ho, achoo! This is Santa speaking. I need help. Today.'],
@@ -959,7 +959,7 @@ async function intro(g) {
     ['wichtler', 'Then I\'ll just have to be somebody else. Or smarter.'],
   ]);
   g.gib('t_hilferuf');
-  g.hinweis('Click: walk, use, talk. Right-click (on a tablet: long press): look. Click an item below, then something else: use together. Stuck? Click on Elfred.', 14);
+  g.hinweis('Click: walk, use, talk. Right-click (on a tablet: long press): look. Click an item below, then something else: use together. Stuck? Click on Elfie.', 14);
 }
 
 export { gegenstaende, sprecher };

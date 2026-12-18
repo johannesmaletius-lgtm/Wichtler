@@ -1,7 +1,7 @@
 # Wichtler: Konzept
 
-Point-and-Click-Adventure im Browser. Wichtler ist der kleinste und ungeschickteste Wichtel am
-Nordpol. Am Morgen des 24. Dezember geht alles schief, und ausgerechnet er muss dem
+Point-and-Click-Adventure im Browser. Wichtler (im Spiel Elfie) ist die kleinste und ungeschickteste Wichtelin am
+Nordpol. Am Morgen des 24. Dezember geht alles schief, und ausgerechnet sie muss dem
 Weihnachtsmann helfen, damit der Schlitten in der Nacht abheben kann und wieder heimfindet.
 
 Die Rätsel sind nach dem [Baukasten](../baukasten/README.md) gebaut. Die Regeln dafür:

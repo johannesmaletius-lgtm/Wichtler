@@ -1,6 +1,6 @@
 # Dialoge Kapitel 2: Wunschbuch und Kufe
 
-Deutscher Entwurf mit den deutschen Namen (im Spiel: Elfred, Pip, Stampwell, Sugarplum; siehe README). Maßgeblich
+Deutscher Entwurf mit den deutschen Namen (im Spiel: Elfie, Pip, Stampwell, Sugarplum; siehe README). Maßgeblich
 für Spiel und Vertonung sind die englischen Texte in `src/story/` und
 [`sprachskript.csv`](sprachskript.csv); Regeln dazu in [`vertonung.md`](vertonung.md).
 
