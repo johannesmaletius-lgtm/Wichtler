@@ -3,6 +3,44 @@
 let ctx = null;
 let stumm = false;
 
+// Drei Kanäle mit eigener Lautstärke (Menü „Sound“), alle über den Hauptkanal, den der Tonknopf stumm schaltet.
+const TON_SPEICHER = 'wichtler-ton-1';
+const pegel = { musik: 1, effekte: 1, stimmen: 1 };
+try {
+  const p = JSON.parse(localStorage.getItem(TON_SPEICHER));
+  for (const k of Object.keys(pegel)) if (p && Number.isFinite(p[k])) pegel[k] = Math.max(0, Math.min(1, p[k]));
+} catch { /* Standard */ }
+let haupt = null;
+const kanal = {};
+function bus(name) {
+  if (!ctx) return null;
+  if (!haupt) {
+    haupt = ctx.createGain();
+    haupt.gain.value = stumm ? 0 : 1;
+    haupt.connect(ctx.destination);
+    for (const k of Object.keys(pegel)) {
+      kanal[k] = ctx.createGain();
+      kanal[k].gain.value = pegel[k];
+      kanal[k].connect(haupt);
+    }
+  }
+  return kanal[name];
+}
+function gleite(param, ziel, dauer = 0.3) {
+  const t = ctx.currentTime;
+  param.cancelScheduledValues(t);
+  param.setValueAtTime(param.value, t);
+  param.linearRampToValueAtTime(ziel, t + dauer);
+}
+
+export function lautstaerke(name) { return pegel[name]; }
+export function setzeLautstaerke(name, wert) {
+  if (!(name in pegel)) return;
+  pegel[name] = Math.max(0, Math.min(1, wert));
+  if (kanal[name]) gleite(kanal[name].gain, pegel[name], 0.08);
+  try { localStorage.setItem(TON_SPEICHER, JSON.stringify(pegel)); } catch { /* privat-Modus */ }
+}
+
 export function klangStart() {
   if (!ctx) {
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { ctx = null; }
@@ -15,12 +53,7 @@ export function istStumm() { return stumm; }
 
 export function stummSchalten() {
   stumm = !stumm;
-  if (musikMaster) {
-    const t = ctx.currentTime;
-    musikMaster.gain.cancelScheduledValues(t);
-    musikMaster.gain.setValueAtTime(musikMaster.gain.value, t);
-    musikMaster.gain.linearRampToValueAtTime(stumm ? 0 : 1, t + 0.3);
-  }
+  if (haupt) gleite(haupt.gain, stumm ? 0 : 1);
   return stumm;
 }
 
@@ -34,7 +67,7 @@ function ton(freq, start, dauer, laut, art = 'sine') {
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(laut, t0 + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dauer);
-  o.connect(g).connect(ctx.destination);
+  o.connect(g).connect(bus('effekte'));
   o.start(t0);
   o.stop(t0 + dauer + 0.05);
 }
@@ -71,7 +104,7 @@ export const klang = {
       g.gain.setValueAtTime(0.0001, t0 + s);
       g.gain.exponentialRampToValueAtTime(0.05, t0 + s + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + s + 0.16);
-      o.connect(g).connect(ctx.destination);
+      o.connect(g).connect(bus('effekte'));
       o.start(t0 + s);
       o.stop(t0 + s + 0.2);
     }
@@ -93,7 +126,7 @@ export const klang = {
     o.frequency.exponentialRampToValueAtTime(2600, t0 + 0.08);
     g.gain.setValueAtTime(0.02, t0);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
-    o.connect(g).connect(ctx.destination);
+    o.connect(g).connect(bus('effekte'));
     o.start(t0);
     o.stop(t0 + 0.15);
   },
@@ -152,7 +185,7 @@ function laut(st, halbton) {
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(st.laut, t0 + 0.006);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + st.dauer);
-  o.connect(g).connect(ctx.destination);
+  o.connect(g).connect(bus('stimmen'));
   o.start(t0);
   o.stop(t0 + st.dauer + 0.03);
   letzterLaut = t0;
@@ -192,36 +225,21 @@ const MUSIK_LAUT = 0.32;
 const SCHLEIFE_BLENDE = 3;   // s, Überblendung am Schleifenpunkt
 const WECHSEL_BLENDE = 2;    // s, Überblendung beim Kapitelwechsel
 
-let musikMaster = null;
 let gewuenscht = 0;          // Kapitelnummer, deren Song laufen soll (0 = keiner)
 let laufend = null;          // { nr, decks: [deck, deck], aktiv }
 const ausklingend = new Set();
 const spuren = {};           // je Kapitel einmal angelegt und wiederverwendet
-
-function master() {
-  if (!musikMaster && ctx) {
-    musikMaster = ctx.createGain();
-    musikMaster.gain.value = stumm ? 0 : 1;
-    musikMaster.connect(ctx.destination);
-  }
-  return musikMaster;
-}
 
 function deck(datei) {
   const el = new Audio(datei);
   el.preload = 'auto';
   const g = ctx.createGain();
   g.gain.value = 0;
-  ctx.createMediaElementSource(el).connect(g).connect(master());
+  ctx.createMediaElementSource(el).connect(g).connect(bus('musik'));
   return { el, g };
 }
 
-function blende(d, ziel, dauer) {
-  const t = ctx.currentTime;
-  d.g.gain.cancelScheduledValues(t);
-  d.g.gain.setValueAtTime(d.g.gain.value, t);
-  d.g.gain.linearRampToValueAtTime(ziel, t + dauer);
-}
+function blende(d, ziel, dauer) { gleite(d.g.gain, ziel, dauer); }
 
 function spiele(d) {
   const p = d.el.play();
