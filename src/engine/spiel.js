@@ -212,6 +212,13 @@ export class Spiel {
   // ---------- Abfragen für die Geschichte ----------
 
   hat(id) { return this.zustand.inventar.includes(id); }
+  // Zählt, wie oft etwas schon passiert ist (für Antworten, die sich bei Wiederholung ändern).
+  zaehle(k) {
+    const z = this.zustand.zaehler || (this.zustand.zaehler = {});
+    z[k] = (z[k] || 0) + 1;
+    return z[k];
+  }
+  gezaehlt(k) { return (this.zustand.zaehler && this.zustand.zaehler[k]) || 0; }
   flag(k) { return !!this.zustand.flags[k]; }
   setze(k, v = true) { this.zustand.flags[k] = v; }
   geloest(id) { return !!this.zustand.geloest[id]; }
@@ -238,6 +245,16 @@ export class Spiel {
   }
   seitSchlag() { return this.zustand.spielzeit - this.zustand.letzterSchlag; }
   uhrPhase() { return this.seitSchlag() / OPT.uhr; }
+  // Uhrzeit der großen Werkstattuhr: Jeder Schlag ist eine Viertelstunde. Das Kapitel legt mit
+  // uhrStart (Stunde, z. B. 9.5 für halb zehn) fest, wann der erste Schlag fällt. So steht der
+  // große Zeiger bei jedem Schlag genau auf einer Viertelstunde, und zwischen zwei Schlägen wandert
+  // er gleichmäßig eine Viertelstunde weiter.
+  uhrZeit() {
+    const schlaege = Math.round(this.zustand.letzterSchlag / OPT.uhr);
+    const min = Math.min(1, this.uhrPhase()) * 15;
+    const gesamt = (this.g.uhrStart ?? 9) * 60 - 15 + schlaege * 15 + min;
+    return { stunde: Math.floor(gesamt / 60) % 12, minute: gesamt % 60, gesamtMinuten: gesamt };
+  }
   fipsDabei() { return this.flag('fips_dabei') && !(this.ort.ohneFips && this.ort.ohneFips(this)); }
 
   // ---------- Abläufe (geben Promises zurück) ----------
@@ -509,7 +526,9 @@ export class Spiel {
     // Ein Ausgang ohne eigenen Text: nur der Name als Hinweis, keine Sprechblase (wird nicht vertont).
     if (f.ausgang && !f.ansehen) return this.hinweis(`→ ${f.name}`, 2);
     const a = typeof f.ansehen === 'function' ? f.ansehen : null;
-    if (a) await a(this);
+    if (a) { await a(this); return; }
+    const n = this.zaehle(`blick_${this.zustand.ort}_${f.id}`);
+    if (n >= 3 && n % 2 === 1 && this.g.nochmalAngesehen) await this.sag('wichtler', this.g.nochmalAngesehen(this, f, n));
     else await this.sag('wichtler', f.ansehen || `${f.name}.`);
   }
 
@@ -564,6 +583,8 @@ export class Spiel {
       if (this.fips.ziel) this.fips.ziel = [zx, zy];
       this.laufe(this.fips, dt, 52, 3);
     }
+    // Minispiele sind Ansichten (overlay) mit eigenem Takt: Sie laufen jedes Bild weiter.
+    if (this.overlay && this.overlay.takt) this.overlay.takt(this, dt);
     this.blaseSchreiben();
     if (this.blase && uhrMs > this.blase.bis) this.blaseWeiter();
     if (this.g.takt) this.g.takt(this, dt);
@@ -607,9 +628,20 @@ export class Spiel {
     this.zeichneLeiste(x);
   }
 
+  // Ein Ort kann Wichtler und Fips verstecken: ort.spielerBild(g, name) gibt 'weg' (gar nicht zu
+  // sehen, etwa im dunklen Kamin), 'fuesse' (nur die Füße schauen unter dem Vorhang hervor) oder nichts.
   malFigur(x, a, name) {
     const laeuft = !!a.ziel;
     const bild = laeuft ? 1 + (Math.floor(a.laufZeit * 8) % 4) : 0;
+    const art = this.ort.spielerBild ? this.ort.spielerBild(this, name) : null;
+    if (art === 'weg') return;
+    if (art === 'fuesse') {
+      x.save();
+      x.beginPath(); x.rect(0, Math.round(a.y) - 3, W, 4); x.clip();
+      zeichneFigur(x, name, a.richtung, 0, a.x, a.y);
+      x.restore();
+      return;
+    }
     zeichneFigur(x, name, a.richtung, bild, a.x, a.y);
   }
 
@@ -684,6 +716,12 @@ export class Spiel {
       return ziel && this.ueberSlot !== this.zustand.inventar.indexOf(this.gewaehlt) ? `${verb} “${g.name}” ${bind} ${ziel}` : `${verb} “${g.name}” …`;
     }
     return ziel;
+  }
+
+  // Für Tests: Ein offenes Minispiel sofort gewinnen (overlay.loesen). Nur lokal (TESTBETRIEB).
+  minispielLoesen() {
+    if (TESTBETRIEB && this.overlay && this.overlay.loesen) { this.overlay.loesen(this); return true; }
+    return false;
   }
 
   // Für Tests: Bildschirm-Mitte einer Klickfläche in Welt-Pixeln.

@@ -5,7 +5,7 @@ import { LAGE2, ORTE2 } from '../art/orte2.js';
 import { klang } from '../engine/klang.js';
 import { OPT, warte } from '../engine/spiel.js';
 import { gegenstaende as gegenstaende1, sprecher as sprecher1 } from './kapitel1.js';
-import { ZUFALL, tippGeber, passtNicht, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
+import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
 
 const L = LAGE2;
 
@@ -1013,6 +1013,7 @@ export const kapitel2 = {
   orte: { buero, hof, archiv, schmiede, backstube },
   kombinieren,
   passtNicht,
+  nochmalAngesehen,
   mitFigur,
   tipp,
   takt,

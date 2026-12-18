@@ -5,7 +5,7 @@ import { LAGE3, ORTE3 } from '../art/orte3.js';
 import { pixelTextMitte } from '../art/schrift.js';
 import { klang } from '../engine/klang.js';
 import { OPT, warte } from '../engine/spiel.js';
-import { ZUFALL, tippGeber, passtNicht, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
+import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
 import { gegenstaende as gegenstaende2, sprecher as sprecher2 } from './kapitel2.js';
 
 const L = LAGE3;
@@ -1401,6 +1401,7 @@ export const kapitel3 = {
   orte: { stall, werkstatt, felsen, flug, dach, wohnzimmer, kueche, balkon },
   kombinieren,
   passtNicht,
+  nochmalAngesehen,
   mitFigur,
   tipp,
   takt,

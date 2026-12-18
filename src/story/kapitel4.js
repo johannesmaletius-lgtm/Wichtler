@@ -7,7 +7,7 @@ import {
   LAGE4, ORTE4, nebel, brummbartZeichnen, sternbild, inselSymbol, nordpolSymbol, schlittenSymbol, STERNBILDER,
 } from '../art/orte4.js';
 import { klang } from '../engine/klang.js';
-import { ZUFALL, tippGeber, passtNicht, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
+import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
 import { kapitel2 } from './kapitel2.js';
 import { bimmeln } from './kapitel3.js';
 
@@ -1309,6 +1309,7 @@ export const kapitel4 = {
   orte: { nebel: nebelOrt, eisinsel, sternwarte, kuppel, flug, nordpol },
   kombinieren,
   passtNicht,
+  nochmalAngesehen,
   mitFigur,
   tipp,
   takt,

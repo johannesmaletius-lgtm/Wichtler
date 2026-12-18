@@ -4,7 +4,7 @@ import { LAGE, ORTE, zeichneFigur, figur } from '../art/orte.js';
 import { mausBild } from '../art/figuren.js';
 import { klang } from '../engine/klang.js';
 import { OPT, warte } from '../engine/spiel.js';
-import { ZUFALL, tippGeber, passtNicht, mitFigur as mitFigurAllgemein } from './gemeinsam.js';
+import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein } from './gemeinsam.js';
 
 const L = LAGE;
 
@@ -973,6 +973,7 @@ export const kapitel1 = {
   orte: { sockenkammer, vorzimmer, werkstatt, backstube, lagerkeller, buero },
   kombinieren,
   passtNicht,
+  nochmalAngesehen,
   mitFigur,
   tipp,
   takt,
