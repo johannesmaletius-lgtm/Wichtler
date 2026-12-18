@@ -1,10 +1,11 @@
 // Spielt Kapitel 2 komplett durch und macht Bilder jeder Szene.
 // Aufruf: Repo-Ordner mit einem lokalen Server ausliefern
 //   python3 -m http.server 8150 --bind 127.0.0.1
-// dann: node tools/durchlauf-kapitel-2.js <Bilderordner>
+// dann: node tools/durchlauf-kapitel-2.js <Bilderordner>   (anderer Port: PORT=8162 node …)
 // Braucht Playwright mit Chromium.
 const { chromium } = require('playwright');
 const OUT = process.argv[2] || '.';
+const PORT = process.env.PORT || 8150;
 
 (async () => {
   const browser = await chromium.launch();
@@ -12,7 +13,7 @@ const OUT = process.argv[2] || '.';
   const fehler = [];
   page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
   page.on('pageerror', (e) => fehler.push(String(e)));
-  await page.goto('http://127.0.0.1:8150/?schnell&uhr=20&debug&kapitel=2');
+  await page.goto(`http://127.0.0.1:${PORT}/?schnell&uhr=20&debug&kapitel=2`);
   await page.waitForTimeout(500);
   await page.evaluate(() => { localStorage.clear(); window.wichtlerStart(true, 2); });
 
@@ -118,6 +119,7 @@ const OUT = process.argv[2] || '.';
     await klick('baum', 'waermflasche');
     await raus('tuerArchiv');
     await bild('k2_04_archiv');
+    await klick('uhr', null, true);
     await klick('buch');
     await klick('ecke', 'lametta');
     await geheNach(276, 156);
@@ -135,16 +137,24 @@ const OUT = process.argv[2] || '.';
     await klick('nest', 'fips');
     await raus('tuer');
     await raus('tuerBackstube');
+    await klick('tuerLinks');                       // Werkstatt: abgeschlossen
     await klick('marzipa');
     await waehle('any salt');
     await waehle('See you later');
     await klick('marzipa', 't_eulennest');
     await klick('kessel');
-    await raus('tuerLinks');
+    await raus('tuerHof');
     await raus('schmiede');
     await klick('amboss', 'tee_heiss');
     await bild('k2_07_teepause');
     await klick('amboss', 'schlittenzeichnung');
+    // Drechseln: drei Holzteile an der Drechselbank (Minispiel), dann Amboss geben
+    await klick('drechselbank');
+    await bild('k2_08a_drechseln');
+    if (!(await page.evaluate(() => window.wichtler.minispielLoesen()))) throw new Error('Drechsel-Minispiel nicht offen');
+    await page.waitForTimeout(300);
+    await ruhig();
+    await klick('amboss', 'drechselteile');
     await klick('blasebalg', 'teigreste');
     await klick('esse', 'laterne');
     await bild('k2_08_esse');

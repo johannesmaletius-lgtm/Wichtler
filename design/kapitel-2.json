@@ -12,9 +12,9 @@
   "orte": [
     "Büro Weihnachtsmann",
     "Hof mit Brunnen",
-    "Archiv",
-    "Schmiede",
-    "Backstube"
+    "Archiv (mit Wanduhr)",
+    "Schmiede (mit Drechselbank)",
+    "Backstube (Hintertür zum Hof, Werkstatttür abgeschlossen)"
   ],
   "story_minuten": 7,
   "mitnehmen": [
@@ -189,8 +189,23 @@
       ]
     },
     {
+      "id": "drechseln",
+      "name": "Minispiel an Amboss’ Drechselbank: drei Holzteile (Griff, Strebe, Zapfen) drechseln, dabei der gestrichelten Form folgen (mindestens 80 Prozent, zu tief geschnitten ist verdorben), dann Amboss die Teile geben",
+      "muster": [
+        4,
+        16
+      ],
+      "aufwand": "mittel",
+      "braucht": [
+        "Amboss hilft"
+      ],
+      "ergibt": [
+        "Holzteile"
+      ]
+    },
+    {
       "id": "kufe",
-      "name": "Amboss schmiedet die Kufe mit dem Glückshammer",
+      "name": "Amboss schmiedet die Kufe mit dem Glückshammer, sobald Zeichnung, Hammer, heiße Esse und die drei Holzteile da sind",
       "muster": [
         4
       ],
@@ -198,7 +213,8 @@
       "braucht": [
         "Amboss hilft",
         "Glückshammer",
-        "Esse heiß"
+        "Esse heiß",
+        "Holzteile"
       ],
       "ergibt": [
         "Kufe repariert"
