@@ -10,21 +10,28 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die
 `src/art/orte3.js`.
 
 - **Karte am Nordpol:** Der Stallhof ist die Mitte. Links geht es in die Werkstatt (dieselbe wie in
-  Kapitel 1, jetzt in der Abenddämmerung), rechts zu den Felsen unter dem Nordlicht.
+  Kapitel 1, jetzt in der Abenddämmerung), rechts zu den Felsen unter dem Nordlicht. Die Werkstatt hat
+  dafür rechts eine eigene Hintertür zum Stallhof (Bretter, Hufeisen, Schnee auf der Schwelle). Die
+  linke Tür führt wie in Kapitel 1 ins Vorderbüro und ist abends abgeschlossen.
 - **Stall:** Erst muss Fips gefragt werden, ob er durchs Heubodenfenster klettert (Fips aufs Fenster);
   er hat Angst im Dunkeln. Danach die brennende Laterne am Heubodenfenster, an der Tür oder an Fips
-  benutzen. Fips klettert hinein und schiebt den Riegel auf. Vorher sagt die Laterne an der Tür „Licht
-  hilft nicht gegen einen Riegel“, am Fenster „Für jemand Kleinen wär das Fenster gerade richtig“.
-- **Glöckchen:** Es hängt am Pendel. Greifen geht nur in den ersten gut drei Sekunden nach dem
-  Uhrschlag, solange das Pendel steht; sonst zieht Wichtler die Hand zurück. Es zählt der Moment des
-  Klicks, nicht die Ankunft am Pendel. Nach einem Fehlgriff passt Knorz auf (er schaut nach vorn statt
-  zur Uhr), ein Drittel eines Uhrschlag-Abstands lang (30 Sekunden). Wer in der Zeit wieder hingreift,
-  wird gesehen, und die Wache beginnt von vorn. Dauerklicken hilft deshalb nicht: Man muss warten, bis
-  Knorz wieder zur Uhr schaut, und dann den Schlag abpassen. Ab dem nächsten Schlag fehlt das „Kling“, und Knorz ruft
-  „WICHTLER!“ (der Uhrschlag ist nur am Nordpol zu hören, nicht im Haus).
+  benutzen. Fips klettert hinein, und es beginnt das **Minispiel Labyrinth** (`src/minispiele/labyrinth.js`):
+  Der Heuboden ist stockdunkel, nur die Laterne leuchtet einen kleinen Kreis aus. Zwischen Heuballen und
+  Kisten sucht Fips das Brot in Polkas Krippe (unten links) und den Riegel der Stalltür (unten rechts).
+  Steuerung mit Pfeiltasten/WASD oder per Klick/Tipp auf ein gesehenes Feld. Wer ohne Brot am Riegel
+  steht, hört „Something smells of bread in here.“ und der Riegel bleibt zu. An Polkas Box leuchten ihre
+  Augen auf. Escape oder ein Tipp auf die Leiter am Start bricht ab, Fips klettert zurück. Mit Brot geht
+  der Riegel auf, Fips kommt mit dem Laib aus der Tür.
+- **Glöckchen:** Es hängt am Pendel der großen Uhr, und Knorz steht daneben. Ohne Ablenkung erwischt
+  er jeden Griff (die Sätze steigern sich). Knorz verrät im Gespräch, dass er Hunger hat und nicht
+  heimgeht, bevor die Uhr geschlagen hat. Gibt man ihm das Brot, schneidet er es auf einem Hocker in
+  genau hundert Scheiben und zählt laut mit (die Zahl steht als Hinweis im Bild, damit die Sprachaufnahmen
+  fest bleiben). Solange er schneidet, nimmt Wichtler das Glöckchen vom Pendel, ohne dass er es merkt.
+  Ab dem nächsten Schlag fehlt das „Kling“, und Knorz ruft „Wichtler!“ (der Uhrschlag ist nur am
+  Nordpol zu hören, nicht im Haus). Die Uhr zeigt beim Ansehen die Uhrzeit (Viertelstunden).
 - **Kompass und Moos:** Den Glückshammer bei den Felsen ansehen. Am Felsen oder Moos benutzt, liest
-  Wichtler den Kompass nur, wenn er schon weiß, dass einer im Griff steckt (Hammer irgendwo angesehen
-  oder den Weihnachtsmann nach Norden gefragt); sonst macht es nur „Klong“.
+  Wichtler den Kompass nur, wenn er schon weiß, dass einer im Griff steckt (Hammer irgendwo angesehen;
+  der Weihnachtsmann sagt nur noch vage, Polka habe ihre Vorlieben); sonst macht es nur „Klong“.
   Danach markiert ein kleines „N“ das Nordmoos im Schatten rechts. Süd- und Ostmoos nimmt Wichtler
   nicht, und das Nordmoos erst nach dem Kompass.
 - **Polka:** Moos und Glöckchen werden im Inventar zur **Lockglocke** kombiniert (Moos ans Glöckchen
@@ -33,6 +40,9 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die
 - **Dach:** Das Glöckchen an Polka oder am Schlitten läuten, als würde Polka rufen: Er dreht sich um,
   und Wichtler rutscht in den Kamin. Direkt vor ihm, am Kamin oder an Wichtler und Fips geläutet, sieht
   er, wer klingelt, und verrät dabei: „Für Polka lass ich alles stehen.“
+- **Verstecke:** Rutscht Wichtler nach dem Kind zurück in den Kamin, sind Wichtler und Fips kurz gar
+  nicht zu sehen. Hinter dem Vorhang schauen nur ihre Füße unten heraus.
+- **Laterne:** Im Wohnzimmer und in der Küche hält Wichtler die Laterne sichtbar in der Hand.
 - **Hund:** Er liegt zwischen Kamin und Zimmer. Solange er wach ist, knurrt er, sobald Wichtler zu
   weit ins Zimmer geht, und Wichtler springt zurück in den Kamin. Kurbel an der Spieluhr: 60 Sekunden
   Musik, der Hund schläft. Die Kurbel steckt so lange in der Spieluhr. Läuft die Musik aus, wacht er
@@ -45,12 +55,16 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die
 - **Geschenk und Wunschzettel:** Unter dem Baum liegt ein Paket „Für Nora“ (eine Puppe). In der
   dunklen Küche zeigt die Laterne den Wunschzettel am Kühlschrank (Thema „Noras Wunschzettel“). Erst mit
   Paket und Zettel lässt sich im Wunschbuch die krakelige Zeile lesen: Sternenprojektor.
-- **Sack und Umpacken:** Im Geschenkesack neben dem Kamin findet Fips den Sternenprojektor. Puppe und
+- **Sack und Umpacken:** Auf dem Dach sagt Wichtler „I'll take the sack with me.“, der Geschenksack
+  kommt ins Inventar. Im Wohnzimmer Sack an Fips: Fips findet darin den Sternenprojektor. Puppe und
   Projektor kombinieren: Wichtler packt im alten Papier um. Das richtige Geschenk kommt unter den Baum,
   die Puppe soll in den Sack zurück.
 - **Balkon:** Die Balkontür neben dem Vorhang ist zugefroren. Mit der Wärmflasche taut sie für
   45 Sekunden auf, dann friert sie wieder zu (man kann sie erneut auftauen). Geht man mit dem Geschenk
   unter dem Baum durch die offene Tür, kommt die Schlussszene: Der Schlitten sinkt zum Balkon herunter.
+- **Weniger Vorsagen:** Beim ersten Ansehen sagen die Figuren nicht mehr direkt, was fehlt (Spieluhr:
+  „Somehow we have to get it running.“). Erst wiederholtes Ansehen, falsches Kombinieren und
+  wiederholte Fragen bekommen eigene, wechselnde Sätze; die genauen Tipps bleiben bei Fips.
 - **Hinweise:** Fips gibt zum jeweils nächsten offenen Schritt einen Hinweis in zwei Stufen, erst
   vage, dann genau. Die zweite Stufe kommt frühestens 20 Sekunden Spielzeit nach der ersten; wer
   vorher wieder fragt, hört erst „Lass uns erst kurz überlegen.“ als eigenen Satz und dann die erste Stufe noch einmal. Die Texte stehen in
@@ -73,11 +87,11 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 
 | Versuch | Reaktion |
 | --- | --- |
-| Glöckchen nehmen, Pendel schwingt | **Wichtler:** *(zieht die Hand zurück)* Das Pendel hätte mir fast die Mütze abgeschlagen. **Knorz:** Finger weg von der Uhr! … *(beim zweiten Mal)* Schon wieder! Ab jetzt hab ich dich im Auge. |
-| Nochmal greifen, während Knorz aufpasst | **Knorz:** Finger. Weg. Von. Der. Uhr. *(oder:)* Ich zähle. Deine Finger auch. **Wichtler:** Solange er herguckt, wird das nichts. Ich warte, bis er wieder zur Uhr schaut. |
-| Knorz ansehen, während er aufpasst | **Wichtler:** Knorz zählt nicht. Knorz guckt. Mich. Ganz genau. |
-| Knorz fragen | **Knorz:** Das Glöckchen gehört zur Uhr. Die Uhr gehört zur Ordnung. Die Ordnung gehört mir. |
-| Beim Uhrschlag nehmen ✔ | *Für einen Moment steht das Pendel still.* **Wichtler:** Jetzt! *(Kling.)* |
+| Glöckchen nehmen, ohne Brot | **Knorz:** Finger weg von der Uhr! … *(beim zweiten Mal, dritten Mal andere Sätze)* |
+| Knorz fragen, wann er heimgeht | **Knorz:** Wenn die Uhr geschlagen hat. Und wenn ich etwas gegessen habe. *(Sein Magen knurrt.)* |
+| Fips fragen (Hunger) | **Fips:** Polka hat doch immer Brot in der Krippe. Im Stall. |
+| Brot an Knorz ✔ | **Knorz:** Brot. Ordentlich geschnitten wird es noch besser. Hundert Scheiben. Eins. Zwei … |
+| Glöckchen nehmen, während er schneidet ✔ | **Wichtler:** Er zählt Scheiben. Ich zähl bis drei. *(Kling, leise.)* |
 
 **Knorz:** *(beim nächsten Schlag, ohne Glöckchen)* … Bong. Bong. *(stutzt)* Warum macht meine Uhr
 „Bong“ und nicht „Bong-kling“? WICHTLER!
@@ -98,7 +112,13 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 **Wichtler:** Mit Laterne.
 **Fips:** *(nimmt die Laterne, atmet tief)* Mit Laterne ist es nur ein Stall. Ohne ist es ein Maul.
 
-*Fips klettert durchs Heubodenfenster. Klack, der Riegel geht auf.*
+*Fips klettert durchs Heubodenfenster. Minispiel: das dunkle Labyrinth auf dem Heuboden.*
+
+| Im Labyrinth | Reaktion |
+| --- | --- |
+| Am Riegel ohne Brot | **Fips:** Something smells of bread in here. Polka's manger, maybe. |
+| Brot in der Krippe ✔ | **Fips:** Bread! Polka never eats it anyway. |
+| Mit Brot am Riegel ✔ | *Klack, die Tür geht auf. Fips kommt mit Brot und Laterne heraus.* |
 
 | Versuch, bevor Fips gefragt wurde | Reaktion |
 | --- | --- |
@@ -173,7 +193,7 @@ zum Kamin. Danach kann man sie wieder aufziehen.*
 | --- | --- |
 | Geschenk unter dem Baum ansehen ✔ | **Wichtler:** „Eine Puppe“, steht auf dem Anhänger. Das ist das alte Wunschbuch! |
 | Wunschbuch öffnen ✔ | **Wichtler:** Hier, auf den Seiten aus dem Eulennest: durchgestrichen „Puppe“, darunter in krakeliger Schrift „Sternenprojektor“. Die Seiten waren nicht da, als die Geschenke gepackt wurden! |
-| Im Sack suchen ✔ | **Fips:** Hier ist einer! Er macht Sterne an die Decke, wenn man ihn anknipst. |
+| Geschenksack an Fips ✔ | **Fips:** Hier ist einer! Er macht Sterne an die Decke, wenn man ihn anknipst. |
 | Neues Geschenk ohne Papier hinlegen | **Wichtler:** Unverpackt? Das ist kein Geschenk, das ist eine Lieferung. |
 | Altes Papier vorsichtig lösen und neu einpacken ✔ | **Wichtler:** Fast wie neu. Nur ein bisschen knittrig. Wie ich. |
 
@@ -195,11 +215,12 @@ ich verwechselt. Das hätte ich wirklich verwechselt.
 
 | Rätsel | Stufe 1 | Stufe 2 |
 | --- | --- | --- |
-| `wache` | Knorz guckt gerade ganz genau hin. | Erst warten, bis Knorz wieder zur Uhr schaut. Dann auf den nächsten Schlag. |
-| `glocke` | Das Pendel schwingt zu schnell. Fast immer. | Wenn die Uhr schlägt, bleibt es kurz stehen. Genau dann zugreifen, nicht vorher! |
+| `glocke0` | Knorz passt auf seine Uhr auf. | Er muss mit etwas anderem beschäftigt sein. Hat er nicht Hunger? |
+| `brot` | Knorz hat Hunger. | Gib ihm das Brot aus Polkas Krippe. |
+| `glocke` | Jetzt zählt er Scheiben. | Schnell, das Glöckchen vom Pendel! |
 | `kompass` | Woher wissen wir, wo Norden ist? | Amboss wollte es auch immer wissen, beim Hämmern. |
 | `moos` | Polka will Moos, aber nicht irgendeins. | Nordseite. Der Kompass weiß, wo das ist. |
-| `stall_rein` | Die Tür klemmt. Oben ist ein Fenster. | Ich pass da durch. Aber nicht ohne Licht. |
+| `stall_rein` | Die Tür klemmt. Oben ist ein Fenster. | Ich pass da durch. Aber nicht ohne Licht. Drinnen suche ich den Riegel. |
 | `polka` | Polka schnuppert am Moos und hört aufs Glöckchen. | Beides zusammen. |
 | `ablenken` | Der Weihnachtsmann lässt uns nicht runter. | Er dreht sich nur für eine um: für Polka. Lass ihr Glöckchen bei ihr klingen. |
 | `hund` | Der Hund schläft nicht. Noch nicht. | Die Spieluhr da oben ist heil. Ihr fehlt nur was, was wir haben. |

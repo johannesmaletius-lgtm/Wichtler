@@ -1,7 +1,7 @@
 // Spielt Kapitel 3 komplett durch und macht Bilder jeder Szene.
 // Aufruf: Repo-Ordner mit einem lokalen Server ausliefern
 //   python3 -m http.server 8150 --bind 127.0.0.1
-// dann: node tools/durchlauf-kapitel-3.js <Bilderordner>
+// dann: node tools/durchlauf-kapitel-3.js <Bilderordner>   (anderer Port: PORT=8163 node …)
 // Braucht Playwright mit Chromium.
 const { chromium } = require('playwright');
 const OUT = process.argv[2] || '.';
@@ -12,7 +12,7 @@ const OUT = process.argv[2] || '.';
   const fehler = [];
   page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
   page.on('pageerror', (e) => fehler.push(String(e)));
-  await page.goto('http://127.0.0.1:8150/?schnell&uhr=20&debug&kapitel=3');
+  await page.goto(`http://127.0.0.1:${process.env.PORT || 8150}/?schnell&uhr=20&debug&kapitel=3`);
   await page.waitForTimeout(500);
   await page.evaluate(() => { localStorage.clear(); window.wichtlerStart(true, 3); });
 
@@ -120,26 +120,41 @@ const OUT = process.argv[2] || '.';
     if (await geloest('stall_rein')) throw new Error('Laterne auf die Tür öffnet den Stall ohne Fips');
     await klick('fenster', 'fips');
     await klick('fenster', 'laterne_an');
+    // Minispiel: das dunkle Stall-Labyrinth. Ein paar Schritte mit den Pfeiltasten, dann lösen.
+    if ((await page.evaluate(() => window.wichtler.overlay && window.wichtler.overlay.art)) !== 'labyrinth') throw new Error('Labyrinth startet nicht');
+    for (const k of ['ArrowRight', 'ArrowRight', 'ArrowDown']) { await page.keyboard.press(k); await page.waitForTimeout(250); }
+    await bild('k3_02a_labyrinth');
+    await page.evaluate(() => window.wichtler.minispielLoesen());
+    log.push('Labyrinth gelöst');
+    await ruhig();
     if (!(await geloest('stall_rein'))) throw new Error('Stalltür nicht offen');
+    if (!(await inv()).includes('brot')) throw new Error('kein Brot aus dem Stall');
     await bild('k3_02_stall_offen');
     await klick('polka', 'gloeckchen').catch(() => log.push('(noch kein Glöckchen)'));
     await raus('weg');
     await klick('moosNord');
     await klick('felsC', 'gluekshammer');
+    if (await geloest('kompass')) throw new Error('Kompass ohne Wissen gelesen');
+    await ansehenSlot('gluekshammer');
     await klick('moosNord');
     await bild('k3_03_felsen');
     await raus('zurueck');
     await raus('tuerWerkstatt');
+    await bild('k3_04a_werkstatt');
     await klick('gloeckchen');
-    // Nach dem Fehlgriff passt Knorz auf: erst warten, bis er wieder zur Uhr schaut, dann den Schlag abpassen.
-    if (!(await page.evaluate(() => window.wichtler.zustand.timer.wache > 0))) throw new Error('Knorz passt nach dem Fehlgriff nicht auf');
-    await geheNach(160, 150);
-    await warteBis(() => !window.wichtler.zustand.timer.wache);
-    await warteBis(() => { const g = window.wichtler; return g.zustand.letzterSchlag > 0 && g.seitSchlag() > 0.2 && g.seitSchlag() < 1.5; });
-    await bild('k3_04_werkstatt_schlag');
+    // Ohne Brot erwischt Knorz jeden Griff, auch beim Uhrschlag.
+    if (await geloest('glocke')) throw new Error('Glöckchen ohne Brot genommen');
+    await klick('knorz');
+    await waehle('going home');
+    await waehle('What time');
+    await waehle('nice evening');
+    await klick('knorz', 'brot');
+    if (!(await flag('knorz_schneidet'))) throw new Error('Knorz schneidet nicht');
+    await page.waitForTimeout(1500);
+    await bild('k3_04_werkstatt_brot');
     await klick('gloeckchen');
     if (!(await geloest('glocke'))) throw new Error('Glöckchen nicht genommen');
-    await raus('tuerLinks');
+    await raus('tuerStall');
     await klick('polka', 'moos');
     await klick('polka', 'gloeckchen');
     await kombi('moos', 'gloeckchen');
@@ -192,7 +207,8 @@ const OUT = process.argv[2] || '.';
     await raus('tuer');
     await klick('kamin');
     await kombi('wunschbuch', 'geschenk_puppe');
-    await klick('sack');
+    if (!(await inv()).includes('geschenksack')) throw new Error('Geschenksack nicht im Inventar');
+    await klick('fips', 'geschenksack');
     await klick('baum', 'sternenprojektor');
     await kombi('geschenk_puppe', 'sternenprojektor');
     await klick('baum', 'geschenk_richtig');

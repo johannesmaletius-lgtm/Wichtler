@@ -3,11 +3,11 @@
 // Hintergrund und Funde: design/fehlersuche.md.
 // Aufruf: Repo-Ordner mit einem lokalen Server ausliefern
 //   python3 -m http.server 8150 --bind 127.0.0.1
-// dann: node tools/angriffe-kapitel-3.js [Name …]   (ohne Namen: alle)
+// dann: node tools/angriffe-kapitel-3.js [Name …]   (ohne Namen: alle; anderer Port: PORT=8163 node …)
 // Braucht Playwright mit Chromium. Dauert etwa vier Minuten.
 const { chromium } = require('playwright');
 
-const BASIS = 'http://127.0.0.1:8150/?kapitel=3';
+const BASIS = `http://127.0.0.1:${process.env.PORT || 8150}/?kapitel=3`;
 const START = ['fips', 'laterne_an', 'gluekshammer', 'waermflasche', 'wunschbuch', 'kurbel', 'zuckerstange'];
 
 // Eine Seite mit Hilfen: Lage aufbauen, klicken, warten, neu laden.
@@ -79,7 +79,7 @@ async function seite(browser, schnell = true, zeitraffer = 1) {
 
 const STALL_OFFEN = ['stall_rein', 'kompass', 'moos', 'glocke'];
 const AUF_DEM_DACH = { ort: 'dach', x: 100, y: 160, inventar: [...START, 'gloeckchen'], geloest: [...STALL_OFFEN, 'polka'], flags: { dach_intro: true } };
-const IM_HAUS = { ort: 'wohnzimmer', x: 60, y: 156, inventar: [...START, 'gloeckchen'], geloest: [...STALL_OFFEN, 'polka', 'ablenken'], flags: { dach_intro: true, wohnzimmer_gesehen: true } };
+const IM_HAUS = { ort: 'wohnzimmer', x: 60, y: 156, inventar: [...START, 'gloeckchen', 'geschenksack'], geloest: [...STALL_OFFEN, 'polka', 'ablenken'], flags: { dach_intro: true, wohnzimmer_gesehen: true } };
 
 // Jeder Angriff gibt [bestanden, Beschreibung] zurück.
 const ANGRIFFE = {
@@ -95,32 +95,90 @@ const ANGRIFFE = {
     }
     return [!(await p.geloest('glocke')), `${n} Klicks in 300 s Spielzeit`];
   },
-  // Gewollte Lösung: genau beim Schlag klicken, auch von der Tür aus (die Laufzeit zählt nicht)
-  async glockeBeimSchlag(b) {
+  // Früher die Lösung, jetzt kein Weg mehr: Ohne Brot sieht Knorz auch den Griff beim Uhrschlag
+  async glockeOhneBrotBeimSchlag(b) {
     const p = await seite(b, true, 4);
-    await p.lage({ ort: 'werkstatt', x: 20, y: 158 });
+    await p.lage({ ort: 'werkstatt', x: 160, y: 150, geloest: ['stall_rein'], inventar: [...START, 'brot'] });
     await p.ev(() => { const z = window.wichtler.zustand; z.letzterSchlag = z.spielzeit - 89.9; });
-    while (!(await p.ev(() => { const g = window.wichtler; return g.zustand.letzterSchlag > 100 && g.seitSchlag() > 2.5; }))) await p.waitForTimeout(10);
+    while (!(await p.ev(() => { const g = window.wichtler; return g.zustand.letzterSchlag > 100 && g.seitSchlag() > 0.3; }))) await p.waitForTimeout(10);
     await p.klick('gloeckchen');
     await p.ruhig();
-    return [await p.geloest('glocke'), 'von der Tür aus 2,5 s nach dem Schlag geklickt'];
+    return [!(await p.geloest('glocke')), 'beim Schlag gegriffen, Brot noch in der Tasche'];
   },
-  // Knorz’ Wache umgehen: raus und rein, neu laden, über die Uhr oder die Zuckerstange
-  async wacheUmgehen(b) {
+  // Gewollte Lösung: Knorz das Brot geben, dann das Glöckchen nehmen, zu jeder Zeit
+  async glockeMitBrot(b) {
+    const p = await seite(b, true, 4);
+    await p.lage({ ort: 'werkstatt', x: 20, y: 158, geloest: ['stall_rein'], inventar: [...START, 'brot'] });
+    await p.ev(() => { const z = window.wichtler.zustand; z.letzterSchlag = z.spielzeit - 40; });
+    await p.klick('knorz', 'brot');
+    await p.ruhig();
+    await p.klick('gloeckchen');
+    await p.ruhig();
+    const s = await p.stand();
+    return [(await p.geloest('glocke')) && s.inventar.includes('gloeckchen') && !s.inventar.includes('brot'), `Inventar: ${s.inventar.join(',')}`];
+  },
+  // Knorz ohne Brot umgehen: Zuckerstange, Uhr, raus und rein, neu laden: alles vergeblich
+  async glockeTricks(b) {
     const p = await seite(b, true, 4);
     await p.lage({ ort: 'werkstatt', x: 160, y: 150 });
     await p.ev(() => { const z = window.wichtler.zustand; z.letzterSchlag = z.spielzeit - 50; });
-    await p.klick('gloeckchen');
-    await p.ruhig();
-    await p.klick('tuerLinks'); await p.waitForTimeout(500); await p.ruhig();
+    await p.klick('gloeckchen', 'zuckerstange'); await p.ruhig();
+    await p.klick('uhr'); await p.ruhig();
+    await p.klick('tuerStall'); await p.waitForTimeout(500); await p.ruhig();
     await p.klick('tuerWerkstatt'); await p.waitForTimeout(500); await p.ruhig();
     await p.neuLaden(); await p.ruhig();
     await p.zeitraffer(4);
-    const wache = await p.ev(() => window.wichtler.zustand.timer.wache > window.wichtler.zustand.spielzeit);
     await p.ev(() => { const z = window.wichtler.zustand; z.letzterSchlag = z.spielzeit - 0.2; });
-    await p.klick('uhr'); await p.ruhig();
+    await p.klick('gloeckchen'); await p.ruhig();
     await p.klick('gloeckchen', 'zuckerstange'); await p.ruhig();
-    return [wache && !(await p.geloest('glocke')), 'Wache nach Raus-Rein und Neuladen noch aktiv, Griff beim Schlag scheitert'];
+    const ort = (await p.stand()).ort;
+    return [ort === 'werkstatt' && !(await p.geloest('glocke')), 'Zuckerstange, Uhr, Tür, Neuladen, Griff beim Schlag: kein Glöckchen'];
+  },
+  // Labyrinth: Am Riegel ohne Brot geht die Tür nicht auf, mit Brot schon
+  async labyrinthRiegel(b) {
+    const p = await seite(b);
+    await p.lage({ flags: { fips_fenster: true } });
+    await p.klick('fenster', 'laterne_an');
+    await p.ruhig();
+    const offen = await p.ev(() => window.wichtler.overlay && window.wichtler.overlay.art === 'labyrinth');
+    if (!offen) return [false, 'Labyrinth startet nicht'];
+    await p.ev(() => { const g = window.wichtler; g.overlay.springe(g, 18, 9); });
+    await p.ruhig();
+    const ohne = await p.geloest('stall_rein');
+    await p.ev(() => { const g = window.wichtler; g.overlay.springe(g, 1, 9); });
+    await p.ruhig();
+    await p.ev(() => { const g = window.wichtler; g.overlay.springe(g, 18, 8); g.overlay.springe(g, 18, 9); });
+    await p.ruhig(); await p.waitForTimeout(800); await p.ruhig();
+    const s = await p.stand();
+    return [!ohne && s.geloest.includes('stall_rein') && s.inventar.includes('brot') && !(await p.ev(() => !!window.wichtler.overlay)), `ohne Brot offen: ${ohne}, danach: ${s.inventar.join(',')}`];
+  },
+  // Labyrinth mit Esc verlassen und mitten drin neu laden: Fips ist wieder da, nichts ist gelöst, es geht von vorn
+  async labyrinthAbbrechen(b) {
+    const p = await seite(b);
+    await p.lage({ flags: { fips_fenster: true } });
+    await p.klick('fenster', 'laterne_an');
+    await p.ruhig();
+    await p.ev(() => { const g = window.wichtler; g.overlay.springe(g, 1, 9); });
+    await p.ruhig();
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(300); await p.ruhig();
+    const nachEsc = await p.ev(() => ({ o: !!window.wichtler.overlay, f: window.wichtler.fipsDabei(), r: !!window.wichtler.zustand.geloest.stall_rein, b: window.wichtler.zustand.inventar.includes('brot') }));
+    await p.klick('fenster', 'laterne_an');
+    await p.ruhig();
+    await p.neuLaden(); await p.ruhig();
+    const nachLaden = await p.ev(() => ({ o: !!window.wichtler.overlay, f: window.wichtler.fipsDabei(), r: !!window.wichtler.zustand.geloest.stall_rein }));
+    await p.klick('fenster', 'laterne_an');
+    await p.ruhig();
+    const wieder = await p.ev(() => !!window.wichtler.overlay);
+    const ok = !nachEsc.o && nachEsc.f && !nachEsc.r && !nachEsc.b && !nachLaden.o && nachLaden.f && !nachLaden.r && wieder;
+    return [ok, `Esc ${JSON.stringify(nachEsc)}, Neuladen ${JSON.stringify(nachLaden)}, wieder rein: ${wieder}`];
+  },
+  // Neu laden, nachdem Fips mit dem Brot heraus ist: Das Brot bleibt
+  async neuLadenBrot(b) {
+    const p = await seite(b);
+    await p.lage({ geloest: ['stall_rein'] });
+    const s = await p.stand();
+    return [s.inventar.includes('brot'), `Inventar: ${s.inventar.join(',')}`];
   },
   // Laterne direkt auf Tür, Fenster oder Fips, ohne Fips je nach dem Fenster gefragt zu haben
   async laterneOhneFips(b) {
