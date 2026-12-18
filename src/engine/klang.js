@@ -8,12 +8,19 @@ export function klangStart() {
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { ctx = null; }
   }
   if (ctx && ctx.state === 'suspended') ctx.resume();
+  musikNachGeste();
 }
 
 export function istStumm() { return stumm; }
 
 export function stummSchalten() {
   stumm = !stumm;
+  if (musikMaster) {
+    const t = ctx.currentTime;
+    musikMaster.gain.cancelScheduledValues(t);
+    musikMaster.gain.setValueAtTime(musikMaster.gain.value, t);
+    musikMaster.gain.linearRampToValueAtTime(stumm ? 0 : 1, t + 0.3);
+  }
   return stumm;
 }
 
@@ -169,3 +176,109 @@ export function plappern(wer, text, von, bis) {
     return;
   }
 }
+
+// ---------- Musik ----------
+// Jedes Kapitel hat seinen Song (musik/). Er läuft in Schleife: Kurz vor dem Ende startet eine
+// zweite Kopie von vorn und wird eingeblendet, während die erste ausblendet. So gibt es keinen
+// harten Schnitt, auch wenn ein Song am Ende ausklingt. Beim Kapitelwechsel wird übergeblendet.
+
+const SONGS = {
+  1: { datei: 'musik/kapitel1-werkstatt.mp3', ende: 99.6 },
+  2: { datei: 'musik/kapitel2-wunschbuch.mp3', ende: 99.6 },
+  3: { datei: 'musik/kapitel3-nacht.mp3', ende: 94.5 }, // klingt danach aus
+  4: { datei: 'musik/kapitel4-sternenweg.mp3', ende: 99.6 },
+};
+const MUSIK_LAUT = 0.32;
+const SCHLEIFE_BLENDE = 3;   // s, Überblendung am Schleifenpunkt
+const WECHSEL_BLENDE = 2;    // s, Überblendung beim Kapitelwechsel
+
+let musikMaster = null;
+let gewuenscht = 0;          // Kapitelnummer, deren Song laufen soll (0 = keiner)
+let laufend = null;          // { nr, decks: [deck, deck], aktiv }
+const ausklingend = new Set();
+const spuren = {};           // je Kapitel einmal angelegt und wiederverwendet
+
+function master() {
+  if (!musikMaster && ctx) {
+    musikMaster = ctx.createGain();
+    musikMaster.gain.value = stumm ? 0 : 1;
+    musikMaster.connect(ctx.destination);
+  }
+  return musikMaster;
+}
+
+function deck(datei) {
+  const el = new Audio(datei);
+  el.preload = 'auto';
+  const g = ctx.createGain();
+  g.gain.value = 0;
+  ctx.createMediaElementSource(el).connect(g).connect(master());
+  return { el, g };
+}
+
+function blende(d, ziel, dauer) {
+  const t = ctx.currentTime;
+  d.g.gain.cancelScheduledValues(t);
+  d.g.gain.setValueAtTime(d.g.gain.value, t);
+  d.g.gain.linearRampToValueAtTime(ziel, t + dauer);
+}
+
+function spiele(d) {
+  const p = d.el.play();
+  if (p && p.catch) p.catch(() => { /* ohne Geste blockiert: der nächste Klick startet neu */ });
+}
+
+function ausblenden(spur) {
+  ausklingend.add(spur);
+  for (const d of spur.decks) blende(d, 0, WECHSEL_BLENDE);
+  setTimeout(() => {
+    ausklingend.delete(spur);
+    if (laufend === spur) return;
+    for (const d of spur.decks) d.el.pause();
+  }, WECHSEL_BLENDE * 1000 + 100);
+}
+
+// Welcher Song laufen soll. Darf jedes Bild aufgerufen werden.
+export function musik(nr) {
+  if (!SONGS[nr]) nr = 0;
+  gewuenscht = nr;
+  if (!ctx) return;
+  if (laufend && laufend.nr !== nr) { ausblenden(laufend); laufend = null; }
+  if (!nr) return;
+  if (!laufend) {
+    const song = SONGS[nr];
+    laufend = spuren[nr] || (spuren[nr] = { nr, ende: song.ende, decks: [deck(song.datei), deck(song.datei)], aktiv: 0 });
+    ausklingend.delete(laufend);
+    if (laufend.decks.every((d) => d.el.paused)) { laufend.aktiv = 0; laufend.decks[0].el.currentTime = 0; }
+    spiele(laufend.decks[laufend.aktiv]);
+    blende(laufend.decks[laufend.aktiv], MUSIK_LAUT, WECHSEL_BLENDE);
+    return;
+  }
+  // Schleife: kurz vor dem Ende die andere Kopie von vorn einblenden.
+  const a = laufend.decks[laufend.aktiv];
+  if (!a.el.paused && a.el.currentTime >= laufend.ende - SCHLEIFE_BLENDE) {
+    laufend.aktiv = 1 - laufend.aktiv;
+    const b = laufend.decks[laufend.aktiv];
+    b.el.currentTime = 0;
+    spiele(b);
+    blende(b, MUSIK_LAUT, SCHLEIFE_BLENDE);
+    blende(a, 0, SCHLEIFE_BLENDE);
+    setTimeout(() => { if (!laufend || laufend.decks[laufend.aktiv] !== a) a.el.pause(); }, SCHLEIFE_BLENDE * 1000 + 100);
+  }
+}
+
+// Nach einer Geste: was ohne Geste blockiert war, jetzt starten.
+function musikNachGeste() {
+  if (!ctx) return;
+  musik(gewuenscht);
+  if (laufend) {
+    const a = laufend.decks[laufend.aktiv];
+    if (a.el.paused && !document.hidden) spiele(a);
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!ctx) return;
+  if (document.hidden) ctx.suspend();
+  else ctx.resume();
+});

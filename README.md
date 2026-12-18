@@ -33,6 +33,11 @@ python3 -m http.server 8150
 
 Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeiten.
 
+Jedes Kapitel hat seinen eigenen Song (`musik/`, mit ElevenLabs erzeugt), der in Schleife läuft und beim
+Kapitelwechsel übergeblendet wird. Die Steuerung steht in `src/engine/klang.js`. Pythons `http.server`
+kann in Audiodateien nicht springen, daher hakt dort die Schleife; mit `npx http-server -p 8150` und auf GitHub
+Pages läuft sie sauber.
+
 | Steuerung | |
 | --- | --- |
 | Klick | gehen, benutzen, reden |

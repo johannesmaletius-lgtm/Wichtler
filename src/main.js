@@ -1,7 +1,7 @@
 // Start, Bildschirmgröße, Schleife, Eingaben und die Oberfläche in hoher Auflösung (Text).
 import { W, H, BAR } from './engine/pixel.js';
 import { Spiel, OPT, jetztMs, TON_KNOPF } from './engine/spiel.js';
-import { klangStart, stummSchalten } from './engine/klang.js';
+import { klangStart, stummSchalten, musik } from './engine/klang.js';
 import { symbol } from './art/symbole.js';
 import { kapitel1 } from './story/kapitel1.js';
 import { kapitel2 } from './story/kapitel2.js';
@@ -205,6 +205,7 @@ function schleife(jetzt) {
   ctx.fillStyle = '#0c080a';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   if (!spiel.zustand) spiel.neu(spiel.gespeichertesKapitel() || START_KAPITEL);
+  musik(spiel.modus === 'titel' ? 0 : spiel.g.nummer);
   spiel.zeichneWelt();
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(spiel.welt.c, ox * dpr, oy * dpr, W * s * dpr, (H + BAR) * s * dpr);
