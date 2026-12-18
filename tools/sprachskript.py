@@ -36,7 +36,15 @@ SPRECHER = set(NAMEN) | TIERE
 # Variablen, die für einen Sprecher stehen
 SPRECHER_VARIABLE = {'id': {'hobel', 'feile'}}
 # Listen und Tabellen, deren Texte ein bestimmter Sprecher sagt
-LISTE = {'TIPPS': {'fips'}, 'TIPPS_ALLEIN': {'wichtler'}, 'antwort': {'marzipa'}}
+LISTE = {
+    'TIPPS': {'fips'}, 'TIPPS_ALLEIN': {'wichtler'}, 'antwort': {'marzipa'},
+    # gemeinsam.js: Antworten auf Falsches und Wiederholtes
+    'FALSCH': {'wichtler'}, 'FALSCH_NOCHMAL': {'wichtler'}, 'FALSCH_OFT': {'wichtler'}, 'BLICK_NOCHMAL': {'wichtler'},
+    'FIPS_FALSCH': {'fips'},
+    # nochmalGefragt: jede Figur, die gefragt werden kann, sagt diese Sätze
+    'NOCHMAL': {'knorz', 'marzipa', 'weihnachtsmann', 'frost', 'amboss', 'brummbart', 'hobel', 'feile'},
+    'NOCHMAL_OFT': {'knorz', 'marzipa', 'weihnachtsmann', 'frost', 'amboss', 'brummbart', 'hobel', 'feile'},
+}
 # Hilfsfunktionen, die einen Satz als Argument bekommen: Name -> (Sprecher, Argument-Nummer)
 SATZ_ARGUMENT = {'erwischt': ({'knorz'}, 1)}
 # Schlüssel, deren Text nur angezeigt wird

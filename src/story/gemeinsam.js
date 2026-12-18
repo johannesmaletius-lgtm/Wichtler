@@ -85,12 +85,11 @@ export function nochmalGefragt(g, frage) {
 }
 
 // Ein Ding wird zum dritten, fünften … Mal angesehen (Spiel ruft das bei festen Ansehen-Texten auf).
-export function nochmalAngesehen(g, f) {
-  return ZUFALL([
-    'Looking at it harder won\'t change it.', `Still the same ${f.name.toLowerCase()}.`, 'I know every detail of it by now.',
-    'If I keep staring, it will start staring back.', 'Nothing new there. Nothing at all.',
-  ]);
-}
+const BLICK_NOCHMAL = [
+  'Looking at it harder won\'t change it.', 'It hasn\'t changed since the last time I looked.', 'I know every detail of it by now.',
+  'If I keep staring, it will start staring back.', 'Nothing new there. Nothing at all.',
+];
+export function nochmalAngesehen() { return ZUFALL(BLICK_NOCHMAL); }
 
 // Ein Gegenstand auf Wichtler oder Fips, wenn das Kapitel nichts Eigenes dafür hat.
 export async function mitFigur(g, figurId, item) {
