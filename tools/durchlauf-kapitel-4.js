@@ -1,10 +1,12 @@
 // Spielt Kapitel 4 komplett durch und macht Bilder jeder Szene.
 // Aufruf: Repo-Ordner mit einem lokalen Server ausliefern
 //   python3 -m http.server 8150 --bind 127.0.0.1
-// dann: node tools/durchlauf-kapitel-4.js <Bilderordner>
+// dann: node tools/durchlauf-kapitel-4.js <Bilderordner>   (anderer Port: PORT=8164 node …)
+// Das Minispiel Heimflug wird mit wichtler.minispielLoesen() übersprungen.
 // Braucht Playwright mit Chromium.
 const { chromium } = require('playwright');
 const OUT = process.argv[2] || '.';
+const PORT = process.env.PORT || 8150;
 
 (async () => {
   const browser = await chromium.launch();
@@ -12,7 +14,7 @@ const OUT = process.argv[2] || '.';
   const fehler = [];
   page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
   page.on('pageerror', (e) => fehler.push(String(e)));
-  await page.goto('http://127.0.0.1:8150/?schnell&debug&kapitel=4');
+  await page.goto(`http://127.0.0.1:${PORT}/?schnell&debug&kapitel=4`);
   await page.waitForTimeout(500);
   await page.evaluate(() => { localStorage.clear(); window.wichtlerStart(true, 4); });
 
@@ -118,6 +120,16 @@ const OUT = process.argv[2] || '.';
     await ansehenItem('wunschbuch');
     if ((await overlay()) !== 'karte') throw new Error('Karte nicht offen');
     await bild('k4_03_karte_lesen');
+    // Im Buch darf man die Scheibe drehen, aber noch keinen Weg legen: Das geht erst im Schlitten.
+    await feld(1, 4);
+    if (!/only need the path/.test(sag.slice(-1)[0] || '')) throw new Error('Kartensperre fehlt: ' + sag.slice(-1)[0]);
+    if (await page.evaluate(() => window.wichtler.overlay.weg.length !== 1)) throw new Error('Weg im Buch gelegt');
+    log.push('Karte im Buch: ' + sag.slice(-1)[0]);
+    await knopf('drehen');
+    await page.waitForTimeout(700);
+    if (!(await page.evaluate(() => window.wichtler.zustand.flags.karte_gedreht))) throw new Error('Scheibe dreht sich im Buch nicht');
+    await knopf('drehen');
+    await page.waitForTimeout(700);
     await knopf('zu');
     await klick('haufen0', 'gluekshammer');
     await klick('haufen2', 'gluekshammer');
@@ -180,7 +192,15 @@ const OUT = process.argv[2] || '.';
     await knopf('fliegen');
     await page.waitForTimeout(1500);
     await ruhig(60000);
-    await bild('k4_11_ende');
+    // Minispiel Heimflug: ein Bild, dann sofort gewinnen
+    if ((await overlay()) !== 'heimflug') throw new Error('Heimflug startet nicht: ' + (await overlay()));
+    await page.waitForTimeout(1200);
+    await bild('k4_11_heimflug');
+    if (!(await page.evaluate(() => window.wichtler.minispielLoesen()))) throw new Error('Heimflug lässt sich nicht lösen');
+    log.push('Heimflug gelöst');
+    await page.waitForTimeout(500);
+    await ruhig(60000);
+    await bild('k4_12_ende');
     const st = await page.evaluate(() => ({ modus: window.wichtler.modus, geloest: Object.keys(window.wichtler.zustand.geloest), ende: window.wichtler.endeDaten || null }));
     log.push('Ende: ' + JSON.stringify(st));
     if (st.modus !== 'ende' || st.geloest.length !== 13) throw new Error('nicht alle 13 Rätsel gelöst');

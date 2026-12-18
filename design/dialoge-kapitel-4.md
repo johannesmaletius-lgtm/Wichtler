@@ -170,6 +170,35 @@ jemanden, der vorne sitzt.
   aufwärmen, für eine neue Linse holt man einen neuen Eiszapfen.
 - **Schluss:** Amboss bekommt seinen Glückshammer zurück, mit Brummbarts Gruß.
 
+## Heimflug (Minispiel)
+
+Nach dem richtig gelegten Sternenweg startet das Minispiel (`src/minispiele/heimflug.js`). Der Schlitten
+fliegt von hinten gesehen über das Wolkenmeer, Polka mit der Laterne vorneweg, Nordlicht am Himmel.
+Elfie lenkt zwischen drei Spuren (Pfeiltasten, A/D, Klick oder Tippen links/rechts).
+
+1. **Wolken:** **Santa:** Watch out, the clouds are icy! Vereiste Wolken kommen entgegen, ausweichen.
+2. **Glocke:** **Pip:** There's the Bell! Keep the Bell upon your left! Die Glocke muss links von uns bleiben.
+3. **Tanne und Hut:** genau über der Tanne fliegen, nie über den Hut.
+4. **Alles zusammen**, dann **Pip:** The fog is breaking up! **Santa:** There! Lights! The workshop!
+
+Fehler: Schlitten wackelt, kurzer Ruf von Santa oder Pip. Nach drei Fehlern in einem Abschnitt: **Santa:**
+Whoa. Polka is all mixed up. Let's fly that stretch again. Nur der Abschnitt beginnt neu. Rufe stehen als
+`HEIMFLUG_RUFE` in `kapitel4.js` (sie blockieren die Steuerung nicht, anders als Sprechblasen).
+Neuladen während des Flugs startet ihn neu; Escape schließt ihn nicht.
+
+## Sternenkarte vor dem Abflug
+
+Im Wunschbuch darf man die Karte ansehen und die Scheibe drehen. Wer schon einen Weg legen will, hört
+**Pip:** We'll only need the path once we take off. From the sleigh.
+
+## Mehr Antworten (Wiederholung, Falsches)
+
+- Santa und Brummbart merken wiederholte Fragen (`nochmalGefragt`), falsche Grüße ebenso.
+- Eigene Sätze für Gegenstände an falschen Stellen (`FALSCH4`), mehr Kombinationen, mehr Sätze für
+  wiederholtes Klicken (Polka im Nebel rufen, Schneehaufen, Sack, Santa).
+- Vager gemacht: Glückshammer („nur bei Eisen“ fällt weg), Welle (keine „Kurbel“ mehr), Brummbart zu Kakao
+  und Hufeisen, Fips' Hinweis auf das Wunschbuch, Schlittenspitze, Ofen und Wärmflasche.
+
 ## Hinweise von Fips
 
 | Rätsel | Stufe 1 | Stufe 2 |
