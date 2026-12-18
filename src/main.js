@@ -7,6 +7,7 @@ import { kapitel1 } from './story/kapitel1.js';
 import { kapitel2 } from './story/kapitel2.js';
 import { kapitel3 } from './story/kapitel3.js';
 import { kapitel4 } from './story/kapitel4.js';
+import { baueMenue, SPRUNG } from './menue.js';
 
 const canvas = document.getElementById('spiel');
 const ctx = canvas.getContext('2d');
@@ -14,6 +15,7 @@ const KAPITEL = [kapitel1, kapitel2, kapitel3, kapitel4];
 const spiel = new Spiel(KAPITEL);
 const START_KAPITEL = Math.max(1, Math.min(KAPITEL.length, Math.round(OPT.kapitel) || 1));
 window.wichtler = spiel; // für Tests und Neugierige
+const menue = baueMenue(KAPITEL);
 
 let s = 1, ox = 0, oy = 0, dpr = 1;
 const SCHRIFT = '"Trebuchet MS", "Segoe UI", Arial, sans-serif';
@@ -197,7 +199,7 @@ let letzte = performance.now();
 function schleife(jetzt) {
   const dt = Math.min(0.1, (jetzt - letzte) / 1000);
   letzte = jetzt;
-  if (!document.hidden) {
+  if (!document.hidden && !menue.offen) {
     if (spiel.modus === 'spiel') spiel.update(dt);
     else spiel.ticke(dt); // Abläufe, die noch warten, laufen auch auf dem Titel- und Endbildschirm zu Ende
   }
@@ -242,6 +244,14 @@ async function starten(neu, nummer = START_KAPITEL) {
   }
 }
 window.wichtlerStart = starten;
+
+// Ein Sprung aus dem Menü hat den Spielstand geschrieben und neu geladen: gleich dorthin.
+try {
+  const sprung = JSON.parse(sessionStorage.getItem(SPRUNG));
+  sessionStorage.removeItem(SPRUNG);
+  if (sprung && sprung.raetsel) { starten(false, sprung.kapitel); spiel.hinweis(`Puzzle: ${sprung.name}`, 4); }
+  else if (sprung && sprung.kapitel) starten(true, sprung.kapitel);
+} catch { /* kein Sprung */ }
 
 function tonUmschalten() {
   klangStart();
@@ -305,7 +315,9 @@ addEventListener('keyup', (e) => {
   if (spiel.modus === 'spiel' && spiel.overlay && spiel.overlay.taste) spiel.overlay.taste(spiel, e.key, false);
 });
 addEventListener('keydown', (e) => {
+  if (menue.offen) { if (e.key === 'Escape') menue.zu(); return; }
   if (e.key === 'm' || e.key === 'M') tonUmschalten();
+  if (e.key === 'Escape' && !spiel.gewaehlt && !spiel.overlay && !spiel.auswahl && !spiel.blase) { menue.auf(); return; }
   // Escape legt den Gegenstand weg oder schließt eine Ansicht; eine offene Auswahl bleibt unberührt.
   if (e.key === 'Escape' && !spiel.auswahl) { spiel.gewaehlt = null; if (spiel.overlay && !spiel.beschaeftigt && !spiel.blase) spiel.overlay = null; }
   if (e.key === ' ' && spiel.blase) spiel.blaseKlick();

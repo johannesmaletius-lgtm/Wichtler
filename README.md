@@ -33,6 +33,11 @@ python3 -m http.server 8150
 
 Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeiten.
 
+Das Menü (Knopf oben links oder Escape) springt zu jedem Kapitel und vor jedes Rätsel und hat
+Lautstärkeregler für Musik, Effekte und Stimmen. Die Spielstände vor den Rätseln stehen in
+`src/story/sprungpunkte.js`; nach Änderungen an Rätseln mit `node tools/sprungpunkte.js` neu erzeugen
+(braucht den lokalen Server, dauert etwa 9 Minuten).
+
 Jedes Kapitel hat seinen eigenen Song (`musik/`, mit ElevenLabs erzeugt), der in Schleife läuft und beim
 Kapitelwechsel übergeblendet wird. Die Steuerung steht in `src/engine/klang.js`. Pythons `http.server`
 kann in Audiodateien nicht springen, daher hakt dort die Schleife; mit `npx http-server -p 8150` und auf GitHub
