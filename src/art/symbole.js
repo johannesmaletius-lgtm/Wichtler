@@ -381,3 +381,7 @@ export function symbol(name) {
   }
   return cache[name];
 }
+
+// Kapitel und Minispiele können eigene Symbole anmelden, ohne diese Datei anzufassen:
+//   neueSymbole({ brot(x) { … } });  (16 × 16, Umriss kommt automatisch)
+export function neueSymbole(maler) { Object.assign(MALER, maler); }
