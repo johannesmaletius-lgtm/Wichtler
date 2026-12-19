@@ -2,7 +2,23 @@
 // Die Sätze stehen nur hier, damit sie in allen Kapiteln wörtlich gleich sind und nur einmal
 // vertont werden müssen (tools/sprachskript.py).
 
-export const ZUFALL = (liste) => liste[Math.floor(Math.random() * liste.length)];
+// Zufällig einer aus der Liste, aber nie derselbe wie beim letzten Mal, und erst wieder von vorn,
+// wenn alle einmal dran waren. Gemerkt wird je Liste (über ihren Inhalt).
+const BEUTEL = new Map();
+export function ZUFALL(liste) {
+  if (liste.length < 2) return liste[0];
+  const k = liste.join('\u0001');
+  let b = BEUTEL.get(k);
+  if (!b || !b.rest.length) {
+    b = { rest: liste.map((_, i) => i).filter((i) => !b || i !== b.letzte), letzte: b ? b.letzte : -1 };
+    BEUTEL.set(k, b);
+  }
+  const i = b.rest.splice(Math.floor(Math.random() * b.rest.length), 1)[0];
+  b.letzte = i;
+  return liste[i];
+}
+
+import { FALSCH_DING, FIPS_FALSCH_MEHR, AUF_ELFIE, AUF_FIPS, FRAGEN, PLAUSCH, FIPS_PLAUSCH, PLAUSCH_ENDE } from './witze.js';
 
 const TIPP_PAUSE = 20; // Sekunden Spielzeit zwischen zwei Hinweisstufen
 
@@ -15,7 +31,14 @@ export function tippGeber(TIPPS, TIPPS_ALLEIN = []) {
     const sprecherId = g.flag('fips_dabei') ? 'fips' : 'wichtler';
     const liste = sprecherId === 'fips' ? TIPPS : TIPPS_ALLEIN;
     const t = liste.find(([, offen]) => offen(g));
-    if (!t) return g.sag(sprecherId, 'I\'m stuck too. Let\'s look around everywhere again.');
+    if (!t) {
+      return g.sag(sprecherId, ZUFALL([
+        'I\'m stuck too. Let\'s look around everywhere again.',
+        'No idea. Maybe we missed something. We usually miss something.',
+        'Let\'s click on everything again. Things sometimes change their minds.',
+        'Talk to everyone again. Somebody always knows something.',
+      ]));
+    }
     const [id, , texte] = t;
     const st = g.zustand.tippStufe;
     const zeit = g.zustand.tippZeit || (g.zustand.tippZeit = {});
@@ -27,7 +50,14 @@ export function tippGeber(TIPPS, TIPPS_ALLEIN = []) {
     if (!zuFrueh) { st[id] = n + 1; zeit[id] = g.zustand.spielzeit; }
     let text = texte[stufe];
     if (typeof text === 'function') text = text(g);
-    if (zuFrueh) await g.sag(sprecherId, 'Let\'s think about it for a moment first.');
+    if (zuFrueh) {
+      await g.sag(sprecherId, ZUFALL([
+        'Let\'s think about it for a moment first.',
+        'Patience. Good ideas need a little time. Like dough.',
+        'Hold on, my brain is still warming up.',
+        'Give it a moment. I\'ll say it again, but slower.',
+      ]));
+    }
     await g.sag(sprecherId, text);
   };
 }
@@ -54,7 +84,7 @@ export async function passtNicht(g, item, flaeche, item2) {
   const gg = g.g.gegenstaende[item];
   if (item === 'fips') {
     if (!g.fipsDabei()) return g.sag('wichtler', 'Pip is somewhere else right now.');
-    return g.sag('fips', ZUFALL(FIPS_FALSCH));
+    return g.sag('fips', ZUFALL(Math.random() < 0.5 ? FIPS_FALSCH : FIPS_FALSCH_MEHR));
   }
   if (gg && gg.thema && flaeche) return g.sag('wichtler', ZUFALL(['You can\'t talk to that.', 'That won\'t answer. I already know.', 'Talking to furniture. Is that what I\'ve come to?']));
   const ziel = flaeche ? `${g.zustand.ort}:${flaeche.id}` : [item, item2].sort().join('+');
@@ -63,6 +93,9 @@ export async function passtNicht(g, item, flaeche, item2) {
   if (n === 2) return g.sag('wichtler', ZUFALL(FALSCH_NOCHMAL));
   if (n >= 3) return g.sag('wichtler', ZUFALL(FALSCH_OFT));
   if (gesamt % 7 === 0 && g.fipsDabei()) return g.sag('fips', ZUFALL(['You\'re just trying everything with everything, aren\'t you?', 'I can hear you thinking. It sounds like guessing.']));
+  // Meist ein Satz zu genau diesem Gegenstand (witze.js), sonst einer der allgemeinen.
+  const eigene = FALSCH_DING[item] || (item2 && FALSCH_DING[item2]);
+  if (eigene && Math.random() < 0.65) return g.sag('wichtler', ZUFALL(eigene));
   await g.sag('wichtler', ZUFALL(FALSCH));
 }
 
@@ -95,11 +128,28 @@ export function nochmalAngesehen() { return ZUFALL(BLICK_NOCHMAL); }
 export async function mitFigur(g, figurId, item) {
   if (item === 'lebkuchen') return g.sag('wichtler', 'I\'ll save it. For someone who likes crooked ones.');
   if (item === 'waermflasche' && figurId === 'fips') return g.sag('fips', 'Oh, warm! Can I keep it? No? Oh, all right.');
-  if (figurId === 'fips') return g.sag('fips', 'I don\'t need that. You keep it.');
-  return g.sag('wichtler', 'That doesn\'t help me either.');
+  if (figurId === 'fips') return g.sag('fips', ZUFALL(['I don\'t need that. You keep it.', ...AUF_FIPS]));
+  return g.sag('wichtler', ZUFALL(['That doesn\'t help me either.', ...AUF_ELFIE]));
 }
 
 // Fips mit der brennenden Laterne, wenn sie hier nichts Besonderes bewirkt.
 export function mutigMitLaterne(g) {
   return g.sag('fips', 'With the lantern, I\'m brave enough to go almost anywhere. Just tell me where.');
+}
+
+// Plaudern mit einer Figur: ein Untermenü mit Witz, Lieblingssache an Weihnachten, Geheimnis, Rat.
+// Die Antworten wechseln (ZUFALL), Elfie fragt jedes Mal etwas anders, Pip lacht manchmal mit.
+export const PLAUSCH_OPTION = ['plausch', 'Let\'s chat for a bit.'];
+export async function plaudern(g, wer) {
+  const themen = PLAUSCH[wer];
+  if (!themen) return;
+  for (;;) {
+    const opt = [['witz', 'A joke?'], ['weihnachten', 'Your favorite part of Christmas?'], ['geheimnis', 'A secret?'], ['rat', 'Any advice?'], ['ende', 'Never mind.']]
+      .filter(([k]) => k === 'ende' || themen[k]);
+    const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
+    if (k === 'ende') { await g.sag('wichtler', ZUFALL(PLAUSCH_ENDE)); return; }
+    await g.sag('wichtler', ZUFALL(FRAGEN[k]));
+    await g.sag(wer, ZUFALL(themen[k]));
+    if (g.fipsDabei() && g.zaehle('plausch_fips') % 3 === 0) await g.sag('fips', ZUFALL(FIPS_PLAUSCH));
+  }
 }

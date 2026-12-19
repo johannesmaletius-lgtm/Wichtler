@@ -4,7 +4,7 @@ import { LAGE, ORTE, zeichneFigur, figur } from '../art/orte.js';
 import { mausBild } from '../art/figuren.js';
 import { klang } from '../engine/klang.js';
 import { OPT, warte } from '../engine/spiel.js';
-import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein } from './gemeinsam.js';
+import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, plaudern, PLAUSCH_OPTION } from './gemeinsam.js';
 import { sockenMemory } from '../minispiele/socken.js';
 
 const L = LAGE;
@@ -544,10 +544,12 @@ async function knorzGespraech(g) {
       ['uhr', 'Why do you clock in at the clock?'],
     ];
     if (g.geloest('socken_weg')) opt.push(['maus', 'Is the mouse still here?']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'Nothing. Bye.']);
     const i = await g.waehle(opt.map((o) => o[1]));
     const k = opt[i][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'knorz'); continue; }
     if (k === 'zum') {
       await g.sag('wichtler', 'I want to see Santa. He called for help.');
       await nochmal(g, 'knorz', 'k_zum');
@@ -905,9 +907,11 @@ async function marzipaGespraech(g) {
     if (g.geloest('rezept') && !g.geloest('teig')) opt.push(['teig1', 'Can I have some dough?']);
     if (g.geloest('teig')) opt.push(['teig2', 'Can I have some more dough?']);
     opt.push(['neu', 'What\'s new?']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'See you later!']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'marzipa'); continue; }
     if (k === 'rezept') await rezeptRaetsel(g);
     else if (k === 'teig1') { await nochmal(g, 'marzipa', 'm_teig1'); await g.sag('marzipa', 'First the cinnamon stick, dear. At the very top of the shelf.'); }
     else if (k === 'teig2') await g.sag('marzipa', g.hat('teig') || g.hat('teigstempel_weich') ? 'You already have some.' : 'Help yourself from the bowl.');

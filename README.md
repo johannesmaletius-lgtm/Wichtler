@@ -58,6 +58,13 @@ in ihrer eigenen Stimme: ein kurzer Ton pro Silbe, erzeugt mit WebAudio, ohne So
 (`STIMMEN` in [`src/engine/klang.js`](src/engine/klang.js)). Der Erzähler bleibt stumm, die Tiere geben
 pro Wort einen Laut (Eulenruf, Knurren, Schnauben). Mit `?schnell` steht jeder Satz sofort ganz da.
 
+Abwechslung: Fast jeder Satz, der öfter fallen kann (Ansehen, Benutzen, Fehlversuche, Antworten), hat in
+[`src/story/varianten.js`](src/story/varianten.js) zwei andere Fassungen. Beim ersten Mal kommt der Satz aus dem Code,
+danach wechselt das Spiel durch, nie zweimal hintereinander derselbe (`Spiel.variante` in `src/engine/spiel.js`, gemerkt
+im Spielstand). `ZUFALL` in `gemeinsam.js` wiederholt sich ebenfalls nie direkt. Fehlversuche bekommen meist einen Witz zu
+genau dem benutzten Gegenstand, und mit allen sprechenden Figuren kann man über „Let's chat for a bit.“ plaudern
+(Witz, Lieblingssache an Weihnachten, Geheimnis, Rat). Diese Sätze stehen in [`src/story/witze.js`](src/story/witze.js).
+
 Jedes Kapitel hat ein Minispiel (Code in [`src/minispiele/`](src/minispiele)): Kapitel 1 Socken-Memory am
 Sockenberg, Kapitel 2 Drechseln für Anvil in der Schmiede (drei Holzteile), Kapitel 3 ein dunkles Labyrinth im Stall
 (Pip sucht mit der Laterne Brot und Riegel), Kapitel 4 der Heimflug als Ausweich-Spiel (Pfeiltasten/A-D oder Tippen

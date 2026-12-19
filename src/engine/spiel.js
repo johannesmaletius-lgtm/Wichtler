@@ -3,6 +3,7 @@ import { W, H, BAR, leinwand, R } from './pixel.js';
 import { zeichneFigur, figur } from '../art/orte.js';
 import { symbol } from '../art/symbole.js';
 import { klang, istStumm, plappern } from './klang.js';
+import { VARIANTEN } from '../story/varianten.js';
 
 const SPEICHER = 'wichtler-spielstand-1';
 // Rätselzeiten aller fertigen Kapitel, getrennt vom Spielstand: Der wird beim Kapitelwechsel und
@@ -37,6 +38,13 @@ function ticke(dt) {
   for (let i = wecker.length - 1; i >= 0; i--) {
     if (wecker[i].bis <= uhrMs) { const w = wecker[i]; wecker.splice(i, 1); w.r(); }
   }
+}
+
+// Kurzer Schlüssel für einen Satz (für den Spielstand: welche Variante zuletzt dran war).
+function kurz(t) {
+  let h = 5381;
+  for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+  return h.toString(36);
 }
 
 export class Spiel {
@@ -111,6 +119,7 @@ export class Spiel {
       z.letzterSchlag = Number.isFinite(z.letzterSchlag) ? Math.min(z.letzterSchlag, z.spielzeit) : 0;
       if (!objekt(z.timer)) z.timer = {};
       if (!objekt(z.tippStufe)) z.tippStufe = {};
+      if (!objekt(z.varianten)) z.varianten = {};
       return z;
     } catch { return null; }
   }
@@ -259,7 +268,30 @@ export class Spiel {
 
   // ---------- Abläufe (geben Promises zurück) ----------
 
+  // Abwechslung: Ein Satz, der schon einmal gesagt wurde, kommt beim nächsten Mal möglichst anders
+  // (VARIANTEN in src/story/varianten.js). Eine Liste statt eines Satzes: einer davon, nie zweimal
+  // hintereinander derselbe, und erst wieder von vorn, wenn alle einmal dran waren. Das erste Mal
+  // steht immer der Satz aus dem Code da, so bleiben Szenen beim ersten Spielen, wie sie geschrieben sind.
+  variante(text) {
+    const liste = Array.isArray(text) ? text : (VARIANTEN[text] ? [text, ...VARIANTEN[text]] : null);
+    if (!liste) return text;
+    if (liste.length === 1) return liste[0];
+    const z = this.zustand;
+    const v = z ? (z.varianten || (z.varianten = {})) : (this.variantenOhneStand || (this.variantenOhneStand = {}));
+    const k = kurz(liste[0]);
+    const [letzte, schon] = v[k] || [-1, 0];
+    const alle = liste.map((_, j) => j);
+    let frei = alle.filter((j) => j !== letzte && !(schon & (1 << j)));
+    if (!frei.length || liste.length > 30) frei = alle.filter((j) => j !== letzte);
+    // Das erste Mal: der Satz aus dem Code (bei einer Liste ein beliebiger).
+    const i = letzte < 0 && !Array.isArray(text) ? 0 : frei[Math.floor(Math.random() * frei.length)];
+    const genutzt = schon | (1 << i);
+    v[k] = [i, genutzt === (1 << liste.length) - 1 ? (1 << i) : genutzt];
+    return liste[i];
+  }
+
   async sag(wer, text) {
+    text = this.variante(text);
     const dauer = OPT.schnell ? 120 + text.length * 4 : 1300 + text.length * 55;
     // Eine Blase, die noch steht, wird erst beendet: Sonst wartet ihr Ablauf für immer.
     if (this.blase) this.blaseWeiter();

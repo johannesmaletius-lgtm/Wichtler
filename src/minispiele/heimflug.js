@@ -261,7 +261,16 @@ export function heimflugOverlay(g, { rufe, fertig }) {
       if (vorrang) { this.rufListe = []; this.ruf = null; }
       for (const [wer, text] of paare) this.rufListe.push({ wer, text });
     },
-    einRuf(liste) { if (liste && liste.length) this.rufen([liste[Math.floor(Math.random() * liste.length)]], true); },
+    // Ein Ruf aus der Liste, nie derselbe wie beim letzten Mal aus dieser Liste.
+    einRuf(liste) {
+      if (!liste || !liste.length) return;
+      const letzte = this.zuletzt.get(liste);
+      let i = Math.floor(Math.random() * liste.length);
+      if (liste.length > 1 && i === letzte) i = (i + 1 + Math.floor(Math.random() * (liste.length - 1))) % liste.length;
+      this.zuletzt.set(liste, i);
+      this.rufen([liste[i]], true);
+    },
+    zuletzt: new Map(),
     rufTakt(dt) {
       if (this.ruf) {
         this.ruf.alter += dt;
@@ -385,7 +394,7 @@ export function heimflugOverlay(g, { rufe, fertig }) {
       for (let k = 0; k < 12; k++) this.funken.push({ x: sx + (Math.random() - 0.5) * 30, y: sy - 10, vx: (Math.random() - 0.5) * 80, vy: -20 - Math.random() * 30, leben: 0.6, farbe: k % 2 ? '#e8f8ff' : '#a8d0ea' });
       this.fehler++;
       if (this.fehler >= MAX_FEHLER) {
-        this.rufen(rufe.neu, true);
+        this.einRuf(rufe.neu);
         this.phase = 'pause';
         this.phaseZeit = 0;
       } else this.einRuf(rufe[fehler]);
@@ -418,13 +427,13 @@ export function heimflugOverlay(g, { rufe, fertig }) {
       for (const d of liste.filter((e) => e.z >= Z_POLKA)) this.malDing(x, d, z);
       this.malPolka(x, z);
       this.malSchlitten(x, z);
-      for (const d of liste.filter((e) => e.z < Z_POLKA)) this.malDing(x, d, z, d.z > Z_SCHLITTEN ? 0.82 : 1);
+      for (const d of liste.filter((e) => e.z < Z_POLKA)) this.malDing(x, d, z, d.art === 'wolke' ? (d.z > Z_SCHLITTEN ? 0.62 : 0.75) : (d.z > Z_SCHLITTEN ? 0.82 : 1));
       for (const f of this.funken) { x.save(); x.globalAlpha = Math.min(1, f.leben * 2); P(x, f.farbe, f.x, f.y); x.restore(); }
       if (this.blitz > 0) { x.save(); x.globalAlpha = this.blitz * 1.2; R(x, '#a8d0ea', 0, 0, W, 2); R(x, '#a8d0ea', 0, H - 2, W, 2); R(x, '#a8d0ea', 0, 0, 2, H); R(x, '#a8d0ea', W - 2, 0, 2, H); x.restore(); }
       // Anzeige: drei Sterne für die Fehler, oben rechts der Weg von der Insel zum Nordpol
       for (let i = 0; i < MAX_FEHLER; i++) {
         const voll = i < MAX_FEHLER - this.fehler;
-        const sx = 9 + i * 10, sy = 9;
+        const sx = 22 + i * 10, sy = 9; // rechts vom Menüknopf
         const f = voll ? '#ffe08a' : '#3a3a5a';
         R(x, f, sx - 1, sy - 3, 3, 7); R(x, f, sx - 3, sy - 1, 7, 3);
         if (voll) P(x, '#fff8d0', sx, sy);
@@ -508,7 +517,7 @@ export function heimflugOverlay(g, { rufe, fertig }) {
         // die Regeln, die schon gelten, oben in der Mitte
         const regeln = ['Dodge the icy clouds', ...ABSCHNITTE[this.abschnitt].regeln.map((k) => REGEL_TEXT[k])];
         const zeilen = regeln.length > 2 ? [regeln.slice(0, 2).join(' · '), regeln.slice(2).join(' · ')] : [regeln.join(' · ')];
-        zeilen.forEach((z, i) => tx.push({ text: z, x: 146, y: 9 + i * 7, groesse: 5.5, farbe: '#c8d4f4', fett: false }));
+        zeilen.forEach((z, i) => tx.push({ text: z, x: 160, y: 9 + i * 7, groesse: 5.5, farbe: '#c8d4f4', fett: false, rand: true }));
       }
       return tx;
     },

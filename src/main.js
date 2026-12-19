@@ -120,6 +120,8 @@ function zeichneHover() {
 function zeichneHinweis() {
   const h = spiel.hinweisText;
   if (!h || jetztMs() > h.bis || spiel.blase || spiel.auswahl) return;
+  // Über einem Minispiel läge der Hinweis auf dessen Knöpfen und Anleitung.
+  if (spiel.overlay && ['socken', 'drechseln', 'labyrinth', 'heimflug'].includes(spiel.overlay.art)) return;
   const zeilen = umbrechen(h.text, 290, 6);
   kasten(0, H - 6 - zeilen.length * 8, W, zeilen.length * 8 + 4, 'rgba(18,10,12,0.75)');
   zeilen.forEach((z, i) => text(z, W / 2, H - 4 - (zeilen.length - 1 - i) * 8, { groesse: 6, farbe: '#e8dcc0', rand: false, fett: false }));

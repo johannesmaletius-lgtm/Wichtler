@@ -7,7 +7,7 @@ import {
   LAGE4, ORTE4, nebel, brummbartZeichnen, schneefall, sternbild, inselSymbol, nordpolSymbol, schlittenSymbol, STERNBILDER,
 } from '../art/orte4.js';
 import { klang } from '../engine/klang.js';
-import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
+import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, plaudern, PLAUSCH_OPTION, mutigMitLaterne } from './gemeinsam.js';
 import { kapitel2 } from './kapitel2.js';
 import { heimflugOverlay } from '../minispiele/heimflug.js';
 import { bimmeln } from './kapitel3.js';
@@ -447,9 +447,10 @@ async function wmGespraech(g) {
   }
   await g.sag('weihnachtsmann', ZUFALL(['Brr. Elfie.', 'Yes, Elfie?']));
   for (;;) {
-    const opt = [['wie', 'How are you feeling?'], ['was', 'What do we do now?'], ['zuegel', 'Can I hold the reins?'], ['tschuess', 'Back soon!']];
+    const opt = [['wie', 'How are you feeling?'], ['was', 'What do we do now?'], ['zuegel', 'Can I hold the reins?'], PLAUSCH_OPTION, ['tschuess', 'Back soon!']];
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'weihnachtsmann'); continue; }
     const vorweg = nochmalGefragt(g, `wm_${k}`);
     if (vorweg) await g.sag('weihnachtsmann', vorweg);
     if (k === 'wie') {
@@ -734,13 +735,16 @@ const HEIMFLUG_RUFE = {
   glocke: [['fips', 'There\'s the Bell! Keep the Bell upon your left!'], ['weihnachtsmann', 'The Bell stays on our left side, driver. Never on the right.']],
   tanne: [['fips', 'And now the Fir Tree. Fly right above its crest!'], ['weihnachtsmann', 'But never pass above the Hat.']],
   alles: [['weihnachtsmann', 'Now everything at once. Steady, Elfie.'], ['fips', 'Bell on the left, over the Fir Tree, never over the Hat!']],
-  gut: [['fips', 'Yes! Just like the rhyme!'], ['weihnachtsmann', 'Ho, ho. Nicely done.'], ['fips', 'Perfect!'], ['weihnachtsmann', 'That\'s my driver.']],
-  wolke: [['weihnachtsmann', 'Brr! Ice right in my beard!'], ['fips', 'Ouch! That one was frozen solid!'], ['weihnachtsmann', 'Careful! Icy clouds bite.']],
+  gut: [['fips', 'Yes! Just like the rhyme!'], ['weihnachtsmann', 'Ho, ho. Nicely done.'], ['fips', 'Perfect!'], ['weihnachtsmann', 'That\'s my driver.'],
+    ['fips', 'You fly better than Polka walks!'], ['weihnachtsmann', 'Four hundred years, and I never steered that smoothly.'], ['fips', 'Wheee! Again!'],
+    ['weihnachtsmann', 'Polka is wagging her tail. I didn\'t know reindeer did that.'], ['fips', 'Stampwell would give you a stamp for that. A gold one.'], ['wichtler', 'I\'m actually good at this!']],
+  wolke: [['weihnachtsmann', 'Brr! Ice right in my beard!'], ['fips', 'Ouch! That one was frozen solid!'], ['weihnachtsmann', 'Careful! Icy clouds bite.'],
+    ['fips', 'My hat is an icicle now. Thanks, Elfie.'], ['weihnachtsmann', 'That cloud had elbows!'], ['wichtler', 'Sorry! That cloud came out of nowhere!'], ['fips', 'I think I swallowed a snowflake. A big one.']],
   glocke_durch: [['fips', 'Right through the Bell. Bong! It goes on our left!'], ['weihnachtsmann', 'We flew straight through the Bell. Keep it on the left!']],
   glocke_rechts: [['fips', 'The Bell was on our right! The rhyme says left!'], ['weihnachtsmann', 'Wrong side, Elfie. The Bell belongs on our left.']],
-  tanne_fehlt: [['weihnachtsmann', 'The Fir Tree has to be right below us, Elfie!'], ['fips', 'We missed the Fir Tree! Right above it, remember?']],
-  muetze: [['fips', 'Not over the Hat! Polka nearly turned around!'], ['weihnachtsmann', 'Over the Hat? Polka doesn\'t like that one bit.']],
-  neu: [['weihnachtsmann', 'Whoa. Polka is all mixed up. Let\'s fly that stretch again.']],
+  tanne_fehlt: [['weihnachtsmann', 'The Fir Tree has to be right below us, Elfie!'], ['fips', 'We missed the Fir Tree! Right above it, remember?'], ['fips', 'Right over the crest, Elfie! Like a star on top!']],
+  muetze: [['fips', 'Not over the Hat! Polka nearly turned around!'], ['weihnachtsmann', 'Over the Hat? Polka doesn\'t like that one bit.'], ['fips', 'Never over the Hat! Even I know that, and I know nothing!']],
+  neu: [['weihnachtsmann', 'Whoa. Polka is all mixed up. Let\'s fly that stretch again.'], ['fips', 'Polka is dizzy. So am I. Once more, from the top!'], ['weihnachtsmann', 'Deep breath, driver. That stretch again.']],
   ende: [['fips', 'The fog is breaking up!'], ['weihnachtsmann', 'There! Lights! The workshop!']],
 };
 
@@ -979,9 +983,11 @@ async function brummbartGespraech(g) {
     if (!g.flag('ofen_warm')) opt.push(['bart', 'Can\'t you get up?']);
     if (g.flag('ofen_warm') && !g.geloest('kakao')) opt.push(['kalt', 'What helps against the cold?']);
     if (!g.geloest('beschlagen')) opt.push(['polka', 'Our reindeer is limping.']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'Back soon!']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'brummbart'); continue; }
     // Wer dasselbe noch einmal fragt, bekommt es noch einmal, aber nicht ohne Kommentar
     const vorweg = nochmalGefragt(g, `bb_${k}`);
     if (vorweg) await g.sag('brummbart', vorweg);
