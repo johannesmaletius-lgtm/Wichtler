@@ -388,7 +388,7 @@ async function stallRein(g, ueber) {
   kletter.weg = true;
   klang.aufheben();
   // Jetzt das Minispiel: Die Aktion endet hier, damit das Labyrinth Klicks und Tasten bekommt.
-  lab = labyrinth({ brot: labBrot, ohneBrot: labOhneBrot, polka: labPolka, fertig: labFertig, kugel: labKugel });
+  lab = labyrinth({ brot: labBrot, ohneBrot: labOhneBrot, polka: labPolka, fertig: labFertig, schaufel: labSchaufel, wind: labWind, gezaehmt: labGezaehmt, mutlos: labMutlos });
   g.overlay = lab;
 }
 
@@ -401,10 +401,24 @@ async function labOhneBrot(g) {
   await g.sag('fips', 'I\'m not coming back into this dark stable later. I\'ll find that bread first.');
 }
 
-// Christbaumkugeln im Stroh: freiwillig, nur zum Spaß. Pip sagt nur beim ersten und beim letzten Fund etwas.
-async function labKugel(g, n, gesamt) {
-  if (n === 1) await g.sag('fips', 'A Christmas bauble! In the straw! I\'ll keep it safe. In my hat.');
-  else if (n === gesamt) await g.sag('fips', 'That\'s all of them! My hat is a Christmas tree now. A very small, very dark one.');
+// Unterwegs im Stall: Schaufeln am Boden, kalter Wind, Dinge im Stroh. Pip sagt jeweils beim ersten Mal etwas.
+async function labSchaufel(g) {
+  await g.sag('fips', 'Ow! A shovel. On the floor. In the dark. Stampwell has a rule about that, and nobody keeps it.');
+}
+
+async function labWind(g) {
+  await g.sag('fips', 'Brr! That wind comes straight through the crack in the wall. When it whistles, I\'d better hide in a corner.');
+}
+
+// Ein neues Ding fürs Album: beim ersten und beim letzten.
+async function labGezaehmt(g, n, gesamt) {
+  if (n === 1) await g.sag('fips', 'It fell asleep! Things in the straw just want a little attention. Like me.');
+  else if (n === gesamt) await g.sag('fips', 'That\'s all of them! The shoelace, the mitten, the sock, the clothespin and the fairy lights. My album is full.');
+}
+
+// Kein Mut mehr: Pip ist zurück an der Leiter und fängt ausgeruht neu an.
+async function labMutlos(g) {
+  await g.sag('fips', ZUFALL(['Back at the ladder. My knees are still shaking. Deep breath, and once more.', 'That was enough bravery for one go. I\'ll eat a crumb and try again.']));
 }
 
 async function labPolka(g) {

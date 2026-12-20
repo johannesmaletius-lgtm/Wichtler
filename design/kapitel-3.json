@@ -12,7 +12,7 @@
   "ziel": "Zurück am Schlitten",
   "orte": [
     "Werkstatt (Uhrwerk, Hintertür zum Stall)",
-    "Stall und Heuboden (Labyrinth im Dunkeln)",
+    "Stall und Heuboden (Stall-Level mit Begegnungen im Stroh)",
     "Felsen",
     "Dach",
     "Wohnzimmer",
@@ -69,7 +69,7 @@
     },
     {
       "id": "stall_rein",
-      "name": "Über den Heuboden: Fips fragen, ob er durchs Fenster klettert, mit Laterne gegen die Angst. Minispiel: dunkles Labyrinth aus Heuballen, Fips findet das Brot in Polkas Krippe und den Riegel der Stalltür",
+      "name": "Über den Heuboden: Fips fragen, ob er durchs Fenster klettert, mit Laterne gegen die Angst. Minispiel: Stall-Level im Dunkeln mit Begegnungen im Stroh (Kämpfe gegen Alltagsdinge), Schaufeln am Boden und kaltem Wind; Fips findet das Brot in Polkas Krippe und den Riegel der Stalltür",
       "muster": [
         17,
         6,

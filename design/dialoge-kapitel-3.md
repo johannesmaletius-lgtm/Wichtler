@@ -15,13 +15,37 @@ Beim Bauen festgelegt; die Texte im Spiel stehen in `src/story/kapitel3.js`, die
   linke Tür führt wie in Kapitel 1 ins Vorderbüro und ist abends abgeschlossen.
 - **Stall:** Erst muss Fips gefragt werden, ob er durchs Heubodenfenster klettert (Fips aufs Fenster);
   er hat Angst im Dunkeln. Danach die brennende Laterne am Heubodenfenster, an der Tür oder an Fips
-  benutzen. Fips klettert hinein, und es beginnt das **Minispiel Labyrinth** (`src/minispiele/labyrinth.js`):
-  Der Heuboden ist stockdunkel, nur die Laterne leuchtet einen kleinen Kreis aus. Zwischen Heuballen und
-  Kisten sucht Fips das Brot in Polkas Krippe (unten links) und den Riegel der Stalltür (unten rechts).
-  Steuerung mit Pfeiltasten/WASD oder per Klick/Tipp auf ein gesehenes Feld. Wer ohne Brot am Riegel
-  steht, hört „Something smells of bread in here.“ und der Riegel bleibt zu. An Polkas Box leuchten ihre
-  Augen auf. Escape oder ein Tipp auf die Leiter am Start bricht ab, Fips klettert zurück. Mit Brot geht
-  der Riegel auf, Fips kommt mit dem Laib aus der Tür.
+  benutzen. Fips klettert hinein, und es beginnt das **Minispiel Stall-Level** (`src/minispiele/labyrinth.js`):
+  ein Erkundungs-Level von oben, größer als der Bildschirm (die Ansicht folgt Fips). Es ist dunkel, die Laterne
+  leuchtet einen Kreis aus. Fips sucht das Brot in Polkas Krippe (unten links) und den Riegel der Stalltür
+  (unten rechts). Unterwegs:
+  - **Tiefes Stroh:** Hier lauern Alltagsdinge. Bei jedem Schritt im Stroh kann eine Begegnung beginnen
+    (die erste kommt sicher beim zweiten Schritt, immer ein Schnürsenkel). Dann ein Kampf in Runden:
+    Pip hat vier Züge (Lantern flash, Tie a bow, Fold neatly, Tickle), Lebkuchen (Mut zurück) und
+    „Tiptoe away“ (klappt meistens). Jedes Ding hat eine Schwäche (dreifache Wirkung) und einen Zug, der gar
+    nicht wirkt; der Auftrittssatz verrät die Schwäche. Gezähmte Dinge kommen ins Album oben rechts.
+
+    | Ding | Schwäche | wirkt nicht |
+    | --- | --- | --- |
+    | Loose Shoelace (Schnürsenkel) | Tie a bow | Fold neatly |
+    | Lost Mitten (Fäustling) | Tickle | Tie a bow |
+    | Lone Sock (Socke) | Fold neatly | Lantern flash |
+    | Snappy Clothespin (Wäscheklammer) | Tickle | Fold neatly |
+    | Tangled Fairy Lights (Lichterkette) | Lantern flash | Tie a bow |
+
+  - **Schaufeln am Boden:** erst im Laternenlicht zu sehen. Wer drauftritt, bekommt den Stiel an die Stirn
+    („Bonk!“, Sterne, Mut weg). Gesehene Schaufeln umgeht Fips beim Laufen per Klick.
+  - **Kalter Wind:** Durch eine Ritze links bläst es den langen Gang entlang. Erst pfeift es (Schnee wird
+    dichter), dann schiebt ein Windstoß Fips drei Felder zurück und kostet Mut. In den Nischen ist man sicher.
+  - **Schilder** (Stampwells Stallregeln, Polkas Box, Fundecke) liest man, indem man dagegen läuft oder sie antippt.
+  - **Lebkuchen** liegen verstreut und füllen den Vorrat für Kämpfe auf.
+
+  Ohne Mut rennt Fips zurück zur Leiter und fängt ausgeruht neu an; Brot und Album behält er.
+  Steuerung mit Pfeiltasten/WASD oder per Klick/Tipp auf ein Feld; im Kampf Knöpfe oder Pfeiltasten und
+  Leertaste/Enter. Die Kampftexte stehen nur im Kasten unten und werden nicht vertont. Wer ohne Brot am Riegel
+  steht, hört Pip vom Brotduft reden, und der Riegel bleibt zu. An Polkas Box leuchten ihre Augen auf.
+  Escape oder ein Tipp auf die Leiter am Start bricht ab, Fips klettert zurück. Mit Brot geht der Riegel auf,
+  Fips kommt mit dem Laib aus der Tür.
 - **Glöckchen:** Es hängt am Pendel der großen Uhr, und Knorz steht daneben. Ohne Ablenkung erwischt
   er jeden Griff (die Sätze steigern sich). Knorz verrät im Gespräch, dass er Hunger hat und nicht
   heimgeht, bevor die Uhr geschlagen hat. Gibt man ihm das Brot, schneidet er es auf einem Hocker in
@@ -112,13 +136,18 @@ Früher hatte sie eins am Geschirr, aber Knorz hat es für die Werkstattuhr besc
 **Wichtler:** Mit Laterne.
 **Fips:** *(nimmt die Laterne, atmet tief)* Mit Laterne ist es nur ein Stall. Ohne ist es ein Maul.
 
-*Fips klettert durchs Heubodenfenster. Minispiel: das dunkle Labyrinth auf dem Heuboden.*
+*Fips klettert durchs Heubodenfenster. Minispiel: das Stall-Level mit Begegnungen im Stroh, Schaufeln und kaltem Wind.*
 
 | Im Labyrinth | Reaktion |
 | --- | --- |
 | Am Riegel ohne Brot | **Fips:** Something smells of bread in here. Polka's manger, maybe. |
 | Brot in der Krippe ✔ | **Fips:** Bread! Polka never eats it anyway. |
 | Mit Brot am Riegel ✔ | *Klack, die Tür geht auf. Fips kommt mit Brot und Laterne heraus.* |
+| Zum ersten Mal auf eine Schaufel getreten | **Fips:** Ow! A shovel. On the floor. In the dark. Stampwell has a rule about that, and nobody keeps it. |
+| Zum ersten Mal vom Wind geschoben | **Fips:** Brr! That wind comes straight through the crack in the wall. When it whistles, I'd better hide in a corner. |
+| Erstes Ding im Album | **Fips:** It fell asleep! Things in the straw just want a little attention. Like me. |
+| Alle fünf im Album | **Fips:** That's all of them! The shoelace, the mitten, the sock, the clothespin and the fairy lights. My album is full. |
+| Kein Mut mehr, zurück an der Leiter | **Fips:** Back at the ladder. My knees are still shaking. Deep breath, and once more. |
 
 | Versuch, bevor Fips gefragt wurde | Reaktion |
 | --- | --- |

@@ -194,6 +194,39 @@ export const klang = {
     q.start(t0);
     q.stop(t0 + dauer);
   },
+  // Stall-Level (Kapitel 3): Begegnung im Stroh, Treffer, Schaufelstiel an die Stirn, Wind kündigt sich an.
+  begegnung() {
+    [392, 523, 392, 523, 659, 784].forEach((f, i) => ton(f, i * 0.06, 0.09, 0.035, 'square'));
+    ton(1047, 0.4, 0.3, 0.04, 'square');
+  },
+  treffer(stark = false) {
+    ton(stark ? 880 : 520, 0, 0.08, 0.05, 'square');
+    ton(stark ? 1320 : 390, 0.05, 0.12, 0.04, 'square');
+  },
+  autsch() {
+    ton(300, 0, 0.1, 0.05, 'sawtooth');
+    ton(200, 0.08, 0.18, 0.04, 'sawtooth');
+  },
+  bonk() {
+    ton(160, 0, 0.12, 0.08, 'triangle');
+    ton(110, 0.02, 0.2, 0.06, 'square');
+    [1200, 1500, 1800].forEach((f, i) => ton(f, 0.15 + i * 0.07, 0.15, 0.015, 'sine'));
+  },
+  pfeifen() {
+    if (!ctx || stumm) return;
+    const t0 = ctx.currentTime;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(700, t0);
+    o.frequency.exponentialRampToValueAtTime(1250, t0 + 0.7);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.012, t0 + 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.8);
+    o.connect(g).connect(bus('effekte'));
+    o.start(t0);
+    o.stop(t0 + 0.85);
+  },
   jubel() {
     [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => ton(f, i * 0.09, i === 6 ? 0.9 : 0.3, 0.05, 'triangle'));
     for (let i = 0; i < 6; i++) glocke(1568 + (i % 3) * 200, 0.5 + i * 0.08, 0.025);

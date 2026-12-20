@@ -142,12 +142,12 @@ const ANGRIFFE = {
     await p.ruhig();
     const offen = await p.ev(() => window.wichtler.overlay && window.wichtler.overlay.art === 'labyrinth');
     if (!offen) return [false, 'Labyrinth startet nicht'];
-    await p.ev(() => { const g = window.wichtler; g.overlay.springe(g, 18, 9); });
+    await p.ev(() => { const g = window.wichtler, o = g.overlay.orte; g.overlay.springe(g, ...o.vorTuer); });
     await p.ruhig();
     const ohne = await p.geloest('stall_rein');
-    await p.ev(() => { const g = window.wichtler; g.overlay.springe(g, 1, 9); });
+    await p.ev(() => { const g = window.wichtler, o = g.overlay.orte; g.overlay.springe(g, ...o.krippe); });
     await p.ruhig();
-    await p.ev(() => { const g = window.wichtler; g.overlay.springe(g, 18, 8); g.overlay.springe(g, 18, 9); });
+    await p.ev(() => { const g = window.wichtler, o = g.overlay.orte; g.overlay.springe(g, o.vorTuer[0], o.vorTuer[1] - 1); g.overlay.springe(g, ...o.vorTuer); });
     await p.ruhig(); await p.waitForTimeout(800); await p.ruhig();
     const s = await p.stand();
     return [!ohne && s.geloest.includes('stall_rein') && s.inventar.includes('brot') && !(await p.ev(() => !!window.wichtler.overlay)), `ohne Brot offen: ${ohne}, danach: ${s.inventar.join(',')}`];
@@ -158,7 +158,7 @@ const ANGRIFFE = {
     await p.lage({ flags: { fips_fenster: true } });
     await p.klick('fenster', 'laterne_an');
     await p.ruhig();
-    await p.ev(() => { const g = window.wichtler; g.overlay.springe(g, 1, 9); });
+    await p.ev(() => { const g = window.wichtler, o = g.overlay.orte; g.overlay.springe(g, ...o.krippe); });
     await p.ruhig();
     await p.keyboard.press('Escape');
     await p.waitForTimeout(300); await p.ruhig();
