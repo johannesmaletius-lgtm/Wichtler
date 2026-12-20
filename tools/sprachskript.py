@@ -27,6 +27,8 @@ import sys
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAPITEL = [os.path.join(WURZEL, 'src', 'story', f'kapitel{n}.js') for n in range(1, 5)]
 GEMEINSAM = os.path.join(WURZEL, 'src', 'story', 'gemeinsam.js')
+WITZE = os.path.join(WURZEL, 'src', 'story', 'witze.js')
+VARIANTEN = os.path.join(WURZEL, 'src', 'story', 'varianten.js')
 NAMEN = {'wichtler': 'Elfie', 'fips': 'Pip', 'knorz': 'Stampwell', 'marzipa': 'Sugarplum', 'weihnachtsmann': 'Santa',
          'hobel': 'Chisel', 'feile': 'Rasp', 'frost': 'Mister Frost', 'amboss': 'Anvil', 'kind': 'Nora',
          'erzaehler': 'Narrator', 'brummbart': 'Grumblebeard'}
@@ -41,6 +43,9 @@ LISTE = {
     # gemeinsam.js: Antworten auf Falsches und Wiederholtes
     'FALSCH': {'wichtler'}, 'FALSCH_NOCHMAL': {'wichtler'}, 'FALSCH_OFT': {'wichtler'}, 'BLICK_NOCHMAL': {'wichtler'},
     'FIPS_FALSCH': {'fips'},
+    # witze.js: Fehlversuche je Gegenstand, Gegenstände auf Elfie und Pip, Plaudern
+    'FALSCH_DING': {'wichtler'}, 'FIPS_FALSCH_MEHR': {'fips'}, 'AUF_ELFIE': {'wichtler'}, 'AUF_FIPS': {'fips'},
+    'FRAGEN': {'wichtler'}, 'PLAUSCH_ENDE': {'wichtler'}, 'FIPS_PLAUSCH': {'fips'},
     # nochmalGefragt: jede Figur, die gefragt werden kann, sagt diese Sätze
     'NOCHMAL': {'knorz', 'marzipa', 'weihnachtsmann', 'frost', 'amboss', 'brummbart', 'hobel', 'feile'},
     'NOCHMAL_OFT': {'knorz', 'marzipa', 'weihnachtsmann', 'frost', 'amboss', 'brummbart', 'hobel', 'feile'},
@@ -205,6 +210,8 @@ def sprecher_fuer(stapel, text):
                 return None  # die Kennung eines Hinweises
             continue
         if r.klammer == '{':
+            if eltern is not None and eltern.zuweisung == 'PLAUSCH' and r.eltern_schluessel in SPRECHER:
+                return {r.eltern_schluessel}  # PLAUSCH = { knorz: { witz: […] } }: die Figur spricht
             if r.schluessel in ANZEIGE:
                 return None
             if r.schluessel == 'ansehen':
@@ -251,7 +258,7 @@ def main():
         return pruefen(sys.argv[2])
     zeilen, gesehen, tiere = [], set(), set()
     try:
-        for nr, pfad in [(0, GEMEINSAM)] + list(enumerate(KAPITEL, 1)):
+        for nr, pfad in [(0, GEMEINSAM), (0, WITZE)] + list(enumerate(KAPITEL, 1)):
             if not os.path.exists(pfad):
                 continue
             src = open(pfad, encoding='utf-8').read()
@@ -267,11 +274,38 @@ def main():
                             tiere.add((NAMEN.get(w, w), text))
                         else:
                             eintragen(zeilen, gesehen, nr, w, text)
+        varianten_eintragen(zeilen, gesehen)
     except Unklar as e:
         print('Fehler:', e)
         return 1
     schreiben(zeilen, tiere)
     return 0
+
+
+def varianten_eintragen(zeilen, gesehen):
+    """Die anderen Fassungen aus varianten.js sagt derselbe Sprecher wie den Satz aus dem Code."""
+    if not os.path.exists(VARIANTEN):
+        return
+    src = open(VARIANTEN, encoding='utf-8').read()
+    toks = [t for t in tokens(src) if t[0] in ('str', 'p')]
+    wer_von = {}
+    for nr, wer, text in list(zeilen):
+        wer_von.setdefault(text, []).append((nr, {v: k for k, v in NAMEN.items()}[wer]))
+    i = 0
+    while i < len(toks):
+        if toks[i][0] == 'str' and i + 2 < len(toks) and toks[i + 1][1] == ':' and toks[i + 2][1] == '[':
+            satz, j, fassungen = toks[i][1], i + 3, []
+            while toks[j][1] != ']':
+                if toks[j][0] == 'str':
+                    fassungen.append(toks[j][1])
+                j += 1
+            if satz not in wer_von:
+                raise Unklar(f'varianten.js: Satz steht nicht im Code: {satz[:60]}')
+            for nr, w in wer_von[satz]:
+                for f in fassungen:
+                    eintragen(zeilen, gesehen, nr, w, f)
+            i = j
+        i += 1
 
 
 def eintragen(zeilen, gesehen, nr, wer, text):

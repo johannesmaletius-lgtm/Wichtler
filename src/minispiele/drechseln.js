@@ -227,10 +227,10 @@ export function drechselbankOeffnen(g, optionen) {
       const w = this.wertung();
       const fl = { ausrichtung: 'left', rand: true, fett: true };
       const tx = [
-        { text: 'Anvil\'s lathe', x: 8, y: 12, groesse: 8, farbe: '#ffe08a', ...fl },
-        { text: `Piece ${ZAHLWORT[this.nr]} of three: ${FORMEN[this.nr].name}`, x: 8, y: 22, groesse: 6, farbe: '#f4efe6', ...fl },
-        { text: 'Hold the mouse button and guide the chisel along the dashed line. Not too deep!', x: 8, y: 32, groesse: 5, farbe: '#c8bca8', ...fl, fett: false },
-        { text: 'Keys: arrows move, space cuts, enter checks.', x: 8, y: 40, groesse: 5, farbe: '#a89c88', ...fl, fett: false },
+        { text: 'Anvil\'s lathe', x: 22, y: 12, groesse: 8, farbe: '#ffe08a', ...fl },
+        { text: `Piece ${ZAHLWORT[this.nr]} of three: ${FORMEN[this.nr].name}`, x: 22, y: 22, groesse: 6, farbe: '#f4efe6', ...fl },
+        { text: 'Hold the mouse button and guide the chisel along the dashed line. Not too deep!', x: 22, y: 32, groesse: 5, farbe: '#c8bca8', ...fl, fett: false },
+        { text: 'Keys: arrows move, space cuts, enter checks.', x: 22, y: 40, groesse: 5, farbe: '#a89c88', ...fl, fett: false },
         { text: `Shape: ${Math.round(w.gut * 100)}%`, x: W - 8, y: 12, groesse: 7, farbe: w.gut >= GUT ? '#8ae07a' : '#f4efe6', ausrichtung: 'right', rand: true },
         { text: 'Goal: eighty percent', x: W - 8, y: 21, groesse: 5, farbe: '#a89c88', ausrichtung: 'right', rand: true, fett: false },
       ];

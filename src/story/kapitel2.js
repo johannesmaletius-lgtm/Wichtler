@@ -6,7 +6,7 @@ import { klang } from '../engine/klang.js';
 import { OPT, warte } from '../engine/spiel.js';
 import { gegenstaende as gegenstaende1, sprecher as sprecher1 } from './kapitel1.js';
 import { drechselbankOeffnen } from '../minispiele/drechseln.js';
-import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
+import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, plaudern, PLAUSCH_OPTION, mutigMitLaterne } from './gemeinsam.js';
 
 const L = LAGE2;
 
@@ -204,9 +204,11 @@ async function wmGespraech(g) {
     opt.push(['was', 'What was I supposed to do again?']);
     opt.push(['huhu', 'Who has the Wish Book?']);
     if (!g.geloest('abschluss')) opt.push(['dritte', 'And what is the third thing?']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'Back soon!']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'weihnachtsmann'); continue; }
     // Wer dasselbe zum zweiten Mal fragt, bekommt das zu hören, bevor er antwortet.
     const vorweg = nochmalGefragt(g, `wm_${k}`);
     if (vorweg) await g.sag('weihnachtsmann', vorweg);
@@ -424,9 +426,11 @@ async function frostGespraech(g) {
     if (g.flag('frost_buch')) opt.push(['glitzer', 'Sparkly things?']);
     opt.push(['brunnen', 'What\'s stuck in the well?']);
     if (g.flag('frost_gewarnt') && !g.flag('frost_schatten')) opt.push(['schatten', 'Could you step into the shade for a moment?']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'See you later!']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'frost'); continue; }
     const vorweg = nochmalGefragt(g, `frost_${k}`);
     if (vorweg) await g.sag('frost', ZUFALL([vorweg, 'Ah, my memory is fine today. Yours, little one?', 'Again? Are you standing in the sun too?']));
     if (k === 'buch') {
@@ -900,9 +904,11 @@ async function ambossGespraech(g) {
     else if (!g.geloest('kufe')) opt.push(['fehlt', 'What else do you need for the runner?']);
     opt.push(['hammer', 'What happened to your lucky hammer?']);
     opt.push(['tee', 'How long is your tea break?']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'Thanks, see you later!']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'amboss'); continue; }
     const vorweg = nochmalGefragt(g, `amboss_${k}`);
     if (vorweg) await g.sag('amboss', vorweg);
     if (k === 'kufe') await g.sag('amboss', 'Broken. I can see that. But what should the new one look like? I don\'t forge anything without a plan.');
@@ -1112,9 +1118,11 @@ async function marzipaGespraech(g) {
     const opt = [['neu', 'What\'s new?']];
     if (!g.geloest('tee')) opt.push(['tee', 'Do you have any tea?']);
     if (!g.geloest('klatsch')) opt.push(['salz', 'Do you have any salt?']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'See you later!']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'marzipa'); continue; }
     if (k !== 'neu') {
       const vorweg = nochmalGefragt(g, `marzipa_${k}`);
       if (vorweg) await g.sag('marzipa', ZUFALL([vorweg, 'Sweetie, I bake, I don\'t repeat myself. Well. Once more.']));

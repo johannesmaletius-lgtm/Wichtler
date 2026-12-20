@@ -241,6 +241,17 @@ export function labyrinth(opt) {
       const flacker = Math.sin(t * 9) * 1.2 + Math.sin(t * 23) * 0.6;
       const [sx, sy] = mitte(...START), [tx, ty] = mitte(...TUER);
       ORTE3.kueche.dunkel(x, [[lx + 2, fy, LICHT + flacker, LICHT * 0.9 + flacker], [sx, sy - 4, 18, 16], [tx, ty - 6, 9, 5]], 1);
+      // Was Fips schon gesehen hat, bleibt schwach in Erinnerung: ein matter Umriss der Gänge.
+      x.save();
+      x.globalAlpha = 0.2;
+      for (const k of gesehen) {
+        const [c, r] = k.split(',').map(Number);
+        if (c < 0 || r < 0 || c >= SP || r >= ZE) continue;
+        const X = c * ZELLE, Y = OY + r * ZELLE;
+        if (Math.hypot(X + 8 - fx, Y + 8 - fy) < LICHT - 6) continue;
+        x.drawImage(karteBild, X, Y, ZELLE, ZELLE, X, Y, ZELLE, ZELLE);
+      }
+      x.restore();
       ORTE3.handLaterne(x, lx, fy + wackel - 1);
       // Polkas Augen leuchten im Dunkeln, wenn Fips nah genug ist
       const [pc, pr] = finde('P');

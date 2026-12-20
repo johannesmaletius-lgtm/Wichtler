@@ -7,7 +7,7 @@ import { klang } from '../engine/klang.js';
 import { OPT, warte } from '../engine/spiel.js';
 import { neueSymbole } from '../art/symbole.js';
 import { labyrinth } from '../minispiele/labyrinth.js';
-import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, mutigMitLaterne } from './gemeinsam.js';
+import { ZUFALL, tippGeber, passtNicht, nochmalGefragt, nochmalAngesehen, mitFigur as mitFigurAllgemein, plaudern, PLAUSCH_OPTION, mutigMitLaterne } from './gemeinsam.js';
 import { gegenstaende as gegenstaende2, sprecher as sprecher2 } from './kapitel2.js';
 
 const L = LAGE3;
@@ -336,9 +336,11 @@ async function wmStall(g) {
     opt.push(['raus', 'Why won\'t she come out?']);
     opt.push(['norden', 'Which way is north around here?']);
     if (g.flag('knorz_hunger') && !g.flag('knorz_schneidet')) opt.push(['hunger', 'Stampwell\'s stomach is growling.']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'I\'ll take care of it.']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'weihnachtsmann'); continue; }
     const vorweg = nochmalGefragt(g, `wm_${k}`);
     if (vorweg) await g.sag('weihnachtsmann', vorweg);
     if (k === 'mag') {
@@ -691,9 +693,11 @@ async function knorzGespraech(g) {
     opt.push(['heim', 'Aren\'t you going home?']);
     opt.push(['zeit', 'What time is it?']);
     opt.push(['polka', 'Polka won\'t come out of the stable.']);
+    opt.push(PLAUSCH_OPTION);
     opt.push(['tschuess', 'Have a nice evening!']);
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'knorz'); continue; }
     const vorweg = nochmalGefragt(g, `knorz_${k}`);
     if (vorweg) await g.sag('knorz', vorweg);
     if (k === 'glocke') await g.sag('knorz', 'The bell belongs to the clock. The clock belongs to Order. And Order belongs to me.');
@@ -937,9 +941,10 @@ const dach = {
 async function wmDach(g) {
   await g.sag('weihnachtsmann', ZUFALL(['In a moment, Elfie. I\'m taking a running start.', 'I\'ll fit. I always fit.']));
   for (;;) {
-    const opt = [['runter', 'Can I go down?'], ['passen', 'You don\'t fit.'], ['kind', 'Who lives here?'], ['tschuess', 'Good luck with the running start.']];
+    const opt = [['runter', 'Can I go down?'], ['passen', 'You don\'t fit.'], ['kind', 'Who lives here?'], PLAUSCH_OPTION, ['tschuess', 'Good luck with the running start.']];
     const k = opt[await g.waehle(opt.map((o) => o[1]))][0];
     if (k === 'tschuess') return;
+    if (k === 'plausch') { await plaudern(g, 'weihnachtsmann'); continue; }
     const vorweg = nochmalGefragt(g, `wm_dach_${k}`);
     if (vorweg) await g.sag('weihnachtsmann', vorweg);
     if (k === 'runter') await g.sag('weihnachtsmann', 'An elf alone in a chimney? Never. I won\'t let you out of my sight for a second.');
