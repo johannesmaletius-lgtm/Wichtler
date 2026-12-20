@@ -19,6 +19,9 @@ const TEMPO = 55;       // Pixel Holz pro Sekunde, die der Meißel abnimmt
 const BREIT = 2;        // halbe Breite der Meißelschneide
 const GUT = 0.8;        // so viel der Form muss passen
 const ARBEIT = [40, 150]; // nur in diesem Höhenbereich schneidet die Maus (darunter sind Knöpfe)
+const STERNE = [0.8, 0.9, 0.96]; // ab so viel passender Form gibt es einen, zwei, drei Sterne
+const VON_SELBST = 0.985;        // so genau: Die Bank meldet das Teil von selbst als fertig
+const LOB = ['Good!', 'Very fine!', 'Masterpiece!'];
 
 // Die drei Teile: Stützpunkte [Anteil der Länge, Radius], dazwischen weich verbunden.
 export const FORMEN = [
@@ -45,10 +48,11 @@ function profil(punkte) {
 // Farben für Holz (frisch gedrechselt) und Rinde/Sägefläche (roh), von hell nach dunkel
 const FRISCH = ['#f6e0b0', '#eccb92', '#ddb478', '#c99c60', '#ae804a', '#8e6436', '#6e4a28'].map(rgb);
 const ROH = ['#c89a5a', '#b48650', '#9a6c3a', '#845a2e', '#6a4824', '#54381c', '#3e2a14'].map(rgb);
+const WEISS = [255, 250, 232];
 function rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
 
-// optionen: start (erstes Teil), teilFertig(g, nr) und alleFertig(g) als async-Rückrufe für die
-// Szenen, dazu zuTief(g), nochNicht(g), kaputt(g) für Sprüche.
+// optionen: start (erstes Teil), sterne (schon verdiente Sterne je Teil), teilFertig(g, nr, sterne)
+// und alleFertig(g) als async-Rückrufe für die Szenen, dazu zuTief(g), nochNicht(g), kaputt(g) für Sprüche.
 export function drechselbankOeffnen(g, optionen) {
   let bild = null; // ImageData-Leinwand für das Holz
   const ov = {
@@ -66,6 +70,10 @@ export function drechselbankOeffnen(g, optionen) {
     dreh: 0, tempo: 1,
     surrZeit: 0,
     wackel: 0,
+    uhr: 0,
+    sterne: (optionen.sterne || []).slice(0, FORMEN.length),
+    meldung: null,     // { t0, sterne }: die Wertung des gerade fertigen Teils
+    staub: Array.from({ length: 24 }, () => ({ x: 40 + Math.random() * 240, y: 46 + Math.random() * 100, ph: Math.random() * 6 })),
 
     neu(nr) {
       this.nr = nr;
@@ -74,6 +82,7 @@ export function drechselbankOeffnen(g, optionen) {
       this.kerbe = new Array(LANG).fill(false);
       this.zuTiefGesagt = false;
       this.fertig = false;
+      this.meldung = null;
       this.tempo = 1;
       // Ein neuer Klotz wird erst geschnitten, wenn man einmal losgelassen hat: Sonst frisst ein
       // noch gedrückter Meißel gleich den nächsten Klotz.
@@ -132,11 +141,18 @@ export function drechselbankOeffnen(g, optionen) {
 
     geschafft(g2, alle = false) {
       this.fertig = true;
-      klang.geschafft();
+      const gut = this.wertung().gut;
+      const sterne = STERNE.filter((k) => gut >= k).length || 1;
+      this.sterne[this.nr] = Math.max(this.sterne[this.nr] || 0, sterne);
+      this.meldung = { t0: this.uhr, sterne };
+      if (sterne === 3) klang.jubel(); else klang.geschafft();
+      for (let k = 0; k < sterne * 12; k++) {
+        this.spaene.push({ x: X0 + Math.random() * LANG, y: ACHSE - 20 + Math.random() * 40, vx: (Math.random() - 0.5) * 80, vy: -60 - Math.random() * 60, leben: 1.4, f: 3 + (k % 2) });
+      }
       g2.aktion(async () => {
         let nr = this.nr;
-        await optionen.teilFertig(g2, nr);
-        while (alle && nr + 1 < FORMEN.length) { nr++; await optionen.teilFertig(g2, nr); }
+        await optionen.teilFertig(g2, nr, sterne);
+        while (alle && nr + 1 < FORMEN.length) { nr++; this.sterne[nr] = 3; await optionen.teilFertig(g2, nr, 3); }
         if (nr + 1 < FORMEN.length) {
           if (g2.overlay === this) this.neu(nr + 1);
           return;
@@ -162,6 +178,7 @@ export function drechselbankOeffnen(g, optionen) {
 
     takt(g2, dt) {
       if (g2.overlay !== this) return;
+      this.uhr += dt;
       this.dreh += dt * 3.2 * this.tempo;
       if (this.fertig) this.tempo = Math.max(0, this.tempo - dt * 0.8);
       this.wackel = Math.max(0, this.wackel - dt);
@@ -185,10 +202,12 @@ export function drechselbankOeffnen(g, optionen) {
       this.spitze[1] = Math.max(ACHSE + 3, Math.min(ACHSE + R0 + 22, this.spitze[1]));
       if (!schneidet) this.sperre = false;
       if (schneidet && !this.sperre && this.frei(g2)) this.schneide(g2, dt);
+      // So genau, dass es nichts mehr zu tun gibt: Die Bank meldet sich von selbst.
+      if (!schneidet && this.frei(g2) && this.wertung().gut >= VON_SELBST) this.geschafft(g2);
       // Späne fliegen und fallen
       for (const s of this.spaene) {
         s.vy += 260 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.leben -= dt;
-        if (s.y >= 160) { s.leben = 0; if (this.haufen.length < 140) this.haufen.push([Math.round(s.x), 160 + Math.floor(Math.random() * 3), s.f]); }
+        if (s.y >= 160) { s.leben = 0; if (this.haufen.length < 220 && s.f < 3) this.haufen.push([Math.round(s.x), 160 + Math.floor(Math.random() * 3), s.f]); }
       }
       this.spaene = this.spaene.filter((s) => s.leben > 0);
     },
@@ -210,7 +229,7 @@ export function drechselbankOeffnen(g, optionen) {
       for (let k = 0; k < n && this.spaene.length < 90; k++) {
         this.spaene.push({
           x: this.spitze[0] + (Math.random() - 0.5) * 4, y: this.spitze[1] - 1,
-          vx: 10 + Math.random() * 50, vy: -50 - Math.random() * 50, leben: 2, f: k % 3,
+          vx: 10 + Math.random() * 50, vy: -50 - Math.random() * 50, leben: 2, f: k % 3, rot: Math.floor(Math.random() * 4),
         });
       }
       if (neueKerbe) {
@@ -231,9 +250,12 @@ export function drechselbankOeffnen(g, optionen) {
         { text: `Piece ${ZAHLWORT[this.nr]} of three: ${FORMEN[this.nr].name}`, x: 22, y: 22, groesse: 6, farbe: '#f4efe6', ...fl },
         { text: 'Hold the mouse button and guide the chisel along the dashed line. Not too deep!', x: 22, y: 32, groesse: 5, farbe: '#c8bca8', ...fl, fett: false },
         { text: 'Keys: arrows move, space cuts, enter checks.', x: 22, y: 40, groesse: 5, farbe: '#a89c88', ...fl, fett: false },
-        { text: `Shape: ${Math.round(w.gut * 100)}%`, x: W - 8, y: 12, groesse: 7, farbe: w.gut >= GUT ? '#8ae07a' : '#f4efe6', ausrichtung: 'right', rand: true },
-        { text: 'Goal: eighty percent', x: W - 8, y: 21, groesse: 5, farbe: '#a89c88', ausrichtung: 'right', rand: true, fett: false },
+        { text: `Shape ${Math.round(w.gut * 100)}%`, x: 232, y: 11, groesse: 6, farbe: w.gut >= GUT ? '#8ae07a' : '#f4efe6', ausrichtung: 'right', rand: true },
       ];
+      if (this.meldung) {
+        const a = this.uhr - this.meldung.t0;
+        tx.push({ text: LOB[this.meldung.sterne - 1], x: W / 2, y: 50 - Math.min(4, a * 20), groesse: 9, farbe: this.meldung.sterne === 3 ? '#ffe08a' : '#f4efe6', alpha: Math.min(1, a * 4) });
+      }
       for (const [, bx, by, bw, bh, name] of this.knoepfe()) {
         const ueber = g2.maus.x >= bx && g2.maus.x < bx + bw && g2.maus.y >= by && g2.maus.y < by + bh;
         tx.push({ text: name, x: bx + bw / 2, y: by + bh - 3, groesse: 6, farbe: ueber ? '#ffe08a' : '#f4efe6', rand: false });
@@ -275,6 +297,12 @@ function zeichneBank(x, g, t, ov) {
   for (const [hx, hy, f] of ov.haufen) spanPunkt(x, hx, hy, f);
   // Kopfzeile und Knopfleiste dunkel hinterlegen, damit die Schrift lesbar bleibt
   x.save(); x.globalAlpha = 0.55; R(x, '#0c0808', 0, 0, W, 44); R(x, '#0c0808', 0, 160, W, 20); x.restore();
+  // Staub, der im warmen Licht schwebt
+  for (const d of ov.staub) {
+    const sx = d.x + Math.sin(t * 0.4 + d.ph) * 6, sy = d.y + Math.sin(t * 0.27 + d.ph * 2) * 4 - ((t * 3 + d.ph * 10) % 20);
+    x.save(); x.globalAlpha = 0.25 + Math.sin(t * 1.3 + d.ph) * 0.15; P(x, '#ffd8a0', sx, sy); x.restore();
+  }
+  anzeige(x, ov, t);
 
   // Bett der Drechselbank mit Beinen
   R(x, '#1b1216', 8, 125, 304, 12);
@@ -349,22 +377,91 @@ function zeichneBank(x, g, t, ov) {
   if (!ov.fertig) meissel(x, ov.spitze[0], ov.spitze[1] + wk);
 
   // Späne
-  for (const s of ov.spaene) spanPunkt(x, s.x, s.y, s.f);
+  for (const s of ov.spaene) spanPunkt(x, s.x, s.y, s.f, s.rot === undefined ? 0 : (s.rot + Math.floor(t * 12)) % 4);
+  if (ov.meldung) sternePopup(x, ov);
 
   // Knöpfe (die Schrift kommt aus texte())
   const w = ov.wertung();
   for (const [id, bx, by, bw, bh] of ov.knoepfe()) {
     const ueber = g.maus.x >= bx && g.maus.x < bx + bw && g.maus.y >= by && g.maus.y < by + bh;
-    const bereit = id === 'pruefen' && w.gut >= GUT;
+    const bereit = id === 'pruefen' && w.gut >= GUT && !ov.fertig;
     R(x, '#120c0e', bx - 1, by - 1, bw + 2, bh + 2);
+    if (bereit && Math.sin(t * 6) > 0) { x.save(); x.globalAlpha = 0.5; R(x, '#8ae07a', bx - 2, by - 2, bw + 4, bh + 4); x.restore(); }
     R(x, ueber ? '#8a2a2a' : bereit ? '#2e6a3a' : '#4a2e1c', bx, by, bw, bh);
     R(x, ueber ? '#a83a3a' : bereit ? '#3e8a4a' : '#5e3c24', bx, by, bw, 1);
   }
 }
 
-function spanPunkt(x, sx, sy, f) {
+// Ein Span ringelt sich (vier Lagen, sie wechseln, während er fliegt). f 3 und 4: goldene Funken.
+const LOCKE = [[0, 1], [1, 0], [2, 0], [2, 1], [1, 2]];
+function spanPunkt(x, sx, sy, f, rot = 0) {
+  if (f >= 3) { P(x, f === 3 ? '#fff2b0' : '#ffe08a', sx, sy); return; }
   const c = ['#f2dcaa', '#e8c88c', '#d8b276'][f];
-  P(x, c, sx, sy); P(x, c, sx + 1, sy - 1); P(x, '#c49c62', sx + 2, sy);
+  LOCKE.forEach(([i, j], k) => {
+    let [a, b] = [i - 1, j - 1];
+    for (let r = 0; r < rot; r++) [a, b] = [-b, a];
+    P(x, k === LOCKE.length - 1 ? '#c49c62' : c, sx + a, sy + b);
+  });
+}
+
+// Ein kleiner Stern (7 × 7), voll oder leer.
+function stern(x, cx, cy, voll, gross = 1) {
+  const f = voll ? '#ffe08a' : '#3a3036', r = voll ? '#a8781a' : '#1a1418';
+  const muster = ['...X...', '..XXX..', 'XXXXXXX', '.XXXXX.', '..XXX..', '.XX.XX.', 'X.....X'];
+  muster.forEach((zeile, j) => {
+    for (let i = 0; i < 7; i++) {
+      if (zeile[i] !== 'X') continue;
+      R(x, j >= 4 ? r : f, cx - 3 * gross + i * gross, cy - 3 * gross + j * gross, gross, gross);
+    }
+  });
+  if (voll && gross > 1) R(x, '#fff8d0', cx - gross, cy - gross, gross, gross);
+}
+
+// Kopfzeile rechts: Balken mit Ziel- und Sternmarken, darunter die drei Teile mit ihren Sternen.
+function anzeige(x, ov, t) {
+  const w = ov.wertung();
+  const [bx, by, bw, bh] = [236, 5, 76, 7];
+  R(x, '#120c0e', bx - 1, by - 1, bw + 2, bh + 2);
+  R(x, '#2a2024', bx, by, bw, bh);
+  const voll = Math.round(bw * Math.min(1, w.gut));
+  const farbe = w.gut >= STERNE[2] ? '#ffe08a' : w.gut >= GUT ? '#6ac85a' : '#c8a060';
+  R(x, farbe, bx, by, voll, bh);
+  R(x, '#ffffff', bx, by, voll, 1);
+  x.save(); x.globalAlpha = 0.3; R(x, '#000', bx, by + bh - 2, voll, 2); x.restore();
+  STERNE.forEach((k, i) => {
+    const mx = bx + Math.round(bw * k);
+    R(x, i === 0 ? '#fff2b0' : '#c8b898', mx, by - 2, 1, bh + 4);
+    P(x, w.gut >= k ? '#fff2b0' : '#6a5a50', mx, by - 3);
+  });
+  // die drei Teile
+  FORMEN.forEach((form, n) => {
+    const sx = 238 + n * 25, sy = 17;
+    const jetzt = n === ov.nr && !ov.fertig;
+    R(x, jetzt ? '#e7b84a' : '#120c0e', sx - 1, sy - 1, 24, 13);
+    R(x, '#241a1c', sx, sy, 22, 11);
+    const fertig = (ov.sterne[n] || 0) > 0;
+    const prof = profil(form.punkte);
+    for (let i = 0; i < 20; i++) {
+      const r = Math.max(1, Math.round((prof[Math.round((i / 19) * (LANG - 1))] / R0) * 4.5));
+      const f = fertig ? (i % 5 === 2 ? '#f6e0b0' : '#ddb478') : jetzt ? '#6e5a48' : '#3e3236';
+      R(x, f, sx + 1 + i, sy + 5 - r + 1, 1, r * 2 - 1);
+    }
+    for (let k = 0; k < 3; k++) {
+      const v = k < (ov.sterne[n] || 0);
+      R(x, v ? '#ffe08a' : '#3a3036', sx + 5 + k * 6, sy + 13, 3, 1); R(x, v ? '#ffe08a' : '#3a3036', sx + 6 + k * 6, sy + 12, 1, 3);
+    }
+  });
+}
+
+// Die Wertung des fertigen Teils: drei Sterne springen nacheinander auf.
+function sternePopup(x, ov) {
+  const a = ov.uhr - ov.meldung.t0;
+  for (let k = 0; k < 3; k++) {
+    const ak = a - 0.15 - k * 0.18;
+    if (ak < 0) continue;
+    const hupf = ak < 0.2 ? Math.round(Math.sin((ak / 0.2) * Math.PI) * 4) : 0;
+    stern(x, W / 2 - 18 + k * 18, 58 - hupf, k < ov.meldung.sterne, 2);
+  }
 }
 
 function meissel(x, tx, ty) {
@@ -402,6 +499,7 @@ function holz(x, ov, achse) {
     const pal = roh ? ROH : FRISCH;
     const ri = Math.round(r);
     const welle = 0.6 * Math.sin(i * 0.05 + 1.3) + 0.3 * Math.sin(i * 0.17);
+    const glanz = ov.meldung ? (ov.uhr - ov.meldung.t0) * 260 - 30 : -999;
     for (let j = -ri; j <= ri; j++) {
       const v = Math.max(-1, Math.min(1, j / (r + 0.5)));
       const nz = Math.sqrt(1 - v * v);
@@ -410,9 +508,10 @@ function holz(x, ov, achse) {
       const phase = (Math.asin(v) / Math.PI + ov.dreh) * 5 + welle;
       if (phase - Math.floor(phase) < 0.2) k++;
       if (roh && ((i * 7 + j * 3 + Math.floor(ov.dreh * 8)) % 11 === 0)) k++;
+      if (Math.abs(i + j * 0.7 - glanz) < 4 && Math.abs(j) < ri) k = -1; // Glanz läuft über das fertige Teil
       if (Math.abs(j) === ri) k += 2; // Kante
       if (i === 0 || i === LANG - 1) k++;
-      const c = pal[Math.max(0, Math.min(pal.length - 1, k))];
+      const c = k < 0 ? WEISS : pal[Math.max(0, Math.min(pal.length - 1, k))];
       const o = ((R0 + 1 + j) * LANG + i) * 4;
       d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
     }

@@ -92,7 +92,7 @@ export const FALSCH_DING = {
     'I\'m not wasting good fire on that.',
   ],
   waermflasche: [
-    'Warming it up won\'t make it work.',
+    'Warm? Yes. Helpful? Lukewarm at best.',
     'The hot water bottle gurgles. I think it means no.',
     'Warm and cozy, but not helpful here.',
   ],
@@ -123,7 +123,7 @@ export const FALSCH_DING = {
   ],
   salz: [
     'Salt on that? It\'s not a pretzel and not ice.',
-    'Salt is for ice and pretzels. That is neither.',
+    'If salt fixed everything, the sea would be perfect.',
     'Sprinkle, sprinkle. Now it\'s salty and still useless.',
   ],
   gluekshammer: [
@@ -340,6 +340,7 @@ export const PLAUSCH = {
       'What do snowmen call their children? Chill-dren. I made that up in nineteen twelve. Nobody laughed then either.',
       'What is a snowman\'s favorite food? Ice burgers. I don\'t eat. But I would.',
       'Where do snowmen keep their money? In a snow bank.',
+      'What do you call a snowman in July? A puddle. That\'s not a joke, little one. That\'s a horror story.',
     ],
     weihnachten: [
       'The snow, of course. And that everybody comes outside to look at me.',
@@ -359,9 +360,10 @@ export const PLAUSCH = {
   },
   amboss: {
     witz: [
-      'What? A joke? Why did the blacksmith get fired? Ha! Fired! Forge! Ha!',
+      'What? A joke? Why did the blacksmith get arrested? He was caught forging! Ha! Forging!',
       'I told a joke to my anvil once. It didn\'t crack a smile. Ha!',
-      'What does a hammer say to a nail? Hold still! Ha ha!',
+      'Knock, knock! Who\'s there? What? Who\'s there? Speak up! Ha! I never get past that part.',
+      'Reindeer don\'t wear horseshoes. I made eight anyway. Now Polka has very fancy earrings. Ha!',
     ],
     weihnachten: [
       'The day off. One day! No sparks! I don\'t know what to do with my hands.',

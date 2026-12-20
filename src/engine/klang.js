@@ -142,6 +142,62 @@ export const klang = {
   nein() {
     ton(220, 0, 0.15, 0.04, 'triangle');
   },
+  // Für Minispiele: Serie von Treffern (je länger, desto höher), Einsammeln, Umdrehen, Mäusepiepsen,
+  // Windstoß und ein kleiner Jubel am Ende.
+  serie(n = 1) {
+    const grund = 523 * 2 ** (Math.min(n - 1, 7) / 12 * 2);
+    [1, 1.25, 1.5, 2].slice(0, Math.min(4, n + 1)).forEach((k, i) => ton(grund * k, i * 0.07, 0.28, 0.045, 'triangle'));
+  },
+  ping(stufe = 0) {
+    const f = 1320 * 2 ** (Math.min(stufe, 12) / 12);
+    ton(f, 0, 0.18, 0.04, 'sine');
+    ton(f * 2, 0.03, 0.12, 0.015, 'sine');
+  },
+  wende() {
+    ton(520, 0, 0.05, 0.03, 'triangle');
+    ton(780, 0.03, 0.06, 0.025, 'triangle');
+  },
+  quiek() {
+    if (!ctx || stumm) return;
+    const t0 = ctx.currentTime;
+    for (const s of [0, 0.11]) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(2400, t0 + s);
+      o.frequency.exponentialRampToValueAtTime(3400, t0 + s + 0.06);
+      g.gain.setValueAtTime(0.0001, t0 + s);
+      g.gain.exponentialRampToValueAtTime(0.025, t0 + s + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + s + 0.08);
+      o.connect(g).connect(bus('effekte'));
+      o.start(t0 + s);
+      o.stop(t0 + s + 0.1);
+    }
+  },
+  wusch(laut = 0.05) {
+    if (!ctx || stumm) return;
+    const t0 = ctx.currentTime, dauer = 0.35;
+    const puffer = ctx.createBuffer(1, Math.round(ctx.sampleRate * dauer), ctx.sampleRate);
+    const d = puffer.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const q = ctx.createBufferSource();
+    q.buffer = puffer;
+    const f = ctx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.setValueAtTime(600, t0);
+    f.frequency.exponentialRampToValueAtTime(2400, t0 + dauer);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(laut, t0 + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dauer);
+    q.connect(f).connect(g).connect(bus('effekte'));
+    q.start(t0);
+    q.stop(t0 + dauer);
+  },
+  jubel() {
+    [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => ton(f, i * 0.09, i === 6 ? 0.9 : 0.3, 0.05, 'triangle'));
+    for (let i = 0; i < 6; i++) glocke(1568 + (i % 3) * 200, 0.5 + i * 0.08, 0.025);
+  },
 };
 
 // ---------- Plapper-Töne ----------

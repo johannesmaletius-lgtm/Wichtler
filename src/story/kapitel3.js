@@ -388,7 +388,7 @@ async function stallRein(g, ueber) {
   kletter.weg = true;
   klang.aufheben();
   // Jetzt das Minispiel: Die Aktion endet hier, damit das Labyrinth Klicks und Tasten bekommt.
-  lab = labyrinth({ brot: labBrot, ohneBrot: labOhneBrot, polka: labPolka, fertig: labFertig });
+  lab = labyrinth({ brot: labBrot, ohneBrot: labOhneBrot, polka: labPolka, fertig: labFertig, kugel: labKugel });
   g.overlay = lab;
 }
 
@@ -399,6 +399,12 @@ async function labBrot(g) {
 async function labOhneBrot(g) {
   await g.sag('fips', 'Here\'s the bolt! But it smells like fresh bread in here. Santa keeps a loaf for Polka somewhere.');
   await g.sag('fips', 'I\'m not coming back into this dark stable later. I\'ll find that bread first.');
+}
+
+// Christbaumkugeln im Stroh: freiwillig, nur zum Spaß. Pip sagt nur beim ersten und beim letzten Fund etwas.
+async function labKugel(g, n, gesamt) {
+  if (n === 1) await g.sag('fips', 'A Christmas bauble! In the straw! I\'ll keep it safe. In my hat.');
+  else if (n === gesamt) await g.sag('fips', 'That\'s all of them! My hat is a Christmas tree now. A very small, very dark one.');
 }
 
 async function labPolka(g) {
