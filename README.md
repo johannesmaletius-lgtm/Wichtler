@@ -66,9 +66,10 @@ genau dem benutzten Gegenstand, und mit allen sprechenden Figuren kann man über
 (Witz, Lieblingssache an Weihnachten, Geheimnis, Rat). Diese Sätze stehen in [`src/story/witze.js`](src/story/witze.js).
 
 Jedes Kapitel hat ein Minispiel (Code in [`src/minispiele/`](src/minispiele)): Kapitel 1 Socken-Memory am
-Sockenberg, Kapitel 2 Drechseln für Anvil in der Schmiede (drei Holzteile), Kapitel 3 ein dunkles Labyrinth im Stall
-(Pip sucht mit der Laterne Brot und Riegel), Kapitel 4 der Heimflug als Ausweich-Spiel (Pfeiltasten/A-D oder Tippen
-links/rechts). Minispiele sind Ansichten (`g.overlay`) mit `takt`, `taste` und `loesen`; in Tests löst
+Sockenberg (gefundene Paare fliegen auf die Wäscheleine, Serien werden gelobt), Kapitel 2 Drechseln für Anvil in der
+Schmiede (drei Holzteile mit bis zu drei Sternen je Teil, Sterne merkt sich das Spiel), Kapitel 3 ein dunkles Labyrinth
+im Stall (Pip sucht mit der Laterne Brot und Riegel, nebenbei fünf Christbaumkugeln; Mäuse flüchten vor dem Licht),
+Kapitel 4 der Heimflug als Ausweich-Spiel mit Sternen zum Einsammeln (Pfeiltasten/A-D oder Tippen links/rechts). Minispiele sind Ansichten (`g.overlay`) mit `takt`, `taste` und `loesen`; in Tests löst
 `wichtler.minispielLoesen()` das offene Minispiel sofort (nur lokal).
 
 Der Spielstand wird automatisch im Browser gespeichert. Die Rätselzeiten fertiger Kapitel bleiben auch nach „Next“ und „New game“

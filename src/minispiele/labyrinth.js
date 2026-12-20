@@ -7,11 +7,12 @@
 import { W, H, R, P, ellipse, zufall } from '../engine/pixel.js';
 import { zeichneFigur } from '../art/orte.js';
 import { ORTE3 } from '../art/orte3.js';
+import { klang } from '../engine/klang.js';
 
 const ZELLE = 16;
 const OY = 2;                // Karte beginnt 2 px unter dem oberen Rand
 const TEMPO = 6;             // Felder pro Sekunde
-const LICHT = 42;            // Radius des Laternenlichts in Pixeln
+const LICHT = 44;            // Radius des Laternenlichts in Pixeln
 // # Stallwand, H Heuballen oder Kiste, P Polkas Box, S Start (unter der Heubodenleiter),
 // R Futterkrippe mit Brot, T Stalltür mit Riegel
 const KARTE = [
@@ -35,6 +36,10 @@ function finde(ch) {
   return null;
 }
 const START = finde('S'), KRIPPE = finde('R'), TUER = finde('T');
+// Verlorene Christbaumkugeln im Stroh (freiwillig): Sie glitzern im Dunkeln, wenn Pip in der Nähe ist.
+const KUGELN = [[9, 1, '#c8323c'], [18, 3, '#3d6db5'], [3, 7, '#e2b33c'], [13, 7, '#9a5ac8'], [12, 9, '#3f8f4a']];
+// Mäuse: Sie huschen weg, sobald das Licht sie trifft.
+const MAEUSE = [[16, 5], [5, 7], [9, 3]];
 const zeichen = (c, r) => (KARTE[r] && KARTE[r][c]) || '#';
 const frei = (c, r) => !'#HP'.includes(zeichen(c, r));
 const mitte = (c, r) => [c * ZELLE + ZELLE / 2, OY + r * ZELLE + ZELLE / 2];
@@ -149,12 +154,36 @@ function brotBild(x, X, Y) {
   R(x, '#7a4418', X - 2, Y - 1, 1, 2); R(x, '#7a4418', X + 1, Y - 1, 1, 2);
 }
 
+function kugelBild(x, X, Y, farbe, t, n) {
+  R(x, '#c8c8d0', X - 1, Y - 4, 2, 1);
+  ellipse(x, farbe, X, Y, 2, 2);
+  P(x, '#ffffff', X - 1, Y - 1);
+  if (Math.sin(t * 3 + n) > 0.6) P(x, '#fff8d0', X + 1, Y - 3);
+}
+
+function mausBild(x, X, Y, links, lauf) {
+  const d = links ? -1 : 1;
+  R(x, '#6a6a72', X - 2, Y - 2, 5, 2);
+  R(x, '#8a8a92', X - 1, Y - 3, 3, 1);
+  P(x, '#8a8a92', X + d * 3, Y - 2);
+  P(x, '#e8a0a8', X + d * 1, Y - 4);
+  P(x, '#1a1418', X + d * 2, Y - 3);
+  P(x, '#e8a0a8', X + d * 4, Y - 1);
+  // Schwanz
+  P(x, '#8a7a80', X - d * 3, Y - 1); P(x, '#8a7a80', X - d * 4, Y - (lauf ? 2 : 1)); P(x, '#8a7a80', X - d * 5, Y - 2);
+  if (lauf) { P(x, '#4a4a52', X - 1, Y); P(x, '#4a4a52', X + 2, Y); }
+}
+
 // ---------- Das Minispiel ----------
 
 // opt: brot(g) Brot gefunden, ohneBrot(g) am Riegel ohne Brot, polka(g) zum ersten Mal an Polka
-// vorbei, fertig(g) Riegel mit Brot erreicht. Alle Rückrufe laufen in g.aktion.
+// vorbei, fertig(g) Riegel mit Brot erreicht, kugel(g, n, gesamt) eine Christbaumkugel gefunden
+// (freiwillig). Alle Rückrufe laufen in g.aktion.
 export function labyrinth(opt) {
   const gesehen = new Set();
+  const kugeln = KUGELN.map(([c, r, farbe]) => ({ c, r, farbe, da: true }));
+  const maeuse = MAEUSE.map(([c, r], n) => ({ c, r, px: mitte(c, r), pfad: [], links: n % 2 === 0, weg: false, zurueck: 0, zuck: Math.random() * 5 }));
+  const staub = Array.from({ length: 14 }, () => ({ a: Math.random() * 6.3, d: Math.random(), ph: Math.random() * 6 }));
   const ov = {
     art: 'labyrinth',
     zeiger: true,
@@ -170,6 +199,9 @@ export function labyrinth(opt) {
     polkaGesehen: false,
     riegelGemeldet: false,
     bewegt: false,
+    uhr: 0,
+    gefundeneKugeln: 0,
+    schilder: [],
   };
 
   const sehen = () => {
@@ -181,6 +213,14 @@ export function labyrinth(opt) {
   const angekommen = (g) => {
     sehen();
     const [c, r] = ov.pos;
+    const k = kugeln.find((q) => q.da && q.c === c && q.r === r);
+    if (k) {
+      k.da = false;
+      ov.gefundeneKugeln++;
+      klang.ping(ov.gefundeneKugeln * 2);
+      ov.schilder.push({ text: ov.gefundeneKugeln === kugeln.length ? 'All baubles!' : 'A bauble!', x: ov.px[0], y: ov.px[1] - 14, t0: ov.uhr });
+      if (opt.kugel) g.aktion(() => opt.kugel(g, ov.gefundeneKugeln, kugeln.length));
+    }
     if (!ov.brot && c === KRIPPE[0] && r === KRIPPE[1]) {
       ov.brot = true;
       ov.pfad = [];
@@ -225,11 +265,58 @@ export function labyrinth(opt) {
     return p;
   };
 
+  // Eine Maus flieht vor Pip: ein paar Felder weg von ihm, dann verschwindet sie in einem Loch.
+  const mausTakt = (dt) => {
+    const [fc, fr] = ov.pos;
+    for (const m of maeuse) {
+      if (m.weg) {
+        if (ov.uhr < m.zurueck) continue;
+        // woanders wieder auftauchen, weit weg von Pip
+        const frei2 = [];
+        for (let r = 1; r < ZE - 1; r++) for (let c = 1; c < SP - 1; c++) if (zeichen(c, r) === '.' && Math.abs(c - fc) + Math.abs(r - fr) > 7) frei2.push([c, r]);
+        const [c, r] = frei2[Math.floor(Math.random() * frei2.length)];
+        Object.assign(m, { c, r, px: mitte(c, r), pfad: [], weg: false });
+        continue;
+      }
+      if (!m.pfad.length) {
+        const nah = Math.hypot(m.px[0] - ov.px[0], m.px[1] - ov.px[1]) < LICHT - 6;
+        if (nah) {
+          let [c, r] = [m.c, m.r];
+          const war = new Set([`${c},${r}`]);
+          for (let i = 0; i < 6; i++) {
+            const n = nachbarn(c, r).map(([dc, dr]) => [c + dc, r + dr]).filter(([a, b]) => !war.has(`${a},${b}`));
+            if (!n.length) break;
+            n.sort((p, q) => (Math.abs(q[0] - fc) + Math.abs(q[1] - fr)) - (Math.abs(p[0] - fc) + Math.abs(p[1] - fr)));
+            [c, r] = n[0];
+            war.add(`${c},${r}`);
+            m.pfad.push([c, r]);
+          }
+          m.flieht = true;
+          klang.quiek();
+        } else {
+          m.zuck -= dt;
+          if (m.zuck < 0) { m.zuck = 1 + Math.random() * 3; m.links = !m.links; }
+          continue;
+        }
+      }
+      const [zx, zy] = mitte(...m.pfad[0]);
+      const dx = zx - m.px[0], dy = zy - m.px[1], d = Math.hypot(dx, dy), sch = 10 * ZELLE * dt;
+      if (Math.abs(dx) > 0.5) m.links = dx < 0;
+      if (d <= sch) {
+        m.px = [zx, zy];
+        [m.c, m.r] = m.pfad.shift();
+        if (!m.pfad.length && m.flieht) { m.flieht = false; m.weg = true; m.zurueck = ov.uhr + 9; }
+      } else m.px = [m.px[0] + (dx / d) * sch, m.px[1] + (dy / d) * sch];
+    }
+  };
+
   Object.assign(ov, {
     zeichne(x, g, t) {
       if (!karteBild) karteBild = maleKarte();
       x.drawImage(karteBild, 0, 0);
       if (!ov.brot) { const [bx, by] = mitte(...KRIPPE); brotBild(x, bx, by); }
+      kugeln.forEach((k, n) => { if (k.da) { const [kx, ky] = mitte(k.c, k.r); kugelBild(x, kx, ky + 3, k.farbe, t, n); } });
+      for (const m of maeuse) if (!m.weg) mausBild(x, Math.round(m.px[0]), Math.round(m.px[1]) + 5, m.links, m.pfad.length > 0 && Math.floor(t * 16) % 2 === 0);
       // Fips mit Laterne
       const [fx, fy] = ov.px;
       const laeuft = !!ov.ziel;
@@ -241,17 +328,56 @@ export function labyrinth(opt) {
       const flacker = Math.sin(t * 9) * 1.2 + Math.sin(t * 23) * 0.6;
       const [sx, sy] = mitte(...START), [tx, ty] = mitte(...TUER);
       ORTE3.kueche.dunkel(x, [[lx + 2, fy, LICHT + flacker, LICHT * 0.9 + flacker], [sx, sy - 4, 18, 16], [tx, ty - 6, 9, 5]], 1);
-      // Was Fips schon gesehen hat, bleibt schwach in Erinnerung: ein matter Umriss der Gänge.
+      // Warmer Schein der Laterne
       x.save();
-      x.globalAlpha = 0.2;
+      x.globalCompositeOperation = 'lighter';
+      x.globalAlpha = 0.07; ellipse(x, '#ff9a40', lx + 2, fy, Math.round(LICHT * 0.85 + flacker), Math.round(LICHT * 0.75 + flacker));
+      x.globalAlpha = 0.07; ellipse(x, '#ffc070', lx + 2, fy, Math.round(LICHT * 0.45), Math.round(LICHT * 0.4));
+      x.restore();
+      // Was Fips schon gesehen hat, bleibt in Erinnerung: matt und bläulich, wie im Mondlicht.
+      x.save();
       for (const k of gesehen) {
         const [c, r] = k.split(',').map(Number);
         if (c < 0 || r < 0 || c >= SP || r >= ZE) continue;
         const X = c * ZELLE, Y = OY + r * ZELLE;
         if (Math.hypot(X + 8 - fx, Y + 8 - fy) < LICHT - 6) continue;
+        x.globalAlpha = 0.27;
         x.drawImage(karteBild, X, Y, ZELLE, ZELLE, X, Y, ZELLE, ZELLE);
+        x.globalAlpha = 0.1;
+        R(x, '#4a64b0', X, Y, ZELLE, ZELLE);
       }
       x.restore();
+      // Staub im Laternenlicht
+      for (const d of staub) {
+        const a = d.a + t * 0.15, rr = d.d * (LICHT - 10);
+        const px = lx + 2 + Math.cos(a) * rr, py = fy + Math.sin(a) * rr * 0.8 + Math.sin(t + d.ph) * 2;
+        x.save(); x.globalAlpha = 0.35 + Math.sin(t * 2 + d.ph) * 0.2; P(x, '#ffe8b0', px, py); x.restore();
+      }
+      // Kugeln im Dunkeln: ein Glitzern, wenn Pip nicht zu weit weg ist
+      kugeln.forEach((k, n) => {
+        if (!k.da) return;
+        const [kx, ky] = mitte(k.c, k.r);
+        const d = Math.hypot(kx - fx, ky - fy);
+        if (d < LICHT - 4 || d > 100) return;
+        if (Math.sin(t * 2.3 + n * 1.7) > 0.55) { P(x, '#fff8d0', kx, ky + 2); P(x, '#c8c0a0', kx - 1, ky + 2); P(x, '#c8c0a0', kx + 1, ky + 2); P(x, '#c8c0a0', kx, ky + 1); P(x, '#c8c0a0', kx, ky + 3); }
+      });
+      // Mäuseaugen im Dunkeln
+      for (const m of maeuse) {
+        if (m.weg) continue;
+        const d = Math.hypot(m.px[0] - fx, m.px[1] - fy);
+        if (d < LICHT - 4 || d > 80 || Math.sin(t * 1.1 + m.zuck) < -0.7) continue;
+        P(x, '#ff6a5a', Math.round(m.px[0]) + (m.links ? -2 : 2), Math.round(m.px[1]) + 2);
+      }
+      // Der Duft von frischem Brot steigt aus der Krippe
+      if (!ov.brot) {
+        const [bx, by] = mitte(...KRIPPE);
+        for (let k = 0; k < 3; k++) {
+          const ph = (t * 0.35 + k / 3) % 1;
+          x.save(); x.globalAlpha = (1 - ph) * 0.55;
+          for (let j = 0; j < 3; j++) P(x, '#f0c070', bx - 3 + k * 3 + Math.round(Math.sin(ph * 9 + k + j * 0.8) * 3), by - 4 - Math.round(ph * 30) - j * 2);
+          x.restore();
+        }
+      }
       ORTE3.handLaterne(x, lx, fy + wackel - 1);
       // Polkas Augen leuchten im Dunkeln, wenn Fips nah genug ist
       const [pc, pr] = finde('P');
@@ -262,11 +388,22 @@ export function labyrinth(opt) {
       x.save(); x.globalAlpha = 0.5 + Math.sin(t * 1.5) * 0.15;
       for (let i = 2; i < 15; i += 4) R(x, '#9ab0e0', tx - 8 + i, ty - 8, 1, 3);
       x.restore();
+      // oben rechts: Brot und gefundene Kugeln
+      x.save(); x.globalAlpha = 0.6; R(x, '#000', W - 62, 3, 59, 11); x.restore();
+      if (ov.brot) brotBild(x, W - 54, 9); else { x.save(); x.globalAlpha = 0.3; brotBild(x, W - 54, 9); x.restore(); }
+      kugeln.forEach((k, n) => {
+        const kx = W - 42 + n * 8;
+        if (k.da) { R(x, '#3a3036', kx - 1, 8, 3, 3); return; }
+        kugelBild(x, kx, 9, k.farbe, t, n);
+      });
     },
     texte(g) {
       const t = [];
       if (!ov.bewegt) t.push({ text: 'Arrow keys or tap: guide Pip through the dark stable.', x: W / 2, y: 12, groesse: 6, farbe: '#e8dcc0' });
-      if (ov.brot) t.push({ text: 'Bread: found', x: W - 6, y: 12, groesse: 5.5, farbe: '#ffe08a', ausrichtung: 'right' });
+      for (const s of ov.schilder) {
+        const a = ov.uhr - s.t0;
+        t.push({ text: s.text, x: s.x, y: s.y - a * 10, groesse: 6, farbe: '#ffe08a', alpha: Math.min(1, (1.4 - a) * 2) });
+      }
       t.push({ text: 'Esc or tap the ladder: climb back out', x: 6, y: H - 4, groesse: 5, farbe: '#a89880', ausrichtung: 'left', fett: false });
       return t;
     },
@@ -302,7 +439,11 @@ export function labyrinth(opt) {
       return true;
     },
     takt(g, dt) {
-      if (ov.fertig || g.overlay !== ov || g.blase || g.auswahl || g.beschaeftigt) return;
+      if (ov.fertig || g.overlay !== ov) return;
+      ov.uhr += dt;
+      ov.schilder = ov.schilder.filter((s) => ov.uhr - s.t0 < 1.4);
+      mausTakt(dt);
+      if (g.blase || g.auswahl || g.beschaeftigt) return;
       if (!ov.ziel) {
         if (ov.halten) schritt(...ov.halten);
         else if (ov.pfad.length) {

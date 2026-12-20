@@ -746,6 +746,8 @@ const HEIMFLUG_RUFE = {
   muetze: [['fips', 'Not over the Hat! Polka nearly turned around!'], ['weihnachtsmann', 'Over the Hat? Polka doesn\'t like that one bit.'], ['fips', 'Never over the Hat! Even I know that, and I know nothing!']],
   neu: [['weihnachtsmann', 'Whoa. Polka is all mixed up. Let\'s fly that stretch again.'], ['fips', 'Polka is dizzy. So am I. Once more, from the top!'], ['weihnachtsmann', 'Deep breath, driver. That stretch again.']],
   ende: [['fips', 'The fog is breaking up!'], ['weihnachtsmann', 'There! Lights! The workshop!']],
+  // nur wer unterwegs fast alle Sterne eingesammelt hat
+  sterne: [['fips', 'And look, my pockets are full of stars! They tickle.']],
 };
 
 // Das Overlay bleibt erhalten, auch wenn es kurz zugeht (Escape): Dann geht der Flug dort weiter.

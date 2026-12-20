@@ -119,7 +119,7 @@ const buero = {
       ansehen: 'Santa. Scarf up to his nose, blanket up to his tummy. He yawns every ten seconds.',
       async benutzen(g) {
         if (g.geloest('abschluss')) return abschlussSzene(g);
-        if (g.flag('wm_schlaeft')) return g.sag('weihnachtsmann', ZUFALL(['Mmm. Five more minutes.', 'A horse. Three times the same horse.']));
+        if (g.flag('wm_schlaeft')) return g.sag('weihnachtsmann', ZUFALL(['Mmm. Five more minutes.', 'A horse. The same horse. Three times.']));
         if (g.hat('wunschbuch') && g.hat('kufe')) return abschluss(g);
         await wmGespraech(g);
       },
@@ -171,7 +171,7 @@ const buero = {
         async laterne_an(g) { await g.sag('weihnachtsmann', g.flag('wm_schlaeft') ? 'Mmm. Too bright.' : 'Careful with that flame near my beard. It took me three hundred years to grow.'); },
       },
       async mitSonst(g) {
-        if (g.flag('wm_schlaeft')) return g.sag('weihnachtsmann', ZUFALL(['Mmm. Five more minutes.', 'Mmm. No presents before Christmas.', 'A horse. Three times the same horse.']));
+        if (g.flag('wm_schlaeft')) return g.sag('weihnachtsmann', ZUFALL(['Mmm. Five more minutes.', 'Mmm. No presents before Christmas.', 'A horse. The same horse. Three times.']));
         const n = g.zaehle('wm_mitsonst');
         if (n >= 3) return g.sag('weihnachtsmann', ZUFALL(['Elfie, I\'m flattered. But my pockets are full.', 'You\'re handing me things like it\'s already Christmas.']));
         await g.sag('weihnachtsmann', ZUFALL(['What would I do with that, Elfie?', 'Very nice. Keep it. I\'m sure you\'ll need it.', 'Ho ho. No, thank you.']));
@@ -355,7 +355,7 @@ const hof = {
         async laterne_an(g) { await g.sag('wichtler', 'Fire near the Christmas tree? Then there won\'t be a Christmas tree this year.'); },
         async zuckerstange(g) { await g.sag('wichtler', 'That would just tear the tinsel. It has to thaw first.'); },
         async tee_heiss(g) { await g.sag('wichtler', 'Pour tea over the tree? Then the tinsel would freeze again, and it would smell like chamomile.'); },
-        async salz(g) { await g.sag('wichtler', 'Salt on the Christmas tree? It\'s not a pretzel.'); },
+        async salz(g) { await g.sag('wichtler', 'Salt on the Christmas tree? It\'s supposed to smell like pine, not like soup.'); },
         async fips(g) { await g.sag('fips', 'I could climb up there. But frozen tinsel stays frozen tinsel, even with me on top of it.'); },
         async lametta(g) { await g.sag('wichtler', 'Put it back? No. The tree has enough baubles.'); },
       },
@@ -437,7 +437,7 @@ async function frostGespraech(g) {
       g.setze('frost_buch');
       await g.sag('frost', 'In the archive. Hoohoo has been sitting on it ever since she discovered sparkly things. Hoohoo loves anything that sparkles. More than mice, more than sleep.');
     } else if (k === 'huhu') {
-      await g.sag('frost', 'The archive owl. Every time the big clock strikes, she flies a lap. Then she sits back down on the book. Like a cuckoo, only the other way around.');
+      await g.sag('frost', 'The archive owl. Every time the big clock strikes, she flies a lap. Then she sits back down on the book. Like a cuckoo clock. Only the cuckoo lives outside, and it bites.');
     } else if (k === 'glitzer') {
       await g.sag('frost', 'The most beautiful tinsel at the whole North Pole is hanging on the Christmas tree. But it\'s frozen solid. It was cold last night. Even for me.');
       if (!g.hat('t_baum')) g.gib('t_baum');
@@ -756,7 +756,7 @@ const schmiede = {
         },
         async tee_kalt(g) {
           if (ambossPause(g)) return g.sag('amboss', 'I already have tea.');
-          await g.sag('amboss', 'Cold. Cold tea is just water in a bad mood. Back to work.');
+          await g.sag('amboss', 'Cold? That\'s not tea, that\'s a puddle with ambitions. Back to work!');
         },
         async schlittenzeichnung(g) {
           if (!ambossPause(g)) return g.sag('amboss', 'What? A picture? I have no time for pictures!');
@@ -813,7 +813,7 @@ const schmiede = {
         await g.sag('wichtler', 'A lathe. You press a pedal, the wood spins, and a chisel takes away everything that doesn\'t belong.');
       },
       async benutzen(g) {
-        if (g.geloest('drechseln')) return g.sag('wichtler', 'Enough turning for today. My arms feel like noodles.');
+        if (g.geloest('drechseln')) return g.sag('wichtler', 'Enough turning for today. One more piece and I\'ll start spinning myself.');
         if (!g.geloest('zeigen')) {
           if (!ambossPause(g)) return g.sag('amboss', 'Hands off my lathe!');
           return g.sag('amboss', 'Hands off my lathe, little one. First tell me what we\'re building.');
@@ -957,9 +957,17 @@ async function kufeBereit(g, leise = false, gefragt = false) {
 function drechseln(g, start) {
   drechselbankOeffnen(g, {
     start,
-    async teilFertig(g2, nr) {
-      g2.zustand.flags.drechsel_teil = Math.max(nr + 1, g2.zustand.flags.drechsel_teil || 0);
+    sterne: [0, 1, 2].map((n) => g.zustand.flags[`drechsel_sterne${n}`] || 0),
+    async teilFertig(g2, nr, sterne) {
+      const f = g2.zustand.flags;
+      f.drechsel_teil = Math.max(nr + 1, f.drechsel_teil || 0);
+      f[`drechsel_sterne${nr}`] = Math.max(sterne || 1, f[`drechsel_sterne${nr}`] || 0);
       g2.speichern(true);
+      // Das erste Meisterstück (drei Sterne) bekommt ein Extralob.
+      if (sterne === 3 && !f.drechsel_meister) {
+        f.drechsel_meister = true;
+        await g2.sag('amboss', 'Not one shaving too many. Are you sure you\'re an elf and not a small blacksmith?');
+      }
       if (nr === 0) {
         await g2.sag('amboss', 'A handle! Smooth as a candle. Two more.');
       } else if (nr === 1) {
@@ -1148,7 +1156,7 @@ const TIPPS = [
   ['hammer', (g) => g.hat('gluekshammer') && !g.geloest('kufe'), ['Anvil misses his lucky hammer.', 'Give Anvil his hammer.']],
   ['teile', (g) => g.hat('drechselteile'), ['Anvil is waiting for his wooden parts.', 'Give Anvil the turned parts.']],
   ['tee', (g) => g.hat('tee_heiss'), ['Quick, the tea is getting cold!', 'Take it to Anvil in the forge. Through the courtyard, out on the far right.']],
-  ['tee_kalt', (g) => g.hat('tee_kalt'), ['Cold tea is water in a bad mood.', 'Heat it up again at the kettle in the bakery. And then go straight to Anvil.']],
+  ['tee_kalt', (g) => g.hat('tee_kalt'), ['The tea went cold. Anvil won\'t touch it like that.', 'Heat it up again at the kettle in the bakery. And then go straight to Anvil.']],
   ['zeigen', (g) => g.geloest('tee') && !g.geloest('zeigen'), ['Anvil only understands what you show him.', (g) => (g.hat('schlittenzeichnung') ? 'Show him the sleigh drawing from the Wish Book.' : 'What should the runner look like? I bet it\'s in the Wish Book. And Hoohoo has that.')]],
   ['blasebalg', (g) => g.geloest('zeigen') && !g.flag('esse_heiss'), ['The bellows have holes.', 'We still have something sticky from Sugarplum. The dough scraps!']],
   ['drechseln', (g) => g.geloest('zeigen') && !g.geloest('drechseln'), ['Anvil needs three wooden parts for the runner. A handle, a strut and a peg.', 'The lathe is in the forge, by the right wall. Hold the chisel against the spinning wood and follow the dashed line. Gently, not too deep.']],

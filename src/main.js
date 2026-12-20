@@ -40,7 +40,9 @@ function welt(e) {
 
 // ---------- Text in hoher Auflösung ----------
 
-function text(t, lx, ly, { groesse: g = 7, farbe = '#fff', ausrichtung = 'center', rand = true, fett = true } = {}) {
+function text(t, lx, ly, { groesse: g = 7, farbe = '#fff', ausrichtung = 'center', rand = true, fett = true, alpha = 1 } = {}) {
+  if (alpha <= 0) return;
+  ctx.globalAlpha = Math.min(1, alpha);
   ctx.font = `${fett ? 'bold ' : ''}${Math.round(g * s * dpr)}px ${SCHRIFT}`;
   ctx.textAlign = ausrichtung;
   ctx.textBaseline = 'alphabetic';
@@ -53,6 +55,7 @@ function text(t, lx, ly, { groesse: g = 7, farbe = '#fff', ausrichtung = 'center
   }
   ctx.fillStyle = farbe;
   ctx.fillText(t, px, py);
+  ctx.globalAlpha = 1;
 }
 
 function umbrechen(t, breite, g = 7) {
