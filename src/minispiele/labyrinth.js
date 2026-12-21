@@ -709,7 +709,7 @@ export function labyrinth(opt) {
       x.save();
       x.drawImage(bilder.nacht, 0, 0);
       // Alles Unbekannte abdunkeln; schon besuchte Felder bleiben schwach lesbar.
-      R(x, '#04061ae8', 0, 0, W, LEISTE);
+      R(x, '#02030ffb', 0, 0, W, LEISTE);
       if (!gedaechtnis) gedaechtnis = leinwand(W, H);
       if (gedaechtnisStand !== gesehen.size) {
         gedaechtnisStand = gesehen.size;
@@ -719,12 +719,12 @@ export function labyrinth(opt) {
             if (erinnertFeld(c, r)) gedaechtnis.x.drawImage(bilder.nacht, c * ZELLE, OY + r * ZELLE, ZELLE, ZELLE, c * ZELLE, OY + r * ZELLE, ZELLE, ZELLE);
           }
       }
-      x.globalAlpha = 0.55;
+      x.globalAlpha = 0.3;
       x.drawImage(gedaechtnis.c, 0, 0);
       x.globalAlpha = 1;
       for (const k of gesehen) {
         const [c, r] = k.split(',').map(Number);
-        R(x, '#648db832', c * 16, r * 16 + OY, 16, 16);
+        R(x, '#648db81a', c * 16, r * 16 + OY, 16, 16);
         if (schritte.has(k)) {
           const [u, v] = mitte(c, r);
           R(x, '#97b6d59a', u - 2, v, 2, 2);
