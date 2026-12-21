@@ -1,10 +1,15 @@
-// Minispiel Drechseln (Kapitel 2, Schmiede): Ein Holzklotz dreht sich auf der Drechselbank, der
-// Spieler führt den Meißel und nimmt Holz ab, bis die Form der gestrichelten Linie folgt.
-// Drei Teile nacheinander (Griff, Strebe, Zapfen). Zu tief geschnitten ist zu tief: Das Holz
+// Minispiel Drechseln (Kapitel 2, Schmiede): Ein ganzer Holzklotz dreht sich auf der Drechselbank.
+// Der Spieler führt vier Werkzeuge und nimmt Holz ab, bis die Form der gestrichelten Linie folgt:
+//   1 Schruppröhre   breit und schnell, trägt viel ab, ist aber grob (kann nichts Feines)
+//   2 Röhre          rund, für Wölbungen und Schultern
+//   3 Schrägmeißel   schmal und genau, für Rillen und die letzte Linie, aber heikel
+//   4 Schleifpapier  glättet nur die letzten Reste bis genau auf die Linie, kann nichts verderben
+// Jeder Zug nimmt nur begrenzt Holz ab (Biss), also braucht es viele Züge. Die Schneide sitzt genau
+// dort, wo die Maus ist: Es gibt keine Führung mehr. Zu tief geschnitten ist zu tief, das Holz
 // wächst nicht nach. Wer so viel verdirbt, dass die Form nicht mehr zu schaffen ist, bekommt einen
 // neuen Klotz.
 //
-// Steuerung: Klicken oder ziehen; Pfeiltasten bewegen den Meißel,
+// Steuerung: Klicken oder ziehen; 1 bis 4 wählen das Werkzeug; Pfeiltasten bewegen die Schneide,
 // Leertaste schneidet, Enter prüft. Gesprochen wird nur in kapitel2.js (Rückrufe), damit
 // tools/sprachskript.py alle Sätze findet; hier stehen nur Anzeige-Texte.
 import { W, H, R, P, kreis, linie, zufall, leinwand } from '../engine/pixel.js';
@@ -14,13 +19,21 @@ const X0 = 56;          // linkes Ende des Werkstücks
 const LANG = 208;       // Länge in Pixeln (eine Spalte pro Pixel)
 const ACHSE = 83;       // Drehachse
 const R0 = 24;          // Radius des rohen Klotzes
-const TOL = 1.5;        // so genau muss eine Spalte passen
-const TEMPO = 90;       // Pixel Holz pro Sekunde, die der Meißel abnimmt
-const FANG = 5;         // Einrasten am Profil (in Spielpixeln)
-const BREIT = 10;        // halbe Breite der Meißelschneide
-const GUT = 0.8;        // so viel der Form muss passen
-const STERNE = [GUT, 0.9, 0.96]; // ab so viel passender Form gibt es einen, zwei, drei Sterne
-const VON_SELBST = 0.985;        // so genau: Die Bank meldet das Teil von selbst als fertig
+const TOL = 1.2;        // so genau muss eine Spalte passen (Spielpixel, ein Pixel sind vier auf dem Bildschirm)
+const TEMPO = 130;      // Pixel Holz pro Sekunde, die die Schneide abnimmt
+const GUT = 0.85;       // so viel der Form muss passen
+const STERNE = [GUT, 0.93, 0.975]; // ab so viel passender Form gibt es einen, zwei, drei Sterne
+const VON_SELBST = 0.99;           // so genau: Die Bank meldet das Teil von selbst als fertig
+
+// Die vier Werkzeuge. halb: halbe Breite der Schneide, biss: so viel Radius nimmt ein Zug höchstens ab,
+// kante: wie die Schneide zu den Seiten hin ansteigt, schleif: nimmt nur Holz bis knapp über der Linie
+// (reich) und nie tiefer als die Linie.
+const WERKZEUGE = [
+  { name: 'Rough gouge', halb: 12, biss: 7, kante: (d, h) => Math.max(0, d - h + 3) ** 2 * 0.45 },
+  { name: 'Gouge', halb: 6, biss: 3.5, kante: (d, h) => (d / h) ** 2 * 3 },
+  { name: 'Skew chisel', halb: 2, biss: 1.8, kante: (d, h) => (d / h) ** 2 * 1.2 },
+  { name: 'Sandpaper', halb: 5, biss: 0.6, kante: () => 0, schleif: true, reich: 2.0 },
+];
 const LOB = ['Good!', 'Very fine!', 'Masterpiece!'];
 
 // Die drei Teile: Stützpunkte [Anteil der Länge, Radius], dazwischen weich verbunden.
@@ -49,11 +62,12 @@ const PROFILE = FORMEN.map((f) => profil(f.punkte));
 const begrenze = (v, min, max) => Math.max(min, Math.min(max, v));
 
 function ziel(x, y, t) {
+  if (!Number.isFinite(x + y)) return null;
   const radius = Math.abs(y - ACHSE);
   if (x < X0 - 4 || x > X0 + LANG + 4 || radius > R0 + 6) return null;
   const i = begrenze(Math.round(x - X0), 0, LANG - 1);
   const delta = radius - t[i];
-  return { i, delta, seite: y < ACHSE ? -1 : 1, gefahr: delta < -FANG };
+  return { i, c: radius, delta, seite: y < ACHSE ? -1 : 1, gefahr: delta < -TOL };
 }
 
 // optionen: start (erstes Teil), sterne (schon verdiente Sterne je Teil), teilFertig(g, nr, sterne)
@@ -89,7 +103,9 @@ export function drechselbankOeffnen(g, optionen) {
       this.schnitt = false;
       this.besterRang = 0;
       this.fokus = this.vorher = null;
-      this.druck = 0;
+      this.werkzeug = 0;
+      this.anfang = null;
+      this.begrenztBis = 0;
       this.tasten = {};
       this.tastatur = false;
       this.r = new Array(LANG).fill(R0);
@@ -119,9 +135,10 @@ export function drechselbankOeffnen(g, optionen) {
 
     knoepfe() {
       return [
-        ['zu', 14, 152, 64, 21, 'Leave'],
-        ['neu', 90, 152, 86, 21, 'New block'],
-        ['pruefen', 188, 152, 118, 21, this.wertung().gut >= GUT ? 'Finish piece' : 'Finish at 80%'],
+        ...WERKZEUGE.map((w, n) => [`werk${n}`, 6 + n * 78, 149, 74, 14, `${n + 1}  ${w.name}`]),
+        ['zu', 14, 165, 64, 13, 'Leave'],
+        ['neu', 90, 165, 86, 13, 'New block'],
+        ['pruefen', 188, 165, 118, 13, this.wertung().gut >= GUT ? 'Finish piece' : `Finish at ${Math.round(GUT * 100)}%`],
       ];
     },
     knopfBei(x, y) {
@@ -132,6 +149,7 @@ export function drechselbankOeffnen(g, optionen) {
     klick(g2, x, y) {
       if (!this.frei(g2)) return;
       const k = this.knopfBei(x, y);
+      if (k && k.startsWith('werk')) { this.waehle(+k.slice(4)); return; }
       if (k === 'zu') { g2.overlay = null; return; }
       if (k === 'neu') { this.neu(this.nr); klang.aufheben(); return; }
       if (k === 'pruefen') return this.pruefen(g2);
@@ -142,10 +160,31 @@ export function drechselbankOeffnen(g, optionen) {
         this.tastatur = false;
         this.sperre = false;
         this.vorher = null;
-        this.druck = 0;
         this.ansetzen(p, 0);
       }
     },
+    waehle(n) {
+      if (n === this.werkzeug || !WERKZEUGE[n]) return;
+      this.werkzeug = n;
+      this.vorher = null; // ein neues Werkzeug beginnt einen neuen Zug
+      klang.ping?.(1);
+    },
+
+    // Welches Werkzeug jetzt dran ist, je nachdem, wie viel Holz noch zu viel steht.
+    empfehlung() {
+      let grob = 0, mittel = 0, fein = 0;
+      for (let i = 0; i < LANG; i++) {
+        const d = this.r[i] - this.t[i];
+        if (d > 7) grob++;
+        else if (d > 3) mittel++;
+        else if (d > TOL) fein++;
+      }
+      if (grob > LANG * 0.03) return 0;
+      if (mittel > LANG * 0.03) return 1;
+      if (fein > LANG * 0.015) return 2;
+      return 3;
+    },
+
     pruefen(g2) {
       if (!this.frei(g2)) return;
       const w = this.wertung();
@@ -196,6 +235,7 @@ export function drechselbankOeffnen(g, optionen) {
     taste(g2, key, unten) {
       const k = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'o', ArrowDown: 'u', a: 'l', d: 'r', w: 'o', s: 'u', ' ': 'x' }[key];
       if (k) { this.tasten[k] = unten; if (unten) this.tastatur = true; return true; }
+      if (key >= '1' && key <= '4') { if (unten) this.waehle(+key - 1); return true; }
       if (key === 'Enter' && unten) { this.pruefen(g2); return true; }
       return false;
     },
@@ -215,7 +255,7 @@ export function drechselbankOeffnen(g, optionen) {
       if (this.tastatur && this.frei(g2)) {
         const k = this.tasten;
         this.cursor[0] = begrenze(this.cursor[0] + ((k.r ? 1 : 0) - (k.l ? 1 : 0)) * 80 * dt, X0, X0 + LANG - 1);
-        this.cursor[1] = begrenze(this.cursor[1] + ((k.u ? 1 : 0) - (k.o ? 1 : 0)) * 32 * dt, ACHSE, ACHSE + R0 + 5);
+        this.cursor[1] = begrenze(this.cursor[1] + ((k.u ? 1 : 0) - (k.o ? 1 : 0)) * 26 * dt, ACHSE, ACHSE + R0 + 5);
       }
       const unten = this.tastatur ? this.tasten.x : m.unten;
       if (!unten) this.sperre = false;
@@ -223,11 +263,8 @@ export function drechselbankOeffnen(g, optionen) {
       const p = this.tastatur ? ziel(...this.cursor, this.t) : ziel(m.x, m.y, this.t);
       this.fokus = p;
       const schneidet = p && unten && !this.sperre;
-      if (schneidet) this.ansetzen(p, dt);
-      else {
-        this.vorher = null;
-        this.druck = 0;
-      }
+      if (schneidet) this.ansetzen(p);
+      else this.vorher = null;
       if (this.frei(g2)) {
         this.schneide(g2, dt);
         const gut = this.wertung().gut;
@@ -252,23 +289,30 @@ export function drechselbankOeffnen(g, optionen) {
       this.spaene = this.spaene.filter((s) => s.leben > 0);
     },
 
-    // Die Führungsnut fängt kleine Abweichungen ab. Bei zu viel Druck
-    // erst rot warnen. Erst längeres Halten im roten Bereich kerbt das Holz.
-    ansetzen(p, dt) {
-      this.druck = p.gefahr ? this.druck + dt : 0;
+    // Die Schneide sitzt genau dort, wo der Zeiger ist (Radius c): keine Führung, kein Einrasten.
+    // Ein Zug nimmt höchstens den Biss des Werkzeugs ab; wer tiefer will, muss noch einmal drüber.
+    ansetzen(p) {
+      const w = WERKZEUGE[this.werkzeug];
+      if (!this.vorher) this.anfang = this.r.slice();
       const von = this.vorher || p;
       this.vorher = p;
       this.seite = p.seite;
       const n = Math.max(1, Math.abs(p.i - von.i));
       for (let j = 1; j <= n; j++) {
         const i = Math.round(von.i + (p.i - von.i) * j / n);
-        const delta = von.delta + (p.delta - von.delta) * j / n;
-        if (delta < -FANG && this.druck < 0.32) continue;
-        const abstand = Math.abs(delta) <= FANG ? 0 : delta < 0 ? -3 : delta - FANG;
-        for (let k = Math.max(0, i - BREIT); k <= Math.min(LANG - 1, i + BREIT); k++) {
-          const rand = Math.max(0, Math.abs(k - i) - BREIT + 3);
-          const tiefe = Math.max(2, this.t[k] + abstand + rand * rand);
-          this.soll[k] = Math.min(this.soll[k], tiefe);
+        const c = von.c + (p.c - von.c) * j / n;
+        for (let k = Math.max(0, i - w.halb); k <= Math.min(LANG - 1, i + w.halb); k++) {
+          let tiefe = c + w.kante(Math.abs(k - i), w.halb);
+          if (w.schleif) {
+            if (this.anfang[k] - this.t[k] > w.reich) continue;
+            tiefe = Math.max(tiefe, this.t[k]);
+          }
+          const grenze = this.anfang[k] - w.biss;
+          if (tiefe < grenze) {
+            if (this.r[k] > grenze) this.begrenztBis = this.uhr + 0.7;
+            tiefe = grenze;
+          }
+          this.soll[k] = Math.min(this.soll[k], Math.max(2, tiefe));
         }
       }
     },
@@ -325,16 +369,22 @@ export function drechselbankOeffnen(g, optionen) {
         schreibe(this.nr === 2 ? 'All three pieces are ready!' : LOB[this.meldung.sterne - 1], 160, 162, 10, GOLD);
       } else {
         const warnung = p?.gefahr && this.frei(g2);
-        const hilfe = warnung ? 'Too deep! Move back to the gold line.'
-          : this.tastatur ? 'Arrows to aim   ·   Space to cut   ·   Enter to finish'
+        const werk = WERKZEUGE[this.werkzeug];
+        const rat = ['the rough gouge (1) to take off the bulk', 'the gouge (2) for the curves', 'the skew chisel (3) to trace the line', 'sandpaper (4) for the last bits'][this.empfehlung()];
+        const hilfe = warnung && !werk.schleif ? 'Too deep! Stay on or above the gold line.'
+          : this.begrenztBis > this.uhr ? 'This tool only takes so much per pass. Go over it again.'
+          : this.tastatur ? 'Arrows to aim   ·   Space to cut   ·   1-4 tools   ·   Enter to finish'
           : !naechsterStern ? 'Three stars! Finish your piece.'
           : w.gut >= GUT && w.moeglich < naechsterStern ? 'Ready! Finish now or try a fresh block.'
           : w.gut >= GUT ? `Ready! Finish now or aim for ${Math.round(naechsterStern * 100)}% to earn another star.`
-          : 'Click or drag along either gold line. Green means a perfect fit.';
-        schreibe(hilfe, 160, 145, 7.3, warnung ? ROT : '#ffe5bc');
+          : this.r.every((v) => v > R0 - 0.3) ? 'A whole block. Wear it down to the gold line, tool by tool. Start with the rough gouge (1).'
+          : `Green means it fits. Next: ${rat}.`;
+        schreibe(hilfe, 160, 144, 6.8, warnung && !werk.schleif ? ROT : '#ffe5bc');
         for (const [id, bx, by, bw, bh, name] of this.knoepfe()) {
           const bereit = id === 'pruefen' && w.gut >= GUT;
-          schreibe(name, bx + bw / 2, by + bh / 2 + 2.8, 8, bereit ? '#102d29' : '#fff1cb');
+          const gewaehlt = id === `werk${this.werkzeug}`;
+          if (id.startsWith('werk')) schreibe(name, bx + bw / 2 + 5, by + bh / 2 + 2.4, 6.4, gewaehlt ? '#fff3b8' : '#f5dcb4');
+          else schreibe(name, bx + bw / 2, by + bh / 2 + 2.6, 7.6, bereit ? '#102d29' : '#fff1cb');
         }
       }
       return tx;
@@ -547,6 +597,7 @@ function holz(x, ov, sp) {
     if (ov.meldung) continue;
     const d = ov.r[i] - ov.t[i];
     const f = d < -TOL ? ROT : d > TOL ? GOLD : MINT;
+    if (d >= -TOL && d <= TOL) R(x, '#78f6c12a', a, sp - r, 1, r * 2);
     const zielR = Math.round(ov.t[i]);
     for (const seite of [-1, 1]) {
       const b = sp + zielR * seite;
@@ -564,24 +615,27 @@ function holz(x, ov, sp) {
 }
 
 function meissel(x, ov, sp) {
-  const p = ov.fokus || { i: 18, seite: 1, delta: 0 };
+  const p = ov.fokus || { i: 18, c: ov.t[18], seite: 1, delta: 0 };
+  const w = WERKZEUGE[ov.werkzeug];
   const i = p.i, a = X0 + i;
-  const f = p.gefahr ? ROT : Math.abs(p.delta) <= FANG ? MINT : GOLD;
+  const f = p.gefahr ? ROT : Math.abs(p.delta) <= TOL ? MINT : GOLD;
   const b = sp + p.seite * Math.round(ov.t[i]);
-  // Die Schneide bleibt am Holz, die zweite Marke weist auf die Zieltiefe.
-  const radius = Math.max(ov.r[i], ov.t[i] + Math.max(0, p.delta - FANG));
-  const y = sp + p.seite * Math.round(radius);
+  // Die Schneide sitzt genau am Zeiger. Die Marke weist auf die Linie, der Strich dazwischen zeigt den Abstand.
+  const y = sp + p.seite * Math.round(p.c);
   if (ov.fokus) {
     for (const k of [-1, 1]) {
       R(x, TINTE, a + k * 8 - 1, b - 3, 3, 7);
       R(x, f, a + k * 8, b - 2, 1, 5);
     }
     funke(x, a, b, 2, f);
+    R(x, f, a, Math.min(y, b), 1, Math.abs(y - b));
+    R(x, TINTE, a - w.halb - 1, y - 1, w.halb * 2 + 3, 3);
+    R(x, w.schleif ? '#eadba6' : STAHL[0], a - w.halb, y, w.halb * 2 + 1, 1);
   }
   // Pixelgenau schräges Heft. Die Neigung bleibt über den ganzen Zug gleich.
-  const laenge = p.seite < 0 ? Math.min(26, y - 50) : 26;
+  const laenge = p.seite < 0 ? Math.max(4, Math.min(26, y - 50)) : 26;
   for (let j = 0; j < laenge; j++) {
-    const farben = j < 10 ? STAHL : j < 14 || j >= 23 ? MESSING : NUSS;
+    const farben = j < 10 ? (w.schleif ? ['#f0e4b8', '#d8c48a', '#b09a60', '#6a5a38'] : STAHL) : j < 14 || j >= 23 ? MESSING : NUSS;
     const r = j < 10 ? 3 : j === 14 || j === 15 || j === 25 ? 4 : 5;
     const px = a + Math.round(j * 0.65), py = y + p.seite * j;
     R(x, TINTE, px - r - 1, py, r * 2 + 3, 1);
@@ -647,6 +701,16 @@ function anzeige(x, ov) {
   STERNE.forEach((k, i) => stern(x, a + 10 + i * 14, 7, gut >= k));
 }
 
+// Kleine Symbole (12 × 7) für die Werkzeugknöpfe.
+function werkzeugBild(x, n, a, b, hell) {
+  const stahl = hell ? '#eef6f6' : '#a9bcc4', holz = hell ? '#f0a860' : '#a8683c';
+  if (n === 0) { R(x, stahl, a, b, 3, 7); R(x, stahl, a + 3, b + 1, 1, 5); R(x, '#1b1216', a + 1, b + 2, 1, 3); }
+  else if (n === 1) { R(x, stahl, a, b + 1, 2, 5); R(x, stahl, a + 2, b + 2, 1, 3); P(x, stahl, a + 1, b); P(x, stahl, a + 1, b + 6); }
+  else if (n === 2) { for (let j = 0; j < 4; j++) R(x, stahl, a + j, b + 5 - j * 1, 1, 2); P(x, stahl, a + 4, b + 1); }
+  else { R(x, hell ? '#f0e4b8' : '#cdb986', a, b + 1, 4, 5); for (const [u, v] of [[0, 1], [2, 2], [1, 4], [3, 5]]) P(x, '#8a7440', a + u, b + v); }
+  R(x, holz, a + 5, b + 3, 2, 2);
+}
+
 function zeichneBank(x, g, t, ov) {
   x.drawImage(ov.hintergrund, 0, 0);
   ofen(x, t);
@@ -689,9 +753,17 @@ function zeichneBank(x, g, t, ov) {
     return;
   }
   const hover = ov.knopfBei(g.maus.x, g.maus.y);
+  const rat = ov.empfehlung();
   for (const [id, bx, by, bw, bh] of ov.knoepfe()) {
     const aktiv = id === hover;
     const bereit = id === 'pruefen' && ov.wertung().gut >= GUT;
+    if (id.startsWith('werk')) {
+      const n = +id.slice(4), gewaehlt = n === ov.werkzeug;
+      schild(x, bx, by, bw, bh, gewaehlt ? GOLD : aktiv ? '#fff1aa' : '#bc7748', gewaehlt ? '#6b4a22' : aktiv ? '#804133' : '#43242b');
+      if (n === rat && !gewaehlt) R(x, MINT, bx + 5, by + bh - 1, bw - 10, 1);
+      werkzeugBild(x, n, bx + 6, by + 4, gewaehlt);
+      continue;
+    }
     schild(x, bx, by, bw, bh, aktiv ? '#fff1aa' : bereit ? MINT : '#bc7748',
       bereit ? aktiv ? '#a7fcd0' : '#6adeb2' : aktiv ? '#804133' : '#43242b');
   }

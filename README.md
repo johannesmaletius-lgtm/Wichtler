@@ -67,7 +67,7 @@ genau dem benutzten Gegenstand, und mit allen sprechenden Figuren kann man über
 
 Jedes Kapitel hat ein Minispiel (Code in [`src/minispiele/`](src/minispiele)): Kapitel 1 Socken-Memory am
 Sockenberg (gefundene Paare fliegen auf die Wäscheleine, Serien werden gelobt), Kapitel 2 Drechseln für Anvil in der
-Schmiede (drei Holzteile mit bis zu drei Sternen je Teil, Sterne merkt sich das Spiel), Kapitel 3 ein dunkles Labyrinth
+Schmiede (drei Holzteile mit bis zu drei Sternen je Teil, Sterne merkt sich das Spiel; vom ganzen Klotz aus in vielen Zügen mit vier Werkzeugen auf die Linie herunterarbeiten: Schruppröhre, Röhre, Schrägmeißel, Schleifpapier; die Schneide sitzt genau am Zeiger, ohne Führung), Kapitel 3 ein dunkles Labyrinth
 im Stall (Pip sucht mit der Laterne Brot und Riegel, nebenbei fünf Christbaumkugeln; Mäuse flüchten vor dem Licht),
 Kapitel 4 der Heimflug als Ausweich-Spiel hoch über den Wolken (Polarnacht, kein Boden) mit Sternen zum Einsammeln (Pfeiltasten/A-D oder Tippen links/rechts). Minispiele sind Ansichten (`g.overlay`) mit `takt`, `taste` und `loesen`; in Tests löst
 `wichtler.minispielLoesen()` das offene Minispiel sofort (nur lokal).
