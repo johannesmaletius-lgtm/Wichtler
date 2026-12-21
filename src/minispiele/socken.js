@@ -652,12 +652,6 @@ export function sockenMemory(g, { paare = 9, fehl, paar, fertig, zu } = {}) {
       this.zeiger = this.feier !== null || this.knopf(x, y) || i >= 0;
       return null;
     },
-    loesen(g2) {
-      for (const s of socken) s.zustand = 'weg';
-      this.gefunden = zeichen.length;
-      this.warten = null;
-      this.ende(g2);
-    },
     zeichne(x, g2) {
       werkbank(x, this, g2.maus);
       const ueber = this.sockeBei(g2.maus.x, g2.maus.y);

@@ -782,19 +782,6 @@ export function labyrinth(opt) {
       ov.laufZeit += dt;
       if (gehe(ov, 5.6, dt)) angekommen(g);
     },
-    loesen(g) {
-      ov.brot = true;
-      ov.pos = RIEGEL;
-      ov.px = mitte(...RIEGEL);
-      ende(g);
-    },
-    springe(g, c, r) {
-      ov.ziel = null;
-      ov.pfad = [];
-      ov.pos = [c, r];
-      ov.px = mitte(c, r);
-      angekommen(g);
-    },
     rufPos() {
       const [u, v, s] = ansicht();
       return [u + ov.px[0] * s, v + (ov.px[1] - 18) * s];
@@ -884,10 +871,9 @@ export function labyrinth(opt) {
       }
       const { x: mx, y: my } = g.maus;
       if (!g.blase && !g.beschaeftigt) {
+        // Nur der Hinweis-Knopf zeigt einen Weg (goldene Spur). Sonst zeichnet das Spiel keinen Pfad und kein Ziel vor.
         const hinweis = tippBis > ov.uhr || aufTipp(mx, my);
-        const wunsch = vorschau(mx, my);
-        const pfad = hinweis ? tipp : ov.ziel ? [ov.ziel, ...ov.pfad] : wunsch;
-        if (pfad.length) spur(x, ov.px, pfad, hinweis ? GOLD : '#89fff0', t, ov.plan);
+        if (hinweis && tipp.length) spur(x, ov.px, tipp, GOLD, t, ov.plan);
       }
       for (let j = 0; j < 25; j++) {
         const a = t * 0.26 + 15 * j;
@@ -906,16 +892,10 @@ export function labyrinth(opt) {
       x.globalAlpha = 1;
       x.restore();
       if (ov.plan) {
-        // Pip und das aktuelle Ziel in der Übersicht hervorheben.
+        // Pip in der Übersicht hervorheben (das Ziel bleibt unmarkiert).
         const px = u + X * s,
           py = v + Y * s;
-        const [tx, ty] = mitte(...(ov.brot ? RIEGEL : KRIPPE));
-        const z = u + tx * s,
-          h = v + ty * s;
-        for (let i = 0; i < 4; i++) {
-          R(x, '#85fff1', px - 3 + i, py - 12 + i, 7 - i * 2, 1);
-          R(x, GOLD, z - 3 + i, h - 10 + i, 7 - i * 2, 1);
-        }
+        for (let i = 0; i < 4; i++) R(x, '#85fff1', px - 3 + i, py - 12 + i, 7 - i * 2, 1);
         for (const dx of [-1, 1])
           for (const dy of [-1, 1]) {
             R(x, '#85fff1', px + dx * 6, py + dy * 6, -dx * 3, 1);

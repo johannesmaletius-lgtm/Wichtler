@@ -14,15 +14,9 @@ const TIPP_MS = 28; // so viele Millisekunden braucht ein Buchstabe, bis er in d
 export const TON_KNOPF = [W - 16, H + 4, 13, 14]; // Ton an/aus, rechts in der Leiste (auch für Touch)
 const LEISTE_BREITE = TON_KNOPF[0] - 4 - 4;       // Platz für Gegenstände links vom Tonknopf
 
-// Die URL-Schalter sind Testwerkzeuge. Sie wirken nur lokal (localhost, 127.0.0.1, als Datei
-// geöffnet), nicht auf der veröffentlichten Seite: Dort wären sie ein Schummelweg.
-export const TESTBETRIEB = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
-const params = new URLSearchParams(TESTBETRIEB ? location.search : '');
 export const OPT = {
-  uhr: Math.max(5, Number(params.get('uhr')) || 90), // Sekunden zwischen zwei Uhrschlägen
-  schnell: params.has('schnell'),                  // Texte laufen schneller (Tests)
-  debug: params.has('debug'),                      // Klickflächen anzeigen
-  kapitel: Number(params.get('kapitel')) || 1,     // neues Spiel in diesem Kapitel beginnen
+  uhr: 90,          // Sekunden zwischen zwei Uhrschlägen
+  schnell: false,
 };
 
 // Spieluhr für Abläufe: Warten, Sprechblasen und Hinweise zählen nur Zeit, in der das Spiel läuft.
@@ -179,26 +173,6 @@ export class Spiel {
       fertigAm: new Date().toISOString().slice(0, 16),
     };
     try { localStorage.setItem(ZEITEN, JSON.stringify(a)); } catch { /* privat-Modus */ }
-  }
-
-  // Für Tester in der Browser-Konsole: console.table(wichtler.zeiten())
-  // Eine Zeile pro gelöstem Rätsel, in der Reihenfolge des Lösens. „seit_vorigem“ ist die Spielzeit
-  // seit dem davor gelösten Rätsel. Das laufende, noch nicht fertige Kapitel steht mit dabei.
-  zeiten() {
-    const a = this.gesicherteZeiten();
-    const z = this.zustand;
-    if (z && !z.flags.kapitel_fertig) a[z.kapitel] = { spielzeit: Math.round(z.spielzeit), geloest: z.geloest, laeuft: true };
-    const zeilen = [];
-    for (const k of Object.keys(a).map(Number).sort((x, y) => x - y)) {
-      const e = a[k];
-      let vorher = 0;
-      for (const [id, t] of Object.entries(e.geloest || {}).sort((x, y) => x[1] - y[1])) {
-        zeilen.push({ kapitel: k, raetsel: id, geloest_bei_s: t, seit_vorigem_s: t - vorher });
-        vorher = t;
-      }
-      zeilen.push({ kapitel: k, raetsel: e.laeuft ? '(läuft noch)' : '(Kapitel gesamt)', geloest_bei_s: e.spielzeit, seit_vorigem_s: e.spielzeit - vorher });
-    }
-    return zeilen;
   }
 
   loeschen() {
@@ -748,26 +722,5 @@ export class Spiel {
       return ziel && this.ueberSlot !== this.zustand.inventar.indexOf(this.gewaehlt) ? `${verb} “${g.name}” ${bind} ${ziel}` : `${verb} “${g.name}” …`;
     }
     return ziel;
-  }
-
-  // Für Tests: Ein offenes Minispiel sofort gewinnen (overlay.loesen). Nur lokal (TESTBETRIEB).
-  minispielLoesen() {
-    if (TESTBETRIEB && this.overlay && this.overlay.loesen) { this.overlay.loesen(this); return true; }
-    return false;
-  }
-
-  // Für Tests: Bildschirm-Mitte einer Klickfläche in Welt-Pixeln.
-  flaecheMitte(id) {
-    if (id === 'wichtler') { const r = this.figurRechteck(this.wichtler, 'wichtler'); return [r[0] + r[2] / 2, r[1] + r[3] / 2]; }
-    if (id === 'fips') { const r = this.figurRechteck(this.fips, 'fips'); return [r[0] + r[2] / 2, r[1] + r[3] / 2]; }
-    const f = this.flaechen().find((k) => k.id === id);
-    if (!f) return null;
-    const [x, y, w, h] = this.rechteck(f);
-    return [x + w / 2, y + h / 2];
-  }
-
-  slotMitte(id) {
-    const i = this.zustand.inventar.indexOf(id);
-    return i < 0 ? null : [Math.round(4 + i * this.slotAbstand()) + Math.min(8, this.slotAbstand() / 2), H + 3 + 8];
   }
 }

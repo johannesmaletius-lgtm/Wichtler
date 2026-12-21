@@ -33,10 +33,9 @@ python3 -m http.server 8150
 
 Dann `http://localhost:8150/` aufrufen. Kein Build-Schritt, keine Abhängigkeiten.
 
-Das Menü (Knopf oben links oder Escape) springt zu jedem Kapitel und vor jedes Rätsel und hat
-Lautstärkeregler für Musik, Effekte und Stimmen. Die Spielstände vor den Rätseln stehen in
-`src/story/sprungpunkte.js`; nach Änderungen an Rätseln mit `node tools/sprungpunkte.js` neu erzeugen
-(braucht den lokalen Server, dauert etwa 9 Minuten).
+Das Menü (Knopf oben links oder Escape) hat Lautstärkeregler für Musik, Effekte und Stimmen und setzt das
+Kapitel auf den Anfang zurück (mit Rückfrage). Daneben steht ein Fragezeichen: Es erinnert daran, dass man jederzeit
+Pip anklicken kann, wenn man Hilfe braucht.
 
 Jedes Kapitel hat seinen eigenen Song (`musik/`, mit ElevenLabs erzeugt), der in Schleife läuft und beim
 Kapitelwechsel übergeblendet wird. Die Steuerung steht in `src/engine/klang.js`. Pythons `http.server`
@@ -56,7 +55,7 @@ Pages läuft sie sauber.
 Das Spiel hat keine Sprachaufnahmen. Sätze erscheinen Buchstabe für Buchstabe, und jede Figur „plappert“ dazu
 in ihrer eigenen Stimme: ein kurzer Ton pro Silbe, erzeugt mit WebAudio, ohne Sounddateien
 (`STIMMEN` in [`src/engine/klang.js`](src/engine/klang.js)). Der Erzähler bleibt stumm, die Tiere geben
-pro Wort einen Laut (Eulenruf, Knurren, Schnauben). Mit `?schnell` steht jeder Satz sofort ganz da.
+pro Wort einen Laut (Eulenruf, Knurren, Schnauben).
 
 Abwechslung: Fast jeder Satz, der öfter fallen kann (Ansehen, Benutzen, Fehlversuche, Antworten), hat in
 [`src/story/varianten.js`](src/story/varianten.js) zwei andere Fassungen. Beim ersten Mal kommt der Satz aus dem Code,
@@ -69,34 +68,15 @@ Jedes Kapitel hat ein Minispiel (Code in [`src/minispiele/`](src/minispiele)): K
 Sockenberg (gefundene Paare fliegen auf die Wäscheleine, Serien werden gelobt), Kapitel 2 Drechseln für Anvil in der
 Schmiede (drei Holzteile mit bis zu drei Sternen je Teil, Sterne merkt sich das Spiel; vom ganzen Klotz aus in vielen Zügen mit vier Werkzeugen auf die Linie herunterarbeiten: Schruppröhre, Röhre, Schrägmeißel, Schleifpapier; die Schneide sitzt genau am Zeiger, ohne Führung), Kapitel 3 ein dunkles Labyrinth
 im Stall (Pip sucht mit der Laterne Brot und Riegel, nebenbei fünf Christbaumkugeln; Mäuse flüchten vor dem Licht),
-Kapitel 4 der Heimflug als Ausweich-Spiel hoch über den Wolken (Polarnacht, kein Boden) mit Sternen zum Einsammeln (Pfeiltasten/A-D oder Tippen links/rechts). Minispiele sind Ansichten (`g.overlay`) mit `takt`, `taste` und `loesen`; in Tests löst
-`wichtler.minispielLoesen()` das offene Minispiel sofort (nur lokal).
+Kapitel 4 der Heimflug als Ausweich-Spiel hoch über den Wolken (Polarnacht, kein Boden) mit Sternen zum Einsammeln (Pfeiltasten/A-D oder Tippen links/rechts). Minispiele sind Ansichten (`g.overlay`) mit `takt` und `taste`.
 
 Der Spielstand wird automatisch im Browser gespeichert. Die Rätselzeiten fertiger Kapitel bleiben auch nach „Next“ und „New game“
-erhalten; auslesen in der Browser-Konsole mit `console.table(wichtler.zeiten())` (mehr in
-[`design/spielzeit.md`](design/spielzeit.md#messen)).
+erhalten (mehr in [`design/spielzeit.md`](design/spielzeit.md#messen)).
 
-Zum Testen gibt es URL-Schalter, kombinierbar. Sie wirken nur lokal (`localhost`, `127.0.0.1` oder als
-Datei geöffnet), auf der veröffentlichten Seite werden sie ignoriert: `?debug` zeigt Klickflächen und die Zeit bis zum
-nächsten Uhrschlag, `?schnell` verkürzt die Sprechblasen, `?uhr=20` lässt die große Uhr alle
-20 Sekunden schlagen statt alle 90, `?kapitel=2`, `?kapitel=3` oder `?kapitel=4` startet ein neues Spiel direkt in diesem Kapitel.
-Beispiel: `http://localhost:8150/?debug&schnell&uhr=20&kapitel=2`.
-`node tools/durchlauf-kapitel-1.js` bis `-4.js` spielen die Kapitel automatisch durch (Server auf Port 8150, anderer Port mit `PORT=…`).
-`node tools/durchlauf-komplett.js` spielt das ganze Spiel am Stück von Kapitel 1 bis 4 durch und klickt
-dazwischen auf „Weiter: Kapitel N“. Er nimmt die Schritte aus den vier Kapitel-Durchläufen.
-`node tools/angriffe-kapitel-1.js` greift Kapitel 1 mit den Tricks aus der Fehlersuche an (Doppelklick,
-Neuladen mitten im Gespräch, Dauerklicken auf Knorz' Schublade) und muss überall „ok“ melden
-(Bericht: [`design/fehlersuche.md`](design/fehlersuche.md)).
-`node tools/angriffe-kapitel-3.js` greift Kapitel 3 mit bekannten Tricks an (Dauerklicken, Neuladen mitten in
-einer Szene, Klicks während des Laufens) und prüft, dass alle abgewehrt werden; Hintergrund in
-[`design/fehlersuche.md`](design/fehlersuche.md).
 `python3 tools/sprachskript.py` schreibt alle gesprochenen Sätze mit Sprecher nach
 [`design/sprachskript.csv`](design/sprachskript.csv) (Vorlage für die Vertonung) und zählt die Zeichen pro Stimme.
 Es liest den Sprecher aus dem Code (`g.sag('fips', …)`, Paare `['knorz', …]`, `ansehen` = Wichtler) und bricht
-mit „Fehler“ ab, wenn ein Satz keinem Sprecher sicher zuzuordnen ist. Gegenprobe gegen das echte Spiel:
-`SAETZE=saetze.txt node tools/durchlauf-komplett.js <Bilderordner>`, dann
-`python3 tools/sprachskript.py --pruefe saetze.txt` – jeder im Durchlauf gesagte Satz muss im Skript stehen.
-Regeln für die Vertonung: [`design/vertonung.md`](design/vertonung.md).
+mit „Fehler“ ab, wenn ein Satz keinem Sprecher sicher zuzuordnen ist. Regeln für die Vertonung: [`design/vertonung.md`](design/vertonung.md).
 `python3 tools/sternenkarte.py` prüft, dass das Kopfrätsel in Kapitel 4 genau eine Lösung hat.
 
 ## Ordner
