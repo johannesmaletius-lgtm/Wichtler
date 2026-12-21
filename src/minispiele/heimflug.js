@@ -1,7 +1,7 @@
 // Minispiel „Heimflug“ (Kapitel 4): Der Schlitten fliegt, von hinten gesehen, in die Tiefe. Elfie lenkt
 // zwischen drei Spuren. Vereiste Wolken muss sie umfliegen, und an den Sternbildern gilt der Reim:
 // die Glocke links von uns lassen, genau über der Tannenspitze fliegen, nie über den Hut.
-// Steuerung: Pfeiltasten oder A/D, oder Klick bzw. Tippen auf die linke oder rechte Bildhälfte.
+// Die Spur direkt anklicken oder mit den Pfeiltasten bzw. A/D wechseln.
 // Drei Fehler in einem Abschnitt: Polka ist verwirrt, der Abschnitt beginnt neu (nicht das ganze Spiel).
 //
 // Benutzung: heimflugOverlay(g, { rufe, fertig }) gibt das Overlay zurück (g.overlay = …).
@@ -9,55 +9,40 @@
 // fertig(g): wird einmal aufgerufen, wenn der Flug geschafft ist (auch über loesen).
 import { W, H, R, P, linie, kreis, ellipse, leinwand, zufall, umriss } from '../engine/pixel.js';
 import { klang, plappern } from '../engine/klang.js';
-import { sternbild, STERNBILDER, ORTE4 } from '../art/orte4.js';
 
-// ---------- Perspektive ----------
+
+// ---------- Perspektive für Schneeflocken ----------
 // Welt: lat (seitlich, Spuren bei -1, 0, 1 mal SPUR), h (nach unten, von der Kamera aus), z (Tiefe).
 const HOR = 62;            // Horizont (Fluchtpunkt bei x 160)
 const F = 100;             // Brennweite
 const Z_SCHLITTEN = 2.5;   // Tiefe des Schlittens
-const Z_POLKA = 4.6;       // Polka fliegt vorneweg
-const Z_WEIT = 30;         // hier tauchen Wolken und Sternbilder auf
+const Z_WEIT = 30;         // Entfernung zum Schneegestöber
 const ANFLUG = 3.0;        // Sekunden von Z_WEIT bis zum Schlitten
 const TEMPO = (Z_WEIT - Z_SCHLITTEN) / ANFLUG;
 const SPUR = 1.9;          // Abstand der Spuren
-const HOEHE = 2.0;         // Flughöhe unter der Kamera
-const BODEN = 3.8;         // Wolkenmeer
 const MAX_FEHLER = 3;
 const proj = (lat, h, z) => [160 + (lat * F) / z, HOR + (h * F) / z];
-// Tiefe eines Dings nach seinem Alter (Sekunden seit dem Auftauchen). Nicht gleichmäßig in z, sondern
-// fast gleichmäßig in der Bildgröße: So wächst eine Wolke stetig heran, statt erst winzig zu bleiben
-// und im letzten Augenblick heranzuschießen. Man sieht früh, in welcher Spur sie kommt.
-function tiefe(alter) {
-  const k = Math.max(0, alter / ANFLUG);
-  const kk = k <= 1 ? k ** 1.25 : 1 + (k - 1) * 1.25;
-  return 1 / (1 / Z_WEIT + (1 / Z_SCHLITTEN - 1 / Z_WEIT) * kk);
-}
 
 // Abschnitte: [Ankunft in Sekunden seit Abschnittsbeginn, [[Art, Spur], …]]. Jede Welle lässt genau
 // eine oder zwei richtige Spuren offen, und zwischen zwei Wellen bleibt Zeit für zwei Spurwechsel.
 const ABSCHNITTE = [
-  { ruf: 'wolken', regeln: [], dauer: 15, wellen: [
+  { ruf: 'wolken', dauer: 15, wellen: [
     [3.5, [['wolke', 0]]], [6, [['wolke', -1]]], [8.5, [['wolke', 0], ['wolke', 1]]],
     [11, [['wolke', -1], ['wolke', 0]]], [13.5, [['wolke', 1], ['wolke', -1]]],
   ] },
-  { ruf: 'glocke', regeln: ['glocke'], dauer: 15.5, wellen: [
+  { ruf: 'glocke', dauer: 15.5, wellen: [
     [4.5, [['glocke', -1]]], [7, [['glocke', 0]]], [9.5, [['wolke', 1], ['glocke', -1]]],
     [12, [['glocke', 0], ['wolke', -1]]], [14.5, [['wolke', 0], ['wolke', -1]]],
   ] },
-  { ruf: 'tanne', regeln: ['glocke', 'tanne', 'muetze'], dauer: 16.5, wellen: [
+  { ruf: 'tanne', dauer: 16.5, wellen: [
     [5, [['tanne', 1]]], [7.5, [['muetze', 0]]], [10, [['tanne', -1], ['wolke', 0]]],
     [12.5, [['muetze', -1], ['muetze', 1]]], [15, [['tanne', 0], ['wolke', 1]]],
   ] },
-  { ruf: 'alles', regeln: ['glocke', 'tanne', 'muetze'], dauer: 17, wellen: [
+  { ruf: 'alles', dauer: 17, wellen: [
     [4.5, [['glocke', -1], ['muetze', 1]]], [7, [['tanne', 1], ['wolke', 0]]], [9.5, [['glocke', 0], ['muetze', -1]]],
     [12, [['wolke', -1], ['wolke', 1]]], [14.5, [['tanne', 0], ['glocke', -1]]], [16.5, [['wolke', 1]]],
   ] },
 ];
-const REGEL_TEXT = { glocke: 'Bell on the left', tanne: 'right over the Fir Tree', muetze: 'never over the Hat' };
-// Höhe der Dinge: Wolken und Glocke auf Flughöhe, Tanne und Hut darunter (wir fliegen darüber hinweg).
-// Sterne zum Einsammeln schweben knapp über dem Schlitten.
-const HOEHE_VON = { wolke: HOEHE, glocke: HOEHE - 0.1, tanne: HOEHE + 0.62, muetze: HOEHE + 0.6, stern: HOEHE - 0.3 };
 
 // In welchen Spuren darf der Schlitten bei einer Welle sein?
 function erlaubt(teile) {
@@ -71,7 +56,7 @@ function erlaubt(teile) {
 
 // Sterne zum Einsammeln (freiwillig): In jeder Lücke zwischen zwei Wellen eine Dreierkette in einer
 // Spur, die für die nächste Welle richtig ist. Wer sie holt, muss also nie gegen den Reim fliegen,
-// aber manchmal früh die Spur wechseln. Ergebnis: [[Ankunft, Spur], …]
+// aber manchmal früh die Spur wechseln. Die Kette wird erst nach der vorigen Welle aktiv.
 function sterneFuer(nr) {
   const a = ABSCHNITTE[nr];
   const liste = [];
@@ -81,7 +66,7 @@ function sterneFuer(nr) {
       const ok = erlaubt(teile);
       const spur = ok.length ? ok[(i + nr) % ok.length] : 0;
       const mitte = (vorher + ankunft) / 2;
-      for (const d of [-0.3, 0, 0.3]) liste.push([mitte + d, spur]);
+      for (const d of [-0.3, 0, 0.3]) liste.push([mitte + d, spur, i ? vorher : 0]);
     }
     vorher = ankunft;
   });
@@ -172,113 +157,389 @@ function polkaHinten(bild) {
   return c;
 }
 
-// ---------- Himmel ----------
-
-const STERNE = (() => {
-  const r = zufall(461);
-  return Array.from({ length: 80 }, () => ({ x: r() * (W + 40) - 20, y: r() * (HOR - 8), hell: r() < 0.25, ph: r() * 6 }));
-})();
-const PUFFS = (() => {
-  const r = zufall(463);
-  return Array.from({ length: 46 }, () => ({ lat: (r() * 2 - 1) * 10, z0: r() * 28, r: 0.7 + r() * 0.9 }));
-})();
-
-function himmel(x, t, versatz) {
-  const farben = ['#05071a', '#080b22', '#0b102a', '#0f1534', '#141b3e', '#1a2248', '#222b54'];
-  for (let j = 0; j < HOR; j++) R(x, farben[Math.min(farben.length - 1, Math.floor((j / HOR) * farben.length))], 0, j, W, 1);
-  // Nordlicht: grüne und violette Vorhänge, die langsam wehen
-  x.save();
-  for (let i = 0; i < W; i++) {
-    const y = 16 + Math.sin(i * 0.022 + t * 0.35) * 8 + Math.sin(i * 0.061 - t * 0.6) * 3;
-    const lang = 12 + Math.sin(i * 0.05 + t * 0.9) * 5 + Math.sin(i * 0.13 + t * 0.3) * 3;
-    x.globalAlpha = 0.16; R(x, '#3ad89a', i, y, 1, lang);
-    x.globalAlpha = 0.12; R(x, '#7ef0c0', i, y + lang * 0.55, 1, lang * 0.35);
-    x.globalAlpha = 0.08; R(x, '#9a7ae8', i, y - lang * 0.6, 1, lang * 0.6);
-  }
-  x.restore();
-  for (const s of STERNE) {
-    const sx = ((s.x - versatz * 3) % (W + 40) + W + 40) % (W + 40) - 20;
-    const funkeln = Math.sin(t * 2.2 + s.ph) > 0.7;
-    P(x, s.hell ? '#fff8d0' : '#8a92b0', sx, s.y);
-    if (s.hell && funkeln) { P(x, '#c8c4a0', sx - 1, s.y); P(x, '#c8c4a0', sx + 1, s.y); P(x, '#c8c4a0', sx, s.y - 1); P(x, '#c8c4a0', sx, s.y + 1); }
-  }
-  // Mondsichel
-  kreis(x, '#f4eccc', 276, 20, 6); kreis(x, '#0b102a', 279, 18, 6);
-  // Wolkenmeer unter uns, vom Horizont bis vorn heller
-  const meer = ['#1e2850', '#232e5a', '#283462', '#2e3b6c', '#344376', '#3a4a80'];
-  for (let j = HOR; j < H; j++) R(x, meer[Math.min(meer.length - 1, Math.floor(((j - HOR) / (H - HOR)) * meer.length))], 0, j, W, 1);
-  x.save(); x.globalAlpha = 0.25; R(x, '#5a6aa8', 0, HOR, W, 2); x.globalAlpha = 0.12; R(x, '#8a9ad8', 0, HOR - 2, W, 2); x.restore();
+// ---------- Polarnacht ----------
+// Große Farbflächen und die vielen kleinen Pixel des Panoramas nur einmal malen.
+const begrenze = (v) => Math.min(1, Math.max(0, v));
+function weich(v) {
+  const k = begrenze(v);
+  return k * k * (3 - 2 * k);
 }
 
-function wolkenmeer(x, t, versatz) {
-  const liste = PUFFS.map((p) => ({ p, z: ((p.z0 - t * TEMPO * 0.9) % 28 + 28) % 28 + 2.2 }));
-  liste.sort((a, b) => b.z - a.z);
-  for (const { p, z } of liste) {
-    const [cx, cy] = proj(p.lat - versatz * 0.5, BODEN, z);
-    const rx = Math.round((p.r * F) / z), ry = Math.max(1, Math.round(rx * 0.32));
-    if (cy - ry > H || cx + rx < 0 || cx - rx > W) continue;
-    const nah = Math.min(1, 4 / z);
-    ellipse(x, nah > 0.6 ? '#4a5a92' : nah > 0.3 ? '#3e4d86' : '#34427a', cx, cy, rx, ry);
-    ellipse(x, nah > 0.6 ? '#6a7ab0' : '#4e5e98', cx - Math.round(rx * 0.2), cy - Math.round(ry * 0.4), Math.round(rx * 0.6), Math.max(1, Math.round(ry * 0.5)));
-  }
+function verlauf(x, y, h, farben) {
+  const v = x.createLinearGradient(0, y, 0, y + h);
+  farben.forEach((f, i) => v.addColorStop(i / (farben.length - 1), f));
+  R(x, v, 0, y, x.canvas.width, h);
 }
 
-// Leuchtende Sternenpfade auf dem Wolkenmeer: zeigen die drei Spuren und das Tempo.
-function sternenpfade(x, t) {
-  for (const s of [-1, 0, 1]) {
-    for (let k = 0; k < 14; k++) {
-      const z = ((k * 2.1 - t * TEMPO) % 29.4 + 29.4) % 29.4 + 2.4;
-      const [px, py] = proj(s * SPUR, BODEN - 0.3, z);
-      if (py > H) continue;
-      const hell = z < 8;
-      P(x, hell ? '#c8d4ff' : '#6a7ab8', px, py);
-      if (z < 5) { P(x, '#8a9ad8', px - 1, py); P(x, '#8a9ad8', px + 1, py); }
+function licht(x, cx, cy, r, farbe) {
+  const v = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+  v.addColorStop(0, farbe);
+  v.addColorStop(1, farbe.slice(0, 7) + '00');
+  x.fillStyle = v;
+  x.fillRect(cx - r, cy - r, r * 2, r * 2);
+}
+
+function nacht() {
+  const { c, x } = leinwand(W + 32, 90);
+  const r = zufall(1312);
+  verlauf(x, 0, 78, ['#090d31', '#1d2253', '#3a438a', '#b670ab', '#ffbc87']);
+  // Zwei gefaltete Polarlichtbänder mit feinen Strahlen.
+  for (let b = 0; b < 2; b++) {
+    for (let i = 0; i < c.width; i++) {
+      const w = i * 0.029 + b * 2;
+      const y = 31 + 12 * Math.sin(w) + 5 * Math.sin(w * 2.4) + 3 * Math.cos(w * 4);
+      const h = 18 + Math.sin(w * 1.7) * 9 + r() * 9;
+      const v = x.createLinearGradient(0, y - h, 0, y + 6);
+      v.addColorStop(0, '#686bff00');
+      v.addColorStop(0.45, b ? '#29efcf4a' : '#9953ff60');
+      v.addColorStop(0.79, b ? '#55ffdcbf' : '#e98cff89');
+      v.addColorStop(1, '#53fff000');
+      x.globalAlpha = (0.65 + 0.35 * r()) * (0.72 + 0.28 * Math.sin(w));
+      R(x, v, i, y - h, 1, h + 6);
     }
   }
+  x.globalAlpha = 1;
+  for (let i = 0; i < 215; i++) P(x, r() < 0.6 ? '#b9c9ff8a' : '#fffbe6', r() * c.width, r() * 57);
+  licht(x, 258, 37, 46, '#ffb99095');
+  licht(x, 258, 37, 21, '#ffdf95bd');
+  kreis(x, '#ffd28b', 258, 37, 12);
+  kreis(x, '#fff1bb', 258, 36, 11);
+  for (const [dx, dy, rad] of [[-5,-3,2],[-2,-6,1],[6,4,2],[3,7,1],[8,-2,1],[-6,5,1]]) {
+    kreis(x, '#ffdfa1', 258 + dx, 36 + dy, rad);
+  }
+  for (let i = 0; i < 38; i++) {
+    const u = r() * c.width, v = 45 + r() * 23;
+    R(x, '#ffd1ae57', u, v, 5 + r() * 32, 1);
+    R(x, '#ffc3c83d', u + 6, v - 1, 4 + r() * 11, 1);
+  }
+  return c;
 }
 
-// ---------- Hindernisse und Wegmarken ----------
-
-const WOLKE_PUFFS = [[-0.48, 0.06, 0.34], [0, -0.12, 0.46], [0.48, 0.06, 0.34], [-0.22, 0.17, 0.3], [0.26, 0.17, 0.3]];
-
-function eisWolke(x, cx, cy, s, t, id) {
-  x.save(); x.globalAlpha = 0.14; ellipse(x, '#bfe0ff', cx, cy, Math.round(s * 0.95), Math.round(s * 0.6)); x.restore();
-  for (const [dx, dy, r] of WOLKE_PUFFS) ellipse(x, '#1a2242', cx + dx * s, cy + dy * s, Math.round(r * s) + 1, Math.round(r * s * 0.8) + 1);
-  for (const [dx, dy, r] of WOLKE_PUFFS) ellipse(x, '#8eb0d8', cx + dx * s, cy + dy * s, Math.round(r * s), Math.round(r * s * 0.8));
-  for (const [dx, dy, r] of WOLKE_PUFFS.slice(0, 3)) ellipse(x, '#d8ecfa', cx + (dx - 0.06) * s, cy + (dy - 0.1) * s, Math.round(r * s * 0.6), Math.round(r * s * 0.45));
-  if (s < 8) return;
-  // Eiszapfen an der Unterseite
-  const unten = cy + 0.38 * s;
-  for (let k = -3; k <= 3; k++) {
-    const ix = cx + k * 0.17 * s, lang = Math.max(2, Math.round(s * (0.1 + ((k + 7 + id) % 3) * 0.06)));
-    for (let j = 0; j < lang; j++) R(x, j < lang / 2 ? '#cfe6f4' : '#a8d0ea', ix - (j < lang / 3 ? 1 : 0), unten + j, j < lang / 3 ? 2 : 1, 1);
+function alpen() {
+  const { c, x } = leinwand(W + 48, 90);
+  const r = zufall(1365);
+  for (const [cx, cy, breite] of [[81,46,53],[144,57,51],[215,54,49],[267,50,53],[339,37,55],
+    [20,32,63],[119,41,46],[70,48,55],[232,53,49],[300,39,54],[369,26,70]]) {
+    const richtung = cx < 184 ? 1 : -1;
+    let grat = 0;
+    for (let j = 0; j < 81 - cy; j++) {
+      grat += r() - 0.65;
+      const b = Math.floor(breite * j / (81 - cy));
+      const schnee = j < (78 - cy) * 0.4 + r() * 3;
+      const rand = Math.round(r() * 2);
+      R(x, schnee ? '#8387cf' : '#394177', cx - b - rand, cy + j, b * 2 + rand + 1, 1);
+      const bruch = Math.round(grat + Math.sin(j * 0.7) * j * 0.12);
+      linie(x, schnee ? '#ffcecc' : '#676aa8', cx + bruch * richtung, cy + j, cx + (b + rand) * richtung, cy + j);
+      for (let k = -2; k <= 2; k++) {
+        const d = bruch + b * k * 0.32;
+        R(x, k < 0 ? '#3d457f9c' : '#ffe0e385', cx + richtung * d, cy + j, r() * 3, 1);
+      }
+    }
   }
-  // Eiskristalle, die funkeln
-  for (let k = 0; k < 5; k++) {
-    const kx = cx + Math.sin(k * 2.1 + id) * 0.5 * s, ky = cy + Math.cos(k * 1.7 + id) * 0.18 * s - 0.05 * s;
-    const an = Math.sin(t * 4 + k * 1.3 + id) > 0.2;
-    P(x, '#ffffff', kx, ky);
-    if (an && s > 14) { P(x, '#e8f8ff', kx - 1, ky); P(x, '#e8f8ff', kx + 1, ky); P(x, '#e8f8ff', kx, ky - 1); P(x, '#e8f8ff', kx, ky + 1); }
+  for (let i = 0; i < c.width; i++) {
+    const y = 69 - Math.sin(i * 0.053) * 3 - Math.abs(184 - i) * 0.07;
+    const h = r() * 8;
+    R(x, '#282e63', i, y - h, 1, 34);
+    if (h > 5) R(x, '#292f63', i - 1, y - h + 4, 3, 13);
+    if (r() < 0.25) P(x, '#ffb471', i, y + r() * 6);
+  }
+  verlauf(x, 48, 32, ['#ad88fa00', '#b182e72b', '#fcacb086']);
+  return c;
+}
+
+// Bäume, Laternen und Häuschen am Rand der Eisbahn.
+function fichte(seed) {
+  const { c, x } = leinwand(40, 58);
+  const r = zufall(seed);
+  R(x, '#211e42', 18, 30, 4, 28);
+  for (let n = 4; n >= 0; n--) {
+    const b = 5 + n * 3, y = 1 + n * 8;
+    for (let i = -b; i <= b; i++) {
+      const oben = Math.round(y + Math.abs(i) * (12 / b) + r() * 2);
+      const h = Math.round(4 + (1 - Math.abs(i) / b) * 12 + r() * 3);
+      R(x, '#101e46', 19 + i, oben, 1, h);
+      R(x, '#29477b', 19 + i, oben, 1, h * 0.64);
+      R(x, i < 1 ? '#76a6db' : '#5673b5', 19 + i, oben, 1, 3 + r() * 3);
+      R(x, i < 1 ? '#c1e1ff' : '#94b0e6', 19 + i, oben, 1, 1 + r() * 2);
+    }
+  }
+  return c;
+}
+
+function haus(gross) {
+  const { c, x } = leinwand(76, 64);
+  R(x, '#392241', 8, 29, 60, 33);
+  for (let y = 31; y < 62; y += 3) R(x, '#6d3651', 8, y, 60, 2);
+  R(x, '#562645', 53, 8, 7, 18);
+  R(x, '#f4e3ef', 52, 6, 9, 3);
+  for (let y = 0; y <= 27; y++) {
+    const b = Math.round(y * 1.35);
+    R(x, '#452041', 38 - b, 5 + y, 2 * b + 1, 8);
+    R(x, '#a34753', 38 - b, 6 + y, 2 * b + 1, 4);
+  }
+  for (let i = -36; i <= 36; i++) {
+    const y = Math.round(Math.abs(i) * 0.75);
+    R(x, '#a5bde7', 38 + i, y + 3, 1, 7 + (i % 3 === 0 ? 2 : 0));
+    R(x, '#ffe5eb', 38 + i, y + 3, 1, 4);
+    if (i % 4 === 0) kreis(x, i % 8 ? '#ffce55' : '#ff8164', 38 + i, y + 13, 1);
+  }
+  for (const i of [19, 38, 57]) {
+    const y = i === 38 ? 27 : 46;
+    licht(x, i, y, 17, '#ff87438f');
+    R(x, '#461f39', i - 6, y - 7, 13, 15);
+    R(x, '#ff9d37', i - 5, y - 6, 11, 12);
+    R(x, '#fff298', i - 4, y - 5, 9, 10);
+    R(x, '#9d4929', i, y - 6, 1, 12);
+    R(x, '#9d4929', i - 5, y - 1, 11, 1);
+    R(x, '#fff2df', i - 7, y + 6, 15, 2);
+  }
+  R(x, '#211937', 30, 40, 16, 23);
+  R(x, gross ? '#ffba5d' : '#81324a', 32, 42, 12, 21);
+  R(x, '#b8cff6', 5, 61, 66, 3);
+  if (gross) licht(x, 38, 53, 21, '#ffad46bd');
+  return c;
+}
+
+function laterne(x, cx, cy, s) {
+  R(x, '#241d43', cx - s, cy - 15*s, 2*s, 15*s);
+  R(x, '#45213e', cx - 3*s, cy - 20*s, 6*s, 9*s);
+  R(x, '#f1f6ff', cx - 4*s, cy - 21*s, 8*s, 2*s);
+  R(x, '#ff9a3e', cx - 2*s, cy - 18*s, 4*s, 6*s);
+  licht(x, cx, cy - 15*s, 13*s, '#ffa338b5');
+  R(x, '#fff9ae', cx - s, cy - 17*s, 2*s, 4*s);
+}
+
+function panorama() {
+  const r = zufall(712);
+  const baeume = [fichte(123), fichte(193), fichte(815)];
+  const huette = haus(false);
+  const rand = [];
+  for (const seite of [-1, 1]) {
+    for (let j = 0; j < 48; j++) {
+      const hausHier = j % 8 === 1;
+      rand.push({ tiefe: j * 0.5 + r() * 0.25, seite,
+        abstand: hausHier ? 2.3 : 1.85 + r() * 4, hoehe: hausHier ? 0.92 : 0.65 + r() * 1.15,
+        bild: hausHier ? huette : baeume[j % 3] });
+    }
+  }
+  return { nacht: nacht(), alpen: alpen(), rand, werkstatt: haus(true), huette };
+}
+
+const MITTE = W / 2;
+const ABSTAND = 82;
+const spurBreite = (y) => 24 + (y - 66) * 0.78;
+function spurBei(x, y) {
+  const b = y >= 160 ? ABSTAND : spurBreite(Math.max(66, y));
+  return Math.max(-1, Math.min(1, Math.round((x - MITTE) / b)));
+}
+
+function landschaft(x, bild, t, weg, px, landung, spur) {
+  const schwenk = Math.sin(weg * 0.23) * 5 + px * 2;
+  x.drawImage(bild.nacht, -16 - Math.round(schwenk * 0.5), 0);
+  for (let n = 0; n < 21; n++) {
+    const sx = (17 + n * 79) % W - Math.round(schwenk * 0.5), y = 8 + n * 47 % 44;
+    if (Math.cos(n * 23 + t * 3) < 0.55) continue;
+    R(x, '#fffada', sx, y - 1, 1, 3);
+    R(x, '#edf8ff', sx - 1, y, 3, 1);
+  }
+  x.drawImage(bild.alpen, -24 - Math.round(schwenk * 1.8), 0);
+  verlauf(x, 73, 107, ['#efb1cc', '#8096ca', '#acc6ed', '#678ac1']);
+  const objekte = [];
+  for (const o of bild.rand) {
+    const tiefe = (o.tiefe + 24 - (weg * 2.4) % 24) % 24;
+    const k = 1 / (1 + tiefe);
+    const y = 69 + k * 122;
+    const cx = MITTE + o.seite * o.abstand * spurBreite(y) - px * k * 14;
+    const h = o.hoehe * k * 94, b = h * o.bild.width / o.bild.height;
+    if (cx + b / 2 < 0 || cx - b / 2 > W) continue;
+    objekte.push({ cx, y, h, b, bild: o.bild });
+  }
+  objekte.sort((a, b) => a.y - b.y);
+  for (const o of objekte) {
+    ellipse(x, '#525b9b', o.cx, o.y, Math.round(o.b * 0.7), Math.round(o.h * 0.06));
+    x.drawImage(o.bild, Math.round(o.cx - o.b/2), Math.round(o.y - o.h), Math.round(o.b), Math.round(o.h));
+  }
+
+  // Fluchtlinien und wandernde Lichtreflexe folgen derselben Perspektive wie die Ziele.
+  x.save();
+  x.globalAlpha = 1 - landung;
+  const eis = x.createLinearGradient(0, 69, 0, H);
+  eis.addColorStop(0, '#697ec8');
+  eis.addColorStop(0.35, '#354a95');
+  eis.addColorStop(1, '#13285f');
+  for (let y = 70; y < H; y++) {
+    const b = spurBreite(y);
+    R(x, eis, MITTE - b * 1.5, y, b * 3, 1);
+    R(x, '#59f8ff21', MITTE + (spur - 0.5) * b, y, b, 1);
+    for (const n of [-1.5, -0.5, 0.5, 1.5]) {
+      const u = MITTE + b * n;
+      R(x, '#73dffc35', u - 2, y, 5, 1);
+      P(x, Math.abs(n) > 1 ? '#a4faff' : '#7bace0', u, y);
+    }
+  }
+  for (let j = 0; j < 56; j++) {
+    const k = ((j * 0.618 + weg * 0.66) % 1) ** 2;
+    const y = 71 + k * 112;
+    const n = (j * 79 % 57) / 19 - 1.5;
+    R(x, '#c2dfff47', MITTE + n * spurBreite(y), y, 2 + k * 6, 1);
+  }
+  for (let j = 0; j < 8; j++) {
+    const k = ((j / 8 + weg * 0.45) % 1) ** 2;
+    const y = 70 + 118 * k;
+    for (const n of [-1.5, -0.5, 0.5, 1.5]) {
+      linie(x, '#d6ffff', MITTE + n * spurBreite(y), y, MITTE + n * spurBreite(y + 8*k), y + 8*k);
+    }
+  }
+  x.restore();
+  for (const seite of [-1, 1]) {
+    for (let j = 0; j < 5; j++) {
+      const k = ((j / 5 + weg * 0.34) % 1) ** 2;
+      const y = 73 + k * 110;
+      laterne(x, MITTE + seite * (spurBreite(y) * 1.5 + 6), y, 0.24 + k * 1.45);
+    }
+  }
+  if (landung > 0) {
+    const k = landung;
+    const y = 75 + k * 28;
+    x.save();
+    x.globalAlpha = Math.min(1, k * 8);
+    for (const n of [-1, 1, 0]) {
+      const b = (n ? 59 : 86) * k;
+      x.drawImage(n ? bild.huette : bild.werkstatt, Math.round(MITTE + n * k * 72 - b / 2),
+        Math.round(y - b * 0.84), Math.round(b), Math.round(b * 0.84));
+    }
+    licht(x, MITTE, y, 38, '#ffcb7b9b');
+    for (const n of [-1,1]) {
+      laterne(x, MITTE + n * k * 43, y + 16 * k, k);
+      laterne(x, MITTE + n * k * 78, y + 58 * k, k * 1.9);
+    }
+    x.restore();
   }
 }
 
-function wegmarke(x, art, cx, cy, s, t) {
-  // ein leuchtender Hof, dann das Sternbild selbst
-  x.save(); x.globalAlpha = 0.12; ellipse(x, '#9ab0ff', cx, cy, Math.round(s * 0.52), Math.round(s * 0.52)); x.restore();
-  x.save(); x.globalAlpha = 0.1; ellipse(x, '#c8d4ff', cx, cy, Math.round(s * 0.34), Math.round(s * 0.34)); x.restore();
-  sternbild(x, art, cx, cy, false, Math.max(0.2, s / 22), t);
+// ---------- Flugzeichen ----------
+function stern(x, cx, cy, r) {
+  licht(x, cx, cy, r * 2.5, '#ffbe3fcc');
+  // Fünfzackiger Stern mit dunkler Kontur, goldener Fassung und Lichtkante
+  for (const [radius, farbe] of [[r + 1.8, '#672e40'], [r + 0.7, '#ff9c13'], [r, '#ffeb51']]) {
+    x.fillStyle = farbe;
+    x.beginPath();
+    for (let j = 0; j < 10; j++) {
+      const a = j * Math.PI / 5, w = radius * (j % 2 ? 0.51 : 1);
+      x.lineTo(cx + Math.sin(a) * w, cy - Math.cos(a) * w);
+    }
+    x.fill();
+  }
+  R(x, '#fffdd3', cx - 1, cy - r * 0.45, 1, r * 0.6);
+  R(x, '#fffdd3', cx - r * 0.4, cy - 1, r * 0.6, 1);
+}
+
+function eisWolke(x) {
+  for (let i = -3; i <= 3; i++) {
+    const h = 6 + (i + 4) % 3 * 3;
+    for (let j = 0; j < h; j++) {
+      const b = Math.floor(3 * (1 - j/h));
+      R(x, '#231743', i*5-b-1, j + 4, 2*b+3, 1);
+      R(x, '#86daff', i*5-b, j + 4, 2*b+1, 1);
+      P(x, '#eeffff', i*5-b, j + 4);
+    }
+  }
+  const teile = [[-14,0,8],[13,0,9],[-6,-4,10],[4,-6,10],[0,2,8]];
+  for (const [dy, plus, f] of [[0,2,'#241849'],[-1,1,'#e1fbff'],[1,0,'#83bdff'],[3,-2,'#527bd1'],[4,-4,'#4051aa']]) {
+    for (const [u,v,r] of teile) kreis(x, f, u, v + dy, r + plus);
+  }
+  // Ein Warnzeichen bleibt auch bei kleinem Maßstab lesbar.
+  kreis(x, '#481830', 0, 0, 9);
+  kreis(x, '#f83c54', 0, -1, 8);
+  R(x, '#fff8e4', -1, -7, 3, 8);
+  R(x, '#fff8e4', -1, 3, 3, 2);
+}
+
+function zeichen(art) {
+  const { c, x } = leinwand(52, 48);
+  x.translate(26, 24);
+  if (art === 'wolke') {
+    eisWolke(x);
+    return c;
+  }
+  const gut = art === 'tanne';
+  const farbe = gut ? '#66ffcd' : art === 'glocke' ? '#ffd486' : '#ff788c';
+  kreis(x, '#17163c', 0, 0, 21);
+  kreis(x, farbe, 0, 0, 19);
+  kreis(x, '#222556', 0, 0, 17);
+  for (const i of [-1, 1]) {
+    P(x, '#fff8dc', i * 14, 0);
+    P(x, '#fff8dc', i * 9, -11);
+    P(x, '#fff8dc', i * 6, 13);
+  }
+  if (gut) {
+    R(x, '#ffbb57', -2, 6, 5, 6);
+    for (let n = 2; n >= 0; n--) {
+      for (let i = 0; i < 10; i++) {
+        const b = Math.round(i * (0.6 + n * 0.24));
+        R(x, '#187e72', -b, -10 + n*5 + i, 2*b+1, 1);
+        R(x, '#4ffbbe', -b, -11 + n*5 + i, b+1, 1);
+        P(x, '#efffff', b, -11 + n*5 + i);
+      }
+    }
+    kreis(x, '#fff8a0', 0, -11, 2);
+  } else if (art === 'muetze') {
+    for (let j = 0; j < 17; j++) {
+      const b = Math.round(j * 0.6);
+      R(x, '#b32358', 6 - j * 0.4 - b, j - 10, 2*b+1, 1);
+      R(x, '#ff5064', 6 - j * 0.4 - b, j - 10, b+1, 1);
+    }
+    kreis(x, '#fffbef', 7, -9, 3);
+    R(x, '#fffbef', -11, 6, 23, 5);
+  } else {
+    kreis(x, '#ffa442', 0, 9, 3);
+    kreis(x, '#ffc131', 0, -10, 3);
+    kreis(x, '#ffd44b', 0, -1, 8);
+    R(x, '#ffd44b', -8, -1, 17, 7);
+    R(x, '#f3982f', 4, -5, 4, 11);
+    R(x, '#fff7b5', -5, -4, 3, 7);
+    R(x, '#ffe079', -11, 5, 23, 3);
+  }
+  return c;
+}
+
+const HINWEIS = {
+  wolke: 'Dodge the ice clouds',
+  glocke: 'Pass to the right of the bell',
+  tanne: 'Fly over the fir tree',
+  muetze: 'Avoid the hat',
+};
+
+function schild(x, u, v, b, h, rand, innen) {
+  R(x, rand, u+2, v, b-4, h);
+  R(x, rand, u, v+2, b, h-4);
+  R(x, innen, u+2, v+1, b-4, h-2);
+  R(x, innen, u+1, v+2, b-2, h-4);
+}
+
+function herz(x, u, voll) {
+  const farbe = voll ? '#ff475f' : '#47446a';
+  for (let i = 0; i < 5; i++) R(x, farbe, u - 4+i, 9+i, 9 - i*2, 1);
+  R(x, farbe, u-4, 7, 9, 2);
+  R(x, farbe, u-3, 6, 3, 1);
+  R(x, farbe, u+1, 6, 3, 1);
+  if (voll) R(x, '#ffa697', u-3, 7, 2, 1);
 }
 
 // ---------- Das Overlay ----------
 
 export function heimflugOverlay(g, { rufe, fertig }) {
   if (!schlittenC) { schlittenC = schlittenHinten(); polkaC = [polkaHinten(0), polkaHinten(1)]; }
+  const bild = panorama();
+  bild.messung = leinwand(1,1).x;
+  for (const art of Object.keys(HINWEIS)) bild[art] = zeichen(art);
   const ov = {
     art: 'heimflug',
     zeiger: true,
     zustand: g.zustand,       // gehört zu diesem Spielstand (neues Spiel: neues Overlay)
     zeit: 0,                  // Sekunden seit Spielbeginn
-    phase: 'vorlauf',         // vorlauf, flug, pause, ankunft, fertig
+    weg: 0,
+    phase: 'bereit',          // bereit, vorlauf, flug, pause, ankunft, fertig
     phaseZeit: 0,
     abschnitt: 0,
     aZeit: 0,                 // Sekunden seit Beginn des Abschnitts
@@ -293,11 +554,10 @@ export function heimflugOverlay(g, { rufe, fertig }) {
     sterneGesamt: 0,        // eingesammelt in fertigen Abschnitten
     sterneAbschnitt: 0,     // eingesammelt im laufenden Abschnitt
     sternSerie: 0,
+    goldZeit: 0,
     sternWelle: 0,
     flocken: Array.from({ length: 46 }, () => neueFlocke(false)),
-    spurZeit: 0,
     neigung: 0,
-    leinwand: leinwand(90, 80),
 
     // ---------- Sprechen ohne Sprechblase: Rufe blockieren die Steuerung nicht ----------
     rufen(paare, vorrang = false) {
@@ -327,19 +587,27 @@ export function heimflugOverlay(g, { rufe, fertig }) {
 
     // ---------- Steuerung ----------
     lenke(r) {
+      if (this.phase === 'bereit') this.start();
       if (this.phase === 'fertig' || this.phase === 'ankunft') return;
       const neu = Math.max(-1, Math.min(1, this.spur + r));
       if (neu !== this.spur) { this.spur = neu; klang.piep(); }
     },
+    start() {
+      this.phase = 'vorlauf';
+      this.phaseZeit = 0;
+      this.rufen(rufe.start);
+    },
     taste(g2, key, unten) {
+      if (unten && this.phase === 'bereit' && (key === 'Enter' || key === ' ')) { this.start(); return true; }
       if (!unten) return ['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(key);
       if (key === 'ArrowLeft' || key === 'a' || key === 'A') { this.lenke(-1); return true; }
       if (key === 'ArrowRight' || key === 'd' || key === 'D') { this.lenke(1); return true; }
       return false;
     },
     klick(g2, x, y) {
-      if (y >= H) return;
-      this.lenke(x < W / 2 ? -1 : 1);
+      if (y < 0 || y >= H || x < 0 || x >= W) return;
+      if (this.phase === 'bereit') { this.start(); return; }
+      this.lenke(spurBei(x, y) - this.spur);
     },
     hover: () => null,
     loesen(g2) { this.gewinnen(g2); },
@@ -361,6 +629,7 @@ export function heimflugOverlay(g, { rufe, fertig }) {
       if (!neu) this.sterneGesamt += this.sterneAbschnitt;
       this.sterneAbschnitt = 0;
       this.sternSerie = 0;
+      this.goldZeit = 0;
       this.sternListe = sterneFuer(this.abschnitt);
       this.sternWelle = 0;
       this.phase = 'flug';
@@ -371,40 +640,51 @@ export function heimflugOverlay(g, { rufe, fertig }) {
       if (this.erledigt) return;
       dt = Math.min(dt, 0.05);
       this.zeit += dt;
+      this.weg += dt * (this.phase === 'bereit' ? 0.1 : 1 + this.abschnitt * 0.07) * (1 - this.landung());
+      if (this.phase === 'bereit') return;
+      if (this.phase === 'ankunft') this.spur = 0;
       this.phaseZeit += dt;
       const vorherPx = this.px;
       this.px += (this.spur - this.px) * Math.min(1, dt * 11);
       // Schräglage in der Kurve, weich nachgezogen
       this.neigung += (Math.max(-0.22, Math.min(0.22, (this.px - vorherPx) / Math.max(dt, 0.001) * 0.05)) - this.neigung) * Math.min(1, dt * 10);
       // Schnee rauscht vorbei
-      for (const f of this.flocken) { f.z -= TEMPO * 1.3 * dt; if (f.z < 0.7) Object.assign(f, neueFlocke()); }
+      for (const f of this.flocken) { f.z -= TEMPO * 1.3 * dt * (1 - this.landung()); if (f.z < 0.7) Object.assign(f, neueFlocke()); }
       // Glitzerspur hinter den Kufen
-      if (this.phase !== 'fertig' && this.funken.length < 140) {
+      if (this.landung() < 1 && this.funken.length < 140) {
         const [sx, sy] = this.schlittenPos();
         for (const kx of [-20, 20]) {
-          if (Math.random() < 0.5) this.funken.push({ x: sx + kx + (Math.random() - 0.5) * 6, y: sy + 13, vx: (Math.random() - 0.5) * 10, vy: 10 + Math.random() * 14, leben: 0.45 + Math.random() * 0.3, farbe: Math.random() < 0.5 ? '#ffe08a' : '#fff8d0' });
+          if (Math.random() < dt * 30) this.funken.push({ x: sx + kx + (Math.random() - 0.5) * 6, y: sy + 13, vx: (Math.random() - 0.5) * 10, vy: 10 + Math.random() * 14, leben: 0.45 + Math.random() * 0.3, farbe: Math.random() < 0.5 ? '#ffe08a' : '#fff8d0' });
         }
       }
       this.polkaPx += (this.px - this.polkaPx) * Math.min(1, dt * 5);
       this.wackeln = Math.max(0, this.wackeln - dt);
+      this.goldZeit = Math.max(0, this.goldZeit - dt);
       this.blitz = Math.max(0, this.blitz - dt);
       this.rufTakt(dt);
       for (const f of this.funken) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 30 * dt; f.leben -= dt; }
       this.funken = this.funken.filter((f) => f.leben > 0);
       if (this.phase === 'vorlauf') {
-        if (this.phaseZeit < dt * 1.5) this.rufen(rufe.start);
         if (this.phaseZeit > 2.2) this.abschnittStarten(false);
         return;
       }
       if (this.phase === 'pause') {
         // nach drei Fehlern: kurz durchatmen, dann denselben Abschnitt noch einmal
-        for (const d of this.dinge) { d.alter += dt; d.z = tiefe(d.alter); }
-        this.dinge = this.dinge.filter((d) => d.z > 0.9);
+        this.dinge = [];
         if (this.phaseZeit > 2.4) this.abschnittStarten(true);
         return;
       }
       if (this.phase === 'ankunft') {
-        if (this.phaseZeit > 4.2) this.gewinnen(g2);
+        // Beim Aufsetzen spritzt Schnee seitlich aus den Kufen.
+        if (this.phaseZeit >= 2.85 && this.phaseZeit - dt < 2.85) {
+          for (const n of [-1, 1]) {
+            for (let j = 0; j < 30; j++) {
+              this.funken.push({ x: MITTE + n*21, y: 164, vx: n*(16 + Math.random()*49),
+                vy: -Math.random()*32, leben: 1.1, farbe: j % 2 ? '#f5ffff' : '#cceeff' });
+            }
+          }
+        }
+        if (this.phaseZeit > 7) this.gewinnen(g2);
         return;
       }
       // Flug
@@ -412,24 +692,22 @@ export function heimflugOverlay(g, { rufe, fertig }) {
       this.aZeit += dt;
       while (this.welle < a.wellen.length && this.aZeit >= a.wellen[this.welle][0] - ANFLUG) {
         const [ankunft, teile] = a.wellen[this.welle];
-        const alter = this.aZeit - (ankunft - ANFLUG);
-        for (const [art, spur] of teile) this.dinge.push({ art, spur, alter, z: tiefe(alter), geprueft: false, id: this.welle * 3 + spur + 1 });
+        for (const [art, spur] of teile) this.dinge.push({ art, spur, ankunft, flugzeit: ANFLUG });
         this.welle++;
       }
-      while (this.sternWelle < this.sternListe.length && this.aZeit >= this.sternListe[this.sternWelle][0] - ANFLUG) {
-        const [ankunft, spur] = this.sternListe[this.sternWelle];
-        const alter = this.aZeit - (ankunft - ANFLUG);
-        this.dinge.push({ art: 'stern', spur, alter, z: tiefe(alter), geprueft: false, id: this.sternWelle });
+      while (this.sternWelle < this.sternListe.length && this.aZeit >= this.sternListe[this.sternWelle][2]) {
+        const [ankunft, spur, ab] = this.sternListe[this.sternWelle];
+        this.dinge.push({ art: 'stern', spur, ankunft, flugzeit: ankunft - ab });
         this.sternWelle++;
       }
+      // Pro Welle höchstens einen Treffer zählen, auch wenn zwei Regeln verletzt sind.
+      const vorher = this.fehler;
       for (const d of this.dinge) {
-        d.alter += dt;
-        d.z = tiefe(d.alter);
-        if (!d.geprueft && d.alter >= ANFLUG) { d.geprueft = true; this.pruefe(g2, d); }
+        if (this.aZeit >= d.ankunft && this.fehler === vorher) this.pruefe(g2, d);
       }
-      this.dinge = this.dinge.filter((d) => d.z > 0.9);
+      this.dinge = this.dinge.filter((d) => d.ankunft > this.aZeit);
       if (this.phase !== 'flug') return;
-      if (this.aZeit >= a.dauer && this.welle >= a.wellen.length && this.dinge.every((d) => d.geprueft)) {
+      if (this.aZeit >= a.dauer && this.welle >= a.wellen.length && !this.dinge.length) {
         if (this.abschnitt < ABSCHNITTE.length - 1) { this.abschnitt++; this.abschnittStarten(false); } else {
           this.phase = 'ankunft';
           this.phaseZeit = 0;
@@ -443,12 +721,13 @@ export function heimflugOverlay(g, { rufe, fertig }) {
     },
     // Ein Ding ist auf Höhe des Schlittens: Stimmt die Spur?
     pruefe(g2, d) {
-      const p = Math.round(this.px);
+      // Die angeklickte Spur zählt sofort, auch während die Kurvenanimation ausläuft.
+      const p = this.spur;
       if (d.art === 'stern') {
         if (p !== d.spur) { this.sternSerie = 0; return; }
-        d.gesammelt = true;
         this.sterneAbschnitt++;
         klang.ping(this.sternSerie++);
+        if (this.sternSerie % 3 === 0) this.goldZeit = 0.85;
         const [sx, sy] = this.schlittenPos();
         for (let k = 0; k < 6; k++) this.funken.push({ x: sx, y: sy - 30, vx: (Math.random() - 0.5) * 60, vy: -20 - Math.random() * 30, leben: 0.5, farbe: k % 2 ? '#ffffff' : '#ffe08a' });
         return;
@@ -470,7 +749,6 @@ export function heimflugOverlay(g, { rufe, fertig }) {
       klang.nein();
       this.wackeln = 0.7;
       this.blitz = 0.25;
-      if (d.art === 'wolke') d.getroffen = true;
       for (let k = 0; k < 12; k++) this.funken.push({ x: sx + (Math.random() - 0.5) * 30, y: sy - 10, vx: (Math.random() - 0.5) * 80, vy: -20 - Math.random() * 30, leben: 0.6, farbe: k % 2 ? '#e8f8ff' : '#a8d0ea' });
       this.fehler++;
       if (this.fehler >= MAX_FEHLER) {
@@ -479,184 +757,179 @@ export function heimflugOverlay(g, { rufe, fertig }) {
         this.phaseZeit = 0;
       } else this.einRuf(rufe[fehler]);
     },
+    landung() {
+      return this.phase === 'ankunft' ? weich(this.phaseZeit / 3.6) : 0;
+    },
     schlittenPos() {
-      const [x0, y0] = proj(this.px * SPUR, HOEHE, Z_SCHLITTEN);
-      const wack = this.wackeln > 0 ? Math.round(Math.sin(this.zeit * 50) * 3 * (this.wackeln / 0.7)) : 0;
-      return [Math.round(x0 + wack), Math.round(y0 + Math.sin(this.zeit * 2.4) * 1.5)];
+      const wack = Math.sin(this.zeit * 50) * 3 * this.wackeln / 0.7;
+      const k = this.landung();
+      return [Math.round(MITTE + this.px * ABSTAND + wack),
+        Math.round(140 + Math.sin(this.zeit * 2.4) * 1.5 * (1-k) + 10*k)];
     },
 
     // ---------- Zeichnen ----------
-    zeichne(x, g2, t) {
-      const z = this.zeit;
-      himmel(x, z, this.px);
-      // Ankunft: die Lichter der Werkstatt tauchen am Horizont auf
-      if (this.phase === 'ankunft' || this.phase === 'fertig') {
-        const k = Math.min(1, this.phaseZeit / 3);
-        for (let i = 0; i < 9; i++) {
-          const lx = 160 + (i - 4) * (3 + k * 5), ly = HOR - 1 - Math.round(k * 3) - (i % 3);
-          R(x, '#ffe08a', lx, ly, 1 + Math.round(k), 1 + Math.round(k));
-        }
-        ORTE4.schein(x, 160, HOR - 2, Math.round(20 + k * 40), Math.round(6 + k * 8), '#ffd890');
-      }
-      wolkenmeer(x, z, this.px);
-      sternenpfade(x, z);
-      this.malSchnee(x, false);
-      // ferne Dinge zuerst
-      const liste = [...this.dinge].sort((a, b) => b.z - a.z);
-      // Weit weg hinter Polka. Was näher als Polka ist, kommt über den Schlitten (sonst verdeckt er
-      // genau das, was in seiner eigenen Spur heranfliegt); vor der Ankunft leicht durchscheinend.
-      for (const d of liste.filter((e) => e.z >= Z_POLKA)) this.malDing(x, d, z);
-      this.malPolka(x, z);
-      this.malSchlitten(x, z);
-      for (const d of liste.filter((e) => e.z < Z_POLKA)) this.malDing(x, d, z, d.art === 'wolke' ? (d.z > Z_SCHLITTEN ? 0.62 : 0.75) : (d.z > Z_SCHLITTEN ? 0.82 : 1));
-      for (const f of this.funken) { x.save(); x.globalAlpha = Math.min(1, f.leben * 2); P(x, f.farbe, f.x, f.y); x.restore(); }
-      this.malSchnee(x, true);
-      // eingesammelte Sterne, oben links neben den Fehlersternen
-      sternchen(x, 55, 9, 1, '#ffe08a', z);
-      if (this.blitz > 0) { x.save(); x.globalAlpha = this.blitz * 1.2; R(x, '#a8d0ea', 0, 0, W, 2); R(x, '#a8d0ea', 0, H - 2, W, 2); R(x, '#a8d0ea', 0, 0, 2, H); R(x, '#a8d0ea', W - 2, 0, 2, H); x.restore(); }
-      // Anzeige: drei Sterne für die Fehler, oben rechts der Weg von der Insel zum Nordpol
-      for (let i = 0; i < MAX_FEHLER; i++) {
-        const voll = i < MAX_FEHLER - this.fehler;
-        const sx = 22 + i * 10, sy = 9; // rechts vom Menüknopf
-        const f = voll ? '#ffe08a' : '#3a3a5a';
-        R(x, f, sx - 1, sy - 3, 3, 7); R(x, f, sx - 3, sy - 1, 7, 3);
-        if (voll) P(x, '#fff8d0', sx, sy);
-      }
-      const fortschritt = this.phase === 'ankunft' || this.phase === 'fertig' ? 1
-        : Math.min(1, (this.abschnitt + (this.phase === 'flug' ? this.aZeit / ABSCHNITTE[this.abschnitt].dauer : 0)) / ABSCHNITTE.length);
-      for (let i = 260; i <= 308; i += 3) P(x, '#5a6aa0', i, 9);
-      R(x, '#dce8f2', 256, 8, 4, 3);
-      R(x, '#ffe08a', 309, 7, 3, 3);
-      const mx = Math.round(260 + fortschritt * 48);
-      R(x, '#b8282e', mx - 2, 7, 5, 3); R(x, '#e7b84a', mx - 2, 7, 5, 1);
-    },
-    // Schneeflocken: die fernen hinter dem Schlitten, die nahen davor
-    malSchnee(x, vorn) {
+    zeichne(x, g2) {
+      const t = this.zeit, k = this.landung();
+      landschaft(x, bild, t, this.weg, this.px, k, this.spur);
       for (const f of this.flocken) {
-        if ((f.z < Z_SCHLITTEN) !== vorn) continue;
         const [fx, fy] = proj(f.lat - this.px * SPUR * 0.6, f.h, f.z);
-        if (fx < -2 || fx > W + 2 || fy < -2 || fy > H + 2) continue;
+        if (fx < 0 || fx > W || fy < 0 || fy > H) continue;
         x.save();
-        x.globalAlpha = Math.min(0.9, 2.2 / f.z);
-        const gr = f.z < 1.6 ? 2 : 1;
-        R(x, '#f4f8ff', fx, fy, gr, gr);
-        if (f.z < 2.2) { x.globalAlpha *= 0.4; R(x, '#f4f8ff', fx, fy - gr - 1, gr, gr); } // Schlieren: es geht schnell
+        x.globalAlpha = Math.min(0.9, 3 / f.z);
+        const laenge = (1-k) * 7 / f.z;
+        linie(x, '#effaff', fx, fy, fx + (fx-MITTE) * laenge / 90, fy + (fy-HOR) * laenge / 90);
         x.restore();
       }
+      const [sx, sy] = this.schlittenPos();
+      ellipse(x, '#13163c59', sx, sy + 19 - k * 3, 32, 5);
+      // Goldene Schweife belohnen drei Sterne in Folge.
+      if (this.goldZeit > 0) {
+        x.save();
+        x.globalAlpha = begrenze(this.goldZeit * 1.8);
+        for (const n of [-1, 1]) {
+          for (let j = 0; j < 5; j++) {
+            const u = sx + n * (17+j);
+            linie(x, j === 2 ? '#fff7b2' : '#fcb64385', u, sy+14, u + n*9, H);
+          }
+        }
+        x.restore();
+      }
+      this.malGespann(x, t, k);
+      for (const d of [...this.dinge].sort((a,b) => b.ankunft - a.ankunft)) this.malDing(x, d);
+      for (const f of this.funken) {
+        x.save();
+        x.globalAlpha = begrenze(f.leben * 2);
+        P(x, f.farbe, f.x, f.y);
+        x.restore();
+      }
+      if (this.blitz > 0) {
+        x.save();
+        x.globalAlpha = this.blitz * 2;
+        for (const u of [0, W-3]) R(x, '#ff546b', u, 0, 3, H);
+        x.restore();
+      }
+      this.anzeigen(x, g2.maus);
     },
-    malDing(x, d, z, alpha = 1) {
-      if (d.gesammelt) return;
-      const [cx, cy] = proj(d.spur * SPUR, HOEHE_VON[d.art], d.z);
-      const s = F / d.z;
-      // vorbei: schnell ausblenden
-      const nah = d.z < Z_SCHLITTEN ? Math.max(0, (d.z - 0.9) / (Z_SCHLITTEN - 0.9)) : 1;
+    malDing(x, d) {
+      const k = begrenze(1 - (d.ankunft - this.aZeit) / d.flugzeit);
+      const y = Math.round(72 + k ** 1.25 * 68);
+      const u = Math.round(MITTE + d.spur * spurBreite(y));
+      const sternchen = d.art === 'stern';
+      const r = 0.49 + k * k * 0.72;
       x.save();
-      x.globalAlpha = nah * alpha;
-      if (d.art === 'wolke') eisWolke(x, Math.round(cx), Math.round(cy), s * 1.5, z, d.id);
-      else if (d.art === 'stern') sternchen(x, Math.round(cx), Math.round(cy), Math.max(1, Math.round(s * 0.09)), '#ffe08a', z + d.id);
-      else wegmarke(x, d.art, Math.round(cx), Math.round(cy), s, z);
+      x.globalAlpha = begrenze(k * 12) * (d.spur === this.spur ? 1 - weich((k - 0.79) / 0.25) * 0.55 : 1);
+      if (sternchen) {
+        stern(x, u, y - 3, 3.7 + k * 4);
+      } else {
+        ellipse(x, '#190d405e', u, y + 13*r, Math.round(20*r), Math.round(4*r));
+        x.drawImage(bild[d.art], Math.round(u - 26*r), Math.round(y - 32*r), Math.round(52*r), Math.round(48*r));
+      }
       x.restore();
     },
-    polkaPos(z) {
-      const [px, py] = proj(this.polkaPx * SPUR, HOEHE - 0.45, Z_POLKA);
-      return [Math.round(px), Math.round(py + Math.sin(z * 6) * 1.5)];
-    },
-    malPolka(x, z) {
+    malGespann(x, z, k) {
       const [sx, sy] = this.schlittenPos();
-      const [px, ppy] = this.polkaPos(z);
-      // Laterne vorn am Schlitten, ihr Schein fällt auf Polka
-      ORTE4.schein(x, sx + 23, sy - 34, 34, 26, '#ffd890');
-      x.drawImage(polkaC[Math.floor(z * 6) % 2], px - 13, ppy - 13);
-    },
-    malSchlitten(x, z) {
-      const [sx, sy] = this.schlittenPos();
-      const [px, ppy] = this.polkaPos(z);
-      const lx = sx + 18, ly = sy - 40;
-      // Zügel von Elfies Händen zu Polkas Geschirr
-      linie(x, '#6a3416', sx - 1, sy - 11, px - 4, ppy - 3);
-      linie(x, '#6a3416', sx + 1, sy - 11, px + 4, ppy - 3);
-      // Schlitten, Stange und Laterne erst auf eine eigene Leinwand, dann geneigt (in der Kurve)
-      const { c, x: l } = this.leinwand;
-      const [ox, oy] = [45, 58]; // Drehpunkt auf der kleinen Leinwand (Mitte der Kufen)
-      l.clearRect(0, 0, c.width, c.height);
-      l.drawImage(schlittenC, ox - 31, oy - 20);
-      linie(l, '#3a3a3a', ox + 22, oy - 8, ox + 23, oy - 20);
-      ORTE4.laterneBild(l, ox + 18, oy - 32, true);
-      if (Math.sin(z * 9) > 0.3) P(l, '#ffffff', ox + 22, oy - 27);
+      const px = Math.round(MITTE + this.polkaPx * 54);
+      const py = Math.round(101 + k*12 + Math.sin(z*9) * (1-k)*2);
+      for (const n of [-1, 1]) {
+        linie(x, '#441837', sx + n*13, sy - 9, px + n*6, py - 2);
+        linie(x, '#f4ac52', sx + n*13, sy - 10, px + n*6, py - 3);
+        if (k < 1) licht(x, sx + n*19, sy + 16, 10, '#ffa7308c');
+      }
+      x.drawImage(polkaC[k === 1 ? 0 : Math.floor(z * 8) % 2], px - 13, py - 13);
       x.save();
       x.translate(sx, sy - 8);
       x.rotate(this.neigung);
-      x.drawImage(c, -ox, -oy);
+      x.drawImage(schlittenC, -31, -20);
+      for (const n of [-1, 1]) {
+        const u = n*27;
+        R(x, '#53182a', u-3, 2, 7, 14);
+        R(x, '#ffbc3d', u-2, 3, 5, 12);
+        R(x, '#ff702c', u-1, 3, 3, 12);
+        licht(x, u, 5, 11, '#ff8b21b0');
+        R(x, '#fffbba', u-1, 2, 3, 5);
+        // Goldene Zierleiste und beleuchtete Kufen
+        R(x, '#ffbc44', n*19-7, 21, 14, 2);
+        R(x, '#fff3a7', n*19-6, 21, 12, 1);
+        for (let j = 0; j < 20; j++) {
+          const y = 8 + Math.sin(j * 0.17) * 5;
+          P(x, '#ffad40', n*(j+4), y);
+          if (j % 4 === 1) P(x, '#fff5a2', n*(j+4), y+1);
+        }
+      }
+      stern(x, 0, 11, 6);
       x.restore();
     },
-
+    anzeigen(x, maus) {
+      const landung = this.phase === 'ankunft';
+      const start = this.phase === 'bereit';
+      if (start) {
+        schild(x, 91, 29, 138, 49, '#f7d696', '#110f36ec');
+        schild(x, 126, 57, 68, 16, '#712540', '#ffcf65');
+        for (const n of [-1, 1]) stern(x, MITTE + n*55, 40, 6);
+        return;
+      }
+      if (landung) {
+        schild(x, 104, 3, 112, 14, '#f7d696', '#171336e0');
+        return;
+      }
+      schild(x, 19, 3, 68, 14, '#666fa1', '#10132fee');
+      for (let i = 0; i < MAX_FEHLER; i++) herz(x, 26 + 11*i, i < MAX_FEHLER - this.fehler);
+      stern(x, 59, 10, 5);
+      schild(x, 233, 3, 82, 14, '#666fa1', '#10132fee');
+      const p = this.aZeit / ABSCHNITTE[this.abschnitt].dauer;
+      for (let j = 0; j < ABSCHNITTE.length; j++) {
+        R(x, '#434c7d', 256 + j*14, 9, 12, 3);
+        R(x, '#78fbe1', 256 + j*14, 9, 12 * begrenze(this.abschnitt - j + p), 3);
+      }
+      schild(x, 98, 3, 124, 14, '#7787b9', '#10132fee');
+      const hover = maus && maus.y >= 0 && maus.y < H && maus.x >= 0 && maus.x < W
+        ? spurBei(maus.x, maus.y) : null;
+      for (const n of [-1,0,1]) {
+        const u = MITTE + n*ABSTAND;
+        const aktiv = n === this.spur;
+        schild(x, u-36, 163, 72, 15, n === hover ? '#ffffff' : aktiv ? '#ffe095' : '#9eb6e2',
+          aktiv ? '#ffe095' : n === hover ? '#445686' : '#111938de');
+      }
+    },
     texte(g2) {
       const tx = [];
-      // Namen der Sternbilder, sobald sie nah genug sind
-      for (const d of this.dinge) {
-        if (d.art === 'wolke' || d.art === 'stern' || d.z > 13 || d.z < Z_SCHLITTEN) continue;
-        const [cx, cy] = proj(d.spur * SPUR, HOEHE_VON[d.art], d.z);
-        const s = F / d.z;
-        tx.push({ text: STERNBILDER[d.art].name, x: cx, y: cy + s * 0.45 + 5, groesse: 5.5, farbe: '#b8c8ff', fett: false });
+      const text = (inhalt, x, y, groesse, farbe = '#fff6db', rand = false) =>
+        tx.push({ text: inhalt, x, y, groesse, farbe, rand });
+      if (this.phase === 'bereit') {
+        text('Flight home', 160, 44, 12, '#ffe095');
+        text('Click a lane to steer. Follow the stars!', 160, 53, 6.3);
+        text('Let’s fly!', 160, 68, 8, '#291839');
+        return tx;
       }
-      // Ruf über dem Kopf dessen, der ruft
+      if (this.phase === 'ankunft') {
+        text(`Stars caught: ${this.sterneGesamt} of ${STERNE_GESAMT}`, 160, 13, 7.5, '#ffe095');
+      } else {
+        text(`${this.sterneGesamt + this.sterneAbschnitt}/${STERNE_GESAMT}`, 74, 12.5, 6.5, '#ffe095');
+        text(`${this.abschnitt + 1} / 4`, 245, 12.5, 6.5);
+        const a = ABSCHNITTE[this.abschnitt];
+        const welle = a.wellen.find(([zeit]) => zeit > this.aZeit);
+        const teile = welle?.[1] || [];
+        const regel = teile.find(([art]) => art === 'tanne') || teile.find(([art]) => art === 'glocke') || teile[0];
+        let hinweis = regel ? HINWEIS[regel[0]] : 'Clear skies!';
+        if (this.phase === 'pause') hinweis = 'Try this stretch again';
+        if (this.phase === 'vorlauf') hinweis = 'Click a lane to steer';
+        text(hinweis, MITTE, 12.5, 7);
+        for (const n of [-1,0,1]) {
+          text(['Left', 'Middle', 'Right'][n+1], MITTE + n*ABSTAND, 173, 7, n === this.spur ? '#291837' : '#ffffff');
+        }
+      }
       if (this.ruf) {
         const r = this.ruf;
-        const [sx, sy] = this.schlittenPos();
-        // Santa ruft links neben dem Schlitten, Pip rechts, Elfie darüber (Polka bleibt frei)
-        const pos = { weihnachtsmann: [sx - 74, sy - 30], fips: [sx + 74, sy - 30], wichtler: [sx, sy - 66] }[r.wer] || [sx, sy - 66];
-        const zeilen = umbrechen(r.text, 28);
-        let rest = r.gezeigt;
-        const farbe = (g2.g.sprecher[r.wer] || {}).farbe || '#ffffff';
-        zeilen.forEach((z, i) => {
-          if (rest <= 0) return;
-          const teil = z.slice(0, rest);
-          rest -= z.length + 1;
-          const halb = z.length * 1.75;
-          const x = Math.max(halb + 3, Math.min(W - halb - 3, pos[0]));
-          const y = Math.max(12 + i * 8.5, pos[1] - (zeilen.length - 1 - i) * 8.5);
-          // Wie die Sprechblase: Die Zeile steht schon dort, wo sie ganz stehen wird
-          tx.push({ text: teil, x: x - halb, y, groesse: 7, farbe, ausrichtung: 'left' });
-        });
-      }
-      // Zähler der eingesammelten Sterne
-      tx.push({ text: `${this.sterneGesamt + this.sterneAbschnitt}`, x: 60, y: 12, groesse: 6.5, farbe: '#ffe08a', ausrichtung: 'left' });
-      if (this.phase === 'ankunft' || this.phase === 'fertig') {
-        tx.push({ text: `Stars caught: ${this.sterneGesamt} of ${STERNE_GESAMT}`, x: 160, y: 40, groesse: 7, farbe: '#ffe08a', alpha: Math.min(1, this.phaseZeit * 2) });
-      }
-      // Hinweise unten: erst die Steuerung, dann die Reimregeln, die schon gelten
-      if (this.zeit < 7) tx.push({ text: 'Steer with the arrow keys, or tap the left or right half.', x: 160, y: H - 5, groesse: 6, farbe: '#e8dcc0', fett: false });
-      if (this.zeit >= 4 && (this.phase === 'flug' || this.phase === 'pause')) {
-        // die Regeln, die schon gelten, oben in der Mitte
-        const regeln = ['Dodge the icy clouds', ...ABSCHNITTE[this.abschnitt].regeln.map((k) => REGEL_TEXT[k])];
-        const zeilen = regeln.length > 2 ? [regeln.slice(0, 2).join(' · '), regeln.slice(2).join(' · ')] : [regeln.join(' · ')];
-        zeilen.forEach((z, i) => tx.push({ text: z, x: 160, y: 9 + i * 7, groesse: 5.5, farbe: '#c8d4f4', fett: false, rand: true }));
+        const farbe = g2.g.sprecher[r.wer]?.farbe || '#fff';
+        const satz = r.text.slice(0, r.gezeigt);
+        // Der Text wächst vom festen Zeilenanfang aus, oberhalb aller Ziele.
+        const messung = bild.messung;
+        messung.font = 'bold 7px "Trebuchet MS", "Segoe UI", Arial, sans-serif';
+        text(satz, MITTE - messung.measureText(r.text).width / 2, 26, 7, farbe, true);
+        tx[tx.length - 1].ausrichtung = 'left';
       }
       return tx;
     },
   };
   return ov;
-}
-
-// Ein funkelnder Stern: Kreuz mit Spitzen, groesse in Pixeln je Arm-Glied; t lässt ihn blinken.
-function sternchen(x, cx, cy, groesse, farbe, t) {
-  const g = groesse;
-  x.save(); x.globalAlpha = 0.25; ellipse(x, '#fff2b0', cx, cy, g * 3, g * 3); x.restore();
-  R(x, farbe, cx - g, cy - g, g * 2 + 1, g * 2 + 1);
-  R(x, farbe, cx - g * 3, cy, g * 6 + 1, 1 + (g > 1 ? 1 : 0));
-  R(x, farbe, cx, cy - g * 3, 1 + (g > 1 ? 1 : 0), g * 6 + 1);
-  R(x, '#ffffff', cx, cy, Math.max(1, g), Math.max(1, g));
-  if (Math.sin(t * 7) > 0.3) { P(x, '#ffffff', cx - g * 2, cy - g * 2); P(x, '#ffffff', cx + g * 2, cy + g * 2); P(x, '#ffffff', cx + g * 2, cy - g * 2); P(x, '#ffffff', cx - g * 2, cy + g * 2); }
-}
-
-// Bricht einen Satz grob nach Zeichen um (die Schrift ist ungefähr gleich breit).
-function umbrechen(text, max) {
-  const zeilen = [];
-  let z = '';
-  for (const w of text.split(' ')) {
-    const probe = z ? `${z} ${w}` : w;
-    if (probe.length > max && z) { zeilen.push(z); z = w; } else z = probe;
-  }
-  if (z) zeilen.push(z);
-  return zeilen;
 }
