@@ -475,7 +475,7 @@ async function kakaoBringen(g) {
   ]);
   klang.aufheben();
   if (g.fipsDabei()) await g.sag('fips', 'You\'re steering the sleigh! You!');
-  await g.sag('wichtler', 'I\'m steering the sleigh.');
+  await g.sag('wichtler', 'This morning I was sorting socks. Now I\'m steering the sleigh.');
 }
 
 async function sommerwichtel(g) {
@@ -1198,16 +1198,16 @@ const nordpol = {
     await g.sagAlle([
       ['knorz', 'Elfie. You steered the sleigh. Without permission.'],
       ['wichtler', 'I...'],
-      ['knorz', 'Approved. After the fact.'],
-      ['knorz', 'And you can keep the mouse.'],
+      ['knorz', 'Approved. I had to make up a form for admitting I was wrong.'],
+      ['knorz', 'And the mouse can stay. I put him down as family.'],
       ['marzipa', 'I baked star cookies! With cinnamon!'],
       ['amboss', 'My lucky hammer! And the runner held!'],
       ['wichtler', 'We\'re supposed to give this back to you. From Grumblebeard. He says: those who give grow rich.'],
       ['amboss', 'Grumblebeard is still alive? Ha ha ha!'],
       ['frost', 'I saw everything. And I won\'t forget it. It\'s nighttime, after all.'],
-      ['weihnachtsmann', 'Next year, Elfie, I\'ll need someone to sit up front.'],
-      ['fips', 'And in the back? Who sits in the back?'],
-      ['weihnachtsmann', 'Someone who giggles when it gets bumpy.'],
+      ['weihnachtsmann', 'Elfie, next year you\'re up front with me. You steer. I\'ll sort the socks.'],
+      ['fips', 'And in the back? Is there a seat belt?'],
+      ['weihnachtsmann', 'Yes, Pip. It goes around you, not just your hat.'],
     ]);
     g.nimm('gluekshammer');
     const min = Math.round(g.zustand.spielzeit / 60);

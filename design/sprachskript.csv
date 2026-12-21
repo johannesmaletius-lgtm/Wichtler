@@ -18,7 +18,7 @@ nr,chapter,speaker,characters,text
 0017,1,Elfie,73,Sticky dough scraps. Sugarplum says dough is the best thing for patching.
 0018,1,Elfie,94,Too crooked to sell. Sugarplum says the crooked ones taste the best. Some people think so too.
 0019,1,Elfie,82,An old lantern without a flame. A lantern without a flame is still half a lantern.
-0020,1,Elfie,58,Santa needs help. Today. From anyone who can do something.
+0020,1,Elfie,51,Santa needs help fixing things. Today. Before dark.
 0021,1,Elfie,89,Stampwell jumped onto his desk because of a tin mouse. That's the best story of the year.
 0022,1,Elfie,94,Sugarplum's star cookies are missing cinnamon. The last stick is at the very top of the shelf.
 0023,1,Elfie,84,Stampwell combs his beard a hundred times every morning. He is terribly proud of it.
@@ -361,7 +361,7 @@ nr,chapter,speaker,characters,text
 0360,1,Santa,12,And third...
 0361,1,Elfie,6,Third?
 0362,1,Santa,55,"Two is plenty for such a small elf. Go on, get started."
-0363,1,Pip,38,Two adventures. Are both of them safe?
+0363,1,Pip,45,Two adventures. Can we do the safe one twice?
 0364,1,Pip,59,The print is still soft. Soft dough doesn't hold its shape.
 0365,1,Pip,67,What makes dough hard? Sugarplum has a thing for that. A hot thing.
 0366,1,Pip,50,Stampwell has to approve the form. Show it to him.
@@ -433,11 +433,11 @@ nr,chapter,speaker,characters,text
 0432,1,Stampwell,103,"In pairs, Elfie. Every sock has a sign on its sole. Star with star, bell with bell. And the same smell."
 0433,1,Elfie,11,Same smell?
 0434,1,Stampwell,71,Twenty-four hundred pairs by the noon bell. Order is half of Christmas.
-0435,1,Santa,58,"Ho, ho, achoo! This is Santa speaking. I need help. Today."
-0436,1,Santa,58,"Anyone who can do something, come to my office right away."
-0437,1,Elfie,39,Anyone who can do something! That's me!
-0438,1,Stampwell,82,"You can do socks. And without a stamped pass, nobody gets past me. Nobody. At all."
-0439,1,Elfie,52,Then I'll just have to be somebody else. Or smarter.
+0435,1,Santa,111,"Ho, ho, achoo! This is Santa. If that squeak was the sleigh, I need help. If it was my knee, I still need help."
+0436,1,Santa,69,"Anyone who can fix things, come to my office. Preferably before dark."
+0437,1,Elfie,52,I fix things! I fixed that sock with the hole in it.
+0438,1,Stampwell,83,"You put it inside another sock. Stick to sorting, Elfie. No stamped pass, no entry."
+0439,1,Elfie,55,Fine. I'll save Christmas in my official sock capacity.
 0440,1,Stampwell,42,Elfie! I saw that! I see everything today!
 0441,1,Stampwell,53,"Hands off, Elfie! My back has eyes. Very grumpy eyes."
 0442,1,Stampwell,40,I'm watching you. Even while I clock in.
@@ -984,8 +984,8 @@ nr,chapter,speaker,characters,text
 0983,1,Elfie,12,Not opening.
 0984,1,Elfie,33,Something ticks inside. Leave it.
 0985,1,Elfie,20,Ticking. Better not.
-0986,1,Pip,30,Two adventures. Are they safe?
-0987,1,Pip,27,More adventures? Safe ones?
+0986,1,Pip,30,Which one comes with a helmet?
+0987,1,Pip,48,Two adventures? Can I wait here for one of them?
 0988,1,Elfie,28,"Click, click. It's wound up."
 0989,1,Elfie,23,Whirring. Ready to run.
 0990,1,Elfie,31,Dough on the form makes a mess.
@@ -1410,10 +1410,10 @@ nr,chapter,speaker,characters,text
 1409,2,Elfie,42,The tea is barely steaming anymore. Quick!
 1410,2,Elfie,32,Too late. The tea has gone cold.
 1411,2,Santa,67,"The Wish Book, Elfie. Without the book, I don't know who gets what."
-1412,2,Santa,101,"And without a runner, the sleigh flies in circles. I flew in circles once. In eighteen seventy-three."
-1413,2,Santa,56,Three children got a horse. The same horse. Three times.
-1414,2,Pip,19,How does that work?
-1415,2,Santa,73,"Don't ask. The book is in the archive, and Anvil has to forge the runner."
+1412,2,Santa,82,"Without a runner, the sleigh flies in circles. Happened in eighteen seventy-three."
+1413,2,Santa,98,I delivered the same horse to the same child three times. By then the horse was giving directions.
+1414,2,Pip,37,Did the child at least get a receipt?
+1415,2,Santa,76,"The horse ate it. The book's in the archive, and Anvil can forge the runner."
 1416,2,Santa,52,And I'm cold. Good thing I have my hot water bottle.
 1417,2,Anvil,4,Yes?
 1418,2,Anvil,9,What now?
@@ -2405,19 +2405,19 @@ nr,chapter,speaker,characters,text
 2404,3,Pip,39,He doesn't fit down the chimney anyway.
 2405,3,Elfie,101,A stove. Cold. Somebody baked cookies here today. It still smells like cinnamon. Like at Sugarplum's.
 2406,3,Elfie,75,"The moon outside. And on the roof across the street, the snow is sparkling."
-2407,3,Elfie,17,A box with stars?
-2408,3,Pip,49,No more dolls? But there's a doll under the tree!
+2407,3,Elfie,50,She wants stars so she won't be alone in the dark.
+2408,3,Pip,82,There's a doll under the tree. It's a lovely doll. But it won't light up her room.
 2409,3,Elfie,42,"""Dear Santa, I don't want a doll anymore."""
-2410,3,Elfie,50,"""I want a box with real stars inside. Love, Nora."""
+2410,3,Elfie,89,"""I want a box with real stars inside. It gets so dark when my lamp goes out. Love, Nora."""
 2411,3,Elfie,40,Let's get out of here. Over the balcony.
 2412,3,Narrator,62,Elfie climbs onto the railing. A little bell rings from above.
 2413,3,Narrator,62,"Polka lowers the sleigh, and Santa pulls Elfie and Pip aboard."
 2414,3,Santa,49,Where were you? And why does it smell like smoke?
 2415,3,Elfie,45,I swapped a present. And I brought your sack.
 2416,3,Santa,50,My sack! I would have flown off without it. Again.
-2417,3,Santa,23,You were right. A doll.
-2418,3,Santa,62,I would have mixed that up. I really would have mixed that up.
-2419,3,Pip,46,"And we didn't touch the cookies. Well, hardly."
+2417,3,Santa,57,I saw Nora's name on the tag and thought that was enough.
+2418,3,Santa,49,You read what she wanted. I read what I'd packed.
+2419,3,Pip,52,"Now when her lamp goes out, she'll still have stars."
 2420,3,Santa,77,"Ho ho! Then onward, you two. Just a few million more chimneys before morning."
 2421,3,Pip,40,Let's get out of here! Over the balcony.
 2422,3,Pip,42,The balcony door is open. Just go through.
@@ -3146,7 +3146,7 @@ nr,chapter,speaker,characters,text
 3145,4,Santa,69,Elfie. I can't hold the reins anymore tonight. My hands are too cold.
 3146,4,Santa,19,Here. Take us home.
 3147,4,Pip,32,You're steering the sleigh! You!
-3148,4,Elfie,24,I'm steering the sleigh.
+3148,4,Elfie,62,This morning I was sorting socks. Now I'm steering the sleigh.
 3149,4,Grumblebeard,76,"The map? A summer elf drew that. In summer, the sky is the other way around."
 3150,4,Santa,115,"Where to, Elfie? Without a compass, we'll fly in circles. And with these hands, I can't hold the reins much longer."
 3151,4,Elfie,74,"Polka is limping. With only three horseshoes, she won't fly a single mile."
@@ -3332,16 +3332,16 @@ nr,chapter,speaker,characters,text
 3331,4,Pip,34,Remember which way up the Bell is!
 3332,4,Stampwell,50,Elfie. You steered the sleigh. Without permission.
 3333,4,Elfie,4,I...
-3334,4,Stampwell,25,Approved. After the fact.
-3335,4,Stampwell,27,And you can keep the mouse.
+3334,4,Stampwell,60,Approved. I had to make up a form for admitting I was wrong.
+3335,4,Stampwell,49,And the mouse can stay. I put him down as family.
 3336,4,Sugarplum,36,I baked star cookies! With cinnamon!
 3337,4,Anvil,37,My lucky hammer! And the runner held!
 3338,4,Elfie,94,We're supposed to give this back to you. From Grumblebeard. He says: those who give grow rich.
 3339,4,Anvil,38,Grumblebeard is still alive? Ha ha ha!
 3340,4,Mister Frost,67,"I saw everything. And I won't forget it. It's nighttime, after all."
-3341,4,Santa,52,"Next year, Elfie, I'll need someone to sit up front."
-3342,4,Pip,38,And in the back? Who sits in the back?
-3343,4,Santa,39,Someone who giggles when it gets bumpy.
+3341,4,Santa,73,"Elfie, next year you're up front with me. You steer. I'll sort the socks."
+3342,4,Pip,38,And in the back? Is there a seat belt?
+3343,4,Santa,48,"Yes, Pip. It goes around you, not just your hat."
 3344,4,Pip,32,The map and the sky don't match.
 3345,4,Pip,96,"The disc is turned. Now just: the Bell on our left, right over the Fir Tree, never over the Hat."
 3346,4,Pip,109,Grumblebeard said something about summer. Turn the star disc until the Bell looks the way it does in the sky.
