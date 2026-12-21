@@ -1453,17 +1453,17 @@ const kueche = {
 async function zettelLesen(g) {
   if (g.hat('t_wunsch')) return brief(g);
   await brief(g);
-  await g.sag('wichtler', 'A box with stars?');
+  await g.sag('wichtler', 'She wants stars so she won\'t be alone in the dark.');
   g.gib('t_wunsch');
   g.loese('wunschzettel');
-  if (g.fipsDabei()) await g.sag('fips', 'No more dolls? But there\'s a doll under the tree!');
+  if (g.fipsDabei()) await g.sag('fips', 'There\'s a doll under the tree. It\'s a lovely doll. But it won\'t light up her room.');
 }
 
 // Nora's Wunschzettel, vorgelesen
 function brief(g) {
   return g.sagAlle([
     ['wichtler', '"Dear Santa, I don\'t want a doll anymore."'],
-    ['wichtler', '"I want a box with real stars inside. Love, Nora."'],
+    ['wichtler', '"I want a box with real stars inside. It gets so dark when my lamp goes out. Love, Nora."'],
   ]);
 }
 
@@ -1504,9 +1504,9 @@ async function balkonEnde(g) {
     ['weihnachtsmann', 'Where were you? And why does it smell like smoke?'],
     ['wichtler', 'I swapped a present. And I brought your sack.'],
     ['weihnachtsmann', 'My sack! I would have flown off without it. Again.'],
-    ['weihnachtsmann', 'You were right. A doll.'],
-    ['weihnachtsmann', 'I would have mixed that up. I really would have mixed that up.'],
-    ['fips', 'And we didn\'t touch the cookies. Well, hardly.'],
+    ['weihnachtsmann', 'I saw Nora\'s name on the tag and thought that was enough.'],
+    ['weihnachtsmann', 'You read what she wanted. I read what I\'d packed.'],
+    ['fips', 'Now when her lamp goes out, she\'ll still have stars.'],
     ['weihnachtsmann', 'Ho ho! Then onward, you two. Just a few million more chimneys before morning.'],
   ]);
   g.loese('balkon');

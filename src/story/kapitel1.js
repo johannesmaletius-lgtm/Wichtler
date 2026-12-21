@@ -69,7 +69,7 @@ const gegenstaende = {
   teigreste: { name: 'Dough scraps', symbol: 'teigreste', ansehen: 'Sticky dough scraps. Sugarplum says dough is the best thing for patching.' },
   lebkuchen: { name: 'Crooked gingerbread', symbol: 'lebkuchen', ansehen: 'Too crooked to sell. Sugarplum says the crooked ones taste the best. Some people think so too.' },
   laterne: { name: 'Lantern', symbol: 'laterne', ansehen: 'An old lantern without a flame. A lantern without a flame is still half a lantern.' },
-  t_hilferuf: { name: 'Topic: Call for help', symbol: 't_hilferuf', thema: true, ansehen: 'Santa needs help. Today. From anyone who can do something.' },
+  t_hilferuf: { name: 'Topic: Call for help', symbol: 't_hilferuf', thema: true, ansehen: 'Santa needs help fixing things. Today. Before dark.' },
   t_maus: { name: 'Topic: Stampwell and the mouse', symbol: 't_maus', thema: true, ansehen: 'Stampwell jumped onto his desk because of a tin mouse. That\'s the best story of the year.' },
   t_zimt: { name: 'Topic: Missing cinnamon', symbol: 't_zimt', thema: true, ansehen: 'Sugarplum\'s star cookies are missing cinnamon. The last stick is at the very top of the shelf.' },
   t_bart: { name: 'Topic: Stampwell\'s beard', symbol: 't_bart', thema: true, ansehen: 'Stampwell combs his beard a hundred times every morning. He is terribly proud of it.' },
@@ -1101,7 +1101,7 @@ const buero = {
       ['wichtler', 'Third?'],
       ['weihnachtsmann', 'Two is plenty for such a small elf. Go on, get started.'],
     ]);
-    if (g.flag('fips_dabei')) await g.sag('fips', 'Two adventures. Are both of them safe?');
+    if (g.flag('fips_dabei')) await g.sag('fips', 'Two adventures. Can we do the safe one twice?');
     const min = Math.round(g.zustand.spielzeit / 60);
     const anzahl = Object.keys(g.zustand.geloest).length;
     g.ende({
@@ -1253,11 +1253,11 @@ async function intro(g) {
     ['knorz', 'In pairs, Elfie. Every sock has a sign on its sole. Star with star, bell with bell. And the same smell.'],
     ['wichtler', 'Same smell?'],
     ['knorz', 'Twenty-four hundred pairs by the noon bell. Order is half of Christmas.'],
-    ['weihnachtsmann', 'Ho, ho, achoo! This is Santa speaking. I need help. Today.'],
-    ['weihnachtsmann', 'Anyone who can do something, come to my office right away.'],
-    ['wichtler', 'Anyone who can do something! That\'s me!'],
-    ['knorz', 'You can do socks. And without a stamped pass, nobody gets past me. Nobody. At all.'],
-    ['wichtler', 'Then I\'ll just have to be somebody else. Or smarter.'],
+    ['weihnachtsmann', 'Ho, ho, achoo! This is Santa. If that squeak was the sleigh, I need help. If it was my knee, I still need help.'],
+    ['weihnachtsmann', 'Anyone who can fix things, come to my office. Preferably before dark.'],
+    ['wichtler', 'I fix things! I fixed that sock with the hole in it.'],
+    ['knorz', 'You put it inside another sock. Stick to sorting, Elfie. No stamped pass, no entry.'],
+    ['wichtler', 'Fine. I\'ll save Christmas in my official sock capacity.'],
   ]);
   g.gib('t_hilferuf');
   g.hinweis('Click: walk, use, talk. Right-click (on a tablet: long press): look. Click an item below, then something else: use together. Stuck? Click on Elfie.', 14);

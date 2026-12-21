@@ -1235,10 +1235,10 @@ async function intro(g) {
   await g.geh(150, 164);
   await g.sagAlle([
     ['weihnachtsmann', 'The Wish Book, Elfie. Without the book, I don\'t know who gets what.'],
-    ['weihnachtsmann', 'And without a runner, the sleigh flies in circles. I flew in circles once. In eighteen seventy-three.'],
-    ['weihnachtsmann', 'Three children got a horse. The same horse. Three times.'],
-    ['fips', 'How does that work?'],
-    ['weihnachtsmann', 'Don\'t ask. The book is in the archive, and Anvil has to forge the runner.'],
+    ['weihnachtsmann', 'Without a runner, the sleigh flies in circles. Happened in eighteen seventy-three.'],
+    ['weihnachtsmann', 'I delivered the same horse to the same child three times. By then the horse was giving directions.'],
+    ['fips', 'Did the child at least get a receipt?'],
+    ['weihnachtsmann', 'The horse ate it. The book\'s in the archive, and Anvil can forge the runner.'],
     ['weihnachtsmann', 'And I\'m cold. Good thing I have my hot water bottle.'],
   ]);
   g.hinweis('Chapter two: The Wish Book and the Runner. The door on the right leads to the courtyard. Stuck? Click on Pip.', 8);
