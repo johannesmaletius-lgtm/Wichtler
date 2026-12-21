@@ -257,13 +257,27 @@ const WISCH_PX = 12;
 let druck = null, letzterKlick = { t: 0, x: -9, y: -9 };
 function druckWeg() { if (druck) { clearTimeout(druck.zeit); druck = null; } }
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+// Ein Zug gehört genau einem Zeiger, auch außerhalb der Leinwand.
+let zeiger = null;
+function loslassen(e) {
+  if (e.pointerId != null && e.pointerId !== zeiger) return;
+  zeiger = null;
+  spiel.maus.unten = false;
+  druckWeg();
+}
+canvas.addEventListener('pointercancel', loslassen);
+canvas.addEventListener('lostpointercapture', loslassen);
+addEventListener('blur', loslassen);
 canvas.addEventListener('pointermove', (e) => {
+  if (!e.isPrimary || (zeiger !== null && e.pointerId !== zeiger)) return;
   const [x, y] = welt(e);
   spiel.bewege(x, y);
   if (druck && e.pointerId === druck.id && Math.hypot(e.clientX - druck.cx, e.clientY - druck.cy) > WISCH_PX) druckWeg();
 });
-canvas.addEventListener('pointercancel', () => { spiel.maus.unten = false; druckWeg(); });
 canvas.addEventListener('pointerdown', (e) => {
+  if (!e.isPrimary || zeiger !== null) return;
+  zeiger = e.pointerId;
+  canvas.setPointerCapture(zeiger);
   const [x, y] = welt(e);
   spiel.maus.unten = true; // für Minispiele, die Ziehen brauchen (Drechseln)
   spiel.bewege(x, y);
@@ -280,15 +294,19 @@ canvas.addEventListener('pointerdown', (e) => {
   klangStart();
   if (e.button === 2) { spiel.klick(x, y, true, false); return; }
   if (e.pointerType === 'touch') {
-    druckWeg(); // ein zweiter Finger ersetzt den ersten, statt zwei Klicks auszulösen
+    // Beim Drechseln am ersten Berührungspunkt ansetzen, ohne zweiten Schnitt beim Loslassen.
+    if (spiel.overlay?.ziehbar?.(spiel, x, y)) { klicke(x, y); return; }
     druck = { id: e.pointerId, x, y, cx: e.clientX, cy: e.clientY, zeit: setTimeout(() => { druck = null; spiel.klick(x, y, true, false); }, 450) };
     return;
   }
   klicke(x, y);
 });
 canvas.addEventListener('pointerup', (e) => {
+  if (e.pointerId !== zeiger) return;
+  zeiger = null;
   spiel.maus.unten = false;
-  if (druck && e.pointerId === druck.id) { clearTimeout(druck.zeit); const { x, y } = druck; druck = null; klicke(x, y); }
+  if (e.pointerType === 'touch') klangStart();
+  if (druck) { clearTimeout(druck.zeit); const { x, y } = druck; druck = null; klicke(x, y); }
 });
 
 function klicke(x, y) {

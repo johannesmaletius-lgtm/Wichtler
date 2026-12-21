@@ -146,6 +146,7 @@ export function drechselbankOeffnen(g, optionen) {
       return k ? k[0] : null;
     },
 
+    ziehbar(g2, x, y) { return this.frei(g2) && !!ziel(x, y, this.t); },
     klick(g2, x, y) {
       if (!this.frei(g2)) return;
       const k = this.knopfBei(x, y);
