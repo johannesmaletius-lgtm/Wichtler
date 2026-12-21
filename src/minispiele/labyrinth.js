@@ -9,18 +9,30 @@ const ZELLE = 16,
   OY = 2,
   LEISTE = 163;
 const KARTE = [
-  '####################',
-  '#S..H......H.......#',
-  '##H.H.HHHH.H.HHHHH.#',
-  '#...H.H....H.H...H.#',
-  '#.HHH.H.HHHH.H.H.H.#',
-  '#.......H....H.H...#',
-  '#.H.HHH.H.HPPH.HHHH#',
-  '#...H...H..PP..H...#',
-  '#HH.H.HHHH.HHH.H.H.#',
-  '#R..H......H.....H.#',
-  '##################T#',
+  '#######################################',
+  '#SH...H...H.........H.......H.........#',
+  '#.H.H.H.H.HHH.H.HHH.H.H.HHH.H.H.HHH.HH#',
+  '#...H...H...H.....H.H.H...H.H.....H...#',
+  '#.H.H.H.HHH.H.HHH.H.HHH.H.H.HHH.H.H.H.#',
+  '#...H.........H.....H.....H.H.....H.H.#',
+  '#HHHHHHHH.HPPHH.HHH.H.H.H.H.H.HHH.H.H.#',
+  '#.......H..PP...H.....H...H...H.H.H...#',
+  '#HH.H.H.H.HHH.HHHHHHHHHHHHHHHHH.H.HHH.#',
+  '#R..H.....H......H..........H...H...H.#',
+  '#HH.HHHHHHH.HHHHH.T.HHH.HHH.H.H.HHH.H.#',
+  '#.H.H.........H...H...H.H...H.H.......#',
+  '#.H.H.HHH.H.H.H.HHH.HHH.HHHHH.H.H.HHH.#',
+  '#.....H.........H...H...H.....H...H...#',
+  '#.HHH.H.HHHHH.H.H.H.H.HHH.HHHHH.HHH.HH#',
+  '#.H.....H...H.H.H.H.H.H.........H.....#',
+  '#.HHHHH.H.H.H.H.H.H.H.H.H.H.HHH.HHH.H.#',
+  '#.......H.......H...H.................#',
+  '#######################################',
 ];
+const BREITE = KARTE[0].length * ZELLE,
+  HOEHE = KARTE.length * ZELLE + OY;
+const PLAN_X = (W - BREITE / 2) / 2,
+  PLAN_Y = (LEISTE - HOEHE / 2) / 2;
 const zeichen = (c, r) => KARTE[r]?.[c] || '#';
 const frei = (c, r) => '.SR'.includes(zeichen(c, r));
 const mitte = (c, r) => [c * ZELLE + 8, OY + r * ZELLE + 8];
@@ -36,7 +48,7 @@ const TASTEN = { w: 'arrowup', s: 'arrowdown', a: 'arrowleft', d: 'arrowright' }
 const FARBEN = ['#ffc335', '#f64958', '#57e4a5', '#cc80ff', '#51bcff'];
 const NACHT = '#0c1026',
   GOLD = '#ffe091';
-const FENSTER = [54, 152, 270];
+const FENSTER = [54, 152, 270, 358, 456, 565];
 
 // Mit einer Breitensuche sowohl die Laufwege als auch den nächsten Tipp
 // bestimmen. Die Maus kann nur Gänge benutzen, genau wie Pip.
@@ -106,11 +118,11 @@ function heu(x, X, Y, rnd) {
 // Zwei gleich aufgebaute Fassungen des Stalls. Die blauen Wände behalten
 // nachts eine helle Kante, damit man freie Gänge von Heu unterscheiden kann.
 function stall(nacht) {
-  const { c, x } = leinwand(W, H),
+  const { c, x } = leinwand(BREITE, HOEHE),
     rnd = zufall(211);
-  R(x, NACHT, 0, 0, W, H);
-  for (let r = 1; r <= 9; r++)
-    for (let s = 1; s <= 18; s++) {
+  R(x, NACHT, 0, 0, BREITE, HOEHE);
+  for (let r = 1; r < KARTE.length - 1; r++)
+    for (let s = 1; s < KARTE[0].length - 1; s++) {
       const X = s * 16,
         Y = r * 16 + OY;
       for (let j = 0; j < 16; j += 4) {
@@ -126,8 +138,8 @@ function stall(nacht) {
       if (!frei(s, r - 1)) R(x, '#09051b77', X, Y, 16, 4);
       if (!frei(s - 1, r)) R(x, '#09051b44', X, Y, 3, 16);
     }
-  for (let r = 1; r <= 9; r++)
-    for (let s = 1; s <= 18; s++) {
+  for (let r = 1; r < KARTE.length - 1; r++)
+    for (let s = 1; s < KARTE[0].length - 1; s++) {
       const X = s * 16,
         Y = r * 16 + OY - 2;
       if (zeichen(s, r) !== 'H') continue;
@@ -157,12 +169,43 @@ function stall(nacht) {
   // Festlich geschmückte Pfosten an den langen Gängen.
   for (const [s, r] of [
     [4, 3],
-    [6, 6],
-    [9, 4],
-    [13, 2],
-    [15, 8],
-    [17, 6],
+    [8, 4],
+    [12, 2],
+    [16, 4],
+    [20, 2],
+    [24, 4],
+    [28, 3],
+    [32, 2],
+    [36, 5],
+    [2, 6],
+    [7, 6],
+    [4, 9],
+    [12, 10],
+    [16, 8],
+    [22, 8],
+    [26, 8],
+    [30, 8],
+    [34, 10],
+    [2, 12],
+    [6, 13],
+    [10, 12],
+    [14, 11],
+    [18, 12],
+    [22, 13],
+    [26, 12],
+    [30, 14],
+    [34, 14],
+    [4, 16],
+    [8, 15],
+    [12, 16],
+    [16, 15],
+    [20, 16],
+    [24, 14],
+    [28, 16],
+    [32, 16],
+    [36, 16],
   ]) {
+    if (zeichen(s, r) !== 'H') continue;
     const [u, v] = mitte(s, r);
     for (const d of [-1, 1]) {
       for (let j = 0; j < 4; j++) {
@@ -198,26 +241,26 @@ function stall(nacht) {
 }
 
 function rahmen() {
-  const { c, x } = leinwand(W, H),
+  const { c, x } = leinwand(BREITE, HOEHE),
     rnd = zufall(577);
-  for (const X of [0, 304]) {
-    R(x, '#161329', X, 0, 16, 164);
+  for (const X of [0, BREITE - 16]) {
+    R(x, '#161329', X, 0, 16, HOEHE);
     for (let i = 0; i < 16; i += 4) {
-      R(x, '#36263d', X + i, 0, 3, 164);
-      for (let j = 0; j < 20; j++) R(x, '#573347', X + i, rnd() * 160, 1, 3 + rnd() * 6);
+      R(x, '#36263d', X + i, 0, 3, HOEHE);
+      for (let j = 0; j < 20; j++) R(x, '#573347', X + i, rnd() * HOEHE, 1, 3 + rnd() * 6);
     }
-    for (let j = 16; j < 164; j += 32) {
+    for (let j = 16; j < HOEHE; j += 32) {
       R(x, NACHT, X, j, 16, 5);
       R(x, '#714559', X, j, 16, 2);
       for (const u of [2, 12]) P(x, '#c38c67', X + u, j + 1);
     }
   }
-  for (let i = 0; i < W; i += 5) {
+  for (let i = 0; i < BREITE; i += 5) {
     R(x, '#271831', i, 0, 5, 16);
     R(x, '#542c3c', i, 0, 4, 14);
   }
-  R(x, '#965342', 0, 13, W, 2);
-  R(x, '#2b1d32', 0, 15, W, 2);
+  R(x, '#965342', 0, 13, BREITE, 2);
+  R(x, '#2b1d32', 0, 15, BREITE, 2);
   for (const X of FENSTER) {
     R(x, NACHT, X - 10, 0, 20, 16);
     R(x, '#3886ba', X - 8, 0, 16, 13);
@@ -236,7 +279,7 @@ function rahmen() {
     x.restore();
   }
   // Tannengirlande mit Beeren und Lichtern.
-  for (let i = 0; i < W; i++) {
+  for (let i = 0; i < BREITE; i++) {
     const y = Math.round(2 + 5 * Math.sin((Math.PI * (i + 4)) / 40) ** 2);
     R(x, '#091729', i, y - 2, 1, 6);
     R(x, '#185053', i, y - 2, 1, 3 + rnd() * 2);
@@ -252,8 +295,8 @@ function rahmen() {
       P(x, GOLD, i, y);
     }
   }
-  for (const u of [7, 312])
-    for (const v of [56, 120]) {
+  for (const u of [7, BREITE - 8])
+    for (const v of [56, 120, 184, 248]) {
       R(x, '#8e5142', u - 2, v - 8, 5, 15);
       R(x, '#e58c40', u - 3, v - 4, 7, 9);
       R(x, '#ffeaba', u - 2, v - 3, 5, 7);
@@ -262,6 +305,37 @@ function rahmen() {
       schein(x, u, v, 28, '#fd772576');
       schein(x, u, v, 12, '#ffb13b8a');
     }
+  // Längsbalken, Lichtinseln und farbige Wimpel unterscheiden die Stallflügel.
+  for (const [von, bis, reihe, farbe] of [
+    [1, 8, 6, '#e35442'],
+    [14, 30, 8, '#45bfaf'],
+    [4, 10, 10, '#d87948'],
+    [26, 30, 14, '#9283f4'],
+    [0, 38, 18, '#ca495c'],
+  ]) {
+    const links = von * ZELLE,
+      rechts = (bis + 1) * ZELLE,
+      y = reihe * ZELLE + OY;
+    R(x, '#20152a', links, y, rechts - links, 14);
+    for (let u = links; u < rechts; u += 8) {
+      R(x, '#523142', u, y + 1, 7, 11);
+      R(x, '#764458', u, y + 1, 1, 11);
+    }
+    R(x, '#975947', links, y + 11, rechts - links, 2);
+    R(x, '#3b8a75', links, y + 2, rechts - links, 1);
+    for (let u = links + 8; u < rechts; u += 16) {
+      if ((u - links - 8) % 64 === 0) {
+        schein(x, u, y + 7, 31, farbe + '66');
+        R(x, '#321b32', u - 4, y + 2, 9, 10);
+        R(x, '#ffae48', u - 2, y + 3, 5, 7);
+        R(x, '#fff4ac', u - 1, y + 4, 3, 5);
+        schein(x, u, y + 6, 19, '#ff9b3688');
+      } else {
+        for (let j = 0; j <= 4; j++) R(x, farbe, u - 4 + j, y + 3 + j, 9 - 2 * j, 1);
+        P(x, GOLD, u, y + 5);
+      }
+    }
+  }
   return c;
 }
 
@@ -381,7 +455,7 @@ function reichweite(X, Y, dx, dy, radius) {
 
 function licht(x, bild, X, Y, radius) {
   const { c, x: maske } = bild.licht;
-  maske.clearRect(0, 0, W, H);
+  maske.clearRect(0, 0, BREITE, HOEHE);
   maske.drawImage(bild.tag, 0, 0);
   maske.save();
   maske.globalCompositeOperation = 'destination-in';
@@ -390,7 +464,7 @@ function licht(x, bild, X, Y, radius) {
   g.addColorStop(0.52, '#ffffffcd');
   g.addColorStop(1, '#ffffff00');
   maske.fillStyle = g;
-  maske.fillRect(0, 0, W, H);
+  maske.fillRect(0, 0, BREITE, HOEHE);
   x.globalAlpha = 0.28;
   x.drawImage(c, 0, 0);
   x.globalAlpha = 1;
@@ -409,23 +483,24 @@ function licht(x, bild, X, Y, radius) {
   x.drawImage(c, 0, 0);
 }
 
-function spur(x, von, pfad, farbe, t) {
+function spur(x, von, pfad, farbe, t, plan) {
   let [X, Y] = von;
   pfad.forEach((p, i) => {
     const [u, v] = mitte(...p);
     for (let j = 1; j <= 4; j++) {
       const a = j / 4;
-      const s = (Math.floor(t * 9) - i * 4 - j) % 6 === 0 ? 2 : 1;
+      const s = ((Math.floor(t * 9) - i * 4 - j) % 6 === 0 ? 2 : 1) * (plan ? 2 : 1);
       R(x, farbe, X + (u - X) * a, Y + (v - Y) * a, s, s);
     }
     X = u;
     Y = v;
   });
   const w = 6 + Math.round(Math.sin(5 * t));
+  const breite = plan ? 2 : 1;
   for (const d of [-1, 1])
     for (const e of [-1, 1]) {
-      R(x, farbe, X + w * d, Y + w * e, 1, -3 * e);
-      R(x, farbe, X + w * d, Y + w * e, -3 * d, 1);
+      R(x, farbe, X + w * d, Y + w * e, breite, -4 * e);
+      R(x, farbe, X + w * d, Y + w * e, -4 * d, breite);
     }
 }
 
@@ -461,23 +536,24 @@ export function labyrinth(opt) {
     bewegt: false,
     brot: false,
     fertig: false,
+    plan: false,
     polkaGesehen: false,
     riegelGemeldet: false,
     gefundeneKugeln: 0,
   };
   const kugeln = [
-    [1, 7],
-    [9, 1],
-    [12, 9],
-    [13, 7],
-    [18, 3],
+    [1, 5],
+    [7, 15],
+    [37, 7],
+    [10, 7],
+    [29, 1],
   ].map((pos, i) => ({ pos, farbe: FARBEN[i], da: true }));
   // Die drei Diebe flüchten nur einmal. Die abgelegte Kugel bleibt liegen,
   // auch wenn Pip unterwegs angehalten wird oder einen Umweg macht.
   const maeuse = [
     [1, 4, 0],
-    [7, 3, 1],
-    [14, 3, 4],
+    [9, 13, 1],
+    [29, 5, 4],
   ].map(([c, r, i]) => {
     const m = { pos: [c, r], px: mitte(c, r), pfad: [], links: true, ziel: null, weg: false, kugel: kugeln[i] };
     m.kugel.maus = m;
@@ -528,19 +604,33 @@ export function labyrinth(opt) {
   }
   orientiere();
 
+  // Kamera und Eingabe teilen dieselbe Transformation. Der Plan bleibt in
+  // beiden Ansichten vollständig spielbar, mit derselben Reichweite wie zuvor.
+  function ansicht() {
+    if (ov.plan) return [PLAN_X, PLAN_Y, 0.5];
+    const links = Math.max(0, Math.min(BREITE - W, Math.round(ov.px[0] - W / 2)));
+    const oben = Math.max(0, Math.min(HOEHE - LEISTE, Math.round(ov.px[1] - LEISTE / 2)));
+    return [-links, -oben, 1];
+  }
+  function imStall(x, y) {
+    const [u, v, s] = ansicht();
+    return [(x - u) / s, (y - v) / s];
+  }
+
   function vorschau(x, y) {
     if (x < 0 || x >= W || y < 0 || y >= LEISTE) return [];
     // Auf einem Balken oder knapp neben dem Gang zählt das nächste erreichbare
     // Feld. An einer Kreuzung kann man im Laufen ein anderes Ziel auswählen.
     const von = ov.ziel || ov.pos;
-    const ziel = feld(x, y);
+    const [wx, wy] = imStall(x, y);
+    const ziel = feld(wx, wy);
     if (aufLeiter(x, y) && !anLeiter()) return wege(von, (p) => gesehen.has(String(p))).get(String(START)) || [];
     if (gleich(ziel, von)) return [];
     let pfad = null,
       beste = Infinity;
     for (const p of netz.values()) {
       if (!p.length) continue;
-      const d = dist(mitte(...p[p.length - 1]), [x, y]);
+      const d = dist(mitte(...p[p.length - 1]), [wx, wy]);
       if (d < beste) {
         beste = d;
         pfad = p;
@@ -627,8 +717,12 @@ export function labyrinth(opt) {
     ov.bewegt = true;
   }
 
-  const aufTipp = (x, y) => y >= LEISTE && y < H && x >= 0 && x < 99;
-  const aufLeiter = (x, y) => x >= 15 && x < 33 && y >= 8 && y < 34;
+  const aufTipp = (x, y) => y >= LEISTE && y < H && x >= 0 && x < 88;
+  const aufPlan = (x, y) => y >= LEISTE && y < H && x >= 184 && x < 219;
+  const aufLeiter = (x, y) => {
+    const [u, v] = imStall(x, y);
+    return x >= 0 && y >= 0 && u >= 15 && u < 33 && v >= 8 && v < 34;
+  };
   const anLeiter = () => !ov.ziel && gleich(ov.pos, START);
   Object.assign(ov, {
     hover() {
@@ -636,6 +730,10 @@ export function labyrinth(opt) {
     },
     klick(g, x, y) {
       if (ov.fertig || y >= H) return;
+      if (aufPlan(x, y)) {
+        ov.plan = !ov.plan;
+        return;
+      }
       if (aufTipp(x, y)) {
         tippBis = ov.uhr + 4;
         klang.ping(1);
@@ -647,7 +745,7 @@ export function labyrinth(opt) {
       }
       if (y >= LEISTE || x < 0 || x >= W || y < 0) return;
       const p = vorschau(x, y);
-      if (!p.length && !gleich(feld(x, y), ov.ziel || ov.pos)) {
+      if (!p.length && !gleich(feld(...imStall(x, y)), ov.ziel || ov.pos)) {
         melde('Click closer to Pip');
         return;
       }
@@ -698,37 +796,55 @@ export function labyrinth(opt) {
       angekommen(g);
     },
     rufPos() {
-      return [ov.px[0], ov.px[1] - 18];
+      const [u, v, s] = ansicht();
+      return [u + ov.px[0] * s, v + (ov.px[1] - 18) * s];
     },
     zeichne(x, g, t) {
-      if (!bilder) bilder = { tag: stall(false), nacht: stall(true), rahmen: rahmen(), licht: leinwand(W, H) };
+      if (!bilder) bilder = { tag: stall(false), nacht: stall(true), rahmen: rahmen(), licht: leinwand(BREITE, HOEHE) };
       const [X, Y] = ov.px.map(Math.round);
       const d = ov.richtung === 'rechts' ? 1 : -1;
       const lx = X + d * 8,
         ly = Y + (ov.ziel ? Math.round(Math.sin(ov.laufZeit * 18)) : 0);
       x.save();
-      x.drawImage(bilder.nacht, 0, 0);
-      // Alles Unbekannte abdunkeln; schon besuchte Felder bleiben schwach lesbar.
-      R(x, '#02030ffb', 0, 0, W, LEISTE);
-      if (!gedaechtnis) gedaechtnis = leinwand(W, H);
-      if (gedaechtnisStand !== gesehen.size) {
-        gedaechtnisStand = gesehen.size;
-        gedaechtnis.x.clearRect(0, 0, W, H);
-        for (let r = 0; r < 11; r++)
-          for (let c = 0; c < 20; c++) {
-            if (erinnertFeld(c, r)) gedaechtnis.x.drawImage(bilder.nacht, c * ZELLE, OY + r * ZELLE, ZELLE, ZELLE, c * ZELLE, OY + r * ZELLE, ZELLE, ZELLE);
-          }
+      const [u, v, s] = ansicht();
+      if (ov.plan) {
+        R(x, NACHT, 0, 0, W, LEISTE);
+        R(x, '#ba895a', u - 1, v - 1, BREITE * s + 2, HOEHE * s + 2);
       }
-      x.globalAlpha = 0.3;
-      x.drawImage(gedaechtnis.c, 0, 0);
-      x.globalAlpha = 1;
+      x.save();
+      x.translate(u, v);
+      x.scale(s, s);
+      x.beginPath();
+      x.rect(0, 0, BREITE, HOEHE);
+      x.clip();
+      x.drawImage(bilder.nacht, 0, 0);
+      // Die Übersicht zeigt die Wege. Beim Laufen gilt die Dunkelheit des Stalls.
+      if (!ov.plan) {
+        // Alles Unbekannte abdunkeln; schon besuchte Felder bleiben schwach lesbar.
+        R(x, '#02030ffb', 0, 0, BREITE, HOEHE);
+        if (!gedaechtnis) gedaechtnis = leinwand(BREITE, HOEHE);
+        if (gedaechtnisStand !== gesehen.size) {
+          gedaechtnisStand = gesehen.size;
+          gedaechtnis.x.clearRect(0, 0, BREITE, HOEHE);
+          for (let r = 0; r < KARTE.length; r++)
+            for (let c = 0; c < KARTE[r].length; c++) {
+              if (erinnertFeld(c, r)) gedaechtnis.x.drawImage(bilder.nacht, c * ZELLE, OY + r * ZELLE, ZELLE, ZELLE, c * ZELLE, OY + r * ZELLE, ZELLE, ZELLE);
+            }
+        }
+        x.globalAlpha = 0.3;
+        x.drawImage(gedaechtnis.c, 0, 0);
+        x.globalAlpha = 1;
+      }
       for (const k of gesehen) {
         const [c, r] = k.split(',').map(Number);
-        R(x, '#648db81a', c * 16, r * 16 + OY, 16, 16);
+        R(x, ov.plan ? '#648db852' : '#648db81a', c * 16, r * 16 + OY, 16, 16);
         if (schritte.has(k)) {
           const [u, v] = mitte(c, r);
-          R(x, '#97b6d59a', u - 2, v, 2, 2);
-          R(x, '#97b6d59a', u + 1, v - 2, 2, 2);
+          if (ov.plan) R(x, '#92d4dcba', u - 2, v - 2, 4, 4);
+          else {
+            R(x, '#97b6d59a', u - 2, v, 2, 2);
+            R(x, '#97b6d59a', u + 1, v - 2, 2, 2);
+          }
         }
       }
       licht(x, bilder, X + d * 3, Y, radius() + Math.sin(7 * t) + Math.cos(11 * t));
@@ -764,14 +880,14 @@ export function labyrinth(opt) {
         }
       });
       if (ov.gefundeneKugeln === kugeln.length) {
-        for (let i = 0; i < 16; i++) stern(x, 10 + i * 20, 9 + Math.sin(3 * t + i) * 2, FARBEN[i % 5], 1);
+        for (let i = 0; i < BREITE / 20; i++) stern(x, 10 + i * 20, 9 + Math.sin(3 * t + i) * 2, FARBEN[i % 5], 1);
       }
       const { x: mx, y: my } = g.maus;
       if (!g.blase && !g.beschaeftigt) {
         const hinweis = tippBis > ov.uhr || aufTipp(mx, my);
         const wunsch = vorschau(mx, my);
-        const pfad = hinweis ? tipp : ov.ziel ? [ov.ziel, ...(wunsch.length ? wunsch : ov.pfad)] : wunsch;
-        if (pfad.length) spur(x, ov.px, pfad, hinweis ? GOLD : '#89fff0', t);
+        const pfad = hinweis ? tipp : ov.ziel ? [ov.ziel, ...ov.pfad] : wunsch;
+        if (pfad.length) spur(x, ov.px, pfad, hinweis ? GOLD : '#89fff0', t, ov.plan);
       }
       for (let j = 0; j < 25; j++) {
         const a = t * 0.26 + 15 * j;
@@ -788,10 +904,30 @@ export function labyrinth(opt) {
         stern(x, p.px[0] + p.dx * a, p.px[1] + p.dy * a + 24 * a * a, p.farbe, a < 0.24 ? 1 : 0);
       }
       x.globalAlpha = 1;
+      x.restore();
+      if (ov.plan) {
+        // Pip und das aktuelle Ziel in der Übersicht hervorheben.
+        const px = u + X * s,
+          py = v + Y * s;
+        const [tx, ty] = mitte(...(ov.brot ? RIEGEL : KRIPPE));
+        const z = u + tx * s,
+          h = v + ty * s;
+        for (let i = 0; i < 4; i++) {
+          R(x, '#85fff1', px - 3 + i, py - 12 + i, 7 - i * 2, 1);
+          R(x, GOLD, z - 3 + i, h - 10 + i, 7 - i * 2, 1);
+        }
+        for (const dx of [-1, 1])
+          for (const dy of [-1, 1]) {
+            R(x, '#85fff1', px + dx * 6, py + dy * 6, -dx * 3, 1);
+            R(x, '#85fff1', px + dx * 6, py + dy * 6, 1, -dy * 3);
+          }
+      }
       R(x, NACHT, 0, LEISTE, W, H - LEISTE);
       R(x, '#956643', 0, LEISTE, W, 1);
-      R(x, aufTipp(mx, my) ? '#804332' : '#472639', 2, 165, 96, 14);
-      R(x, '#bc8046', 2, 165, 96, 1);
+      R(x, aufTipp(mx, my) ? '#804332' : '#472639', 2, 165, 85, 14);
+      R(x, '#bc8046', 2, 165, 85, 1);
+      R(x, aufPlan(mx, my) || ov.plan ? '#316166' : '#20394d', 184, 165, 35, 14);
+      R(x, '#68bbaa', 184, 165, 35, 1);
       if (ov.brot) {
         R(x, GOLD, 6, 171, 13, 3);
         R(x, GOLD, 15, 168, 2, 6);
@@ -812,13 +948,16 @@ export function labyrinth(opt) {
       const { x, y } = g.maus;
       let text = 'Click a path to move';
       if (aufLeiter(x, y)) text = anLeiter() ? 'Click to climb out' : 'Back to the ladder';
-      else if (aufTipp(x, y)) text = 'Click for a clue';
+      else if (aufPlan(x, y)) text = ov.plan ? 'Return to Pip' : 'See the whole stable';
+      else if (aufTipp(x, y) && tippBis <= ov.uhr) text = 'Click for a clue';
       else if (tippBis > ov.uhr) text = 'Follow the golden trail';
       else if (bis > ov.uhr) text = meldung;
-      else if (ov.bewegt) text = 'Click the goal for a clue';
+      else if (ov.plan) text = 'Click a path to move';
+      else if (ov.bewegt) text = 'Click goal for a clue';
       return [
         { text: ov.brot ? 'Open the bolt' : 'Find the bread', x: 23, y: 175, groesse: 7, ausrichtung: 'left', farbe: GOLD },
-        { text, x: 166, y: 175, groesse: 7, farbe: '#e0ecff', rand: false },
+        { text, x: 135, y: 175, groesse: 6.5, farbe: '#e0ecff', rand: false },
+        { text: ov.plan ? 'Back' : 'Map', x: 201.5, y: 175, groesse: 7, farbe: '#b2ffed', rand: false },
         { text: ov.gefundeneKugeln + '/5', x: 230, y: 175, groesse: 7, farbe: GOLD },
       ];
     },
