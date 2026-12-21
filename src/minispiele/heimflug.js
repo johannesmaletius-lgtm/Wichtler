@@ -6,7 +6,7 @@
 //
 // Benutzung: heimflugOverlay(g, { rufe, fertig }) gibt das Overlay zurück (g.overlay = …).
 // rufe: Sätze aus kapitel4.js (Paare [Sprecher, Satz], dort für das Sprachskript auffindbar).
-// fertig(g): wird einmal aufgerufen, wenn der Flug geschafft ist (auch über loesen).
+// fertig(g): wird einmal aufgerufen, wenn der Flug geschafft ist.
 import { W, H, R, P, linie, kreis, ellipse, leinwand, zufall, umriss } from '../engine/pixel.js';
 import { klang, plappern } from '../engine/klang.js';
 
@@ -636,7 +636,6 @@ export function heimflugOverlay(g, { rufe, fertig }) {
       this.lenke(spurBei(x, y) - this.spur);
     },
     hover: () => null,
-    loesen(g2) { this.gewinnen(g2); },
 
     // ---------- Ablauf ----------
     gewinnen(g2) {

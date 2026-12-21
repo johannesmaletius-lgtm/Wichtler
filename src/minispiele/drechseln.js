@@ -225,13 +225,6 @@ export function drechselbankOeffnen(g, optionen) {
       });
     },
 
-    // Testhilfe: das Teil (und alle weiteren) sofort fertig
-    loesen(g2) {
-      if (this.fertig) return;
-      this.r = this.t.slice();
-      this.geschafft(g2, true);
-    },
-
     taste(g2, key, unten) {
       const k = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'o', ArrowDown: 'u', a: 'l', d: 'r', w: 'o', s: 'u', ' ': 'x' }[key];
       if (k) { this.tasten[k] = unten; if (unten) this.tastatur = true; return true; }

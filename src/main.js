@@ -1,6 +1,6 @@
 // Start, Bildschirmgröße, Schleife, Eingaben und die Oberfläche in hoher Auflösung (Text).
 import { W, H, BAR } from './engine/pixel.js';
-import { Spiel, OPT, jetztMs, TON_KNOPF } from './engine/spiel.js';
+import { Spiel, jetztMs, TON_KNOPF } from './engine/spiel.js';
 import { klangStart, stummSchalten, musik } from './engine/klang.js';
 import { symbol } from './art/symbole.js';
 import { kapitel1 } from './story/kapitel1.js';
@@ -13,9 +13,8 @@ const canvas = document.getElementById('spiel');
 const ctx = canvas.getContext('2d');
 const KAPITEL = [kapitel1, kapitel2, kapitel3, kapitel4];
 const spiel = new Spiel(KAPITEL);
-const START_KAPITEL = Math.max(1, Math.min(KAPITEL.length, Math.round(OPT.kapitel) || 1));
-window.wichtler = spiel; // für Tests und Neugierige
-const menue = baueMenue(KAPITEL);
+const START_KAPITEL = 1;
+const menue = baueMenue(spiel);
 
 let s = 1, ox = 0, oy = 0, dpr = 1;
 const SCHRIFT = '"Trebuchet MS", "Segoe UI", Arial, sans-serif';
@@ -143,20 +142,6 @@ function zeichneZeiger() {
   ctx.drawImage(b, (ox + (spiel.maus.x - 8) * s) * dpr, (oy + (spiel.maus.y - 8) * s) * dpr, 16 * s * dpr, 16 * s * dpr);
 }
 
-function zeichneDebug() {
-  if (!OPT.debug || spiel.modus !== 'spiel') return;
-  ctx.strokeStyle = 'rgba(0,255,120,0.8)';
-  ctx.lineWidth = 1;
-  for (const f of spiel.flaechen()) {
-    const [x, y, w, h] = spiel.rechteck(f);
-    ctx.strokeRect((ox + x * s) * dpr, (oy + y * s) * dpr, w * s * dpr, h * s * dpr);
-  }
-  const [x1, y1, x2, y2] = spiel.ort.laufen;
-  ctx.strokeStyle = 'rgba(255,200,0,0.8)';
-  ctx.strokeRect((ox + x1 * s) * dpr, (oy + y1 * s) * dpr, (x2 - x1) * s * dpr, (y2 - y1) * s * dpr);
-  text(`Clock: ${Math.round(OPT.uhr - spiel.seitSchlag())} s`, W - 4, 10, { ausrichtung: 'right', groesse: 6 });
-}
-
 // ---------- Titel und Ende ----------
 
 const knoepfe = [];
@@ -224,7 +209,6 @@ function schleife(jetzt) {
     zeichneBlase();
     zeichneAuswahl();
     zeichneHover();
-    zeichneDebug();
     zeichneZeiger();
   }
   canvas.style.cursor = aufTonKnopf(spiel.maus.x, spiel.maus.y) ? 'pointer' : spiel.modus === 'spiel' && spiel.gewaehlt ? 'none' : (spiel.ueber || spiel.ueberSlot >= 0 || (spiel.overlay && spiel.overlay.zeiger) || spiel.modus !== 'spiel' ? 'pointer' : 'default');
@@ -248,15 +232,13 @@ async function starten(neu, nummer = START_KAPITEL) {
     if (spiel.g.fortsetzen) spiel.aktion(() => spiel.g.fortsetzen(spiel));
   }
 }
-window.wichtlerStart = starten;
 
-// Ein Sprung aus dem Menü hat den Spielstand geschrieben und neu geladen: gleich dorthin.
+// Das Menü hat ein Kapitel zurückgesetzt und die Seite neu geladen: gleich wieder am Kapitelanfang starten.
 try {
   const sprung = JSON.parse(sessionStorage.getItem(SPRUNG));
   sessionStorage.removeItem(SPRUNG);
-  if (sprung && sprung.raetsel) { starten(false, sprung.kapitel); spiel.hinweis(`Puzzle: ${sprung.name}`, 4); }
-  else if (sprung && sprung.kapitel) starten(true, sprung.kapitel);
-} catch { /* kein Sprung */ }
+  if (sprung && sprung.kapitel) starten(true, sprung.kapitel);
+} catch { /* kein Neustart */ }
 
 function tonUmschalten() {
   klangStart();

@@ -782,19 +782,6 @@ export function labyrinth(opt) {
       ov.laufZeit += dt;
       if (gehe(ov, 5.6, dt)) angekommen(g);
     },
-    loesen(g) {
-      ov.brot = true;
-      ov.pos = RIEGEL;
-      ov.px = mitte(...RIEGEL);
-      ende(g);
-    },
-    springe(g, c, r) {
-      ov.ziel = null;
-      ov.pfad = [];
-      ov.pos = [c, r];
-      ov.px = mitte(c, r);
-      angekommen(g);
-    },
     rufPos() {
       const [u, v, s] = ansicht();
       return [u + ov.px[0] * s, v + (ov.px[1] - 18) * s];
