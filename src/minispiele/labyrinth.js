@@ -492,6 +492,20 @@ export function labyrinth(opt) {
     meldung = '',
     bis = 0;
   const radius = () => 55 + ov.gefundeneKugeln * 9;
+  // Dunkelheit: Außerhalb der Laterne ist der Stall fast schwarz. Besuchte Felder samt ihren
+  // Wänden bleiben als schwache Erinnerung stehen (neu gemalt, sobald ein Feld dazukommt).
+  // Dinge im Stall sieht man nur im Lichtkegel oder dort, wo man schon war.
+  let gedaechtnis = null,
+    gedaechtnisStand = -1;
+  const erinnertFeld = (c, r) => {
+    for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) if (gesehen.has(String([c + dc, r + dr]))) return true;
+    return false;
+  };
+  const sichtbar = (p, zusatz = 0) => {
+    const d = dist(ov.px, p);
+    if (d > radius() - 6 + zusatz) return false;
+    return d < 2 || reichweite(...ov.px, (p[0] - ov.px[0]) / d, (p[1] - ov.px[1]) / d, d) >= d;
+  };
   const melde = (s) => {
     meldung = s;
     bis = ov.uhr + 2;
@@ -694,6 +708,20 @@ export function labyrinth(opt) {
         ly = Y + (ov.ziel ? Math.round(Math.sin(ov.laufZeit * 18)) : 0);
       x.save();
       x.drawImage(bilder.nacht, 0, 0);
+      // Alles Unbekannte abdunkeln; schon besuchte Felder bleiben schwach lesbar.
+      R(x, '#04061ae8', 0, 0, W, LEISTE);
+      if (!gedaechtnis) gedaechtnis = leinwand(W, H);
+      if (gedaechtnisStand !== gesehen.size) {
+        gedaechtnisStand = gesehen.size;
+        gedaechtnis.x.clearRect(0, 0, W, H);
+        for (let r = 0; r < 11; r++)
+          for (let c = 0; c < 20; c++) {
+            if (erinnertFeld(c, r)) gedaechtnis.x.drawImage(bilder.nacht, c * ZELLE, OY + r * ZELLE, ZELLE, ZELLE, c * ZELLE, OY + r * ZELLE, ZELLE, ZELLE);
+          }
+      }
+      x.globalAlpha = 0.55;
+      x.drawImage(gedaechtnis.c, 0, 0);
+      x.globalAlpha = 1;
       for (const k of gesehen) {
         const [c, r] = k.split(',').map(Number);
         R(x, '#648db832', c * 16, r * 16 + OY, 16, 16);
@@ -709,9 +737,11 @@ export function labyrinth(opt) {
         for (let j = 0; j < 7; j++) {
           P(x, '#f8feff', w + ((j * 7 + w) % 14) - 7, (j * 7 + 6 * t) % 12);
         }
-      polka(x, t, dist(ov.px, [192, 110]) < 60);
-      tuer(x, ov.brot, t);
-      if (!ov.brot) {
+      // Polka, die Tür und das Brot sieht man erst im Lichtkegel oder wenn man dort schon war.
+      const polkaDa = dist(ov.px, [192, 110]) < radius() + 16 || [[11, 5], [12, 5], [10, 7], [13, 7]].some((p) => gesehen.has(String(p)));
+      if (polkaDa) polka(x, t, dist(ov.px, [192, 110]) < 60);
+      if (gesehen.has(String(RIEGEL)) || sichtbar(mitte(...RIEGEL), 10)) tuer(x, ov.brot, t);
+      if (!ov.brot && (gesehen.has(String(KRIPPE)) || sichtbar(mitte(...KRIPPE), 8))) {
         schein(x, 24, 150, 25, '#ff91259e');
         brotBild(x, 24, 149);
         for (let i = 0; i < 3; i++) {
@@ -721,11 +751,17 @@ export function labyrinth(opt) {
         }
         x.globalAlpha = 1;
       }
-      for (const m of maeuse) if (!m.weg) mausBild(x, m, t);
+      for (const m of maeuse) if (!m.weg && sichtbar(m.px, 4)) mausBild(x, m, t);
       kugeln.forEach((k, i) => {
         if (!k.da) return;
         const [u, v] = k.maus ? k.maus.px : mitte(...k.pos);
-        kugelBild(x, Math.round(u) + (k.maus ? (k.maus.links ? 3 : -3) : 0), Math.round(v) - (k.maus ? 7 : 0), k.farbe, t, i);
+        if (sichtbar([u, v], 6)) kugelBild(x, Math.round(u) + (k.maus ? (k.maus.links ? 3 : -3) : 0), Math.round(v) - (k.maus ? 7 : 0), k.farbe, t, i);
+        else if (dist(ov.px, [u, v]) < radius() + 34) {
+          // Ein Glitzern im Dunkeln verrät, dass hier etwas liegt.
+          x.globalAlpha = 0.35 + 0.4 * Math.sin(4 * t + i * 2) ** 2;
+          stern(x, Math.round(u), Math.round(v), k.farbe, 1);
+          x.globalAlpha = 1;
+        }
       });
       if (ov.gefundeneKugeln === kugeln.length) {
         for (let i = 0; i < 16; i++) stern(x, 10 + i * 20, 9 + Math.sin(3 * t + i) * 2, FARBEN[i % 5], 1);
